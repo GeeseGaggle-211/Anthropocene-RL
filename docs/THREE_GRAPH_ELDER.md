@@ -100,3 +100,5 @@ The implementation uses one stream per controlled player, including its parties.
 The [construction competition probe](THREE_GRAPH_CAPITAL_PROBE.md) follows up on the initial food diagnostic with matched labor, material and tool constraints.
 
 The [recipe transfer and sparse union probe](THREE_GRAPH_DEPENDENCY_PROBE.md) compares the graph-only, flat and combined forecasts on unseen recipe pairs, substitutions and larger action sets.
+
+The [farming and herding probe](THREE_GRAPH_FARM_HERD.md) measures the opportunity cost of reallocating workers over 30 years and tests when two public views conceal opposite choices.

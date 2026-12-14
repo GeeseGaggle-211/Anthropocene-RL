@@ -1,0 +1,1392 @@
+{
+  "plans": [
+    "expand",
+    "split",
+    "operate",
+    "home",
+    "herd_a",
+    "herd_b",
+    "expand_a",
+    "expand_b"
+  ],
+  "seed": 83,
+  "train": [
+    73,
+    79
+  ],
+  "updates": 160,
+  "optimizer_seed": 73,
+  "candidates": 169,
+  "food_per_initial_resident": {
+    "all": {
+      "roots": 80,
+      "material_pairs": 1304,
+      "native": {
+        "care_vs_expand": {
+          "mean": 7.63084,
+          "positive": 64,
+          "negative": 0
+        },
+        "care_vs_operate": {
+          "mean": 2.72274,
+          "positive": 49,
+          "negative": 20
+        },
+        "grass_vs_home": {
+          "mean": 0.65059,
+          "positive": 9,
+          "negative": 0
+        },
+        "grass_vs_expand": {
+          "mean": 8.28142,
+          "positive": 64,
+          "negative": 0
+        },
+        "grass_vs_bare": {
+          "mean": 1.7806,
+          "positive": 30,
+          "negative": 0
+        },
+        "interaction": {
+          "mean": 1.29822,
+          "positive": 27,
+          "negative": 0
+        }
+      },
+      "fixed_regret": {
+        "expand": 10.93842,
+        "split": 8.44151,
+        "operate": 6.03032,
+        "home": 3.30758,
+        "herd_a": 3.90001,
+        "herd_b": 3.19458,
+        "expand_a": 11.09383,
+        "expand_b": 10.9226
+      },
+      "zero": {
+        "pair_mae": 5.14116,
+        "sign": 0.0,
+        "regret": 10.93842,
+        "within_one": 0.1375,
+        "effects": {
+          "care_vs_expand": {
+            "mean": 0.0,
+            "mae": 7.71226,
+            "sign": 0.0
+          },
+          "care_vs_operate": {
+            "mean": 0.0,
+            "mae": 7.67669,
+            "sign": 0.0
+          },
+          "grass_vs_home": {
+            "mean": 0.0,
+            "mae": 0.93223,
+            "sign": 0.0
+          },
+          "grass_vs_expand": {
+            "mean": 0.0,
+            "mae": 8.36284,
+            "sign": 0.0
+          },
+          "grass_vs_bare": {
+            "mean": 0.0,
+            "mae": 1.80306,
+            "sign": 0.0
+          },
+          "interaction": {
+            "mean": 0.0,
+            "mae": 1.37615,
+            "sign": 0.0
+          }
+        }
+      },
+      "mean": {
+        "pair_mae": 4.38628,
+        "sign": 0.8635,
+        "regret": 3.30758,
+        "within_one": 0.6375,
+        "effects": {
+          "care_vs_expand": {
+            "mean": 7.36964,
+            "mae": 5.61621,
+            "sign": 1.0
+          },
+          "care_vs_operate": {
+            "mean": 4.33973,
+            "mae": 7.21136,
+            "sign": 0.71014
+          },
+          "grass_vs_home": {
+            "mean": -0.19781,
+            "mae": 1.01135,
+            "sign": 0.0
+          },
+          "grass_vs_expand": {
+            "mean": 7.17183,
+            "mae": 5.72797,
+            "sign": 1.0
+          },
+          "grass_vs_bare": {
+            "mean": 0.0,
+            "mae": 1.80306,
+            "sign": 0.0
+          },
+          "interaction": {
+            "mean": 0.0,
+            "mae": 1.37615,
+            "sign": 0.0
+          }
+        }
+      },
+      "neighbors": {
+        "pair_mae": 1.76166,
+        "sign": 0.95245,
+        "regret": 0.43262,
+        "within_one": 0.9,
+        "effects": {
+          "care_vs_expand": {
+            "mean": 7.46539,
+            "mae": 1.83227,
+            "sign": 1.0
+          },
+          "care_vs_operate": {
+            "mean": 3.15615,
+            "mae": 3.35931,
+            "sign": 0.88406
+          },
+          "grass_vs_home": {
+            "mean": 0.57286,
+            "mae": 0.54063,
+            "sign": 1.0
+          },
+          "grass_vs_expand": {
+            "mean": 8.03825,
+            "mae": 1.90473,
+            "sign": 1.0
+          },
+          "grass_vs_bare": {
+            "mean": 1.58806,
+            "mae": 1.03937,
+            "sign": 1.0
+          },
+          "interaction": {
+            "mean": 1.20857,
+            "mae": 0.83069,
+            "sign": 1.0
+          }
+        }
+      },
+      "graph": {
+        "pair_mae": 3.06616,
+        "sign": 0.94862,
+        "regret": 1.54925,
+        "within_one": 0.8125,
+        "effects": {
+          "care_vs_expand": {
+            "mean": 7.32791,
+            "mae": 2.83701,
+            "sign": 1.0
+          },
+          "care_vs_operate": {
+            "mean": 4.09179,
+            "mae": 5.85135,
+            "sign": 0.78261
+          },
+          "grass_vs_home": {
+            "mean": 0.67515,
+            "mae": 1.12253,
+            "sign": 1.0
+          },
+          "grass_vs_expand": {
+            "mean": 8.00306,
+            "mae": 2.39079,
+            "sign": 1.0
+          },
+          "grass_vs_bare": {
+            "mean": 1.93974,
+            "mae": 1.75317,
+            "sign": 1.0
+          },
+          "interaction": {
+            "mean": 0.37935,
+            "mae": 1.17416,
+            "sign": 1.0
+          }
+        }
+      },
+      "flat": {
+        "pair_mae": 2.8222,
+        "sign": 0.96166,
+        "regret": 0.57904,
+        "within_one": 0.925,
+        "effects": {
+          "care_vs_expand": {
+            "mean": 8.95579,
+            "mae": 3.09334,
+            "sign": 1.0
+          },
+          "care_vs_operate": {
+            "mean": 4.6083,
+            "mae": 4.86225,
+            "sign": 0.91304
+          },
+          "grass_vs_home": {
+            "mean": 0.12688,
+            "mae": 1.59484,
+            "sign": 1.0
+          },
+          "grass_vs_expand": {
+            "mean": 9.08267,
+            "mae": 3.34961,
+            "sign": 1.0
+          },
+          "grass_vs_bare": {
+            "mean": 1.24339,
+            "mae": 1.66671,
+            "sign": 1.0
+          },
+          "interaction": {
+            "mean": 0.83094,
+            "mae": 1.4803,
+            "sign": 1.0
+          }
+        }
+      },
+      "combined": {
+        "pair_mae": 2.57606,
+        "sign": 0.92638,
+        "regret": 0.59462,
+        "within_one": 0.8375,
+        "effects": {
+          "care_vs_expand": {
+            "mean": 5.90654,
+            "mae": 2.33373,
+            "sign": 0.89062
+          },
+          "care_vs_operate": {
+            "mean": 2.36223,
+            "mae": 5.25041,
+            "sign": 0.7971
+          },
+          "grass_vs_home": {
+            "mean": 0.37244,
+            "mae": 1.12675,
+            "sign": 1.0
+          },
+          "grass_vs_expand": {
+            "mean": 6.27897,
+            "mae": 2.17843,
+            "sign": 0.96875
+          },
+          "grass_vs_bare": {
+            "mean": 0.74216,
+            "mae": 1.57202,
+            "sign": 1.0
+          },
+          "interaction": {
+            "mean": 0.13765,
+            "mae": 1.35211,
+            "sign": 0.96296
+          }
+        }
+      }
+    },
+    "knee": {
+      "roots": 40,
+      "material_pairs": 634,
+      "native": {
+        "care_vs_expand": {
+          "mean": 7.55178,
+          "positive": 32,
+          "negative": 0
+        },
+        "care_vs_operate": {
+          "mean": 2.93236,
+          "positive": 24,
+          "negative": 10
+        },
+        "grass_vs_home": {
+          "mean": 0.5667,
+          "positive": 4,
+          "negative": 0
+        },
+        "grass_vs_expand": {
+          "mean": 8.11848,
+          "positive": 32,
+          "negative": 0
+        },
+        "grass_vs_bare": {
+          "mean": 1.77053,
+          "positive": 14,
+          "negative": 0
+        },
+        "interaction": {
+          "mean": 1.28013,
+          "positive": 12,
+          "negative": 0
+        }
+      },
+      "fixed_regret": {
+        "expand": 10.72998,
+        "split": 8.39041,
+        "operate": 6.11055,
+        "home": 3.1782,
+        "herd_a": 3.72135,
+        "herd_b": 3.27218,
+        "expand_a": 10.86341,
+        "expand_b": 10.75198
+      },
+      "zero": {
+        "pair_mae": 5.03075,
+        "sign": 0.0,
+        "regret": 10.72998,
+        "within_one": 0.15,
+        "effects": {
+          "care_vs_expand": {
+            "mean": 0.0,
+            "mae": 7.63444,
+            "sign": 0.0
+          },
+          "care_vs_operate": {
+            "mean": 0.0,
+            "mae": 7.83314,
+            "sign": 0.0
+          },
+          "grass_vs_home": {
+            "mean": 0.0,
+            "mae": 0.81108,
+            "sign": 0.0
+          },
+          "grass_vs_expand": {
+            "mean": 0.0,
+            "mae": 8.20113,
+            "sign": 0.0
+          },
+          "grass_vs_bare": {
+            "mean": 0.0,
+            "mae": 1.78697,
+            "sign": 0.0
+          },
+          "interaction": {
+            "mean": 0.0,
+            "mae": 1.37751,
+            "sign": 0.0
+          }
+        }
+      },
+      "mean": {
+        "pair_mae": 4.3274,
+        "sign": 0.86435,
+        "regret": 3.1782,
+        "within_one": 0.65,
+        "effects": {
+          "care_vs_expand": {
+            "mean": 7.36964,
+            "mae": 5.43621,
+            "sign": 1.0
+          },
+          "care_vs_operate": {
+            "mean": 4.33973,
+            "mae": 7.45896,
+            "sign": 0.70588
+          },
+          "grass_vs_home": {
+            "mean": -0.19781,
+            "mae": 0.89021,
+            "sign": 0.0
+          },
+          "grass_vs_expand": {
+            "mean": 7.17183,
+            "mae": 5.53175,
+            "sign": 1.0
+          },
+          "grass_vs_bare": {
+            "mean": 0.0,
+            "mae": 1.78697,
+            "sign": 0.0
+          },
+          "interaction": {
+            "mean": 0.0,
+            "mae": 1.37751,
+            "sign": 0.0
+          }
+        }
+      },
+      "neighbors": {
+        "pair_mae": 1.61278,
+        "sign": 0.98265,
+        "regret": 0.15055,
+        "within_one": 0.95,
+        "effects": {
+          "care_vs_expand": {
+            "mean": 7.54045,
+            "mae": 1.89016,
+            "sign": 1.0
+          },
+          "care_vs_operate": {
+            "mean": 2.5019,
+            "mae": 3.0348,
+            "sign": 0.94118
+          },
+          "grass_vs_home": {
+            "mean": 0.55694,
+            "mae": 0.48667,
+            "sign": 1.0
+          },
+          "grass_vs_expand": {
+            "mean": 8.09739,
+            "mae": 1.88491,
+            "sign": 1.0
+          },
+          "grass_vs_bare": {
+            "mean": 1.53834,
+            "mae": 0.94689,
+            "sign": 1.0
+          },
+          "interaction": {
+            "mean": 1.18373,
+            "mae": 0.81102,
+            "sign": 1.0
+          }
+        }
+      },
+      "graph": {
+        "pair_mae": 3.0387,
+        "sign": 0.94795,
+        "regret": 1.6629,
+        "within_one": 0.8,
+        "effects": {
+          "care_vs_expand": {
+            "mean": 7.22843,
+            "mae": 2.62216,
+            "sign": 1.0
+          },
+          "care_vs_operate": {
+            "mean": 4.04034,
+            "mae": 6.10662,
+            "sign": 0.76471
+          },
+          "grass_vs_home": {
+            "mean": 0.62684,
+            "mae": 1.00143,
+            "sign": 1.0
+          },
+          "grass_vs_expand": {
+            "mean": 7.85527,
+            "mae": 2.27559,
+            "sign": 1.0
+          },
+          "grass_vs_bare": {
+            "mean": 1.9786,
+            "mae": 1.79176,
+            "sign": 1.0
+          },
+          "interaction": {
+            "mean": 0.38622,
+            "mae": 1.17517,
+            "sign": 1.0
+          }
+        }
+      },
+      "flat": {
+        "pair_mae": 2.72665,
+        "sign": 0.97792,
+        "regret": 0.69295,
+        "within_one": 0.95,
+        "effects": {
+          "care_vs_expand": {
+            "mean": 8.74309,
+            "mae": 3.07581,
+            "sign": 1.0
+          },
+          "care_vs_operate": {
+            "mean": 3.81424,
+            "mae": 4.65972,
+            "sign": 0.94118
+          },
+          "grass_vs_home": {
+            "mean": -0.03065,
+            "mae": 1.5617,
+            "sign": 1.0
+          },
+          "grass_vs_expand": {
+            "mean": 8.71244,
+            "mae": 3.34892,
+            "sign": 1.0
+          },
+          "grass_vs_bare": {
+            "mean": 1.22189,
+            "mae": 1.66412,
+            "sign": 1.0
+          },
+          "interaction": {
+            "mean": 0.84404,
+            "mae": 1.47429,
+            "sign": 1.0
+          }
+        }
+      },
+      "combined": {
+        "pair_mae": 2.66139,
+        "sign": 0.9164,
+        "regret": 0.59707,
+        "within_one": 0.825,
+        "effects": {
+          "care_vs_expand": {
+            "mean": 5.71967,
+            "mae": 2.32194,
+            "sign": 0.875
+          },
+          "care_vs_operate": {
+            "mean": 1.98159,
+            "mae": 5.69003,
+            "sign": 0.76471
+          },
+          "grass_vs_home": {
+            "mean": 0.29691,
+            "mae": 1.05824,
+            "sign": 1.0
+          },
+          "grass_vs_expand": {
+            "mean": 6.01657,
+            "mae": 2.22027,
+            "sign": 0.96875
+          },
+          "grass_vs_bare": {
+            "mean": 0.80795,
+            "mae": 1.56414,
+            "sign": 1.0
+          },
+          "interaction": {
+            "mean": 0.14047,
+            "mae": 1.3484,
+            "sign": 1.0
+          }
+        }
+      }
+    },
+    "knee_stress": {
+      "roots": 10,
+      "material_pairs": 149,
+      "native": {
+        "care_vs_expand": {
+          "mean": 4.80219,
+          "positive": 8,
+          "negative": 0
+        },
+        "care_vs_operate": {
+          "mean": 4.52678,
+          "positive": 8,
+          "negative": 0
+        },
+        "grass_vs_home": {
+          "mean": 2.75556,
+          "positive": 4,
+          "negative": 0
+        },
+        "grass_vs_expand": {
+          "mean": 7.55775,
+          "positive": 8,
+          "negative": 0
+        },
+        "grass_vs_bare": {
+          "mean": 2.75556,
+          "positive": 4,
+          "negative": 0
+        },
+        "interaction": {
+          "mean": 1.8029,
+          "positive": 4,
+          "negative": 0
+        }
+      },
+      "fixed_regret": {
+        "expand": 7.55839,
+        "split": 7.53651,
+        "operate": 7.28297,
+        "home": 2.75619,
+        "herd_a": 2.38289,
+        "herd_b": 0.37394,
+        "expand_a": 7.3152,
+        "expand_b": 6.84891
+      },
+      "zero": {
+        "pair_mae": 3.28918,
+        "sign": 0.0,
+        "regret": 7.55839,
+        "within_one": 0.2,
+        "effects": {
+          "care_vs_expand": {
+            "mean": 0.0,
+            "mae": 4.80346,
+            "sign": 0.0
+          },
+          "care_vs_operate": {
+            "mean": 0.0,
+            "mae": 4.52678,
+            "sign": 0.0
+          },
+          "grass_vs_home": {
+            "mean": 0.0,
+            "mae": 2.75556,
+            "sign": 0.0
+          },
+          "grass_vs_expand": {
+            "mean": 0.0,
+            "mae": 7.55902,
+            "sign": 0.0
+          },
+          "grass_vs_bare": {
+            "mean": 0.0,
+            "mae": 2.75556,
+            "sign": 0.0
+          },
+          "interaction": {
+            "mean": 0.0,
+            "mae": 2.02744,
+            "sign": 0.0
+          }
+        }
+      },
+      "mean": {
+        "pair_mae": 2.98309,
+        "sign": 0.80537,
+        "regret": 2.75619,
+        "within_one": 0.6,
+        "effects": {
+          "care_vs_expand": {
+            "mean": 7.36964,
+            "mae": 3.757,
+            "sign": 1.0
+          },
+          "care_vs_operate": {
+            "mean": 4.33973,
+            "mae": 2.82621,
+            "sign": 1.0
+          },
+          "grass_vs_home": {
+            "mean": -0.19781,
+            "mae": 2.95337,
+            "sign": 0.0
+          },
+          "grass_vs_expand": {
+            "mean": 7.17183,
+            "mae": 4.50923,
+            "sign": 1.0
+          },
+          "grass_vs_bare": {
+            "mean": 0.0,
+            "mae": 2.75556,
+            "sign": 0.0
+          },
+          "interaction": {
+            "mean": 0.0,
+            "mae": 2.02744,
+            "sign": 0.0
+          }
+        }
+      },
+      "neighbors": {
+        "pair_mae": 1.09391,
+        "sign": 1.0,
+        "regret": 0.00064,
+        "within_one": 1.0,
+        "effects": {
+          "care_vs_expand": {
+            "mean": 4.74611,
+            "mae": 1.44669,
+            "sign": 1.0
+          },
+          "care_vs_operate": {
+            "mean": 4.74683,
+            "mae": 1.71774,
+            "sign": 1.0
+          },
+          "grass_vs_home": {
+            "mean": 2.57758,
+            "mae": 1.71653,
+            "sign": 1.0
+          },
+          "grass_vs_expand": {
+            "mean": 7.32368,
+            "mae": 1.54973,
+            "sign": 1.0
+          },
+          "grass_vs_bare": {
+            "mean": 2.57758,
+            "mae": 1.71653,
+            "sign": 1.0
+          },
+          "interaction": {
+            "mean": 2.02909,
+            "mae": 1.55226,
+            "sign": 1.0
+          }
+        }
+      },
+      "graph": {
+        "pair_mae": 1.50804,
+        "sign": 0.97987,
+        "regret": 0.00064,
+        "within_one": 1.0,
+        "effects": {
+          "care_vs_expand": {
+            "mean": 6.71826,
+            "mae": 1.91607,
+            "sign": 1.0
+          },
+          "care_vs_operate": {
+            "mean": 3.84342,
+            "mae": 1.46237,
+            "sign": 1.0
+          },
+          "grass_vs_home": {
+            "mean": 1.92668,
+            "mae": 2.21938,
+            "sign": 1.0
+          },
+          "grass_vs_expand": {
+            "mean": 8.64494,
+            "mae": 1.45141,
+            "sign": 1.0
+          },
+          "grass_vs_bare": {
+            "mean": 1.76979,
+            "mae": 2.2725,
+            "sign": 1.0
+          },
+          "interaction": {
+            "mean": 0.33735,
+            "mae": 1.78134,
+            "sign": 1.0
+          }
+        }
+      },
+      "flat": {
+        "pair_mae": 1.91012,
+        "sign": 1.0,
+        "regret": 0.00064,
+        "within_one": 1.0,
+        "effects": {
+          "care_vs_expand": {
+            "mean": 5.10318,
+            "mae": 2.38785,
+            "sign": 1.0
+          },
+          "care_vs_operate": {
+            "mean": 5.22506,
+            "mae": 2.63143,
+            "sign": 1.0
+          },
+          "grass_vs_home": {
+            "mean": 1.26346,
+            "mae": 2.92281,
+            "sign": 1.0
+          },
+          "grass_vs_expand": {
+            "mean": 6.36664,
+            "mae": 3.36236,
+            "sign": 1.0
+          },
+          "grass_vs_bare": {
+            "mean": 1.75463,
+            "mae": 2.8438,
+            "sign": 1.0
+          },
+          "interaction": {
+            "mean": 0.80879,
+            "mae": 2.12921,
+            "sign": 1.0
+          }
+        }
+      },
+      "combined": {
+        "pair_mae": 1.67589,
+        "sign": 1.0,
+        "regret": 0.01315,
+        "within_one": 1.0,
+        "effects": {
+          "care_vs_expand": {
+            "mean": 4.57429,
+            "mae": 2.18718,
+            "sign": 1.0
+          },
+          "care_vs_operate": {
+            "mean": 4.55933,
+            "mae": 1.91463,
+            "sign": 1.0
+          },
+          "grass_vs_home": {
+            "mean": 1.53414,
+            "mae": 2.19403,
+            "sign": 1.0
+          },
+          "grass_vs_expand": {
+            "mean": 6.10843,
+            "mae": 1.92277,
+            "sign": 1.0
+          },
+          "grass_vs_bare": {
+            "mean": 0.7668,
+            "mae": 2.45957,
+            "sign": 1.0
+          },
+          "interaction": {
+            "mean": -0.01334,
+            "mae": 1.92415,
+            "sign": 1.0
+          }
+        }
+      }
+    },
+    "knee_productive": {
+      "roots": 10,
+      "material_pairs": 203,
+      "native": {
+        "care_vs_expand": {
+          "mean": 8.65001,
+          "positive": 8,
+          "negative": 0
+        },
+        "care_vs_operate": {
+          "mean": -9.80157,
+          "positive": 0,
+          "negative": 10
+        },
+        "grass_vs_home": {
+          "mean": -0.17973,
+          "positive": 0,
+          "negative": 0
+        },
+        "grass_vs_expand": {
+          "mean": 8.47028,
+          "positive": 8,
+          "negative": 0
+        },
+        "grass_vs_bare": {
+          "mean": 0.34169,
+          "positive": 2,
+          "negative": 0
+        },
+        "interaction": {
+          "mean": 0.25469,
+          "positive": 1,
+          "negative": 0
+        }
+      },
+      "fixed_regret": {
+        "expand": 18.45157,
+        "split": 9.22372,
+        "operate": 0.0,
+        "home": 9.80157,
+        "herd_a": 10.29887,
+        "herd_b": 10.0054,
+        "expand_a": 18.63063,
+        "expand_b": 18.55678
+      },
+      "zero": {
+        "pair_mae": 7.81304,
+        "sign": 0.0,
+        "regret": 18.45157,
+        "within_one": 0.0,
+        "effects": {
+          "care_vs_expand": {
+            "mean": 0.0,
+            "mae": 8.66929,
+            "sign": 0.0
+          },
+          "care_vs_operate": {
+            "mean": 0.0,
+            "mae": 9.80157,
+            "sign": 0.0
+          },
+          "grass_vs_home": {
+            "mean": 0.0,
+            "mae": 0.17973,
+            "sign": null
+          },
+          "grass_vs_expand": {
+            "mean": 0.0,
+            "mae": 8.48956,
+            "sign": 0.0
+          },
+          "grass_vs_bare": {
+            "mean": 0.0,
+            "mae": 0.40745,
+            "sign": 0.0
+          },
+          "interaction": {
+            "mean": 0.0,
+            "mae": 0.34674,
+            "sign": 0.0
+          }
+        }
+      },
+      "mean": {
+        "pair_mae": 6.94617,
+        "sign": 0.78325,
+        "regret": 9.80157,
+        "within_one": 0.0,
+        "effects": {
+          "care_vs_expand": {
+            "mean": 7.36964,
+            "mae": 6.0183,
+            "sign": 1.0
+          },
+          "care_vs_operate": {
+            "mean": 4.33973,
+            "mae": 14.1413,
+            "sign": 0.0
+          },
+          "grass_vs_home": {
+            "mean": -0.19781,
+            "mae": 0.21929,
+            "sign": null
+          },
+          "grass_vs_expand": {
+            "mean": 7.17183,
+            "mae": 5.87814,
+            "sign": 1.0
+          },
+          "grass_vs_bare": {
+            "mean": 0.0,
+            "mae": 0.40745,
+            "sign": 0.0
+          },
+          "interaction": {
+            "mean": 0.0,
+            "mae": 0.34674,
+            "sign": 0.0
+          }
+        }
+      },
+      "neighbors": {
+        "pair_mae": 2.16773,
+        "sign": 0.95074,
+        "regret": 0.44653,
+        "within_one": 0.8,
+        "effects": {
+          "care_vs_expand": {
+            "mean": 9.26745,
+            "mae": 2.25673,
+            "sign": 1.0
+          },
+          "care_vs_operate": {
+            "mean": -7.2726,
+            "mae": 4.5706,
+            "sign": 0.8
+          },
+          "grass_vs_home": {
+            "mean": -0.12186,
+            "mae": 0.11047,
+            "sign": null
+          },
+          "grass_vs_expand": {
+            "mean": 9.14559,
+            "mae": 2.1559,
+            "sign": 1.0
+          },
+          "grass_vs_bare": {
+            "mean": 0.42808,
+            "mae": 0.13915,
+            "sign": 1.0
+          },
+          "interaction": {
+            "mean": 0.3113,
+            "mae": 0.1356,
+            "sign": 1.0
+          }
+        }
+      },
+      "graph": {
+        "pair_mae": 5.85417,
+        "sign": 0.85222,
+        "regret": 6.268,
+        "within_one": 0.2,
+        "effects": {
+          "care_vs_expand": {
+            "mean": 7.60046,
+            "mae": 2.88133,
+            "sign": 1.0
+          },
+          "care_vs_operate": {
+            "mean": 4.17956,
+            "mae": 13.98113,
+            "sign": 0.2
+          },
+          "grass_vs_home": {
+            "mean": -0.2141,
+            "mae": 0.36382,
+            "sign": null
+          },
+          "grass_vs_expand": {
+            "mean": 7.38636,
+            "mae": 2.80509,
+            "sign": 1.0
+          },
+          "grass_vs_bare": {
+            "mean": 2.11014,
+            "mae": 1.76845,
+            "sign": 1.0
+          },
+          "interaction": {
+            "mean": 0.40809,
+            "mae": 0.39328,
+            "sign": 1.0
+          }
+        }
+      },
+      "flat": {
+        "pair_mae": 3.70897,
+        "sign": 0.94089,
+        "regret": 2.46927,
+        "within_one": 0.8,
+        "effects": {
+          "care_vs_expand": {
+            "mean": 9.91472,
+            "mae": 3.58389,
+            "sign": 1.0
+          },
+          "care_vs_operate": {
+            "mean": -2.07287,
+            "mae": 7.72869,
+            "sign": 0.8
+          },
+          "grass_vs_home": {
+            "mean": -1.99631,
+            "mae": 1.81659,
+            "sign": null
+          },
+          "grass_vs_expand": {
+            "mean": 7.91841,
+            "mae": 3.70739,
+            "sign": 1.0
+          },
+          "grass_vs_bare": {
+            "mean": 0.1081,
+            "mae": 0.65282,
+            "sign": 1.0
+          },
+          "interaction": {
+            "mean": 0.80995,
+            "mae": 0.79815,
+            "sign": 1.0
+          }
+        }
+      },
+      "combined": {
+        "pair_mae": 3.92883,
+        "sign": 0.93103,
+        "regret": 1.14036,
+        "within_one": 0.6,
+        "effects": {
+          "care_vs_expand": {
+            "mean": 5.99918,
+            "mae": 2.65082,
+            "sign": 0.875
+          },
+          "care_vs_operate": {
+            "mean": -1.29663,
+            "mae": 8.50493,
+            "sign": 0.6
+          },
+          "grass_vs_home": {
+            "mean": -1.02755,
+            "mae": 1.04858,
+            "sign": null
+          },
+          "grass_vs_expand": {
+            "mean": 4.97164,
+            "mae": 3.49864,
+            "sign": 0.875
+          },
+          "grass_vs_bare": {
+            "mean": 0.68633,
+            "mae": 0.6261,
+            "sign": 1.0
+          },
+          "interaction": {
+            "mean": 0.21379,
+            "mae": 0.45567,
+            "sign": 1.0
+          }
+        }
+      }
+    },
+    "saturated": {
+      "roots": 16,
+      "material_pairs": 65,
+      "native": {
+        "care_vs_expand": {
+          "mean": -0.20177,
+          "positive": 0,
+          "negative": 0
+        },
+        "care_vs_operate": {
+          "mean": -5.28804,
+          "positive": 0,
+          "negative": 5
+        },
+        "grass_vs_home": {
+          "mean": -0.0,
+          "positive": 0,
+          "negative": 0
+        },
+        "grass_vs_expand": {
+          "mean": -0.20177,
+          "positive": 0,
+          "negative": 0
+        },
+        "grass_vs_bare": {
+          "mean": -0.0,
+          "positive": 0,
+          "negative": 0
+        },
+        "interaction": {
+          "mean": 0.02877,
+          "positive": 0,
+          "negative": 0
+        }
+      },
+      "fixed_regret": {
+        "expand": 5.28225,
+        "split": 2.73289,
+        "operate": 0.19598,
+        "home": 5.48402,
+        "herd_a": 5.48402,
+        "herd_b": 5.48402,
+        "expand_a": 5.38088,
+        "expand_b": 5.35211
+      },
+      "zero": {
+        "pair_mae": 1.91049,
+        "sign": 0.0,
+        "regret": 5.28225,
+        "within_one": 0.6875,
+        "effects": {
+          "care_vs_expand": {
+            "mean": 0.0,
+            "mae": 0.20533,
+            "sign": null
+          },
+          "care_vs_operate": {
+            "mean": 0.0,
+            "mae": 5.28804,
+            "sign": 0.0
+          },
+          "grass_vs_home": {
+            "mean": 0.0,
+            "mae": 0.0,
+            "sign": null
+          },
+          "grass_vs_expand": {
+            "mean": 0.0,
+            "mae": 0.20533,
+            "sign": null
+          },
+          "grass_vs_bare": {
+            "mean": 0.0,
+            "mae": 0.0,
+            "sign": null
+          },
+          "interaction": {
+            "mean": 0.0,
+            "mae": 0.06986,
+            "sign": null
+          }
+        }
+      },
+      "mean": {
+        "pair_mae": 5.51695,
+        "sign": 0.53846,
+        "regret": 5.48402,
+        "within_one": 0.6875,
+        "effects": {
+          "care_vs_expand": {
+            "mean": 7.36964,
+            "mae": 7.57141,
+            "sign": null
+          },
+          "care_vs_operate": {
+            "mean": 4.33973,
+            "mae": 9.62777,
+            "sign": 0.0
+          },
+          "grass_vs_home": {
+            "mean": -0.19781,
+            "mae": 0.19781,
+            "sign": null
+          },
+          "grass_vs_expand": {
+            "mean": 7.17183,
+            "mae": 7.3736,
+            "sign": null
+          },
+          "grass_vs_bare": {
+            "mean": 0.0,
+            "mae": 0.0,
+            "sign": null
+          },
+          "interaction": {
+            "mean": 0.0,
+            "mae": 0.06986,
+            "sign": null
+          }
+        }
+      },
+      "neighbors": {
+        "pair_mae": 1.68965,
+        "sign": 0.76923,
+        "regret": 0.44546,
+        "within_one": 0.9375,
+        "effects": {
+          "care_vs_expand": {
+            "mean": 1.10551,
+            "mae": 1.30728,
+            "sign": null
+          },
+          "care_vs_operate": {
+            "mean": -1.93634,
+            "mae": 3.84214,
+            "sign": 0.8
+          },
+          "grass_vs_home": {
+            "mean": 0.03132,
+            "mae": 0.03132,
+            "sign": null
+          },
+          "grass_vs_expand": {
+            "mean": 1.13683,
+            "mae": 1.3386,
+            "sign": null
+          },
+          "grass_vs_bare": {
+            "mean": 0.07386,
+            "mae": 0.07386,
+            "sign": null
+          },
+          "interaction": {
+            "mean": 0.04458,
+            "mae": 0.075,
+            "sign": null
+          }
+        }
+      },
+      "graph": {
+        "pair_mae": 2.23504,
+        "sign": 1.0,
+        "regret": 0.19598,
+        "within_one": 1.0,
+        "effects": {
+          "care_vs_expand": {
+            "mean": 0.18356,
+            "mae": 0.38533,
+            "sign": null
+          },
+          "care_vs_operate": {
+            "mean": -0.93596,
+            "mae": 5.56442,
+            "sign": 1.0
+          },
+          "grass_vs_home": {
+            "mean": -0.26337,
+            "mae": 0.30844,
+            "sign": null
+          },
+          "grass_vs_expand": {
+            "mean": -0.07981,
+            "mae": 0.31865,
+            "sign": null
+          },
+          "grass_vs_bare": {
+            "mean": 0.42319,
+            "mae": 0.42319,
+            "sign": null
+          },
+          "interaction": {
+            "mean": -0.01097,
+            "mae": 0.06444,
+            "sign": null
+          }
+        }
+      },
+      "flat": {
+        "pair_mae": 4.14097,
+        "sign": 0.72308,
+        "regret": 1.85684,
+        "within_one": 0.875,
+        "effects": {
+          "care_vs_expand": {
+            "mean": 5.19592,
+            "mae": 5.39769,
+            "sign": null
+          },
+          "care_vs_operate": {
+            "mean": 1.61053,
+            "mae": 7.46056,
+            "sign": 0.6
+          },
+          "grass_vs_home": {
+            "mean": 0.04388,
+            "mae": 0.78962,
+            "sign": null
+          },
+          "grass_vs_expand": {
+            "mean": 5.23979,
+            "mae": 5.44157,
+            "sign": null
+          },
+          "grass_vs_bare": {
+            "mean": 0.7841,
+            "mae": 0.91583,
+            "sign": null
+          },
+          "interaction": {
+            "mean": 0.72483,
+            "mae": 0.69607,
+            "sign": null
+          }
+        }
+      },
+      "combined": {
+        "pair_mae": 2.06179,
+        "sign": 1.0,
+        "regret": 0.2214,
+        "within_one": 1.0,
+        "effects": {
+          "care_vs_expand": {
+            "mean": -0.54129,
+            "mae": 0.58105,
+            "sign": null
+          },
+          "care_vs_operate": {
+            "mean": -3.25756,
+            "mae": 5.33003,
+            "sign": 1.0
+          },
+          "grass_vs_home": {
+            "mean": 0.30272,
+            "mae": 0.49945,
+            "sign": null
+          },
+          "grass_vs_expand": {
+            "mean": -0.23857,
+            "mae": 0.70266,
+            "sign": null
+          },
+          "grass_vs_bare": {
+            "mean": 0.27611,
+            "mae": 0.28327,
+            "sign": null
+          },
+          "interaction": {
+            "mean": 0.12109,
+            "mae": 0.26667,
+            "sign": null
+          }
+        }
+      }
+    }
+  }
+}
