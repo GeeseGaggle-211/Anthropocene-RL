@@ -10,6 +10,8 @@ internal static class CapitalProbe
 {
     public static int Main(string[] args)
     {
+        if (args.Length == 2 && args[0] == "--dependencies")
+            return DependencyCases.Emit(int.Parse(args[1], CultureInfo.InvariantCulture));
         if (args.Length != 2 || args[0] != "--roots") return Program.Main(args);
         CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
         int seed = int.Parse(args[1]);

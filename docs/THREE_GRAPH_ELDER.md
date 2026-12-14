@@ -98,3 +98,5 @@ The implementation uses one stream per controlled player, including its parties.
 [Simulator #69](https://github.com/GeeseGaggle-211/Anthropocene/pull/69) at `36f799d` describes a separate Contract 14, SaveCodec 16 and privileged v2 path including Sailing and Food Preservation. [Learner #15](https://github.com/GeeseGaggle-211/Anthropocene-RL/pull/15) at `9afe86b` describes Option C1 with episodic transformer memory. Their PR descriptions report separate diagnostic results. Neither branch was merged or evaluated here. A fair comparison needs common gameplay content, views, control authority, masks, objectives, timebase and matched continuation budgets. Do not load those saves, action tensors or checkpoints into this interface without an explicit translation and parity tests.
 
 The [construction competition probe](THREE_GRAPH_CAPITAL_PROBE.md) follows up on the initial food diagnostic with matched labor, material and tool constraints.
+
+The [recipe transfer and sparse union probe](THREE_GRAPH_DEPENDENCY_PROBE.md) compares the graph-only, flat and combined forecasts on unseen recipe pairs, substitutions and larger action sets.
