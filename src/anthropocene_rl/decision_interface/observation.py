@@ -185,7 +185,7 @@ class Observation:
             "Major Minor Turn StartDays ScheduledDays DaysPerYear BaseDays "
             "PreviousStartDays PreviousDays HasPrevious Entities Edges Candidates",
         )
-        if (_int(payload["Major"]), _int(payload["Minor"])) != (1, 0):
+        if _int(payload["Major"]) != 1 or _int(payload["Minor"]) not in (0, 1):
             raise ValueError("unsupported public schema")
         start, scheduled, year, base, prior, elapsed = (
             _number(payload[name])

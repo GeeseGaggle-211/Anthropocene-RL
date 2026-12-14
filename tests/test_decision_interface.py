@@ -141,7 +141,7 @@ def test_graph_token_roundtrip_and_permutation(payload):
 @pytest.mark.parametrize(
     "fault",
     [
-        lambda p: p.update(Minor=1),
+        lambda p: p.update(Minor=2),
         lambda p: p.update(PreviousDays=10),
         lambda p: p.update(WorldFingerprint="secret"),
         lambda p: p["Edges"][0].update(To="unseen"),
