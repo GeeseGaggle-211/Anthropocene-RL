@@ -109,8 +109,10 @@ from .labor_ppo import (
     RetainedLaborAction,
     combine_labor_advantages,
     execute_labor_decision,
+    initial_head_entropy_means,
     labor_cost_value_loss,
     labor_task_value_loss,
+    parse_head_entropy_floor,
     two_attempt_gae,
     update_labor_policy,
 )
@@ -120,7 +122,7 @@ from .labor_value_calibration import (
     labor_critic_digest,
     load_labor_anchor,
 )
-from .labor_worlds import require_training_worlds
+from .labor_worlds import refuse_diagnostic_posture, require_training_worlds
 from .model import BOUNDED_FEATURE_CONTRACT, load_checkpoint_normalizer
 from .ppo import SMALL_SETTLEMENT, YOUNG_DAUGHTER_TURNS
 from .protocol import scan
@@ -298,6 +300,21 @@ def _score_nonlabor_heads(
     return nonlabor_log_prob(output, sample), nonlabor_entropy(output)["joint"]
 
 
+def _score_nonlabor_entropy_heads(
+    actor: LaborActor,
+    tensors: Mapping[str, torch.Tensor],
+    sample: Mapping[str, torch.Tensor],
+    *,
+    per_head_logp: bool,
+) -> tuple[torch.Tensor | dict[str, torch.Tensor], dict[str, torch.Tensor]]:
+    """The head-entropy-floor scorer: :func:`_score_nonlabor` (or its per-head form) with
+    ``nonlabor_entropy``'s full per-head mapping; same operations, so its "joint" and the
+    log-probs are the other scorers' values bit for bit."""
+    output = actor(tensors)
+    scored = nonlabor_log_prob(output, sample)
+    return (scored if per_head_logp else scored["joint"]), nonlabor_entropy(output)
+
+
 @dataclass
 class LaborRolloutRow:
     world_seed: int
@@ -414,6 +431,7 @@ def _execute_single_step_detailed(
     world_index: int,
     founded_turns: dict[int, int],
     action_binding: Mapping[str, Any] | None = None,
+    brancher: Any | None = None,
 ) -> tuple[Mapping[str, Any], list[LaborRolloutRow], dict[int, bool]]:
     """Resolve one world decision; ``action_binding`` gates action-feature rows.
 
@@ -421,6 +439,12 @@ def _execute_single_step_detailed(
     pair the canonical adapter checks (see :func:`_producer_action_binding`).
     It is passed in by the artifact producer, never rebuilt here. Without it no
     action features are constructed and the rows carry none.
+
+    ``brancher`` (WP-B, default None: this function is unchanged) is a
+    ``labor_branch_collect.PairedBranchCollector``: after the actor has sampled and
+    before execution it may select camps and fork the pre-decision world; after
+    execution it runs the paired branches and returns the bridge to this decision's
+    successor. It never uses ``generator``.
     """
     live = [
         village
@@ -537,7 +561,15 @@ def _execute_single_step_detailed(
             None,
         )
 
+    plan = None
+    if brancher is not None:
+        plan = brancher.before_decision(
+            step=step, live=live, contexts=contexts, tensors=tensors, raw=raw, output=output,
+            retained=retained, founded=founded_turns,
+        )
     execution = execute_labor_decision(bridge, catalogs, retained, retry_factory)
+    if plan is not None:
+        brancher.after_decision(plan, execution)
     next_step = execution.step
     rewards, terminal, elapsed = _transition_rewards(
         next_step,
@@ -642,8 +674,12 @@ def _sample_world_step(
     founded_turns: dict[int, int],
     max_self_destruct_rewinds: int = 0,
     action_binding: Mapping[str, Any] | None = None,
+    brancher: Any | None = None,
 ) -> tuple[Mapping[str, Any], list[LaborRolloutRow]]:
+    if brancher is not None and max_self_destruct_rewinds > 0:
+        raise ValueError("paired branching does not combine with self-destruct rewinds")
     if max_self_destruct_rewinds <= 0:
+        extra = {} if brancher is None else {"brancher": brancher}
         next_step, rows, _ = _execute_single_step_detailed(
             bridge=bridge,
             step=step,
@@ -657,6 +693,7 @@ def _sample_world_step(
             world_index=world_index,
             founded_turns=founded_turns,
             action_binding=action_binding,
+            **extra,
         )
         return next_step, rows
 
@@ -765,6 +802,7 @@ def collect_labor_rollout(
     warmup_decisions: int | None = None,
     action_binding: Mapping[str, Any] | None = None,
     reset_options: LaborResetOptions | None = None,
+    brancher: Any | None = None,
 ) -> tuple[list[LaborRolloutRow], dict[tuple[int, int], dict[str, float]]]:
     """Collect diagnostic local worlds without performing any optimizer step.
 
@@ -777,6 +815,10 @@ def collect_labor_rollout(
     with ``bridge.reset(seed, **reset_options.reset_kwargs())`` as BC/search/DAgger do.
     """
 
+    if brancher is not None and (economic_trace is not None or max_self_destruct_rewinds):
+        raise ValueError(
+            "paired branching (WP-B) does not combine with --economic-trace or rewinds"
+        )
     if warmup_decisions is not None:
         turns = _warmup_limit(warmup_decisions)
         if max_self_destruct_rewinds:
@@ -805,6 +847,12 @@ def collect_labor_rollout(
             )
             founded = {int(row["camp"]): int(step["turn"]) for row in step["villages"]}
             world_personality = personality_for_world(declared, seed)
+            branching = {}
+            if brancher is not None:
+                brancher.begin_world(
+                    bridge, seed=seed, world_index=world_index, personality=world_personality
+                )
+                branching = {"brancher": brancher}
             for _ in range(turns):
                 step, rows = _sample_world_step(
                     bridge=bridge,
@@ -820,6 +868,7 @@ def collect_labor_rollout(
                     founded_turns=founded,
                     max_self_destruct_rewinds=max_self_destruct_rewinds,
                     action_binding=action_binding,
+                    **branching,
                 )
                 if (
                     economic_trace is not None
@@ -850,6 +899,8 @@ def collect_labor_rollout(
             ).items():
                 bootstrap[(seed, camp)] = values
         finally:
+            if brancher is not None and brancher.bridge is bridge:
+                brancher.end_world()
             bridge.close()
     if economic_trace is not None:
         economic_trace.close()
@@ -1134,6 +1185,7 @@ def _load_rollout(
     batch_state = state.get("batch")
     if not isinstance(metadata, dict) or not isinstance(batch_state, dict):
         raise ValueError("labor rollout metadata/batch is missing")
+    refuse_diagnostic_posture(state, "labor rollout loader")
     # Load-time check of the producer binding (_producer_action_binding):
     # recorded action features are consumable only by the adapter that wrote
     # them. A rollout carrying features must record the binding; one without
@@ -1167,6 +1219,7 @@ def _load_rollout(
 def _models_from_checkpoint(
     state: Mapping[str, Any],
 ) -> tuple[LaborEncoderLayout, LaborActor, LaborTaskCritic, LaborCostCritics, Any]:
+    refuse_diagnostic_posture(state, "labor checkpoint loader")
     layout = LaborEncoderLayout.from_state(state.get("labor_encoder_layout"))
     actor = LaborActor(layout)
     task = LaborTaskCritic(
@@ -1235,6 +1288,7 @@ def _require_trainer_checkpoint(state: Mapping[str, Any]) -> None:
         "critic_training_world_seeds",
         "critic_training_independent_unit_ids",
     }
+    refuse_diagnostic_posture(state, "labor trainer checkpoint loader")
     if not isinstance(state, Mapping) or not required.issubset(state):
         raise ValueError("labor trainer checkpoint lacks optimizer/RNG/order metadata")
     if state["labor_training_contract"] != LABOR_TRAINING_CONTRACT:
@@ -1273,6 +1327,7 @@ def _load_json(path: Path) -> dict[str, Any]:
     value = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(value, dict):
         raise ValueError(f"{path} must contain a JSON object")
+    refuse_diagnostic_posture(value, f"labor JSON input {path.name}")
     return value
 
 
@@ -2372,8 +2427,73 @@ def _log_rollout_reset(metadata: Mapping[str, Any], context: str) -> dict[str, A
     return record
 
 
+def _branch_config(args: argparse.Namespace) -> Any | None:
+    """collect's WP-B paired-branch configuration; None when ``--branch-select off``."""
+    select = getattr(args, "branch_select", "off") or "off"
+    if select == "off":
+        return None
+    from .labor_branch_collect import HEADS, BranchConfig
+
+    thresholds = None
+    if getattr(args, "branch_thresholds", None) is not None:
+        loaded = _load_json(args.branch_thresholds)
+        loaded = loaded.get("calibration", loaded) or {}
+        thresholds = {str(k): float(v) for k, v in loaded["thresholds"].items()}
+    heads = tuple(h for h in (args.branch_heads or ",".join(HEADS)).split(",") if h)
+    if getattr(args, "economic_trace", None) is not None or getattr(
+        args, "max_self_destruct_rewinds", 0
+    ):
+        raise ValueError("--branch-select does not combine with --economic-trace or rewinds")
+    return BranchConfig(
+        select=select,
+        rate=args.branch_rate,
+        floor=args.branch_floor,
+        horizon=args.branch_horizon,
+        continuation=args.branch_continuation,
+        shadow=args.branch_shadow,
+        heads=heads,
+        thresholds=thresholds,
+        calibration_min_states=args.branch_calibration_states,
+        streams=args.branch_streams,
+        seed=args.branch_seed,
+        store_rows=not args.branch_no_rows,
+    )
+
+
+def _write_branch_file(
+    args: argparse.Namespace, brancher: Any, metadata: Mapping[str, Any]
+) -> Path:
+    """Write ``<rollout>.branches.pt`` (WP-B) bound to the rollout file just written."""
+    import hashlib
+
+    from .labor_branch_collect import branch_path_for
+
+    rollout_sha = hashlib.sha256(Path(args.out).read_bytes()).hexdigest()
+    path = Path(args.branch_out) if args.branch_out is not None else branch_path_for(args.out)
+    provenance = {
+        "rolloutFile": Path(args.out).name,
+        "rolloutSha256": rollout_sha,
+        "sourceCheckpointSha256": metadata["sourceCheckpointSha256"],
+        "behaviorPolicyDigest": metadata["behaviorPolicyDigest"],
+        "bootstrapCriticDigest": metadata["advantageCriticDigest"],
+        "bootstrap": "the collect checkpoint's task/cost critics (the rollout's online V)",
+        "normalizationBindingDigest": metadata["normalizationBindingDigest"],
+        "actionAdapterDigest": metadata.get("actionAdapterDigest"),
+        "worldSeeds": list(metadata["worldSeeds"]),
+        "turns": metadata["turns"],
+        "resetOptions": metadata["resetOptions"],
+        "rolloutSamplingGenerator": "untouched by branching (keyed generators only)",
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    torch.save(brancher.payload(provenance), tmp)
+    os.replace(tmp, path)
+    return path
+
+
 def _command_collect(args: argparse.Namespace) -> None:
     reset_options = _collect_reset_options(args)  # refuse ambiguous options before any work
+    branch_config = _branch_config(args)  # likewise
     state = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
     _require_trainer_checkpoint(state)
     _, actor, task, costs, normalizer = _models_from_checkpoint(state)
@@ -2397,6 +2517,19 @@ def _command_collect(args: argparse.Namespace) -> None:
             },
         )
     action_binding, action_metadata = _producer_action_binding()
+    branching: dict[str, Any] = {}
+    if branch_config is not None:
+        from .labor_branch_collect import PairedBranchCollector
+
+        branching["brancher"] = PairedBranchCollector(
+            branch_config,
+            actor=actor,
+            task_critic=task,
+            cost_critics=costs,
+            normalizer=normalizer,
+            reset_options=LEGACY_COLLECT_RESET if reset_options is None else reset_options,
+            action_binding=action_binding,
+        )
     rows, bootstrap = collect_labor_rollout(
         actor=actor,
         task_critic=task,
@@ -2412,6 +2545,7 @@ def _command_collect(args: argparse.Namespace) -> None:
         allow_vm_scale=getattr(args, "allow_vm_scale", False),
         action_binding=action_binding,
         reset_options=reset_options,
+        **branching,
     )
     behavior = labor_behavior_configuration(personality)
     policy_sha = behavior_policy_digest(actor, behavior)
@@ -2487,6 +2621,8 @@ def _command_collect(args: argparse.Namespace) -> None:
         metadata["economicTraceDir"] = str(args.economic_trace)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     torch.save(_state_dict_rollout(batch, task_targets, cost_targets, metadata), args.out)
+    if branching:
+        _write_branch_file(args, branching["brancher"], metadata)
 
 
 def _command_train(args: argparse.Namespace) -> None:
@@ -2509,6 +2645,8 @@ def _command_train(args: argparse.Namespace) -> None:
         raise ValueError("labor rollout normalization binding is stale")
     if getattr(args, "per_head_surrogate", False):
         batch.require_behaviour_head_logp()  # refuse before any critic step
+    # Optional per-head entropy floors (default off: nothing below changes).
+    head_floors = parse_head_entropy_floor(getattr(args, "head_entropy_floor", None))
     # WP-A1: None in --a-mode off (the default), which touches nothing below.
     pilot_requested = bool(getattr(args, "pilot_ungated_actor", False))
     if pilot_requested and getattr(args, "a_mode", "off") != "off":
@@ -2626,6 +2764,7 @@ def _command_train(args: argparse.Namespace) -> None:
         not torch.equal(value, actor.state_dict()[name]) for name, value in actor_before.items()
     ):
         raise AssertionError("critic update changed actor parameters")
+    entropy_before = None if head_floors is None else initial_head_entropy_means(actor, batch)
     a_prepared = None
     if a_run is not None:
         # A from the frozen snapshot, with the pre-update (behaviour) actor; D7 measures
@@ -2669,6 +2808,12 @@ def _command_train(args: argparse.Namespace) -> None:
             nonlabor_scorer = lambda tensors, sample: _score_nonlabor(  # noqa: E731
                 actor, tensors, sample
             )
+        if head_floors is not None:
+            per_head_logp = a_prepared is not None or per_head
+            nonlabor_scorer = lambda tensors, sample: _score_nonlabor_entropy_heads(  # noqa: E731
+                actor, tensors, sample, per_head_logp=per_head_logp
+            )
+            extra = {**extra, "head_entropy_floor": head_floors}
         actor_stats = update_labor_policy(
             policy_module=actor,
             labor_actor=actor,
@@ -2730,6 +2875,15 @@ def _command_train(args: argparse.Namespace) -> None:
     }
     if warmup is not None:
         next_state["last_update"]["criticWarmup"] = dict(warmup)
+    if head_floors is not None:  # absent by default
+        next_state["last_update"]["headEntropyFloor"] = {
+            "floors": {head: {"hMin": h, "weight": w} for head, (h, w) in head_floors.items()},
+            "actorUpdated": bool(actor_stats.get("acceptedSteps", 0)),
+            "entropyBefore": entropy_before,
+            "entropyAfter": initial_head_entropy_means(actor, batch),
+            "entropy": "mean over the rollout's initial parents per head (nats; Gaussian "
+                       "heads: differential entropy summed over dimensions)",
+        }
     # The pilot-bypass record is persistent: carried from the input checkpoint whether
     # or not this update uses the flag (absent on every checkpoint that never used it).
     pilot_history = list(prior_pilot_history)
@@ -3775,6 +3929,43 @@ def argument_parser() -> argparse.ArgumentParser:
         default=None,
         help="opt-in directory to stream prospective economic diagnostics trace",
     )
+    # WP-B paired branches (labor_branch_collect); off by default (collect unchanged).
+    collect.add_argument(
+        "--branch-select", choices=("off", "uniform", "adaptive"), default="off",
+        help="paired actor branches at selected decision states, written to "
+             "<rollout stem>.branches.pt (off: no branching, the rollout is unchanged)",
+    )
+    collect.add_argument(
+        "--branch-rate", type=float, default=0.25,
+        help="uniform: the selection rate; adaptive: the expected rate including the floor",
+    )
+    collect.add_argument("--branch-floor", type=float, default=1.0 / 16.0,
+                         help="adaptive: selection probability of states near H12")
+    collect.add_argument("--branch-horizon", type=int, choices=(2, 3), default=3)
+    collect.add_argument("--branch-continuation", choices=("actor", "h12"), default="actor",
+                         help="who plays after the forked decision (actor: on-policy, B4)")
+    branch_shadow = collect.add_mutually_exclusive_group()
+    branch_shadow.add_argument(
+        "--branch-shadow", dest="branch_shadow", action="store_const", const=True, default=None,
+        help="H12 shadow action at every rollout decision (default: only when needed, i.e. "
+             "adaptive or an H12 continuation); one heuristic resolve per world decision",
+    )
+    branch_shadow.add_argument("--no-branch-shadow", dest="branch_shadow",
+                               action="store_const", const=False)
+    collect.add_argument("--branch-heads", default=None,
+                         help="comma-separated D6 distance heads (default all seven)")
+    collect.add_argument("--branch-thresholds", type=Path, default=None,
+                         help="JSON with fixed per-head D6 thresholds ('thresholds' or "
+                              "'calibration.thresholds', e.g. a previous branch report)")
+    collect.add_argument("--branch-calibration-states", type=int, default=32,
+                         help="adaptive: states seen before online calibration (uniform rate "
+                              "until then)")
+    collect.add_argument("--branch-streams", type=int, default=1)
+    collect.add_argument("--branch-seed", type=int, default=0)
+    collect.add_argument("--branch-no-rows", action="store_true", default=False,
+                         help="do not store successor critic-input rows (values only)")
+    collect.add_argument("--branch-out", type=Path, default=None,
+                         help="default <rollout stem>.branches.pt next to --out")
     collect.add_argument("--out", type=Path, required=True)
     collect.set_defaults(handler=_command_collect)
 
@@ -3795,6 +3986,14 @@ def argument_parser() -> argparse.ArgumentParser:
     train.add_argument("--max-grad-norm", type=float, default=1.0)
     train.add_argument("--target-kl", type=float, default=0.02)
     train.add_argument("--audit-rows", type=int, default=64)
+    train.add_argument(
+        "--head-entropy-floor",
+        default=None,
+        help="optional per-head entropy floors 'head=H_min:w[,head=H_min:w]' over the non-labor "
+        "heads (movement, fission, trade_gate, trade_share, trade_value): adds w * "
+        "mean_parents(relu(H_min - H_head(s))) to each training minibatch's actor loss "
+        "(default off: the update is unchanged bit for bit)",
+    )
     train.add_argument(
         "--per-head-surrogate",
         action="store_true",

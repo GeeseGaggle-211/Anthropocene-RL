@@ -415,6 +415,10 @@ def pilot_summary(
     before = policy_log_probs(actor_in, batch)
     after = policy_log_probs(actor_out, batch)
     moves = log_prob_deltas(after, before)
+    from .labor_ppo import initial_head_entropy_means
+
+    entropy_in = initial_head_entropy_means(actor_in, batch)
+    entropy_out = initial_head_entropy_means(actor_out, batch)
     sanity = log_prob_deltas(before, behaviour_log_probs(batch))
     epochs = _per_epoch_kl(actor) if "sampledNonnegativeKL" in actor else []
     from .labor_value_calibration import load_labor_anchor
@@ -483,6 +487,12 @@ def pilot_summary(
         "meanAbsDeltaLogp": {name: value["meanAbs"] for name, value in moves.items()},
         "maxAbsDeltaLogp": {name: value["maxAbs"] for name, value in moves.items()},
         "inputVsBehaviourMaxAbsLogp": {name: value["maxAbs"] for name, value in sanity.items()},
+        "headEntropy": {
+            "in": entropy_in,
+            "out": entropy_out,
+            "scope": "mean over the rollout's initial parents per head (nats)",
+        },
+        "headEntropyFloor": update.get("headEntropyFloor"),
         "stageSeconds": dict(stage_seconds),
         "scope": PILOT_BYPASS_SCOPE if bypass_expected else "pilot-not-readiness",
     }
@@ -536,6 +546,10 @@ def _cli(argv: Sequence[str] | None = None) -> int:
     summary.add_argument("--calibration", type=Path, default=None)
     summary.add_argument("--stage-seconds", type=Path, required=True)
     summary.add_argument("--bypass-expected", action="store_true", default=False)
+    summary.add_argument(
+        "--branch-report", type=Path, default=None,
+        help="WP-B labor_branch_report JSON, embedded as 'branches' (absent: key absent)",
+    )
     args = parser.parse_args(argv)
 
     def worlds(text: str) -> list[int]:
@@ -590,6 +604,8 @@ def _cli(argv: Sequence[str] | None = None) -> int:
             stage_seconds=json.loads(args.stage_seconds.read_text(encoding="utf-8")),
             bypass_expected=args.bypass_expected,
         )
+        if getattr(args, "branch_report", None) is not None:
+            result["branches"] = json.loads(args.branch_report.read_text(encoding="utf-8"))
     json.dump(result, sys.stdout, indent=1, sort_keys=True, default=str)
     sys.stdout.write("\n")
     return 0
