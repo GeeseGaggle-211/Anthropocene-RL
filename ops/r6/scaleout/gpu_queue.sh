@@ -3,19 +3,25 @@
 #
 # Resumable P0 -> P1 -> P2 -> P3 -> P4 pipeline across 3 matched arms x 5 paired optimizer seeds
 # (15 runs, AGENTS.md minimum VM scaleout design):
+#   - option_c1_gru_gtrxl_w16 (PRIMARY DEFAULT): Entity Transformer v2 -> Semigroup GRU-dt ->
+#     1-Layer GTrXL Episodic Cross-Attention W=16 (D=256, H=4, gate_bias=2.0) -> Post-GRU M2E
+#     FiLM on Actor & TaskCritic (cost_episodic_window=0 on lean CostCritics; 36,257 B/camp);
+#   - option_a1_gru_dt (ablation): Semigroup GRU-dt without episodic attention (3,457 B/camp);
+#   - stateless_v2 (ablation): Entity Transformer v2 without GRU or episodic attention.
+#
+# Stages:
 #   - P0: Normalizer (monotonic symlog +/-32 + dead-column guard), continuous-time scales, and
 #         dynamic Symlog HL-Gauss (K=101) support freeze on the 60 fitting worlds (CSR shards);
 #   - P1: Recurrent Actor BC + actor-from-reset DAgger (R2D2 T_burn=8..16, T_train=16..32,
 #         action-history-dropout=0.25, log_std >= -2.0, GRU-dt sees executedAction NEVER teacher);
 #   - P2: Recurrent Privileged v2 V-fit (9 families / 71 rows, unlocks[54], unified Symlog
 #         HL-Gauss K=101 with <0.1% boundary-bin gate, aux_dynamics=0.25, GradNorm alpha=1.5,
-#         --grad-clip per-encoder) + Stage-1 entity-aligned ElderActionAdvantageV2 A-fit +
-#         r6_long_lag_diag GTrXL warrant check;
+#         --grad-clip per-encoder) + Stage-1 entity-aligned ElderActionAdvantageV2 A-fit;
 #   - P3: Critic-only on-policy actor-calibration warmup (actor frozen, 4-head gate before P4);
 #   - P4: Online Recurrent PPO + incremental GAE -> WP-A1 (Causal Stage-by-Stage Q-Prop) ->
 #         WP-C (online Stage-2 A refit from WP-B shared_a branches), 3-group ACTOR_PARAM_GROUPS
-#         AdamW (encoder:1e-6 / gru:1e-5 / heads:3e-5, warmup=12, wd=1e-4), transactional k3 KL
-#         rollback (target_kl=0.02), and all 6 r6_stability tripwires.
+#         AdamW (encoder:1e-6 / gru[incl. episodic_attn]:1e-5 / heads:3e-5, warmup=12, wd=1e-4),
+#         transactional k3 KL rollback (target_kl=0.02), and all 6 r6_stability tripwires.
 #
 # Every completed stage writes a DONE marker so rerunning after Spot preemption or the 20h max-run
 # resumes cleanly from resumeContinuation=4 checkpoints (persisting RecurrentStateTable +
@@ -24,7 +30,7 @@
 # success and failure (export NO_SHUTDOWN=1 to keep the VM running for debugging).
 #
 # Usage on the VM (detached):
-#   CODE=$HOME/r6gpu/code-<sha>/rl ATTEMPT_ID=r6-scaleout-a1 \
+#   CODE=$HOME/r6gpu/code-<sha>/rl ATTEMPT_ID=r6-scaleout-c1 \
 #     setsid nohup bash $CODE/ops/r6/scaleout/gpu_queue.sh \
 #     > $HOME/r6gpu/scaleout/queue.out 2>&1 < /dev/null &
 set -euo pipefail
@@ -38,10 +44,11 @@ CODE="${CODE:-$(cd "$here/../../.." && pwd)}"
 PY="${PY:-$R/venv/bin/python}"
 DATA="${DATA:-$R/shards}"
 WORK="${WORK:-$R/scaleout}"
-ATTEMPT_ID="${ATTEMPT_ID:-r6-scaleout-a1}"
+ATTEMPT_ID="${ATTEMPT_ID:-r6-scaleout-c1}"
 DRY_RUN="${DRY_RUN:-0}"
 
 # Matched 3-arm x 5-seed paired VM scaleout design (AGENTS.md: >= 3 arms x >= 5 paired seeds).
+# Default arms: option_c1_gru_gtrxl_w16,option_a1_gru_dt,stateless_v2.
 ARMS="${ARMS:-$R6_DEFAULT_ARMS}"
 SEEDS="${SEEDS:-$R6_DEFAULT_SEEDS}"
 
@@ -114,21 +121,20 @@ trap 'log "signal received"; exit 143' TERM INT HUP
 arm_flags_for() {
   local arm=$1
   case "$arm" in
-    stateless_v2)
-      echo "--use-gru=false --split-task-gru=false --episodic-window=0"
+    option_c1_gru_gtrxl_w16)
+      echo "--episodic-window 16 --cost-episodic-window 0"
       ;;
     option_a1_gru_dt)
-      echo "--use-gru=true --split-task-gru=false --episodic-window=0"
+      echo "--episodic-window 0 --cost-episodic-window 0"
       ;;
-    option_c1_or_split_gru)
-      if [ "${OPTION_C1_ENABLE:-0}" = "1" ]; then
-        echo "--use-gru=true --split-task-gru=false --episodic-window=16"
-      else
-        echo "--use-gru=true --split-task-gru=true --episodic-window=0"
-      fi
+    stateless_v2)
+      echo "--no-gru --episodic-window 0 --cost-episodic-window 0"
+      ;;
+    option_c1_split_gru)
+      echo "--split-task-gru --episodic-window 16 --cost-episodic-window 0"
       ;;
     *)
-      die "unknown arm '$arm' (expected stateless_v2, option_a1_gru_dt, or option_c1_or_split_gru)"
+      die "unknown arm '$arm' (expected option_c1_gru_gtrxl_w16, option_a1_gru_dt, stateless_v2, or option_c1_split_gru)"
       ;;
   esac
 }
@@ -142,7 +148,7 @@ run_cmd() {
 }
 
 # 1. Preflight & Normative Guards ---------------------------------------------------------
-log "start attempt=$ATTEMPT_ID code=$CODE transport=$R6_TRANSPORT resumeContinuation=$R6_RESUME_CONTINUATION p4_mode=$P4_MODE dry_run=$DRY_RUN"
+log "start attempt=$ATTEMPT_ID arms=$ARMS code=$CODE transport=$R6_TRANSPORT resumeContinuation=$R6_RESUME_CONTINUATION p4_mode=$P4_MODE dry_run=$DRY_RUN"
 
 # Sealed confirmation seeds 3000-3059 are strictly refused in every world spec.
 guard_sealed_seeds "$FIT_WORLDS" "$CAL_WORLDS" "$RESERVED_WORLDS" "$PPO_PILOT_WORLDS" "$ACTOR_GATE_WORLDS"

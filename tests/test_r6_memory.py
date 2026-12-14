@@ -12,6 +12,8 @@ import torch
 from anthropocene_rl.r6.r6_memory import (
     DEFAULT_ACTOR_H_DIM,
     DEFAULT_COST_CRITIC_H_DIM,
+    DEFAULT_EPISODIC_DIM,
+    DEFAULT_EPISODIC_WINDOW,
     DEFAULT_PREV_ACTION_DIM,
     DEFAULT_PREV_FEEDBACK_DIM,
     DEFAULT_TASK_CRITIC_H_DIM,
@@ -21,6 +23,7 @@ from anthropocene_rl.r6.r6_memory import (
     ElderMemorySpec,
     ElderMemoryState,
     RecurrentStateTable,
+    advance_episodic_ring_buffer,
     apply_semigroup_decay,
     log_spaced_decay_rates,
 )
@@ -33,6 +36,7 @@ def _rand_tensors(
     requires_grad: bool = False,
 ) -> dict[str, Any]:
     gen = torch.Generator().manual_seed(seed)
+    has_ep = spec.episodic_window > 0
     out: dict[str, Any] = {
         "actor_h": torch.randn((1, spec.actor_h_dim), generator=gen, dtype=torch.float32),
         "task_critic_h": torch.randn(
@@ -55,13 +59,26 @@ def _rand_tensors(
             torch.randn(
                 (spec.episodic_window, spec.episodic_dim), generator=gen, dtype=torch.float32
             )
-            if spec.episodic_window > 0
+            if has_ep
             else None
+        ),
+        "episodic_valid": (
+            (torch.rand((spec.episodic_window,), generator=gen) > 0.3) if has_ep else None
+        ),
+        "task_critic_episodic_buf": (
+            torch.randn(
+                (spec.episodic_window, spec.episodic_dim), generator=gen, dtype=torch.float32
+            )
+            if has_ep
+            else None
+        ),
+        "task_critic_episodic_valid": (
+            (torch.rand((spec.episodic_window,), generator=gen) > 0.3) if has_ep else None
         ),
     }
     if requires_grad:
         for key, val in out.items():
-            if isinstance(val, torch.Tensor):
+            if isinstance(val, torch.Tensor) and val.is_floating_point():
                 out[key] = val.requires_grad_(True)
     return out
 
@@ -73,16 +90,20 @@ def _assert_states_bitwise_equal(a: ElderMemoryState, b: ElderMemoryState) -> No
     assert torch.equal(a.cost_guard_h, b.cost_guard_h)
     assert torch.equal(a.prev_executed_action, b.prev_executed_action)
     assert torch.equal(a.prev_feedback, b.prev_feedback)
-    if a.task_critic_pop_h is None:
-        assert b.task_critic_pop_h is None
-    else:
-        assert b.task_critic_pop_h is not None
-        assert torch.equal(a.task_critic_pop_h, b.task_critic_pop_h)
-    if a.episodic_buf is None:
-        assert b.episodic_buf is None
-    else:
-        assert b.episodic_buf is not None
-        assert torch.equal(a.episodic_buf, b.episodic_buf)
+    for field_name in (
+        "task_critic_pop_h",
+        "episodic_buf",
+        "episodic_valid",
+        "task_critic_episodic_buf",
+        "task_critic_episodic_valid",
+    ):
+        va = getattr(a, field_name)
+        vb = getattr(b, field_name)
+        if va is None:
+            assert vb is None, f"{field_name} mismatch: None vs Tensor"
+        else:
+            assert vb is not None, f"{field_name} mismatch: Tensor vs None"
+            assert torch.equal(va, vb), f"{field_name} not bitwise equal"
     assert a.last_days == b.last_days
     assert a.dormant_elapsed_years == b.dormant_elapsed_years
     assert a.camp_id == b.camp_id
@@ -102,6 +123,8 @@ def test_constants_and_spec_defaults() -> None:
     assert DEFAULT_COST_CRITIC_H_DIM == 128
     assert DEFAULT_PREV_ACTION_DIM == 64
     assert DEFAULT_PREV_FEEDBACK_DIM == 24
+    assert DEFAULT_EPISODIC_WINDOW == 16
+    assert DEFAULT_EPISODIC_DIM == 256
     assert METADATA_NBYTES == 33
 
     spec = ElderMemorySpec()
@@ -111,8 +134,8 @@ def test_constants_and_spec_defaults() -> None:
     assert spec.prev_action_dim == 64
     assert spec.prev_feedback_dim == 24
     assert spec.split_task_gru is False
-    assert spec.episodic_window == 0
-    assert spec.episodic_dim == 128
+    assert spec.episodic_window == 16
+    assert spec.episodic_dim == 256
 
     with pytest.raises(FrozenInstanceError):
         spec.actor_h_dim = 128  # type: ignore[misc]
@@ -139,6 +162,7 @@ def test_spec_validation_and_dict_roundtrip() -> None:
     for spec in (
         ElderMemorySpec(),
         ElderMemorySpec(split_task_gru=True),
+        ElderMemorySpec(episodic_window=0),
         ElderMemorySpec(
             actor_h_dim=64,
             task_critic_h_dim=96,
@@ -157,37 +181,60 @@ def test_spec_validation_and_dict_roundtrip() -> None:
 
 
 def test_exact_byte_footprints_default_split_and_episodic() -> None:
-    default_spec = ElderMemorySpec()
-    default_state = ElderMemoryState.zeros(default_spec, camp_id=0)
-    assert default_state.nbytes() == 3457
-    assert default_spec.expected_nbytes() == 3457
-    assert default_state.task_critic_pop_h is None
-    assert default_state.episodic_buf is None
+    # Default Option C1 (episodic_window=16, episodic_dim=256, split_task_gru=False):
+    # 3,457 + 2 * (16 * 256 * 4 + 16) = 36,257 B (~35.4 KiB/camp)
+    c1_spec = ElderMemorySpec()
+    c1_state = ElderMemoryState.zeros(c1_spec, camp_id=0)
+    assert c1_state.nbytes() == 36_257
+    assert c1_spec.expected_nbytes() == 36_257
+    assert c1_state.task_critic_pop_h is None
+    assert c1_state.episodic_buf is not None
+    assert tuple(c1_state.episodic_buf.shape) == (16, 256)
+    assert c1_state.episodic_valid is not None
+    assert tuple(c1_state.episodic_valid.shape) == (16,)
+    assert not bool(c1_state.episodic_valid.any().item())
+    assert c1_state.task_critic_episodic_buf is not None
+    assert tuple(c1_state.task_critic_episodic_buf.shape) == (16, 256)
+    assert c1_state.task_critic_episodic_valid is not None
+    assert tuple(c1_state.task_critic_episodic_valid.shape) == (16,)
 
-    split_spec = ElderMemorySpec(split_task_gru=True)
-    split_state = ElderMemoryState.zeros(split_spec, camp_id=0)
-    assert split_state.nbytes() == 4481
-    assert split_spec.expected_nbytes() == 4481
-    assert split_state.task_critic_pop_h is not None
-    assert split_state.episodic_buf is None
+    c1_split_spec = ElderMemorySpec(split_task_gru=True)
+    c1_split_state = ElderMemoryState.zeros(c1_split_spec, camp_id=0)
+    assert c1_split_state.nbytes() == 37_281
+    assert c1_split_spec.expected_nbytes() == 37_281
+    assert c1_split_state.task_critic_pop_h is not None
 
-    # 16 camps * 14 branches = 224 entries: 774,368 B (default) / 1,003,744 B (split-GRU)
-    default_table = RecurrentStateTable(default_spec)
-    split_table = RecurrentStateTable(split_spec)
+    # Option A1 ablation (episodic_window=0) preserves exact 3,457 B / 4,481 B footprints!
+    a1_spec = ElderMemorySpec(episodic_window=0)
+    a1_state = ElderMemoryState.zeros(a1_spec, camp_id=0)
+    assert a1_state.nbytes() == 3_457
+    assert a1_spec.expected_nbytes() == 3_457
+    assert a1_state.task_critic_pop_h is None
+    assert a1_state.episodic_buf is None
+    assert a1_state.episodic_valid is None
+    assert a1_state.task_critic_episodic_buf is None
+    assert a1_state.task_critic_episodic_valid is None
+
+    a1_split_spec = ElderMemorySpec(episodic_window=0, split_task_gru=True)
+    a1_split_state = ElderMemoryState.zeros(a1_split_spec, camp_id=0)
+    assert a1_split_state.nbytes() == 4_481
+    assert a1_split_spec.expected_nbytes() == 4_481
+    assert a1_split_state.task_critic_pop_h is not None
+    assert a1_split_state.episodic_buf is None
+
+    # 16 camps * 14 branches = 224 entries:
+    # C1 default = 8,121,568 B (~7.75 MiB), A1 = 774,368 B, A1 split-GRU = 1,003,744 B
+    c1_table = RecurrentStateTable(c1_spec)
+    a1_table = RecurrentStateTable(a1_spec)
+    a1_split_table = RecurrentStateTable(a1_split_spec)
     for branch_idx in range(14):
         for camp_id in range(16):
-            default_table.reset_camp(90100, f"b{branch_idx}", camp_id)
-            split_table.reset_camp(90100, f"b{branch_idx}", camp_id)
-    assert default_table.nbytes() == 224 * 3457 == 774_368
-    assert split_table.nbytes() == 224 * 4481 == 1_003_744
-
-    # Phase-2 Option C1 episodic buffer hook (W=16, D=128 -> +8,192 B)
-    c1_spec = ElderMemorySpec(episodic_window=16, episodic_dim=128)
-    c1_state = ElderMemoryState.zeros(c1_spec, camp_id=1)
-    assert c1_state.episodic_buf is not None
-    assert tuple(c1_state.episodic_buf.shape) == (16, 128)
-    assert c1_state.nbytes() == 3457 + 16 * 128 * 4 == 11_649
-    assert c1_spec.expected_nbytes() == 11_649
+            c1_table.reset_camp(90100, f"b{branch_idx}", camp_id)
+            a1_table.reset_camp(90100, f"b{branch_idx}", camp_id)
+            a1_split_table.reset_camp(90100, f"b{branch_idx}", camp_id)
+    assert c1_table.nbytes() == 224 * 36_257 == 8_121_568
+    assert a1_table.nbytes() == 224 * 3_457 == 774_368
+    assert a1_split_table.nbytes() == 224 * 4_481 == 1_003_744
 
 
 # ---------------------------------------------------------------------------
@@ -197,8 +244,11 @@ def test_exact_byte_footprints_default_split_and_episodic() -> None:
 
 def test_memory_state_validation_errors() -> None:
     spec = ElderMemorySpec()
+    a1_spec = ElderMemorySpec(episodic_window=0)
     base = ElderMemoryState.zeros(spec, camp_id=2, parent_camp_id=1, last_days=120.0)
     base.validate(spec)
+    a1_base = ElderMemoryState.zeros(a1_spec, camp_id=2, parent_camp_id=1, last_days=120.0)
+    a1_base.validate(a1_spec)
 
     # Wrong dtype (float64)
     bad_dtype = ElderMemoryState(
@@ -213,6 +263,10 @@ def test_memory_state_validation_errors() -> None:
         camp_id=base.camp_id,
         parent_camp_id=base.parent_camp_id,
         is_dormant=base.is_dormant,
+        episodic_buf=base.episodic_buf,
+        episodic_valid=base.episodic_valid,
+        task_critic_episodic_buf=base.task_critic_episodic_buf,
+        task_critic_episodic_valid=base.task_critic_episodic_valid,
     )
     with pytest.raises(ValueError, match="dtype float32"):
         bad_dtype.validate(spec)
@@ -230,6 +284,10 @@ def test_memory_state_validation_errors() -> None:
         camp_id=base.camp_id,
         parent_camp_id=base.parent_camp_id,
         is_dormant=base.is_dormant,
+        episodic_buf=base.episodic_buf,
+        episodic_valid=base.episodic_valid,
+        task_critic_episodic_buf=base.task_critic_episodic_buf,
+        task_critic_episodic_valid=base.task_critic_episodic_valid,
     )
     with pytest.raises(ValueError, match="shape"):
         bad_shape.validate(spec)
@@ -249,11 +307,15 @@ def test_memory_state_validation_errors() -> None:
         camp_id=base.camp_id,
         parent_camp_id=base.parent_camp_id,
         is_dormant=base.is_dormant,
+        episodic_buf=base.episodic_buf,
+        episodic_valid=base.episodic_valid,
+        task_critic_episodic_buf=base.task_critic_episodic_buf,
+        task_critic_episodic_valid=base.task_critic_episodic_valid,
     )
     with pytest.raises(ValueError, match="non-finite"):
         bad_nan.validate(spec)
 
-    # Spurious / missing optional tensors
+    # Spurious / missing optional tensors (split_task_gru + episodic ring buffers)
     split_spec = ElderMemorySpec(split_task_gru=True)
     with pytest.raises(ValueError, match="task_critic_pop_h is required"):
         base.validate(split_spec)
@@ -262,13 +324,55 @@ def test_memory_state_validation_errors() -> None:
     with pytest.raises(ValueError, match="task_critic_pop_h must be None"):
         split_state.validate(spec)
 
-    c1_spec = ElderMemorySpec(episodic_window=4, episodic_dim=16)
+    c1_small_spec = ElderMemorySpec(episodic_window=4, episodic_dim=16)
     with pytest.raises(ValueError, match="episodic_buf is required"):
-        base.validate(c1_spec)
+        a1_base.validate(c1_small_spec)
 
-    c1_state = ElderMemoryState.zeros(c1_spec, camp_id=2)
     with pytest.raises(ValueError, match="episodic_buf must be None"):
-        c1_state.validate(spec)
+        base.validate(a1_spec)
+
+    # Missing episodic_valid / task_critic_episodic_buf / task_critic_episodic_valid
+    assert base.episodic_buf is not None and base.episodic_valid is not None
+    assert base.task_critic_episodic_buf is not None and base.task_critic_episodic_valid is not None
+    missing_valid = ElderMemoryState(
+        actor_h=base.actor_h,
+        task_critic_h=base.task_critic_h,
+        cost_feas_h=base.cost_feas_h,
+        cost_guard_h=base.cost_guard_h,
+        prev_executed_action=base.prev_executed_action,
+        prev_feedback=base.prev_feedback,
+        last_days=base.last_days,
+        dormant_elapsed_years=base.dormant_elapsed_years,
+        camp_id=base.camp_id,
+        parent_camp_id=base.parent_camp_id,
+        is_dormant=base.is_dormant,
+        episodic_buf=base.episodic_buf,
+        episodic_valid=None,
+        task_critic_episodic_buf=base.task_critic_episodic_buf,
+        task_critic_episodic_valid=base.task_critic_episodic_valid,
+    )
+    with pytest.raises(ValueError, match="episodic_valid is required"):
+        missing_valid.validate(spec)
+
+    bad_valid_dtype = ElderMemoryState(
+        actor_h=base.actor_h,
+        task_critic_h=base.task_critic_h,
+        cost_feas_h=base.cost_feas_h,
+        cost_guard_h=base.cost_guard_h,
+        prev_executed_action=base.prev_executed_action,
+        prev_feedback=base.prev_feedback,
+        last_days=base.last_days,
+        dormant_elapsed_years=base.dormant_elapsed_years,
+        camp_id=base.camp_id,
+        parent_camp_id=base.parent_camp_id,
+        is_dormant=base.is_dormant,
+        episodic_buf=base.episodic_buf,
+        episodic_valid=torch.zeros((spec.episodic_window,), dtype=torch.float32),
+        task_critic_episodic_buf=base.task_critic_episodic_buf,
+        task_critic_episodic_valid=base.task_critic_episodic_valid,
+    )
+    with pytest.raises(ValueError, match="dtype bool"):
+        bad_valid_dtype.validate(spec)
 
     # Negative dormant_elapsed_years
     bad_dormant = ElderMemoryState(
@@ -283,6 +387,10 @@ def test_memory_state_validation_errors() -> None:
         camp_id=base.camp_id,
         parent_camp_id=base.parent_camp_id,
         is_dormant=base.is_dormant,
+        episodic_buf=base.episodic_buf,
+        episodic_valid=base.episodic_valid,
+        task_critic_episodic_buf=base.task_critic_episodic_buf,
+        task_critic_episodic_valid=base.task_critic_episodic_valid,
     )
     with pytest.raises(ValueError, match="dormant_elapsed_years"):
         bad_dormant.validate(spec)
@@ -305,6 +413,9 @@ def test_clone_detached_breaks_grad_and_aliases() -> None:
         is_dormant=True,
         task_critic_pop_h=tensors["task_critic_pop_h"],
         episodic_buf=tensors["episodic_buf"],
+        episodic_valid=tensors["episodic_valid"],
+        task_critic_episodic_buf=tensors["task_critic_episodic_buf"],
+        task_critic_episodic_valid=tensors["task_critic_episodic_valid"],
     )
     cloned = original.clone_detached()
     _assert_states_bitwise_equal(original, cloned)
@@ -313,12 +424,20 @@ def test_clone_detached_breaks_grad_and_aliases() -> None:
     assert cloned.task_critic_h.requires_grad is False
     assert cloned.task_critic_pop_h is not None and cloned.task_critic_pop_h.requires_grad is False
     assert cloned.episodic_buf is not None and cloned.episodic_buf.requires_grad is False
+    assert (
+        cloned.task_critic_episodic_buf is not None
+        and cloned.task_critic_episodic_buf.requires_grad is False
+    )
 
     before = cloned.actor_h.clone()
+    before_ep = cloned.episodic_buf.clone()
     with torch.no_grad():
         original.actor_h.fill_(999.0)
         original.prev_executed_action.fill_(-123.0)
+        assert original.episodic_buf is not None
+        original.episodic_buf.fill_(777.0)
     assert torch.equal(cloned.actor_h, before)
+    assert torch.equal(cloned.episodic_buf, before_ep)
     assert not torch.equal(cloned.actor_h, original.actor_h)
 
 
@@ -802,7 +921,7 @@ def test_snapshot_restore_double_restore_isolation_and_camp_mismatch() -> None:
     assert snap.active_camp_ids == frozenset({1})
     assert snap.dormant_camp_ids == frozenset({2})
     assert snap.all_camp_ids == frozenset({1, 2})
-    assert snap.nbytes() == 2 * 3457
+    assert snap.nbytes() == 2 * spec.expected_nbytes() == 2 * 36_257
 
     # Snapshot mapping is read-only
     with pytest.raises(TypeError):
@@ -875,6 +994,8 @@ def test_commit_step_caller_buffer_isolation() -> None:
     tensors = _rand_tensors(spec, seed=55, requires_grad=True)
     actor_orig = tensors["actor_h"].detach().clone()
     action_orig = tensors["executed_action"].detach().clone()
+    ep_orig = tensors["episodic_buf"].detach().clone()
+    tc_ep_orig = tensors["task_critic_episodic_buf"].detach().clone()
 
     stored = table.commit_step(
         90110,
@@ -887,17 +1008,32 @@ def test_commit_step_caller_buffer_isolation() -> None:
         executed_action=tensors["executed_action"],
         feedback=tensors["feedback"],
         world_days=10.0,
+        episodic_buf=tensors["episodic_buf"],
+        episodic_valid=tensors["episodic_valid"],
+        task_critic_episodic_buf=tensors["task_critic_episodic_buf"],
+        task_critic_episodic_valid=tensors["task_critic_episodic_valid"],
     )
     assert stored.actor_h.requires_grad is False
     assert stored.prev_executed_action.requires_grad is False
+    assert stored.episodic_buf is not None and stored.episodic_buf.requires_grad is False
+    assert (
+        stored.task_critic_episodic_buf is not None
+        and stored.task_critic_episodic_buf.requires_grad is False
+    )
 
     with torch.no_grad():
         tensors["actor_h"].fill_(42.0)
         tensors["executed_action"].fill_(-42.0)
+        tensors["episodic_buf"].fill_(99.0)
+        tensors["task_critic_episodic_buf"].fill_(-99.0)
 
     fetched = table.get(90110, "main", 0)
     assert torch.equal(fetched.actor_h, actor_orig)
     assert torch.equal(fetched.prev_executed_action, action_orig)
+    assert fetched.episodic_buf is not None and torch.equal(fetched.episodic_buf, ep_orig)
+    assert fetched.task_critic_episodic_buf is not None and torch.equal(
+        fetched.task_critic_episodic_buf, tc_ep_orig
+    )
 
 
 @pytest.mark.parametrize(
@@ -905,6 +1041,7 @@ def test_commit_step_caller_buffer_isolation() -> None:
     [
         ElderMemorySpec(),
         ElderMemorySpec(split_task_gru=True),
+        ElderMemorySpec(episodic_window=0),
         ElderMemorySpec(split_task_gru=True, episodic_window=8, episodic_dim=32),
     ],
 )
@@ -938,9 +1075,13 @@ def test_state_dict_bitwise_roundtrip_and_torch_save_weights_only(
             world_days=365.0 * (seed_idx + 1),
             task_critic_pop_h=t["task_critic_pop_h"],
             episodic_buf=t["episodic_buf"],
+            episodic_valid=t["episodic_valid"],
+            task_critic_episodic_buf=t["task_critic_episodic_buf"],
+            task_critic_episodic_valid=t["task_critic_episodic_valid"],
         )
         if make_dormant:
-            table.apply_dormant_step(
+            pre_dorm = table.get(world_seed, branch_id, camp_id).clone_detached()
+            post_dorm = table.apply_dormant_step(
                 world_seed,
                 branch_id,
                 camp_id,
@@ -948,6 +1089,26 @@ def test_state_dict_bitwise_roundtrip_and_torch_save_weights_only(
                 world_days=365.0 * (seed_idx + 10),
                 decay_rates=rates,
             )
+            # Dormant decay must preserve all episodic buffers and masks bitwise.
+            if spec.episodic_window > 0:
+                assert pre_dorm.episodic_buf is not None and post_dorm.episodic_buf is not None
+                assert pre_dorm.episodic_valid is not None and post_dorm.episodic_valid is not None
+                assert (
+                    pre_dorm.task_critic_episodic_buf is not None
+                    and post_dorm.task_critic_episodic_buf is not None
+                )
+                assert (
+                    pre_dorm.task_critic_episodic_valid is not None
+                    and post_dorm.task_critic_episodic_valid is not None
+                )
+                assert torch.equal(post_dorm.episodic_buf, pre_dorm.episodic_buf)
+                assert torch.equal(post_dorm.episodic_valid, pre_dorm.episodic_valid)
+                assert torch.equal(
+                    post_dorm.task_critic_episodic_buf, pre_dorm.task_critic_episodic_buf
+                )
+                assert torch.equal(
+                    post_dorm.task_critic_episodic_valid, pre_dorm.task_critic_episodic_valid
+                )
 
     payload = table.state_dict()
     assert payload["schema"] == MEMORY_STATE_SCHEMA
@@ -989,6 +1150,10 @@ def test_load_state_dict_validation_and_atomicity() -> None:
         executed_action=t["executed_action"],
         feedback=t["feedback"],
         world_days=50.0,
+        episodic_buf=t["episodic_buf"],
+        episodic_valid=t["episodic_valid"],
+        task_critic_episodic_buf=t["task_critic_episodic_buf"],
+        task_critic_episodic_valid=t["task_critic_episodic_valid"],
     )
     existing_before = table.get(90100, "main", 0).clone_detached()
     valid_payload = table.state_dict()
@@ -1047,6 +1212,9 @@ def test_memory_state_direct_state_dict_and_error_paths() -> None:
         is_dormant=True,
         task_critic_pop_h=tensors["task_critic_pop_h"],
         episodic_buf=tensors["episodic_buf"],
+        episodic_valid=tensors["episodic_valid"],
+        task_critic_episodic_buf=tensors["task_critic_episodic_buf"],
+        task_critic_episodic_valid=tensors["task_critic_episodic_valid"],
     )
     payload = state.to_state_dict()
     restored = ElderMemoryState.from_state_dict(payload, spec)
@@ -1063,6 +1231,78 @@ def test_memory_state_direct_state_dict_and_error_paths() -> None:
     bad_dtype_payload["actor_h"] = state.actor_h.double()
     with pytest.raises(ValueError, match="dtype float32"):
         ElderMemoryState.from_state_dict(bad_dtype_payload, spec)
+
+
+def test_advance_episodic_ring_buffer_semantics() -> None:
+    # 1. Unbatched [W=3, D=4] sequential pushes + episode_start + dormant + retry
+    buf = torch.zeros((3, 4), dtype=torch.float32)
+    valid = torch.zeros((3,), dtype=torch.bool)
+    h1 = torch.tensor([1.0, 2.0, 3.0, 4.0])
+    h2 = torch.tensor([5.0, 6.0, 7.0, 8.0])
+    h3 = torch.tensor([9.0, 10.0, 11.0, 12.0])
+    h4 = torch.tensor([13.0, 14.0, 15.0, 16.0])
+
+    buf, valid = advance_episodic_ring_buffer(buf, valid, h1, episode_start=True)
+    assert valid.tolist() == [False, False, True]
+    assert torch.equal(buf[2], h1)
+    assert torch.count_nonzero(buf[:2]).item() == 0
+
+    # Dormant leaves (buf, valid) bitwise unchanged
+    buf_d, valid_d = advance_episodic_ring_buffer(buf, valid, h2, is_dormant=True)
+    assert torch.equal(buf_d, buf) and torch.equal(valid_d, valid)
+
+    # Zero-time retry leaves (buf, valid) bitwise unchanged
+    buf_r, valid_r = advance_episodic_ring_buffer(buf, valid, h2, is_zero_time_retry=True)
+    assert torch.equal(buf_r, buf) and torch.equal(valid_r, valid)
+
+    # Active pushes shift left and fill window cleanly (including 2D [1, D] h_next)
+    buf, valid = advance_episodic_ring_buffer(buf, valid, h2.unsqueeze(0))
+    assert valid.tolist() == [False, True, True]
+    assert torch.equal(buf[1], h1) and torch.equal(buf[2], h2)
+
+    buf, valid = advance_episodic_ring_buffer(buf, valid, h3)
+    assert valid.tolist() == [True, True, True]
+    assert torch.equal(buf[0], h1) and torch.equal(buf[1], h2) and torch.equal(buf[2], h3)
+
+    # 4th push evicts oldest h1
+    buf, valid = advance_episodic_ring_buffer(buf, valid, h4)
+    assert valid.tolist() == [True, True, True]
+    assert torch.equal(buf[0], h2) and torch.equal(buf[1], h3) and torch.equal(buf[2], h4)
+
+    # episode_start=True clears BEFORE shifting
+    buf_rst, valid_rst = advance_episodic_ring_buffer(buf, valid, h1, episode_start=True)
+    assert valid_rst.tolist() == [False, False, True]
+    assert torch.count_nonzero(buf_rst[:2]).item() == 0
+    assert torch.equal(buf_rst[2], h1)
+
+    # 2. Mixed batched [B=4, W=3, D=2]: active, episode_start, dormant, retry
+    b_buf = torch.arange(24, dtype=torch.float32).reshape(4, 3, 2)
+    b_val = torch.tensor(
+        [[False, True, True], [True, True, True], [False, True, True], [True, False, True]]
+    )
+    b_h = torch.tensor([[100.0, 101.0], [200.0, 201.0], [300.0, 301.0], [400.0, 401.0]])
+    next_b, next_v = advance_episodic_ring_buffer(
+        b_buf,
+        b_val,
+        b_h,
+        episode_start=torch.tensor([False, True, False, False]),
+        is_dormant=torch.tensor([False, False, True, False]),
+        is_zero_time_retry=torch.tensor([False, False, False, True]),
+    )
+    # Row 0: active shift
+    assert next_v[0].tolist() == [True, True, True]
+    assert torch.equal(next_b[0, :2], b_buf[0, 1:]) and torch.equal(next_b[0, 2], b_h[0])
+    # Row 1: episode_start cleared then shifted
+    assert next_v[1].tolist() == [False, False, True]
+    assert torch.count_nonzero(next_b[1, :2]).item() == 0 and torch.equal(next_b[1, 2], b_h[1])
+    # Row 2: dormant unchanged
+    assert torch.equal(next_b[2], b_buf[2]) and torch.equal(next_v[2], b_val[2])
+    # Row 3: retry unchanged
+    assert torch.equal(next_b[3], b_buf[3]) and torch.equal(next_v[3], b_val[3])
+
+    # Mutual exclusion: dormant & retry rejected
+    with pytest.raises(ValueError, match="both dormant and a zero-time retry"):
+        advance_episodic_ring_buffer(buf, valid, h1, is_dormant=True, is_zero_time_retry=True)
 
 
 def test_semigroup_decay_smooth_calendar_subannual_and_2d_rates() -> None:

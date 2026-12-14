@@ -1,10 +1,14 @@
 #!/usr/bin/env bash
 # Round-6 (r6) pilot probe (CPU VM; no GCS, never stops the VM):
-#   1. Single-world WP-B paired branch cost + aFirstMatchesRollout (RecurrentStateTable h_t
-#      parity: atol=0.0 CPU / 1e-6 CUDA) across off / uniform / adaptive runs in parallel
-#      (shared_a optimization, verifying byte-identical rollouts across all 3 runs);
+#   1. Single-world WP-B paired branch cost + aFirstMatchesRollout (RecurrentStateTable parity:
+#      atol=0.0 CPU / 1e-6 CUDA across actor_h, task_critic_h, cost_*_h, AND Option C1 causal
+#      W=16 episodic ring buffers [episodic_buf/valid, task_critic_episodic_buf/valid];
+#      36,257 B ~ 35.4 KiB/camp [~7.75 MiB @ 16x14] for C1 W=16 vs 3,457 B/camp for A1 W=0)
+#      across off / uniform / adaptive runs in parallel (shared_a optimization, verifying
+#      byte-identical rollouts across all 3 runs);
 #   2. Transport benchmark & parity probe: transport="binary-v1" (0x414E5436 slab) vs
-#      transport="json" verifying byte-exact float32 observation parity and step wall time.
+#      transport="json" verifying byte-exact float32 observation parity (Gate 1 baseline:
+#      0.0 float32 diff, 11.92x smaller JSON headers, 5.12x faster decode).
 #
 # Never touches sealed confirmation worlds (3000-3059) or reserved Gate (d) worlds (90154-90159).
 #
@@ -12,6 +16,7 @@
 #   SHA=<code commit> CKPT=<composed r6 checkpoint path>
 # Optional env:
 #   WORLD (91500) TURNS (16) RATE (0.1) FLOOR (0.025) HORIZON (3) CONTINUATION (actor)
+#   EPISODIC_WINDOW (16; set 0 for Option A1 ablation)
 #   OPENING_PROFILE (AnnualLandFoodOpeningConfig) TRANSPORT (binary-v1) OUT PY BRIDGE
 #   DRY_RUN (0)
 #
@@ -41,6 +46,7 @@ RATE="${RATE:-0.1}"
 FLOOR="${FLOOR:-0.025}"
 HORIZON="${HORIZON:-3}"
 CONTINUATION="${CONTINUATION:-actor}"
+EPISODIC_WINDOW="${EPISODIC_WINDOW:-16}"
 OPENING_PROFILE="${OPENING_PROFILE:-$R6_OPENING_PROFILE}"
 TRANSPORT="${TRANSPORT:-$R6_TRANSPORT}"
 PLAYERS="${PLAYERS:-16}"
@@ -50,11 +56,14 @@ SEPARATION="${SEPARATION:-9}"
 CODE="${CODE:-$(cd "$here/../../.." && pwd)}"
 PY="${PY:-$HOME/m9-bench/venv/bin/python}"
 BRIDGE="${BRIDGE:-$CODE/integration/bin/model9/Anthropocene.Model9Bridge.dll}"
-OUT="${OUT:-$HOME/r6/branch-cost/${SHA:0:7}-w${WORLD}-t${TURNS}-r${RATE}}"
+OUT="${OUT:-$HOME/r6/branch-cost/${SHA:0:7}-w${WORLD}-t${TURNS}-r${RATE}-w${EPISODIC_WINDOW}}"
 
-# Fail-closed world & transport guards (sealed 3000-3059 and reserved 90154-90159 refused).
+# Fail-closed world, episodic-window & transport guards (sealed 3000-3059 and reserved 90154-90159 refused).
 case "$WORLD" in
   ''|*[!0-9]*) die "WORLD must be a non-negative integer, got '$WORLD'" ;;
+esac
+case "$EPISODIC_WINDOW" in
+  ''|*[!0-9]*) die "EPISODIC_WINDOW must be a non-negative integer, got '$EPISODIC_WINDOW'" ;;
 esac
 guard_sealed_seeds "$WORLD"
 guard_reserved_seeds "$WORLD"
@@ -67,8 +76,8 @@ export ANTHROPOCENE_MODEL9_BRIDGE="$BRIDGE"
 export R6_CONTRACT_VERSION R6_RESUME_CONTINUATION R6_BINARY_SLAB_MAGIC
 
 if [ "$DRY_RUN" = "1" ]; then
-  log "[DRY_RUN] probe sha=$SHA world=$WORLD turns=$TURNS rate=$RATE floor=$FLOOR horizon=$HORIZON continuation=$CONTINUATION profile=$OPENING_PROFILE transport=$TRANSPORT magic=$R6_BINARY_SLAB_MAGIC resumeContinuation=$R6_RESUME_CONTINUATION out=$OUT"
-  log "[DRY_RUN] would run WP-B off/uniform/adaptive (shared_a + aFirstMatchesRollout h_t parity) and binary-v1 vs json float32 parity probe"
+  log "[DRY_RUN] probe sha=$SHA world=$WORLD turns=$TURNS rate=$RATE floor=$FLOOR horizon=$HORIZON continuation=$CONTINUATION episodic_window=$EPISODIC_WINDOW profile=$OPENING_PROFILE transport=$TRANSPORT magic=$R6_BINARY_SLAB_MAGIC resumeContinuation=$R6_RESUME_CONTINUATION out=$OUT"
+  log "[DRY_RUN] would run WP-B off/uniform/adaptive (shared_a + aFirstMatchesRollout h_t & episodic ring-buffer parity) and binary-v1 vs json float32 parity probe"
   exit 0
 fi
 
@@ -90,6 +99,8 @@ world_flags=(
   --turns "$TURNS"
   --opening-profile "$OPENING_PROFILE"
   --transport "$TRANSPORT"
+  --episodic-window "$EPISODIC_WINDOW"
+  --cost-episodic-window 0
   --resume-continuation "$R6_RESUME_CONTINUATION"
   --persist-recurrent-state-table
   --players "$PLAYERS"
@@ -104,7 +115,7 @@ declare -A extra=(
   [adaptive]="--branch-select adaptive --branch-rate $RATE --branch-floor $FLOOR --branch-horizon $HORIZON --branch-continuation $CONTINUATION --shared-a"
 )
 
-log "probe sha=$SHA world=$WORLD turns=$TURNS rate=$RATE floor=$FLOOR horizon=$HORIZON continuation=$CONTINUATION transport=$TRANSPORT out=$OUT"
+log "probe sha=$SHA world=$WORLD turns=$TURNS rate=$RATE floor=$FLOOR horizon=$HORIZON continuation=$CONTINUATION episodic_window=$EPISODIC_WINDOW transport=$TRANSPORT out=$OUT"
 
 # Part 1: Parallel WP-B paired branch cost + aFirstMatchesRollout (h_t parity) ------------
 pids=()
@@ -187,6 +198,7 @@ for run in ("off", "uniform", "adaptive"):
             "selectionRate": rep.get("selectionRate"),
             "aFirstMatchesRollout": rep.get("aFirstMatchesRollout"),
             "maxAbsHiddenDiff": rep.get("maxAbsHiddenDiff"),
+            "maxAbsEpisodicDiff": rep.get("maxAbsEpisodicDiff"),
             "recurrentStateBytesPerCamp": rep.get("recurrentStateBytesPerCamp"),
             "cost": rep.get("cost"),
         }

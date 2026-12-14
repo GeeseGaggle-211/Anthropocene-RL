@@ -700,6 +700,8 @@ def warmup_actor_update(
     episode_start: torch.Tensor | None = None,
     is_dormant: torch.Tensor | None = None,
     is_zero_time_retry: torch.Tensor | None = None,
+    episodic_buf_init: torch.Tensor | None = None,
+    episodic_valid_init: torch.Tensor | None = None,
     loss_valid_actor: torch.Tensor | None = None,
     clip_eps: float = 0.2,
 ) -> WarmupActorUpdateResult:
@@ -747,6 +749,8 @@ def warmup_actor_update(
             episode_start=episode_start,
             is_dormant=is_dormant,
             is_zero_time_retry=is_zero_time_retry,
+            episodic_buf_init=episodic_buf_init,
+            episodic_valid_init=episodic_valid_init,
             action_history_dropout=0.0,
         )
         old_logp = old_out.total_log_prob.detach()
@@ -768,6 +772,8 @@ def warmup_actor_update(
         episode_start=episode_start,
         is_dormant=is_dormant,
         is_zero_time_retry=is_zero_time_retry,
+        episodic_buf_init=episodic_buf_init,
+        episodic_valid_init=episodic_valid_init,
         action_history_dropout=0.0,
     )
     adv = advantages.to(device=device, dtype=torch.float32).detach()
@@ -799,6 +805,8 @@ def warmup_actor_update(
             episode_start=episode_start,
             is_dormant=is_dormant,
             is_zero_time_retry=is_zero_time_retry,
+            episodic_buf_init=episodic_buf_init,
+            episodic_valid_init=episodic_valid_init,
             action_history_dropout=0.0,
         )
         approx_kl = _nonnegative_k3_kl_f64(post_out.total_log_prob, old_logp, active)

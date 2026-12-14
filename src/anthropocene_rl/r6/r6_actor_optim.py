@@ -93,6 +93,8 @@ _NO_DECAY_LEAF_NAMES = frozenset(
         "bias",
         "b_lambda",
         "b_z",
+        "b_g",
+        "gate_bias",
         "alpha",
         "gamma",
         "beta",
@@ -286,7 +288,7 @@ def classify_actor_param_group(name: str) -> str:
     for seg in parts:
         if (
             seg in _GRU_EXACT_SEGMENTS
-            or seg.startswith(("gru_", "m2e_", "temporal_", "recurrent_", "gtrxl_"))
+            or seg.startswith(("gru_", "m2e_", "temporal_", "recurrent_", "gtrxl_", "episodic_"))
             or seg.endswith("_gru")
         ):
             return "gru"
@@ -324,9 +326,11 @@ def should_apply_weight_decay(
     """Return ``True`` iff ``param`` should receive decoupled weight decay.
 
     Excludes:
-    * All 0D/1D parameters (biases, LayerNorm/RMSNorm scales, ``b_lambda``, ``b_z``, ``alpha``).
+    * All 0D/1D parameters (biases, LayerNorm/RMSNorm scales, ``b_lambda``, ``b_z``, ``b_g``,
+      ``gate_bias``, ``alpha``).
     * Any parameter whose name indicates bias, norm, embedding, register token, or
-      GRU-dt decay/residual constant (``b_lambda``, ``alpha``).
+      GRU-dt / GTrXL decay/gate/residual constant (``b_lambda``, ``b_g``, ``gate_bias``,
+      ``alpha``).
     * Any parameter owned by ``nn.Embedding``, ``nn.LayerNorm``, or ``nn.RMSNorm`` when
       ``no_decay_prefixes`` is supplied.
     """

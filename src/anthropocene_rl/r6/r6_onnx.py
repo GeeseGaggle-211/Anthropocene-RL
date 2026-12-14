@@ -1,20 +1,28 @@
 """M5 stateful ONNX export and 50-turn variable-dt parity gate for ``ElderActorV2``.
 
 Provides:
+- :func:`onnx_actor_input_names` / :func:`onnx_actor_output_names`: parameterized
+  canonical ONNX I/O name builders supporting both the default Option C1
+  (``episodic_window=16``, appending ``episodic_buf`` / ``episodic_valid`` and
+  ``episodic_buf_next`` / ``episodic_valid_next``) and Option A1
+  (``episodic_window=0``).
 - :class:`R6OnnxActorStepWrapper`: pure fixed-shape functional wrapper around
   :class:`ElderActorV2` mapping padded Contract-14 / Schema-33 entity tensors +
-  ``h_prev`` + ``is_dormant`` + ``episode_start`` directly to Action Schema 13
-  distribution parameters and ``h_next`` using pure ONNX-safe tensor ops (zero
-  ``torch.distributions``, zero Python data-dependent branches).
+  ``h_prev`` + ``is_dormant`` + ``episode_start`` (+ ``episodic_buf`` /
+  ``episodic_valid`` when ``episodic_window > 0``) directly to Action Schema 13
+  distribution parameters and next recurrent/episodic state using pure ONNX-safe
+  tensor ops (zero ``torch.distributions``, zero Python data-dependent branches).
 - :func:`export_r6_actor_onnx`: exports :class:`R6OnnxActorStepWrapper` with
   dynamic batch axis, validates via ``onnx.checker.check_model``, and emits a
   SHA-256 manifest.
 - :func:`verify_onnx_rollout_parity`: executes a 50-turn variable-``dt``
   ``SmoothCalendar`` rollout (``20y -> 5y -> 1y -> 0.25y`` with dormant decay
-  turns, episode reset, and all-masked entity sets) side-by-side in PyTorch
-  ``float32`` and ``onnxruntime.InferenceSession`` (``CPUExecutionProvider``),
-  asserting ``max_abs_diff < max_abs_tol`` (default ``1e-4``) across every
-  action output AND ``h_next``.
+  turns, episode reset, all-masked entity sets, and initial all-False
+  ``episodic_valid``) side-by-side in PyTorch ``float32`` and
+  ``onnxruntime.InferenceSession`` (``CPUExecutionProvider``), asserting
+  ``max_abs_diff < max_abs_tol`` (default ``1e-4``) across every action output,
+  ``h_next``, and ``episodic_buf_next`` plus exact boolean match on
+  ``episodic_valid_next``.
 """
 
 from __future__ import annotations
@@ -53,7 +61,11 @@ from .r6_contracts import (
     TRADE_GATE_IDS,
     TRADE_GROUP_ROWS,
 )
-from .r6_memory import DEFAULT_PREV_ACTION_DIM, DEFAULT_PREV_FEEDBACK_DIM
+from .r6_memory import (
+    DEFAULT_EPISODIC_WINDOW,
+    DEFAULT_PREV_ACTION_DIM,
+    DEFAULT_PREV_FEEDBACK_DIM,
+)
 from .r6_model import PERSONALITY_DIM, ElderActorV2
 
 DEFAULT_ONNX_OPSET: Final[int] = 17
@@ -78,32 +90,7 @@ _STAGE2_POINTER_ORDER: Final[tuple[tuple[str, str, bool], ...]] = (
     ("expedition_site_row", "expedition_sites", False),
 )
 
-
-def onnx_actor_input_names() -> tuple[str, ...]:
-    """Ordered canonical ONNX input tensor names for ``R6OnnxActorStepWrapper``."""
-    names: list[str] = ["core"]
-    for spec in ACTOR_WIRE_SETS:
-        names.append(spec.name)
-        names.append(f"{spec.name}_present")
-    names.extend(
-        (
-            "prev_executed_action",
-            "prev_feedback",
-            "dt_prev",
-            "dt_next",
-            "season_phase",
-            "personality",
-            "h_prev",
-            "is_dormant",
-            "episode_start",
-        )
-    )
-    return tuple(names)
-
-
-ONNX_ACTOR_INPUT_NAMES: Final[tuple[str, ...]] = onnx_actor_input_names()
-
-ONNX_ACTOR_OUTPUT_NAMES: Final[tuple[str, ...]] = (
+_BASE_ONNX_OUTPUT_NAMES: Final[tuple[str, ...]] = (
     # Stage 1
     "movement_mode_logits",
     "fission_policy_logits",
@@ -138,6 +125,51 @@ ONNX_ACTOR_OUTPUT_NAMES: Final[tuple[str, ...]] = (
 )
 
 
+def _validate_episodic_window(episodic_window: int) -> int:
+    if isinstance(episodic_window, bool) or not isinstance(episodic_window, int):
+        raise ValueError(f"episodic_window must be a non-negative int, got {episodic_window!r}")
+    if episodic_window < 0:
+        raise ValueError(f"episodic_window must be >= 0, got {episodic_window}")
+    return episodic_window
+
+
+def onnx_actor_input_names(episodic_window: int = DEFAULT_EPISODIC_WINDOW) -> tuple[str, ...]:
+    """Ordered canonical ONNX input tensor names for ``R6OnnxActorStepWrapper``."""
+    win = _validate_episodic_window(episodic_window)
+    names: list[str] = ["core"]
+    for spec in ACTOR_WIRE_SETS:
+        names.append(spec.name)
+        names.append(f"{spec.name}_present")
+    names.extend(
+        (
+            "prev_executed_action",
+            "prev_feedback",
+            "dt_prev",
+            "dt_next",
+            "season_phase",
+            "personality",
+            "h_prev",
+            "is_dormant",
+            "episode_start",
+        )
+    )
+    if win > 0:
+        names.extend(("episodic_buf", "episodic_valid"))
+    return tuple(names)
+
+
+def onnx_actor_output_names(episodic_window: int = DEFAULT_EPISODIC_WINDOW) -> tuple[str, ...]:
+    """Ordered canonical ONNX output tensor names for ``R6OnnxActorStepWrapper``."""
+    win = _validate_episodic_window(episodic_window)
+    if win > 0:
+        return (*_BASE_ONNX_OUTPUT_NAMES, "episodic_buf_next", "episodic_valid_next")
+    return _BASE_ONNX_OUTPUT_NAMES
+
+
+ONNX_ACTOR_INPUT_NAMES: Final[tuple[str, ...]] = onnx_actor_input_names(DEFAULT_EPISODIC_WINDOW)
+ONNX_ACTOR_OUTPUT_NAMES: Final[tuple[str, ...]] = onnx_actor_output_names(DEFAULT_EPISODIC_WINDOW)
+
+
 def _onnx_masked_argmax(logits: torch.Tensor, legal_mask: torch.Tensor) -> torch.Tensor:
     """ONNX-safe masked argmax returning index 0 cleanly when a row is all-False."""
     has_any = legal_mask.any(dim=-1, keepdim=True)
@@ -165,8 +197,9 @@ class R6OnnxActorStepWrapper(nn.Module):
     0..15 features & presence masks, ``prev_executed_action[B, 64]``,
     ``prev_feedback[B, 24]``, ``dt_prev[B]``, ``dt_next[B]``, ``season_phase[B]``,
     ``personality[B, 2]``, ``h_prev[B, gru_dim]``, ``is_dormant[B]``,
-    ``episode_start[B]``) and returns a flat tuple matching
-    :data:`ONNX_ACTOR_OUTPUT_NAMES`.
+    ``episode_start[B]``, plus ``episodic_buf[B, W, gru_dim]`` and
+    ``episodic_valid[B, W]`` when ``actor.config.episodic_window > 0``) and
+    returns a flat tuple matching ``self.output_names``.
     """
 
     def __init__(self, actor: ElderActorV2) -> None:
@@ -176,12 +209,10 @@ class R6OnnxActorStepWrapper(nn.Module):
                 f"R6OnnxActorStepWrapper requires contract_mode='r6', "
                 f"got {actor.config.contract_mode!r}"
             )
-        if actor.config.episodic_window != 0:
-            raise ValueError(
-                "R6OnnxActorStepWrapper exports Option A1 (episodic_window=0); "
-                f"got episodic_window={actor.config.episodic_window}"
-            )
         self.actor = actor
+        self.episodic_window: int = actor.config.episodic_window
+        self.input_names: tuple[str, ...] = onnx_actor_input_names(self.episodic_window)
+        self.output_names: tuple[str, ...] = onnx_actor_output_names(self.episodic_window)
 
     def _build_stage2_context_onnx(
         self,
@@ -243,11 +274,11 @@ class R6OnnxActorStepWrapper(nn.Module):
 
     def forward(self, *flat_inputs: torch.Tensor) -> tuple[torch.Tensor, ...]:
         """Pure functional single-step forward over flat padded ONNX inputs."""
-        if len(flat_inputs) != len(ONNX_ACTOR_INPUT_NAMES):
+        if len(flat_inputs) != len(self.input_names):
             raise ValueError(
-                f"expected {len(ONNX_ACTOR_INPUT_NAMES)} flat ONNX inputs, got {len(flat_inputs)}"
+                f"expected {len(self.input_names)} flat ONNX inputs, got {len(flat_inputs)}"
             )
-        inputs = dict(zip(ONNX_ACTOR_INPUT_NAMES, flat_inputs, strict=True))
+        inputs = dict(zip(self.input_names, flat_inputs, strict=True))
 
         # Join wire Set 4 commodities[B, 23, 10] onto Set 15c labor_resources[B, 28, 10] +
         # 6 zero history cols using pure pad+cat (ONNX dynamic-batch safe, exact parity with
@@ -273,7 +304,23 @@ class R6OnnxActorStepWrapper(nn.Module):
             obs[spec.name] = inputs[spec.name].to(dtype=torch.float32)
             obs[f"{spec.name}_present"] = inputs[f"{spec.name}_present"].to(dtype=torch.bool)
 
-        s_t, h_next, mod_families, mod_activities, _, _ = self.actor.forward_step(
+        ep_buf_in = (
+            inputs["episodic_buf"].to(dtype=torch.float32) if self.episodic_window > 0 else None
+        )
+        ep_valid_in = (
+            inputs["episodic_valid"].to(dtype=torch.bool) if self.episodic_window > 0 else None
+        )
+
+        (
+            s_t,
+            h_next,
+            mod_families,
+            mod_activities,
+            _,
+            _,
+            episodic_buf_next,
+            episodic_valid_next,
+        ) = self.actor.forward_step(
             obs,
             h_prev=inputs["h_prev"].to(dtype=torch.float32),
             prev_executed_action=inputs["prev_executed_action"].to(dtype=torch.float32),
@@ -285,8 +332,11 @@ class R6OnnxActorStepWrapper(nn.Module):
             episode_start=inputs["episode_start"].to(dtype=torch.bool),
             is_dormant=inputs["is_dormant"].to(dtype=torch.bool),
             is_zero_time_retry=False,
+            episodic_memory=ep_buf_in,
+            episodic_valid_mask=ep_valid_in,
             action_history_dropout=0.0,
             return_telemetry=False,
+            return_episodic_next=True,
         )
 
         heads = self.actor.heads
@@ -399,7 +449,7 @@ class R6OnnxActorStepWrapper(nn.Module):
         ) = heads._stage4_params(c3, mod_families, mod_activities, spec_shares)
         beta_alpha, beta_beta = beta_concentration_from_logits(beta_a_logit, beta_b_logit)
 
-        return (
+        base_outputs: tuple[torch.Tensor, ...] = (
             *(cat_logits[name] for name in _STAGE1_CAT_NAMES),
             toggle_stack,
             *(ptr_logits[head_name] for head_name, _, _ in _STAGE2_POINTER_ORDER),
@@ -417,12 +467,17 @@ class R6OnnxActorStepWrapper(nn.Module):
             lg_log_std,
             h_next,
         )
+        if self.episodic_window > 0:
+            assert episodic_buf_next is not None and episodic_valid_next is not None
+            return (*base_outputs, episodic_buf_next, episodic_valid_next)
+        return base_outputs
 
 
 def make_dummy_onnx_actor_inputs(
     *,
     batch_size: int = 1,
     gru_dim: int = 256,
+    episodic_window: int = DEFAULT_EPISODIC_WINDOW,
     seed: int = 0,
     dt_prev: float = 20.0,
     dt_next: float = 20.0,
@@ -430,9 +485,11 @@ def make_dummy_onnx_actor_inputs(
     is_dormant: bool = False,
     episode_start: bool = False,
     all_entities_masked: bool = False,
+    episodic_valid_all_false: bool = False,
     device: torch.device | str = "cpu",
 ) -> tuple[torch.Tensor, ...]:
-    """Build deterministic fixed-capacity flat inputs matching :data:`ONNX_ACTOR_INPUT_NAMES`."""
+    """Build deterministic fixed-capacity flat inputs matching ``onnx_actor_input_names``."""
+    win = _validate_episodic_window(episodic_window)
     dev = torch.device(device)
     gen = torch.Generator(device="cpu").manual_seed(seed)
 
@@ -470,6 +527,14 @@ def make_dummy_onnx_actor_inputs(
             torch.full((batch_size,), bool(episode_start), dtype=torch.bool, device=dev),
         )
     )
+    if win > 0:
+        flat.append(_randn((batch_size, win, gru_dim)) * 0.25)
+        if episodic_valid_all_false:
+            ep_valid = torch.zeros((batch_size, win), dtype=torch.bool, device=dev)
+        else:
+            ep_valid = (torch.rand((batch_size, win), generator=gen) > 0.35).to(device=dev)
+            ep_valid[:, -1] = True
+        flat.append(ep_valid)
     return tuple(flat)
 
 
@@ -481,9 +546,10 @@ def export_r6_actor_onnx(
 ) -> dict[str, Any]:
     """Export ``ElderActorV2`` to a validated stateful ONNX model with dynamic batch axis.
 
-    Uses ``torch.onnx.export(..., dynamo=False)`` in ``eval()`` mode on CPU
-    ``float32`` tensors, validates the serialized protobuf with
-    ``onnx.checker.check_model``, and returns a deterministic manifest dict.
+    Supports both Option C1 (``episodic_window=16`` default) and Option A1
+    (``episodic_window=0``). Uses ``torch.onnx.export(..., dynamo=False)`` in
+    ``eval()`` mode on CPU ``float32`` tensors, validates the serialized protobuf
+    with ``onnx.checker.check_model``, and returns a deterministic manifest dict.
     """
     import onnx
 
@@ -500,14 +566,16 @@ def export_r6_actor_onnx(
     wrapper = R6OnnxActorStepWrapper(actor).eval()
 
     device = next(actor.parameters()).device
+    ep_win = actor.config.episodic_window
     dummy_inputs = make_dummy_onnx_actor_inputs(
         batch_size=1,
         gru_dim=actor.config.gru_dim,
+        episodic_window=ep_win,
         seed=0,
         device=device,
     )
     dynamic_axes: dict[str, dict[int, str]] = {
-        name: {0: "batch"} for name in (*ONNX_ACTOR_INPUT_NAMES, *ONNX_ACTOR_OUTPUT_NAMES)
+        name: {0: "batch"} for name in (*wrapper.input_names, *wrapper.output_names)
     }
 
     try:
@@ -519,8 +587,8 @@ def export_r6_actor_onnx(
                 export_params=True,
                 opset_version=opset_version,
                 do_constant_folding=True,
-                input_names=list(ONNX_ACTOR_INPUT_NAMES),
-                output_names=list(ONNX_ACTOR_OUTPUT_NAMES),
+                input_names=list(wrapper.input_names),
+                output_names=list(wrapper.output_names),
                 dynamic_axes=dynamic_axes,
                 dynamo=False,
             )
@@ -535,9 +603,10 @@ def export_r6_actor_onnx(
     return {
         "schema": "elder-r6-onnx-actor-v1",
         "path": str(out_path),
-        "input_names": list(ONNX_ACTOR_INPUT_NAMES),
+        "episodic_window": ep_win,
+        "input_names": list(wrapper.input_names),
         "active_input_names": active_input_names,
-        "output_names": list(ONNX_ACTOR_OUTPUT_NAMES),
+        "output_names": list(wrapper.output_names),
         "opset_version": opset_version,
         "sha256": digest,
         "file_bytes": out_path.stat().st_size,
@@ -589,10 +658,11 @@ def _smooth_calendar_rollout_schedule(
 
 def _to_ort_feed(
     flat_inputs: Sequence[torch.Tensor],
+    input_names: Sequence[str] = ONNX_ACTOR_INPUT_NAMES,
     allowed_names: set[str] | None = None,
 ) -> dict[str, npt.NDArray[Any]]:
     feed: dict[str, npt.NDArray[Any]] = {}
-    for name, tensor in zip(ONNX_ACTOR_INPUT_NAMES, flat_inputs, strict=True):
+    for name, tensor in zip(input_names, flat_inputs, strict=True):
         if allowed_names is not None and name not in allowed_names:
             continue
         arr = tensor.detach().cpu().numpy()
@@ -612,11 +682,13 @@ def verify_onnx_rollout_parity(
 ) -> dict[str, Any]:
     """Run a 50-turn variable-``dt`` SmoothCalendar rollout comparing PyTorch vs ONNX Runtime.
 
-    Feeds each engine's own ``h_next`` into the next turn's ``h_prev`` across
-    ``20y -> 5y -> 1y -> 0.25y`` intervals, dormant decay turns, an explicit
-    episode reset, and an optional all-masked entity turn. Asserts
-    ``max_abs_diff < max_abs_tol`` (default ``1e-4``) across every output tensor
-    AND ``h_next``.
+    Feeds each engine's own ``h_next`` (plus ``episodic_buf_next`` and
+    ``episodic_valid_next`` when ``actor.config.episodic_window > 0``) into the
+    next turn across ``20y -> 5y -> 1y -> 0.25y`` intervals, dormant decay turns,
+    an explicit episode reset, an optional all-masked entity turn, and initial
+    all-False ``episodic_valid``. Asserts ``max_abs_diff < max_abs_tol`` (default
+    ``1e-4``) across every float output tensor AND exact boolean equality on
+    ``episodic_valid_next``.
     """
     import onnxruntime as ort  # type: ignore[import-untyped]
 
@@ -630,6 +702,9 @@ def verify_onnx_rollout_parity(
     was_training = actor.training
     actor.eval()
     wrapper = R6OnnxActorStepWrapper(actor).eval()
+    input_names = wrapper.input_names
+    output_names = wrapper.output_names
+    ep_win = actor.config.episodic_window
 
     sess_opts = ort.SessionOptions()
     sess_opts.intra_op_num_threads = 1
@@ -646,18 +721,38 @@ def verify_onnx_rollout_parity(
     h_pt = torch.zeros((batch_size, gru_dim), dtype=torch.float32, device=device)
     h_ort = np.zeros((batch_size, gru_dim), dtype=np.float32)
 
+    ep_buf_pt: torch.Tensor | None = (
+        torch.zeros((batch_size, ep_win, gru_dim), dtype=torch.float32, device=device)
+        if ep_win > 0
+        else None
+    )
+    ep_val_pt: torch.Tensor | None = (
+        torch.zeros((batch_size, ep_win), dtype=torch.bool, device=device) if ep_win > 0 else None
+    )
+    ep_buf_ort: npt.NDArray[np.float32] | None = (
+        np.zeros((batch_size, ep_win, gru_dim), dtype=np.float32) if ep_win > 0 else None
+    )
+    ep_val_ort: npt.NDArray[np.bool_] | None = (
+        np.zeros((batch_size, ep_win), dtype=np.bool_) if ep_win > 0 else None
+    )
+
     schedule = _smooth_calendar_rollout_schedule(num_turns)
     all_masked_turn = num_turns - 1 if include_all_masked_turn and num_turns >= 2 else -1
 
-    h_prev_idx = ONNX_ACTOR_INPUT_NAMES.index("h_prev")
-    h_next_idx = ONNX_ACTOR_OUTPUT_NAMES.index("h_next")
+    h_prev_idx = input_names.index("h_prev")
+    h_next_idx = output_names.index("h_next")
+    ep_buf_in_idx = input_names.index("episodic_buf") if ep_win > 0 else -1
+    ep_val_in_idx = input_names.index("episodic_valid") if ep_win > 0 else -1
+    ep_buf_out_idx = output_names.index("episodic_buf_next") if ep_win > 0 else -1
+    ep_val_out_idx = output_names.index("episodic_valid_next") if ep_win > 0 else -1
 
-    per_output_max: dict[str, float] = {name: 0.0 for name in ONNX_ACTOR_OUTPUT_NAMES}
+    per_output_max: dict[str, float] = {name: 0.0 for name in output_names}
     global_max_diff = 0.0
     max_diff_output = ""
     max_diff_turn = -1
     dormant_count = 0
     reset_count = 0
+    episodic_valid_exact = True
 
     try:
         with torch.no_grad():
@@ -670,6 +765,7 @@ def verify_onnx_rollout_parity(
                     make_dummy_onnx_actor_inputs(
                         batch_size=batch_size,
                         gru_dim=gru_dim,
+                        episodic_window=ep_win,
                         seed=seed * 1000 + turn,
                         dt_prev=dt_prev,
                         dt_next=dt_next,
@@ -677,22 +773,46 @@ def verify_onnx_rollout_parity(
                         is_dormant=is_dormant,
                         episode_start=ep_start,
                         all_entities_masked=(turn == all_masked_turn),
+                        episodic_valid_all_false=(turn == 0),
                         device=device,
                     )
                 )
 
                 pt_inputs = list(base_inputs)
                 pt_inputs[h_prev_idx] = h_pt
+                if ep_win > 0:
+                    assert ep_buf_pt is not None and ep_val_pt is not None
+                    pt_inputs[ep_buf_in_idx] = ep_buf_pt
+                    pt_inputs[ep_val_in_idx] = ep_val_pt
                 pt_outs = wrapper(*pt_inputs)
 
-                ort_feed = _to_ort_feed(base_inputs, allowed_names=session_input_names)
+                ort_feed = _to_ort_feed(
+                    base_inputs,
+                    input_names=input_names,
+                    allowed_names=session_input_names,
+                )
                 if "h_prev" in session_input_names:
                     ort_feed["h_prev"] = np.ascontiguousarray(h_ort)
-                ort_outs = session.run(list(ONNX_ACTOR_OUTPUT_NAMES), ort_feed)
+                if ep_win > 0:
+                    assert ep_buf_ort is not None and ep_val_ort is not None
+                    if "episodic_buf" in session_input_names:
+                        ort_feed["episodic_buf"] = np.ascontiguousarray(ep_buf_ort)
+                    if "episodic_valid" in session_input_names:
+                        ort_feed["episodic_valid"] = np.ascontiguousarray(ep_val_ort)
+                ort_outs = session.run(list(output_names), ort_feed)
 
-                for out_name, pt_t, ort_arr in zip(
-                    ONNX_ACTOR_OUTPUT_NAMES, pt_outs, ort_outs, strict=True
-                ):
+                for out_name, pt_t, ort_arr in zip(output_names, pt_outs, ort_outs, strict=True):
+                    if pt_t.dtype == torch.bool:
+                        pt_b = pt_t.detach().cpu().numpy().astype(np.bool_, copy=False)
+                        ort_b = np.asarray(ort_arr, dtype=np.bool_)
+                        if not np.array_equal(pt_b, ort_b):
+                            episodic_valid_exact = False
+                            raise AssertionError(
+                                f"ONNX boolean parity mismatch on {out_name!r} at turn {turn}: "
+                                f"pt={pt_b.tolist()} vs ort={ort_b.tolist()}"
+                            )
+                        continue
+
                     pt_np = pt_t.detach().cpu().numpy()
                     ort_np = np.asarray(ort_arr, dtype=np.float32)
                     if not np.isfinite(pt_np).all():
@@ -713,10 +833,15 @@ def verify_onnx_rollout_parity(
 
                 h_pt = pt_outs[h_next_idx].detach()
                 h_ort = np.asarray(ort_outs[h_next_idx], dtype=np.float32)
+                if ep_win > 0:
+                    ep_buf_pt = pt_outs[ep_buf_out_idx].detach()
+                    ep_val_pt = pt_outs[ep_val_out_idx].detach()
+                    ep_buf_ort = np.asarray(ort_outs[ep_buf_out_idx], dtype=np.float32)
+                    ep_val_ort = np.asarray(ort_outs[ep_val_out_idx], dtype=np.bool_)
     finally:
         actor.train(was_training)
 
-    passed = global_max_diff < max_abs_tol
+    passed = (global_max_diff < max_abs_tol) and episodic_valid_exact
     if not passed:
         raise AssertionError(
             f"ONNX 50-turn parity FAILED: max_abs_diff={global_max_diff:.3e} >= {max_abs_tol:.3e} "
@@ -725,12 +850,15 @@ def verify_onnx_rollout_parity(
 
     return {
         "passed": passed,
+        "episodic_window": ep_win,
         "num_turns": num_turns,
         "batch_size": batch_size,
         "seed": seed,
         "max_abs_tol": max_abs_tol,
         "max_abs_diff": global_max_diff,
         "h_next_max_abs_diff": per_output_max["h_next"],
+        "episodic_buf_next_max_abs_diff": per_output_max.get("episodic_buf_next", 0.0),
+        "episodic_valid_next_exact_match": episodic_valid_exact,
         "worst_output": max_diff_output,
         "worst_turn": max_diff_turn,
         "dormant_turns": dormant_count,
@@ -738,3 +866,17 @@ def verify_onnx_rollout_parity(
         "all_masked_turn": all_masked_turn,
         "per_output_max_abs_diff": per_output_max,
     }
+
+
+__all__ = [
+    "DEFAULT_ONNX_OPSET",
+    "DEFAULT_ONNX_PARITY_TOL",
+    "ONNX_ACTOR_INPUT_NAMES",
+    "ONNX_ACTOR_OUTPUT_NAMES",
+    "R6OnnxActorStepWrapper",
+    "export_r6_actor_onnx",
+    "make_dummy_onnx_actor_inputs",
+    "onnx_actor_input_names",
+    "onnx_actor_output_names",
+    "verify_onnx_rollout_parity",
+]

@@ -401,6 +401,7 @@ def test_bridge_validate_labor_fork_memory_sync_and_branch_runner(tmp_path: Path
         cost_critic_h_dim=4,
         prev_action_dim=4,
         prev_feedback_dim=4,
+        episodic_dim=8,
     )
     decay_rates = DormantDecayRates.log_spaced(spec)
     world_seed = 90100
@@ -489,6 +490,22 @@ def test_bridge_validate_labor_fork_memory_sync_and_branch_runner(tmp_path: Path
                     camp_id=state.camp_id,
                     parent_camp_id=state.parent_camp_id,
                     is_dormant=False,
+                    episodic_buf=(
+                        None if state.episodic_buf is None else state.episodic_buf.clone()
+                    ),
+                    episodic_valid=(
+                        None if state.episodic_valid is None else state.episodic_valid.clone()
+                    ),
+                    task_critic_episodic_buf=(
+                        None
+                        if state.task_critic_episodic_buf is None
+                        else state.task_critic_episodic_buf.clone()
+                    ),
+                    task_critic_episodic_valid=(
+                        None
+                        if state.task_critic_episodic_valid is None
+                        else state.task_critic_episodic_valid.clone()
+                    ),
                 )
                 return {"effort": effort}, next_st
 

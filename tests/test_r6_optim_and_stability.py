@@ -154,6 +154,9 @@ def test_classify_actor_param_group_and_weight_decay_split() -> None:
     assert classify_actor_param_group("temporal_fuse.weight") == "gru"
     assert classify_actor_param_group("m2e_film.weight") == "gru"
     assert classify_actor_param_group("episodic_attn.proj.weight") == "gru"
+    assert classify_actor_param_group("episodic_attn.b_g") == "gru"
+    assert classify_actor_param_group("episodic_attn.cross_attn.q_proj.weight") == "gru"
+    assert classify_actor_param_group("episodic_attn.norm_q.weight") == "gru"
     assert classify_actor_param_group("gtrxl_episodic.q_proj.weight") == "gru"
 
     assert classify_actor_param_group("decoder.stage1.movement.weight") == "heads"
@@ -163,12 +166,14 @@ def test_classify_actor_param_group_and_weight_decay_split() -> None:
     with pytest.raises(ValueError):
         classify_actor_param_group("")
 
-    # Weight decay exclusions
+    # Weight decay exclusions (including Option C1 GTrXL gate bias b_g / gate_bias / norms)
     w2d = torch.zeros(8, 8)
     v1d = torch.zeros(8)
     assert should_apply_weight_decay("encoder.proj.weight", w2d) is True
     assert should_apply_weight_decay("encoder.register_readout.weight", w2d) is True
     assert should_apply_weight_decay("gru.w_r.weight", w2d) is True
+    assert should_apply_weight_decay("episodic_attn.cross_attn.q_proj.weight", w2d) is True
+    assert should_apply_weight_decay("episodic_attn.w_z.weight", w2d) is True
     assert should_apply_weight_decay("decoder.stage1.weight", w2d) is True
 
     assert should_apply_weight_decay("decoder.stage1.bias", v1d) is False
@@ -180,6 +185,13 @@ def test_classify_actor_param_group_and_weight_decay_split() -> None:
     assert should_apply_weight_decay("gru.alpha", v1d) is False
     assert should_apply_weight_decay("gru.b_lambda", w2d) is False
     assert should_apply_weight_decay("gru.alpha", w2d) is False
+    assert should_apply_weight_decay("episodic_attn.b_g", v1d) is False
+    assert should_apply_weight_decay("episodic_attn.b_g", w2d) is False
+    assert should_apply_weight_decay("episodic_attn.gate_bias", w2d) is False
+    assert should_apply_weight_decay("episodic_attn.norm_q.weight", w2d) is False
+    assert should_apply_weight_decay("episodic_attn.norm_kv.weight", w2d) is False
+    assert should_apply_weight_decay("episodic_attn.cross_attn.q_norm.weight", w2d) is False
+    assert should_apply_weight_decay("episodic_attn.cross_attn.k_norm.weight", w2d) is False
 
 
 def test_build_optimizer_layout_zero_lr_freeze_and_warmup_rollback() -> None:

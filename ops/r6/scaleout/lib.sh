@@ -36,7 +36,7 @@ R6_DEV_PANEL_WORLDS="${R6_DEV_PANEL_WORLDS:-2000-2023}"
 # Normative AGENTS.md VM scale-out design: >= 3 matched arms x >= 5 paired optimizer seeds (15 runs).
 R6_MIN_VM_ARMS=3
 R6_MIN_VM_SEEDS=5
-R6_DEFAULT_ARMS="stateless_v2,option_a1_gru_dt,option_c1_or_split_gru"
+R6_DEFAULT_ARMS="option_c1_gru_gtrxl_w16,option_a1_gru_dt,stateless_v2"
 R6_DEFAULT_SEEDS="0,1,2,3,4"
 
 # Locked 3-group actor AdamW learning rates (IF-8).

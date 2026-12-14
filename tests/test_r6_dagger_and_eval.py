@@ -325,8 +325,10 @@ def _manual_observer_unroll(
     env: _MockSimEnv,
     world_seed: int,
     turns: int,
-) -> torch.Tensor:
+) -> tuple[torch.Tensor, torch.Tensor | None, torch.Tensor | None]:
     """Reference standalone observer unroll of actor along H12 executed actions."""
+    from anthropocene_rl.r6.r6_memory import advance_episodic_ring_buffer
+
     resp = env.reset(world_seed=world_seed)
     state = ElderMemoryState.zeros(spec, camp_id=0, parent_camp_id=-1, last_days=0.0)
     for _ in range(turns):
@@ -342,6 +344,21 @@ def _manual_observer_unroll(
         )
         next_resp = env.step_teacher()
         nv = next_resp["villages"][0]
+        ep_buf_n = state.episodic_buf
+        ep_val_n = state.episodic_valid
+        if (
+            ep_buf_n is not None
+            and ep_val_n is not None
+            and ep_buf_n.shape[-1] == h_next.shape[-1]
+        ):
+            ep_buf_n, ep_val_n = advance_episodic_ring_buffer(
+                ep_buf_n,
+                ep_val_n,
+                h_next.detach(),
+                episode_start=False,
+                is_dormant=False,
+                is_zero_time_retry=False,
+            )
         state = ElderMemoryState(
             actor_h=h_next.detach().clone(),
             task_critic_h=state.task_critic_h,
@@ -354,9 +371,17 @@ def _manual_observer_unroll(
             camp_id=0,
             parent_camp_id=-1,
             is_dormant=False,
+            episodic_buf=None if ep_buf_n is None else ep_buf_n.detach().clone(),
+            episodic_valid=None if ep_val_n is None else ep_val_n.detach().clone(),
+            task_critic_episodic_buf=state.task_critic_episodic_buf,
+            task_critic_episodic_valid=state.task_critic_episodic_valid,
         )
         resp = next_resp
-    return state.actor_h.detach().clone()
+    return (
+        state.actor_h.detach().clone(),
+        None if state.episodic_buf is None else state.episodic_buf.detach().clone(),
+        None if state.episodic_valid is None else state.episodic_valid.detach().clone(),
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -366,12 +391,16 @@ def _manual_observer_unroll(
 
 def test_dagger_teacher_prefix_observer_warmup_matches_full_unroll() -> None:
     torch.manual_seed(7)
-    spec = ElderMemorySpec(actor_h_dim=16, task_critic_h_dim=16, cost_critic_h_dim=8)
+    spec = ElderMemorySpec(
+        actor_h_dim=16, task_critic_h_dim=16, cost_critic_h_dim=8, episodic_dim=16
+    )
     actor = _RecurrentTestActor(spec)
     rates = DormantDecayRates.log_spaced(spec)
 
     # Standalone reference observer unroll over 4 teacher turns
-    ref_h = _manual_observer_unroll(actor, spec, _MockSimEnv(spec), world_seed=90100, turns=4)
+    ref_h, ref_ep_buf, ref_ep_val = _manual_observer_unroll(
+        actor, spec, _MockSimEnv(spec), world_seed=90100, turns=4
+    )
 
     env = _MockSimEnv(spec)
     table = RecurrentStateTable(spec)
@@ -384,9 +413,14 @@ def test_dagger_teacher_prefix_observer_warmup_matches_full_unroll() -> None:
     assert env.teacher_step_calls == 4
     assert env.labor_step_calls == 5
 
-    # Warmed h at start_turn matches reference observer unroll bitwise!
-    warm_h = result.start_fork_snapshot.entries[0].actor_h
-    assert torch.equal(warm_h, ref_h)
+    # Warmed h and Option C1 episodic buffer at start_turn match reference observer unroll bitwise!
+    snap0 = result.start_fork_snapshot.entries[0]
+    assert torch.equal(snap0.actor_h, ref_h)
+    assert snap0.episodic_buf is not None and ref_ep_buf is not None
+    assert snap0.episodic_valid is not None and ref_ep_val is not None
+    assert torch.equal(snap0.episodic_buf, ref_ep_buf)
+    assert torch.equal(snap0.episodic_valid, ref_ep_val)
+    assert int(snap0.episodic_valid.sum().item()) == 4
 
     # Prefix rows have loss_valid_actor == False; actor turns have loss_valid_actor == True
     assert result.num_prefix_turns == 4
@@ -399,7 +433,9 @@ def test_dagger_teacher_prefix_observer_warmup_matches_full_unroll() -> None:
 
 def test_dagger_strict_executed_vs_teacher_isolation() -> None:
     torch.manual_seed(19)
-    spec = ElderMemorySpec(actor_h_dim=16, task_critic_h_dim=16, cost_critic_h_dim=8)
+    spec = ElderMemorySpec(
+        actor_h_dim=16, task_critic_h_dim=16, cost_critic_h_dim=8, episodic_dim=16
+    )
     actor = _RecurrentTestActor(spec)
     rates = DormantDecayRates.log_spaced(spec)
     cfg = R6DAggerConfig(prefix_mode="teacher", prefix_turns=3, rollout_turns=6)
@@ -437,7 +473,9 @@ def test_dagger_strict_executed_vs_teacher_isolation() -> None:
 
 def test_dagger_dormancy_fission_termination_and_valid_shard_write(tmp_path: Path) -> None:
     torch.manual_seed(23)
-    spec = ElderMemorySpec(actor_h_dim=16, task_critic_h_dim=16, cost_critic_h_dim=8)
+    spec = ElderMemorySpec(
+        actor_h_dim=16, task_critic_h_dim=16, cost_critic_h_dim=8, episodic_dim=16
+    )
     actor = _RecurrentTestActor(spec)
     rates = DormantDecayRates.log_spaced(spec)
     cfg = R6DAggerConfig(prefix_mode="reset", prefix_turns=0, rollout_turns=8)
@@ -485,12 +523,16 @@ def test_dagger_dormancy_fission_termination_and_valid_shard_write(tmp_path: Pat
 
 def test_eval_takeover_observer_handover_sync_and_continuous_welfare() -> None:
     torch.manual_seed(31)
-    spec = ElderMemorySpec(actor_h_dim=16, task_critic_h_dim=16, cost_critic_h_dim=8)
+    spec = ElderMemorySpec(
+        actor_h_dim=16, task_critic_h_dim=16, cost_critic_h_dim=8, episodic_dim=16
+    )
     actor = _RecurrentTestActor(spec)
     rates = DormantDecayRates.log_spaced(spec)
 
     # Reference standalone observer unroll over turns 0..3 (K=4)
-    ref_h_at_4 = _manual_observer_unroll(actor, spec, _MockSimEnv(spec), world_seed=2001, turns=4)
+    ref_h_at_4, _, _ = _manual_observer_unroll(
+        actor, spec, _MockSimEnv(spec), world_seed=2001, turns=4
+    )
 
     controller = R6StatefulEvalController(actor, spec=spec, decay_rates=rates)
     cfg = R6EvalConfig(mode="takeover:4", max_turns=7, horizon_years=400.0)
@@ -534,7 +576,9 @@ def test_eval_takeover_observer_handover_sync_and_continuous_welfare() -> None:
 
 def test_eval_swap_mode_commits_actually_executed_action_and_panel() -> None:
     torch.manual_seed(41)
-    spec = ElderMemorySpec(actor_h_dim=16, task_critic_h_dim=16, cost_critic_h_dim=8)
+    spec = ElderMemorySpec(
+        actor_h_dim=16, task_critic_h_dim=16, cost_critic_h_dim=8, episodic_dim=16
+    )
     actor = _RecurrentTestActor(spec)
     controller = R6StatefulEvalController(actor, spec=spec)
 
@@ -571,7 +615,9 @@ def test_eval_swap_mode_commits_actually_executed_action_and_panel() -> None:
 
 
 def test_sealed_confirmation_seeds_and_reserved_worlds_refused() -> None:
-    spec = ElderMemorySpec(actor_h_dim=16, task_critic_h_dim=16, cost_critic_h_dim=8)
+    spec = ElderMemorySpec(
+        actor_h_dim=16, task_critic_h_dim=16, cost_critic_h_dim=8, episodic_dim=16
+    )
     actor = _RecurrentTestActor(spec)
     rates = DormantDecayRates.log_spaced(spec)
     env = _MockSimEnv(spec)

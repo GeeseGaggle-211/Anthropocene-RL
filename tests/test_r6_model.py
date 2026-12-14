@@ -40,6 +40,7 @@ from anthropocene_rl.r6.r6_model import (
     ElderObservationEncoderV2,
     ElderTaskCriticV2,
     R6ModelConfig,
+    build_causal_episodic_windows,
 )
 from anthropocene_rl.r6.r6_privileged import PRIVILEGED_CRITIC_PREFIX, PRIVILEGED_LAYOUT_V2
 
@@ -185,7 +186,12 @@ def _stack_latents(latents: list[ActionLatents]) -> ActionLatents:
 
 
 def test_default_parameter_counts_zero_k_bias_and_optimizer_partition() -> None:
+    # Default R6ModelConfig is Option C1: episodic_window=16, cost_episodic_window=0.
     cfg = R6ModelConfig()
+    assert cfg.episodic_window == 16
+    assert cfg.cost_episodic_window == 0
+    assert R6ModelConfig.from_dict(cfg.to_dict()) == cfg
+
     actor = ElderActorV2(cfg)
     task_critic = ElderTaskCriticV2(cfg)
     task_critic_split = ElderTaskCriticV2(R6ModelConfig(split_task_gru=True))
@@ -197,48 +203,72 @@ def test_default_parameter_counts_zero_k_bias_and_optimizer_partition() -> None:
     assert task_critic.encoder.global_token_cap == CRITIC_GLOBAL_TOKEN_CAP == 260
     assert cost_critics.feasibility.encoder.global_token_cap == CRITIC_GLOBAL_TOKEN_CAP == 260
 
-    # Exact core sub-block single-parameter checks.
+    # Exact core sub-block single-parameter checks (including GTrXL episodic attention = 656,256).
     assert _count_params(actor.encoder.register_readout) == 131_840
     assert _count_params(actor.temporal_fuse) == 95_232
     assert actor.gru is not None and _count_params(actor.gru) == 397_312
+    assert actor.episodic_attn is not None and _count_params(actor.episodic_attn) == 656_256
     assert _count_params(actor.m2e_film) == 82_432
     assert _count_params(task_critic.temporal_fuse) == 128_000
     assert task_critic.gru is not None and _count_params(task_critic.gru) == 397_312
+    assert (
+        task_critic.episodic_attn is not None
+        and _count_params(task_critic.episodic_attn) == 656_256
+    )
     assert cost_critics.feasibility.gru is not None
     assert _count_params(cost_critics.feasibility.gru) == 100_352
+    assert cost_critics.feasibility.episodic_attn is None
+    assert cost_critics.settlement_guard.episodic_attn is None
 
-    # Full network budgets within tight spec tolerance + exact +397,312 split-GRU delta.
+    # Exact Option C1 network budgets + exact +397,312 split-GRU delta.
     n_actor = _count_params(actor)
     n_tc = _count_params(task_critic)
     n_tc_split = _count_params(task_critic_split)
     n_cc = _count_params(cost_critics)
     n_adv = _count_params(advantage)
 
-    assert abs(n_actor - 1_858_951) < 10_000
-    assert abs(n_tc - 1_932_410) < 2_000
+    assert n_actor == 2_508_353
+    assert n_tc == 2_588_394
     assert n_tc_split - n_tc == 397_312
-    assert abs(n_cc - 1_129_090) < 2_000
-    assert abs((n_actor + n_tc + n_cc) - 4_920_451) < 15_000
-    assert 580_000 <= n_adv <= 670_000
+    assert n_cc == 1_129_858
+    assert n_actor + n_tc + n_cc == 6_226_605
+    assert n_adv == 604_676
+    assert n_actor + n_tc + n_cc + n_adv == 6_831_281
 
-    # Zero K-bias parameters anywhere across all 4 models.
+    # Option A1 ablation (episodic_window=0) matches exact baseline counts cleanly.
+    cfg_a1 = R6ModelConfig(episodic_window=0)
+    actor_a1 = ElderActorV2(cfg_a1)
+    tc_a1 = ElderTaskCriticV2(cfg_a1)
+    assert actor_a1.episodic_attn is None and tc_a1.episodic_attn is None
+    assert _count_params(actor_a1) == 1_852_097
+    assert _count_params(tc_a1) == 1_932_138
+    assert _count_params(actor_a1) + _count_params(tc_a1) + n_cc == 4_914_093
+
+    # Zero K-bias parameters anywhere across all 5 models (including GTrXL episodic cross-attn).
     for mod in (actor, task_critic, task_critic_split, cost_critics, advantage):
         k_biases = [name for name, _ in mod.named_parameters() if "k_proj.bias" in name]
         assert k_biases == []
 
-    # 3-group actor AdamW partitions 100% of actor parameters cleanly across encoder/gru/heads.
+    # 3-group actor AdamW partitions 100% of Option C1 actor parameters cleanly across
+    # encoder / gru (incl. episodic_attn) / heads, and excludes b_g / norms from weight decay.
     opt = build_r6_actor_optimizer(actor, R6ActorOptimConfig())
     group_totals = {name: 0 for name in ACTOR_PARAM_GROUPS}
+    by_name: dict[str, set[str]] = {}
     for group in opt.param_groups:
         group_totals[str(group["group_name"])] += sum(p.numel() for p in group["params"])
+        by_name[str(group["name"])] = set(group["param_names"])
     assert sum(group_totals.values()) == n_actor
     assert group_totals["encoder"] == _count_params(actor.encoder)
     assert group_totals["gru"] == (
         _count_params(actor.temporal_fuse)
         + _count_params(actor.gru)
+        + _count_params(actor.episodic_attn)
         + _count_params(actor.m2e_film)
     )
     assert group_totals["heads"] == _count_params(actor.heads)
+    assert "episodic_attn.b_g" in by_name["gru:no_decay"]
+    assert "episodic_attn.norm_q.weight" in by_name["gru:no_decay"]
+    assert "episodic_attn.cross_attn.q_proj.weight" in by_name["gru:decay"]
     for name, _ in actor.named_parameters():
         assert classify_actor_param_group(name) in ACTOR_PARAM_GROUPS
 
@@ -291,6 +321,7 @@ def test_actor_rejects_privileged_keys_and_encoder_dead_column_zeroing() -> None
 def test_actor_step_vs_sequence_parity_retry_dormant_and_inactive_zero() -> None:
     torch.manual_seed(123)
     cfg = _small_config()
+    assert cfg.episodic_window == 16
     actor = ElderActorV2(cfg)
     actor.eval()
 
@@ -325,6 +356,8 @@ def test_actor_step_vs_sequence_parity_retry_dormant_and_inactive_zero() -> None
     is_retry[2, 2] = True
 
     h = torch.zeros(bsz, cfg.gru_dim)
+    ep_buf = torch.zeros(bsz, cfg.episodic_window, cfg.gru_dim)
+    ep_valid = torch.zeros(bsz, cfg.episodic_window, dtype=torch.bool)
     gen = torch.Generator().manual_seed(77)
     samples: list[ActionSchema13Sample] = []
     latents_list: list[ActionLatents] = []
@@ -337,6 +370,8 @@ def test_actor_step_vs_sequence_parity_retry_dormant_and_inactive_zero() -> None
     prev_latents: ActionLatents | None = None
     for t in range(seq_len):
         h_before = h.clone()
+        ep_buf_before = ep_buf.clone()
+        ep_val_before = ep_valid.clone()
         out = actor.sample_step(
             _slice_mapping(obs_seq, t),
             _slice_mapping(masks_seq, t),
@@ -352,12 +387,17 @@ def test_actor_step_vs_sequence_parity_retry_dormant_and_inactive_zero() -> None
             is_zero_time_retry=is_retry[:, t],
             frozen_sample=prev_sample,
             frozen_latents=prev_latents,
+            episodic_memory=ep_buf,
+            episodic_valid_mask=ep_valid,
             generator=gen,
         )
-        # Verify zero-time retry rows NEVER mutate h and zero ALL 34 RETRY_FROZEN_HEADS.
+        assert out.episodic_buf_next is not None and out.episodic_valid_next is not None
+        # Verify retry/dormant NEVER mutate episodic ring buffers, and retry never mutates h.
         for b in range(bsz):
             if bool(is_retry[b, t].item()):
                 torch.testing.assert_close(out.h_next[b], h_before[b], rtol=0.0, atol=0.0)
+                assert torch.equal(out.episodic_buf_next[b], ep_buf_before[b])
+                assert torch.equal(out.episodic_valid_next[b], ep_val_before[b])
                 for hname in RETRY_FROZEN_HEADS:
                     assert float(out.head_log_probs[hname][b].item()) == 0.0
                     assert float(out.head_entropies[hname][b].item()) == 0.0
@@ -367,7 +407,16 @@ def test_actor_step_vs_sequence_parity_retry_dormant_and_inactive_zero() -> None
                 torch.testing.assert_close(
                     out.total_log_prob[b], expected_retry_lp, rtol=0.0, atol=1e-6
                 )
+            elif bool(is_dormant[b, t].item()):
+                assert torch.equal(out.episodic_buf_next[b], ep_buf_before[b])
+                assert torch.equal(out.episodic_valid_next[b], ep_val_before[b])
+            elif bool(episode_start[b, t].item()):
+                assert int(out.episodic_valid_next[b].sum().item()) == 1
+                assert bool(out.episodic_valid_next[b, -1].item()) is True
+                assert torch.equal(out.episodic_buf_next[b, -1], out.h_next[b])
         h = out.h_next
+        ep_buf = out.episodic_buf_next
+        ep_valid = out.episodic_valid_next
         samples.append(out.sample)
         latents_list.append(out.latents)
         zero_lp = torch.zeros_like(out.total_log_prob)
@@ -398,10 +447,13 @@ def test_actor_step_vs_sequence_parity_retry_dormant_and_inactive_zero() -> None
         seq_out.total_log_prob, torch.stack(step_lps, dim=1), rtol=1e-6, atol=1e-5
     )
     torch.testing.assert_close(
-        seq_out.total_entropy, torch.stack(step_ents, dim=1), rtol=0, atol=1e-5
+        seq_out.total_entropy, torch.stack(step_ents, dim=1), rtol=1e-6, atol=1e-5
     )
     torch.testing.assert_close(seq_out.s_seq, torch.stack(step_s, dim=1), rtol=0, atol=1e-5)
     torch.testing.assert_close(seq_out.h_last, h, rtol=0, atol=1e-5)
+    assert seq_out.episodic_buf_last is not None and seq_out.episodic_valid_last is not None
+    torch.testing.assert_close(seq_out.episodic_buf_last, ep_buf, rtol=0, atol=1e-5)
+    assert torch.equal(seq_out.episodic_valid_last, ep_valid)
     torch.testing.assert_close(seq_out.aux_delta, torch.stack(step_aux, dim=1), rtol=0, atol=1e-5)
     assert seq_out.aux_delta.shape == (bsz, seq_len, ACTOR_AUX_DELTA_DIM)
     assert seq_out.gru_gates is not None and seq_out.attn_entropy is not None
@@ -451,6 +503,7 @@ def test_task_and_cost_critics_step_vs_sequence_parity_and_retry_value() -> None
     torch.manual_seed(55)
     for split_gru in (False, True):
         cfg = _small_config(split_task_gru=split_gru)
+        assert cfg.episodic_window == 16 and cfg.cost_episodic_window == 0
         tc = ElderTaskCriticV2(cfg)
         cc = ElderCostCriticsV2(cfg)
         tc.eval()
@@ -477,6 +530,8 @@ def test_task_and_cost_critics_step_vs_sequence_parity_and_retry_value() -> None
 
         h_tc = torch.zeros(bsz, cfg.gru_dim)
         h_pop = torch.zeros(bsz, cfg.gru_dim) if split_gru else None
+        ep_buf_tc = torch.zeros(bsz, cfg.episodic_window, cfg.gru_dim)
+        ep_val_tc = torch.zeros(bsz, cfg.episodic_window, dtype=torch.bool)
         h_f = torch.zeros(bsz, cfg.cost_gru_dim)
         h_g = torch.zeros(bsz, cfg.cost_gru_dim)
 
@@ -484,6 +539,8 @@ def test_task_and_cost_critics_step_vs_sequence_parity_and_retry_value() -> None
         for t in range(seq_len):
             h_tc_prev = h_tc.clone()
             h_pop_prev = None if h_pop is None else h_pop.clone()
+            ep_buf_prev = ep_buf_tc.clone()
+            ep_val_prev = ep_val_tc.clone()
             h_f_prev, h_g_prev = h_f.clone(), h_g.clone()
 
             tc_out = tc.forward_step(
@@ -497,7 +554,10 @@ def test_task_and_cost_critics_step_vs_sequence_parity_and_retry_value() -> None
                 is_dormant=dorm[:, t],
                 is_zero_time_retry=retry[:, t],
                 executed_action_summary=exec_summary_seq[:, t],
+                episodic_memory=ep_buf_tc,
+                episodic_valid_mask=ep_val_tc,
             )
+            assert tc_out.episodic_buf_next is not None and tc_out.episodic_valid_next is not None
             cc_out = cc.forward_step(
                 _slice_mapping(obs_seq, t),
                 h_feas_prev=h_f,
@@ -512,6 +572,8 @@ def test_task_and_cost_critics_step_vs_sequence_parity_and_retry_value() -> None
             for b in range(bsz):
                 if bool(retry[b, t].item()):
                     torch.testing.assert_close(tc_out.h_next[b], h_tc_prev[b], rtol=0, atol=0)
+                    assert torch.equal(tc_out.episodic_buf_next[b], ep_buf_prev[b])
+                    assert torch.equal(tc_out.episodic_valid_next[b], ep_val_prev[b])
                     if split_gru:
                         assert tc_out.h_pop_next is not None and h_pop_prev is not None
                         torch.testing.assert_close(
@@ -519,9 +581,14 @@ def test_task_and_cost_critics_step_vs_sequence_parity_and_retry_value() -> None
                         )
                     torch.testing.assert_close(cc_out.h_feas_next[b], h_f_prev[b], rtol=0, atol=0)
                     torch.testing.assert_close(cc_out.h_guard_next[b], h_g_prev[b], rtol=0, atol=0)
+                elif bool(dorm[b, t].item()):
+                    assert torch.equal(tc_out.episodic_buf_next[b], ep_buf_prev[b])
+                    assert torch.equal(tc_out.episodic_valid_next[b], ep_val_prev[b])
 
             h_tc = tc_out.h_next
             h_pop = tc_out.h_pop_next
+            ep_buf_tc = tc_out.episodic_buf_next
+            ep_val_tc = tc_out.episodic_valid_next
             h_f, h_g = cc_out.h_feas_next, cc_out.h_guard_next
             qol_steps.append(tc_out.qol_logits)
             pop_steps.append(tc_out.pop_logits)
@@ -555,6 +622,9 @@ def test_task_and_cost_critics_step_vs_sequence_parity_and_retry_value() -> None
             tc_seq.pop_logits, torch.stack(pop_steps, dim=1), rtol=0, atol=1e-5
         )
         torch.testing.assert_close(tc_seq.h_next, h_tc, rtol=0, atol=1e-5)
+        assert tc_seq.episodic_buf_next is not None and tc_seq.episodic_valid_next is not None
+        torch.testing.assert_close(tc_seq.episodic_buf_next, ep_buf_tc, rtol=0, atol=1e-5)
+        assert torch.equal(tc_seq.episodic_valid_next, ep_val_tc)
         if split_gru:
             assert tc_seq.h_pop_next is not None and h_pop is not None
             torch.testing.assert_close(tc_seq.h_pop_next, h_pop, rtol=0, atol=1e-5)
@@ -573,6 +643,170 @@ def test_task_and_cost_critics_step_vs_sequence_parity_and_retry_value() -> None
         )
         torch.testing.assert_close(cc_seq.h_feas_next, h_f, rtol=0, atol=1e-5)
         torch.testing.assert_close(cc_seq.h_guard_next, h_g, rtol=0, atol=1e-5)
+
+
+def test_option_c1_strict_causality_init_continuation_and_grad_flow() -> None:
+    torch.manual_seed(303)
+    # 1. Direct build_causal_episodic_windows causality, episode_start, dormant, and retry checks
+    h_seq = torch.arange(1, 1 + 2 * 5 * 3, dtype=torch.float32).reshape(2, 5, 3)
+    ep_start = torch.tensor(
+        [[True, False, False, True, False], [True, False, False, False, False]]
+    )
+    dorm = torch.tensor(
+        [[False, False, True, False, False], [False, False, False, False, False]]
+    )
+    retry = torch.tensor(
+        [[False, False, False, False, False], [False, False, True, False, False]]
+    )
+    mem_seq, valid_seq, next_buf, next_valid = build_causal_episodic_windows(
+        h_seq,
+        window=3,
+        episode_start=ep_start,
+        is_dormant=dorm,
+        is_zero_time_retry=retry,
+    )
+    assert mem_seq.shape == (2, 5, 3, 3) and valid_seq.shape == (2, 5, 3)
+    # t=0: episode_start -> strictly empty mask before step 0 attends
+    assert not bool(valid_seq[:, 0].any().item())
+    # Row 0: t=1 sees [h0], t=2 sees [h0, h1] (dormant so h2 NOT pushed), t=3 episode_start clears!
+    assert valid_seq[0, 1].tolist() == [False, False, True]
+    assert torch.equal(mem_seq[0, 1, 2], h_seq[0, 0])
+    assert valid_seq[0, 2].tolist() == [False, True, True]
+    assert torch.equal(mem_seq[0, 2, 1], h_seq[0, 0])
+    assert torch.equal(mem_seq[0, 2, 2], h_seq[0, 1])
+    assert not bool(valid_seq[0, 3].any().item())
+    assert valid_seq[0, 4].tolist() == [False, False, True]
+    assert torch.equal(mem_seq[0, 4, 2], h_seq[0, 3])
+    # Row 1: t=2 is retry -> h2 NOT pushed, so t=3 STILL sees only [h0, h1]!
+    assert valid_seq[1, 3].tolist() == [False, True, True]
+    assert torch.equal(mem_seq[1, 3, 1], h_seq[1, 0])
+    assert torch.equal(mem_seq[1, 3, 2], h_seq[1, 1])
+    assert next_valid[1].tolist() == [True, True, True]
+    assert torch.equal(next_buf[1, 0], h_seq[1, 1])
+    assert torch.equal(next_buf[1, 1], h_seq[1, 3])
+    assert torch.equal(next_buf[1, 2], h_seq[1, 4])
+
+    # 2. Strict causality + non-zero init_buf continuation parity + end-to-end gradient flow
+    cfg = _small_config(episodic_window=4)
+    actor = ElderActorV2(cfg)
+    tc = ElderTaskCriticV2(cfg)
+    actor.eval()
+    tc.eval()
+
+    bsz, seq_len = 2, 6
+    obs_seq = _make_r6_obs(bsz, seq_len=seq_len, include_privileged=False, seed=41)
+    priv_seq = _make_r6_obs(bsz, seq_len=seq_len, include_privileged=True, seed=41)
+    dt_prev = torch.full((bsz, seq_len), 2.0, dtype=torch.float32)
+    dt_next = torch.full((bsz, seq_len), 2.0, dtype=torch.float32)
+    season = torch.zeros((bsz, seq_len), dtype=torch.float32)
+    init_h = torch.randn(bsz, cfg.gru_dim) * 0.3
+    init_buf = torch.randn(bsz, cfg.episodic_window, cfg.gru_dim) * 0.3
+    init_valid = torch.tensor([[False, True, True, True], [True, True, True, True]])
+
+    # Perturb future observation at t=4 -> steps 0..3 MUST be bit-for-bit invariant!
+    obs_future_pert = {k: v.clone() for k, v in obs_seq.items()}
+    obs_future_pert["village_core"][:, 4, :] += 5.0
+    priv_future_pert = {k: v.clone() for k, v in priv_seq.items()}
+    priv_future_pert["village_core"][:, 4, :] += 5.0
+
+    with torch.no_grad():
+        s_a1, *_ = actor.forward_sequence(
+            obs_seq,
+            dt_prev_seq=dt_prev,
+            dt_next_seq=dt_next,
+            season_phase_seq=season,
+            h_init=init_h,
+            episodic_buf_init=init_buf,
+            episodic_valid_init=init_valid,
+        )
+        s_a2, *_ = actor.forward_sequence(
+            obs_future_pert,
+            dt_prev_seq=dt_prev,
+            dt_next_seq=dt_next,
+            season_phase_seq=season,
+            h_init=init_h,
+            episodic_buf_init=init_buf,
+            episodic_valid_init=init_valid,
+        )
+        assert torch.equal(s_a1[:, :4], s_a2[:, :4])
+        assert not torch.equal(s_a1[:, 4:], s_a2[:, 4:])
+
+        tc_1 = tc.forward_sequence(
+            priv_seq,
+            dt_prev_seq=dt_prev,
+            dt_next_seq=dt_next,
+            season_phase_seq=season,
+            h_init=init_h,
+            episodic_buf_init=init_buf,
+            episodic_valid_init=init_valid,
+        )
+        tc_2 = tc.forward_sequence(
+            priv_future_pert,
+            dt_prev_seq=dt_prev,
+            dt_next_seq=dt_next,
+            season_phase_seq=season,
+            h_init=init_h,
+            episodic_buf_init=init_buf,
+            episodic_valid_init=init_valid,
+        )
+        assert torch.equal(tc_1.qol_logits[:, :4], tc_2.qol_logits[:, :4])
+        assert not torch.equal(tc_1.qol_logits[:, 4:], tc_2.qol_logits[:, 4:])
+
+        # Step-by-step unroll starting from non-zero (init_h, init_buf, init_valid) matches <1e-5!
+        cur_h = init_h.clone()
+        cur_buf = init_buf.clone()
+        cur_val = init_valid.clone()
+        s_steps = []
+        for t in range(seq_len):
+            s_t, cur_h, _, _, _, _, next_b, next_v = actor.forward_step(
+                _slice_mapping(obs_seq, t),
+                h_prev=cur_h,
+                dt_prev=dt_prev[:, t],
+                dt_next=dt_next[:, t],
+                season_phase=season[:, t],
+                episodic_memory=cur_buf,
+                episodic_valid_mask=cur_val,
+                return_episodic_next=True,
+            )
+            assert next_b is not None and next_v is not None
+            cur_buf, cur_val = next_b, next_v
+            s_steps.append(s_t)
+        torch.testing.assert_close(s_a1, torch.stack(s_steps, dim=1), rtol=0, atol=1e-5)
+
+    # 3. End-to-end gradient flow into actor.episodic_attn and task_critic.episodic_attn
+    actor.train()
+    tc.train()
+    s_seq_g, *_ = actor.forward_sequence(
+        obs_seq,
+        dt_prev_seq=dt_prev,
+        dt_next_seq=dt_next,
+        season_phase_seq=season,
+        episode_start=torch.tensor(
+            [[True, False, False, False, False, False]] * bsz, dtype=torch.bool
+        ),
+    )
+    torch.autograd.backward(s_seq_g.pow(2).mean())
+    assert actor.episodic_attn is not None
+    for pname, param in actor.episodic_attn.named_parameters():
+        assert param.grad is not None, f"actor.episodic_attn.{pname} received no gradient"
+        assert bool(torch.isfinite(param.grad).all().item())
+        assert float(param.grad.abs().sum().item()) > 0.0
+
+    tc_g = tc.forward_sequence(
+        priv_seq,
+        dt_prev_seq=dt_prev,
+        dt_next_seq=dt_next,
+        season_phase_seq=season,
+        episode_start=torch.tensor(
+            [[True, False, False, False, False, False]] * bsz, dtype=torch.bool
+        ),
+    )
+    torch.autograd.backward(tc_g.qol_logits.pow(2).mean() + tc_g.pop_logits.pow(2).mean())
+    assert tc.episodic_attn is not None
+    for pname, param in tc.episodic_attn.named_parameters():
+        assert param.grad is not None, f"tc.episodic_attn.{pname} received no gradient"
+        assert bool(torch.isfinite(param.grad).all().item())
+        assert float(param.grad.abs().sum().item()) > 0.0
 
 
 def test_permutation_equivariance_toggles_c1_hook_and_advantage_zero_init() -> None:
@@ -600,22 +834,24 @@ def test_permutation_equivariance_toggles_c1_hook_and_advantage_zero_init() -> N
             atol=1e-5,
         )
 
-    # 1. Stateless toggle (use_gru=False) & parallel toggle (autoregressive=False).
-    cfg_stateless = _small_config(use_gru=False, autoregressive=False)
+    # 1. Stateless toggle (use_gru=False, W=0) & parallel toggle (autoregressive=False).
+    cfg_stateless = _small_config(use_gru=False, episodic_window=0, autoregressive=False)
     actor_sl = ElderActorV2(cfg_stateless)
     tc_sl = ElderTaskCriticV2(cfg_stateless)
     cc_sl = ElderCostCriticsV2(cfg_stateless)
     assert actor_sl.gru is None and tc_sl.gru is None and cc_sl.feasibility.gru is None
+    assert actor_sl.episodic_attn is None and tc_sl.episodic_attn is None
     masks = _make_obs_masks(2)
     out_sl = actor_sl.sample_step(obs, masks, deterministic=True)
     assert bool((out_sl.h_next == 0.0).all().item())
+    assert out_sl.episodic_buf_next is None and out_sl.episodic_valid_next is None
     priv_obs = _make_r6_obs(2, include_privileged=True, seed=21)
     tc_sl_out = tc_sl.forward_step(priv_obs)
     cc_sl_out = cc_sl.forward_step(priv_obs)
     assert tc_sl_out.qol_logits.shape == (2, 101)
     assert cc_sl_out.feasibility.shape == (2,)
 
-    # 2. Option C1 episodic_window=16 hook smoke test (with and without memory).
+    # 2. Option C1 episodic_window=16 default smoke test (with and without memory).
     cfg_c1 = _small_config(episodic_window=16)
     actor_c1 = ElderActorV2(cfg_c1)
     tc_c1 = ElderTaskCriticV2(cfg_c1)
@@ -628,8 +864,10 @@ def test_permutation_equivariance_toggles_c1_hook_and_advantage_zero_init() -> N
     )
     assert bool(torch.isfinite(out_c1_none.total_log_prob).all().item())
     assert bool(torch.isfinite(out_c1_mem.total_log_prob).all().item())
+    assert out_c1_mem.episodic_buf_next is not None and out_c1_mem.episodic_valid_next is not None
     tc_c1_out = tc_c1.forward_step(priv_obs, episodic_memory=ep_mem, episodic_valid_mask=ep_mask)
     assert bool(torch.isfinite(tc_c1_out.qol_logits).all().item())
+    assert tc_c1_out.episodic_buf_next is not None and tc_c1_out.episodic_valid_next is not None
 
     # 3. r5_compat contract mode smoke test (exact 94 actor / 125 critic global tokens).
     cfg_r5 = _small_config(contract_mode="r5_compat", autoregressive=False)

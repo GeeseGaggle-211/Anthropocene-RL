@@ -182,12 +182,15 @@ from .r6_long_lag_diag import (
     run_gtrxl_warrant_diagnostic,
 )
 from .r6_memory import (
+    DEFAULT_EPISODIC_DIM,
+    DEFAULT_EPISODIC_WINDOW,
     DormantDecayRates,
     ElderMemorySpec,
     ElderMemoryState,
     RecurrentStateKey,
     RecurrentStateSnapshot,
     RecurrentStateTable,
+    advance_episodic_ring_buffer,
     apply_semigroup_decay,
     log_spaced_decay_rates,
 )
@@ -205,6 +208,7 @@ from .r6_model import (
     EncodedObservation,
     R6ModelConfig,
     TaskCriticOutput,
+    build_causal_episodic_windows,
     encode_time_phase,
 )
 from .r6_normalizer import (
@@ -218,10 +222,13 @@ from .r6_normalizer import (
 from .r6_onnx import (
     DEFAULT_ONNX_OPSET,
     DEFAULT_ONNX_PARITY_TOL,
+    ONNX_ACTOR_INPUT_NAMES,
+    ONNX_ACTOR_OUTPUT_NAMES,
     R6OnnxActorStepWrapper,
     export_r6_actor_onnx,
     make_dummy_onnx_actor_inputs,
     onnx_actor_input_names,
+    onnx_actor_output_names,
     verify_onnx_rollout_parity,
 )
 from .r6_ppo import (
@@ -320,6 +327,8 @@ __all__ = [
     "BINARY_TRANSPORT_NAME",
     "CORE_WIDTH",
     "DEFAULT_BRIDGE_DLL",
+    "DEFAULT_EPISODIC_DIM",
+    "DEFAULT_EPISODIC_WINDOW",
     "DEFAULT_ONNX_OPSET",
     "DEFAULT_ONNX_PARITY_TOL",
     "DELTA_PROBE_DIM",
@@ -327,6 +336,8 @@ __all__ = [
     "MAX_LOCAL_DIAGNOSTIC_SEEDS",
     "NATIVE_CONTRACT_VERSION",
     "OBSERVATION_SCHEMA_VERSION",
+    "ONNX_ACTOR_INPUT_NAMES",
+    "ONNX_ACTOR_OUTPUT_NAMES",
     "PRIVILEGED_LAYOUT_V2",
     "PRIVILEGED_LAYOUT_V2_DIGEST",
     "PRIVILEGED_SCHEMA_VERSION",
@@ -457,6 +468,7 @@ __all__ = [
     "WarmupActorUpdateResult",
     "ZeroInitBoundedFiLM",
     "adam_steps_taken",
+    "advance_episodic_ring_buffer",
     "aggregate_privileged_overflow",
     "apply_semigroup_decay",
     "apply_warmup_schedule",
@@ -467,6 +479,7 @@ __all__ = [
     "bc_warmup_cosine_lr",
     "beta_concentration_from_logits",
     "build_binary_slab_manifest",
+    "build_causal_episodic_windows",
     "build_entity_action_annotations",
     "build_live_normalizer_specs",
     "build_r6_actor_optimizer",
@@ -531,6 +544,7 @@ __all__ = [
     "measure_group_grad_norms",
     "obs_np_to_tensors",
     "onnx_actor_input_names",
+    "onnx_actor_output_names",
     "pack_activities_csr",
     "pack_privileged_family_rows",
     "parallel_qprop_head_loss",

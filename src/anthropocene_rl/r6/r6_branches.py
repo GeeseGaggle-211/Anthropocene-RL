@@ -221,6 +221,17 @@ def assert_a_first_matches_rollout(
         ("cost_guard_h", a_state.cost_guard_h, rollout_state.cost_guard_h),
         ("task_critic_pop_h", a_state.task_critic_pop_h, rollout_state.task_critic_pop_h),
         ("episodic_buf", a_state.episodic_buf, rollout_state.episodic_buf),
+        ("episodic_valid", a_state.episodic_valid, rollout_state.episodic_valid),
+        (
+            "task_critic_episodic_buf",
+            a_state.task_critic_episodic_buf,
+            rollout_state.task_critic_episodic_buf,
+        ),
+        (
+            "task_critic_episodic_valid",
+            a_state.task_critic_episodic_valid,
+            rollout_state.task_critic_episodic_valid,
+        ),
     ]
 
     diffs: dict[str, float] = {}
@@ -230,6 +241,11 @@ def assert_a_first_matches_rollout(
         if a_tensor is None or r_tensor is None:
             raise AssertionError(
                 f"aFirstMatchesRollout presence mismatch on {name} for camp {a_state.camp_id}"
+            )
+        if a_tensor.dtype != r_tensor.dtype:
+            raise AssertionError(
+                f"aFirstMatchesRollout dtype mismatch on {name}: "
+                f"a={a_tensor.dtype}, rollout={r_tensor.dtype}"
             )
         if tuple(a_tensor.shape) != tuple(r_tensor.shape):
             raise AssertionError(
@@ -387,6 +403,9 @@ class RecurrentBranchRunner:
                     is_zero_time_retry=False,
                     task_critic_pop_h=next_state.task_critic_pop_h,
                     episodic_buf=next_state.episodic_buf,
+                    episodic_valid=next_state.episodic_valid,
+                    task_critic_episodic_buf=next_state.task_critic_episodic_buf,
+                    task_critic_episodic_valid=next_state.task_critic_episodic_valid,
                     parent_camp_id=next_state.parent_camp_id,
                 )
 

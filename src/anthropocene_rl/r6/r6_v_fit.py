@@ -185,6 +185,8 @@ class R6CriticChunkBatch:
     h_init_task_pop: torch.Tensor | None = None
     h_init_feas: torch.Tensor | None = None
     h_init_guard: torch.Tensor | None = None
+    episodic_buf_init_task: torch.Tensor | None = None
+    episodic_valid_init_task: torch.Tensor | None = None
     bootstrap_qol: torch.Tensor | None = None  # [B]
     bootstrap_pop: torch.Tensor | None = None  # [B]
     bootstrap_feas: torch.Tensor | None = None  # [B]
@@ -395,6 +397,8 @@ def refresh_td_lambda_targets(
                 episode_start=batch.episode_start,
                 is_dormant=batch.is_dormant,
                 is_zero_time_retry=batch.is_retry,
+                episodic_buf_init=batch.episodic_buf_init_task,
+                episodic_valid_init=batch.episodic_valid_init_task,
             )
             cc_out = cost_critics.forward_sequence(
                 batch.obs_seq,
@@ -628,6 +632,8 @@ def fit_r6_critics_epoch(
             is_dormant=cb.is_dormant,
             is_zero_time_retry=cb.is_retry,
             executed_action_summary_seq=cb.executed_action_summary_seq,
+            episodic_buf_init=cb.episodic_buf_init_task,
+            episodic_valid_init=cb.episodic_valid_init_task,
         )
         cc_out = cost_critics.forward_sequence(
             cb.obs_seq,
@@ -968,6 +974,8 @@ def evaluate_r6_critics(
                     is_dormant=cb.is_dormant,
                     is_zero_time_retry=cb.is_retry,
                     executed_action_summary_seq=cb.executed_action_summary_seq,
+                    episodic_buf_init=cb.episodic_buf_init_task,
+                    episodic_valid_init=cb.episodic_valid_init_task,
                     return_telemetry=True,
                 )
                 cc_out = cost_critics.forward_sequence(

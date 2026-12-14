@@ -363,6 +363,7 @@ class R6StatefulEvalController:
             cur_phase = float(_extract_field(step_resp, "season_phase", "seasonPhase", 0.0))
 
             pending_h: dict[int, torch.Tensor] = {}
+            pending_ep: dict[int, tuple[torch.Tensor | None, torch.Tensor | None]] = {}
             directives: dict[int, Any] = {}
             active_camps_this_turn: set[int] = set()
             dormant_camps_this_turn: set[int] = set()
@@ -389,7 +390,7 @@ class R6StatefulEvalController:
                 dt_next = float(_extract_field(v, "dt_next_years", "dtNextYears", 20.0))
                 obs = _extract_field(v, "observation", "observation")
 
-                directive, h_cand, telem = _actor_forward_or_step(
+                directive, h_cand, telem, ep_buf_next, ep_valid_next = _actor_forward_or_step(
                     self.actor,
                     obs,
                     state,
@@ -400,6 +401,7 @@ class R6StatefulEvalController:
                     deterministic=cfg.deterministic,
                 )
                 pending_h[cid] = h_cand
+                pending_ep[cid] = (ep_buf_next, ep_valid_next)
                 hidden_tensors.append(h_cand.detach())
                 if "gru_gate_saturation" in telem:
                     sat_readings.append(telem["gru_gate_saturation"])
@@ -494,6 +496,7 @@ class R6StatefulEvalController:
                 )
                 fb_vec = _coerce_vector(fb_raw, self.spec.prev_feedback_dim)
                 prev_state = self.mem_table.get(seed, branch_id, cid)
+                ep_buf_c, ep_val_c = pending_ep[cid]
                 self.mem_table.commit_step(
                     seed,
                     branch_id,
@@ -507,7 +510,10 @@ class R6StatefulEvalController:
                     world_days=next_days,
                     is_zero_time_retry=False,
                     task_critic_pop_h=prev_state.task_critic_pop_h,
-                    episodic_buf=prev_state.episodic_buf,
+                    episodic_buf=prev_state.episodic_buf if ep_buf_c is None else ep_buf_c,
+                    episodic_valid=prev_state.episodic_valid if ep_val_c is None else ep_val_c,
+                    task_critic_episodic_buf=prev_state.task_critic_episodic_buf,
+                    task_critic_episodic_valid=prev_state.task_critic_episodic_valid,
                 )
 
             # Apply dormant decay, fission daughter zero-init, and extinction drop.

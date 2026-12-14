@@ -116,16 +116,19 @@ def test_guard_reserved_seeds_and_transport_validation() -> None:
 
 
 def test_validate_vm_scale_design_enforces_3x5_floor() -> None:
-    # Default 3 matched arms x 5 paired seeds (15 runs) passes.
+    # Default 3 matched arms x 5 paired seeds (15 runs) passes and puts C1 first.
     ok = _run_bash(
-        f'. "{LIB_SH}" && validate_vm_scale_design "$R6_DEFAULT_ARMS" "$R6_DEFAULT_SEEDS"'
+        f'. "{LIB_SH}" && printf "%s\\n" "$R6_DEFAULT_ARMS" && '
+        'validate_vm_scale_design "$R6_DEFAULT_ARMS" "$R6_DEFAULT_SEEDS"'
     )
     assert ok.returncode == 0
+    assert ok.stdout.strip() == "option_c1_gru_gtrxl_w16,option_a1_gru_dt,stateless_v2"
     assert "15 runs" in ok.stderr
 
     # < 3 arms refused.
     two_arms = _run_bash(
-        f'. "{LIB_SH}" && validate_vm_scale_design "stateless_v2,option_a1_gru_dt" "0,1,2,3,4"'
+        f'. "{LIB_SH}" && validate_vm_scale_design '
+        '"option_c1_gru_gtrxl_w16,option_a1_gru_dt" "0,1,2,3,4"'
     )
     assert two_arms.returncode != 0
     assert "AGENTS.md VM scale floor violated" in two_arms.stderr
@@ -147,7 +150,7 @@ def test_validate_vm_scale_design_enforces_3x5_floor() -> None:
     # Explicit diagnostic subscale override works for 1x1 engineering probe.
     diag = _run_bash(
         f'. "{LIB_SH}" && ALLOW_DIAGNOSTIC_SUBSCALE=1 '
-        'validate_vm_scale_design "option_a1_gru_dt" "0"'
+        'validate_vm_scale_design "option_c1_gru_gtrxl_w16" "0"'
     )
     assert diag.returncode == 0
 
@@ -159,7 +162,7 @@ def test_shutdown_vm_respects_no_shutdown_override() -> None:
 
 
 def test_dry_run_queues_and_branch_probe_guards(tmp_path: Path) -> None:
-    # 1. GPU queue dry-run passes with default 3x5 scale and NO_SHUTDOWN=1.
+    # 1. GPU queue dry-run passes with default 3x5 scale (C1 + A1 + stateless) and NO_SHUTDOWN=1.
     gpu_work = tmp_path / "gpu_work"
     gpu_ok = subprocess.run(
         ["bash", str(GPU_QUEUE_SH)],
@@ -179,6 +182,9 @@ def test_dry_run_queues_and_branch_probe_guards(tmp_path: Path) -> None:
     assert "15 runs" in gpu_ok.stderr
     assert "r6_normalizer" in gpu_ok.stderr
     assert "r6_training ppo" in gpu_ok.stderr
+    assert "--arm option_c1_gru_gtrxl_w16 --seed 0 --episodic-window 16" in gpu_ok.stderr
+    assert "--arm option_a1_gru_dt --seed 0 --episodic-window 0" in gpu_ok.stderr
+    assert "--arm stateless_v2 --seed 0 --no-gru --episodic-window 0" in gpu_ok.stderr
 
     # GPU queue refuses sealed confirmation seeds even in DRY_RUN.
     gpu_sealed = subprocess.run(
@@ -199,7 +205,7 @@ def test_dry_run_queues_and_branch_probe_guards(tmp_path: Path) -> None:
     assert gpu_sealed.returncode != 0
     assert "3000-3059" in gpu_sealed.stderr
 
-    # 2. CPU queue dry-run passes with binary-v1 and NO_SHUTDOWN=1.
+    # 2. CPU queue dry-run passes with binary-v1, Option C1 W=16 panel, and NO_SHUTDOWN=1.
     cpu_ok = subprocess.run(
         ["bash", str(CPU_QUEUE_SH)],
         cwd=REPO_ROOT,
@@ -216,6 +222,7 @@ def test_dry_run_queues_and_branch_probe_guards(tmp_path: Path) -> None:
     assert cpu_ok.returncode == 0, cpu_ok.stderr
     assert "binary-v1" in cpu_ok.stderr
     assert "r6_eval panel" in cpu_ok.stderr
+    assert "--arm option_c1_gru_gtrxl_w16 --episodic-window 16" in cpu_ok.stderr
 
     # CPU queue refuses sealed confirmation worlds on DEV panel.
     cpu_sealed = subprocess.run(
@@ -235,7 +242,7 @@ def test_dry_run_queues_and_branch_probe_guards(tmp_path: Path) -> None:
     assert cpu_sealed.returncode != 0
     assert "3000-3059" in cpu_sealed.stderr
 
-    # 3. branch_cost_probe.sh dry-run succeeds for world 91500 and refuses 3000 & 90155.
+    # 3. branch_cost_probe.sh dry-run defaults to C1 W=16 on 91500 and refuses 3000/3059/90155.
     probe_ok = subprocess.run(
         ["bash", str(BRANCH_PROBE_SH)],
         cwd=REPO_ROOT,
@@ -251,6 +258,7 @@ def test_dry_run_queues_and_branch_probe_guards(tmp_path: Path) -> None:
     )
     assert probe_ok.returncode == 0, probe_ok.stderr
     assert "aFirstMatchesRollout" in probe_ok.stderr
+    assert "episodic_window=16" in probe_ok.stderr
 
     for bad_world in ("3000", "3059", "90155"):
         probe_bad = subprocess.run(
@@ -279,10 +287,13 @@ def test_required_normative_contract_references() -> None:
     # GCS bucket, sealed seeds, 3-arm x 5-seed ablation, and AGENTS.md compliance.
     assert "gs://anthropocene-rl-datasets-508912/model9/r6" in readme
     assert "gs://anthropocene-rl-datasets-508912/model9/r6" in lib_txt
-    for arm in ("stateless_v2", "option_a1_gru_dt", "option_c1_or_split_gru"):
+    for arm in ("option_c1_gru_gtrxl_w16", "option_a1_gru_dt", "stateless_v2"):
         assert arm in readme
         assert arm in lib_txt
         assert arm in gpu_txt
+    assert "--episodic-window 16" in gpu_txt
+    assert "--episodic-window 0" in gpu_txt
+    assert "--no-gru --episodic-window 0" in gpu_txt
     assert "3000-3059" in readme
     assert "R6_SEALED_SEEDS" in lib_txt
     assert "NO_SHUTDOWN" in lib_txt
@@ -306,3 +317,4 @@ def test_required_normative_contract_references() -> None:
     assert "RecurrentStateTable" in cpu_txt
     assert "aFirstMatchesRollout" in probe_txt
     assert "r6_binary_wire" in probe_txt
+    assert "EPISODIC_WINDOW" in probe_txt

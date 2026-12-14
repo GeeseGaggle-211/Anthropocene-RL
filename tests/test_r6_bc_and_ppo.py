@@ -131,6 +131,8 @@ def _build_synthetic_batches(
         samples: list[ActionSchema13Sample] = []
         latents: list[ActionLatents] = []
         h_t = torch.zeros((bsz, actor.config.gru_dim), dtype=torch.float32)
+        ep_buf_t: torch.Tensor | None = None
+        ep_val_t: torch.Tensor | None = None
         for t_idx in range(seq_len):
             s_out = actor.sample_step(
                 {k: v[:, t_idx] for k, v in obs.items()},
@@ -143,10 +145,14 @@ def _build_synthetic_batches(
                 season_phase=season_phase[:, t_idx],
                 episode_start=episode_start[:, t_idx],
                 is_dormant=is_dormant[:, t_idx],
+                episodic_memory=ep_buf_t,
+                episodic_valid_mask=ep_val_t,
                 deterministic=False,
                 generator=gen,
             )
             h_t = s_out.h_next
+            ep_buf_t = s_out.episodic_buf_next
+            ep_val_t = s_out.episodic_valid_next
             samples.append(s_out.sample)
             latents.append(s_out.latents)
 
@@ -521,6 +527,8 @@ def test_p4_ppo_update_hidden_refresh_k3_kl_and_transactional_rollback() -> None
             episode_start=mb.episode_start,
             is_dormant=mb.is_dormant,
             is_zero_time_retry=mb.is_retry,
+            episodic_buf_init=mb.episodic_buf_init_actor,
+            episodic_valid_init=mb.episodic_valid_init_actor,
         )
         cat_logits, _ = cur_actor.heads._stage1_logits(
             s_seq.reshape(mb.num_chunks * mb.seq_len, cur_actor.config.gru_dim)
@@ -545,6 +553,8 @@ def test_p4_ppo_update_hidden_refresh_k3_kl_and_transactional_rollback() -> None
             episode_start=mb.episode_start,
             is_dormant=mb.is_dormant,
             is_zero_time_retry=mb.is_retry,
+            episodic_buf_init=mb.episodic_buf_init_actor,
+            episodic_valid_init=mb.episodic_valid_init_actor,
         )
         beta_raw = cur_actor.heads.beta_head(s_seq).view(
             mb.num_chunks, mb.seq_len, len(BETA_LEVER_HEADS), 2

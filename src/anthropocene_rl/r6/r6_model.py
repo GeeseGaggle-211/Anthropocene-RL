@@ -35,7 +35,7 @@ from __future__ import annotations
 import math
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from typing import Any, Final, Literal
+from typing import Any, Final, Literal, overload
 
 import torch
 import torch.nn.functional as F
@@ -103,7 +103,12 @@ from .r6_contracts import (
     SPECIALTY_ROWS,
     TRADE_GROUP_ROWS,
 )
-from .r6_memory import DEFAULT_PREV_ACTION_DIM, DEFAULT_PREV_FEEDBACK_DIM
+from .r6_memory import (
+    DEFAULT_EPISODIC_WINDOW,
+    DEFAULT_PREV_ACTION_DIM,
+    DEFAULT_PREV_FEEDBACK_DIM,
+    advance_episodic_ring_buffer,
+)
 from .r6_normalizer import zero_dead_input_columns as zero_linear_dead_columns
 from .r6_privileged import (
     PRIVILEGED_CRITIC_PREFIX,
@@ -170,7 +175,7 @@ def _require_nonneg_int(value: int, name: str) -> int:
 
 @dataclass(frozen=True)
 class R6ModelConfig:
-    """Validated hyperparameter configuration for all Round-6 Option A1/C1 models."""
+    """Validated hyperparameter configuration for all Round-6 Option C1 (default) / A1 models."""
 
     d_model: int = 128
     num_heads: int = 4
@@ -190,7 +195,8 @@ class R6ModelConfig:
     use_gru: bool = True
     autoregressive: bool = True
     split_task_gru: bool = False
-    episodic_window: int = 0
+    episodic_window: int = DEFAULT_EPISODIC_WINDOW
+    cost_episodic_window: int = 0
     hl_gauss_bins: int = 101
     contract_mode: ContractMode = "r6"
     r5_core_width: int = DEFAULT_R5_CORE_WIDTH
@@ -217,6 +223,7 @@ class R6ModelConfig:
         _require_pos_int(self.cost_gru_dim, "cost_gru_dim")
         _require_pos_int(self.num_registers, "num_registers")
         _require_nonneg_int(self.episodic_window, "episodic_window")
+        _require_nonneg_int(self.cost_episodic_window, "cost_episodic_window")
         if self.hl_gauss_bins < 2:
             raise ValueError(f"hl_gauss_bins must be >= 2, got {self.hl_gauss_bins}")
         if self.contract_mode not in ("r6", "r5_compat"):
@@ -246,6 +253,7 @@ class R6ModelConfig:
             "autoregressive": self.autoregressive,
             "split_task_gru": self.split_task_gru,
             "episodic_window": self.episodic_window,
+            "cost_episodic_window": self.cost_episodic_window,
             "hl_gauss_bins": self.hl_gauss_bins,
             "contract_mode": self.contract_mode,
             "r5_core_width": self.r5_core_width,
@@ -257,6 +265,141 @@ class R6ModelConfig:
         if not isinstance(payload, Mapping):
             raise ValueError("R6ModelConfig payload must be a Mapping")
         return cls(**dict(payload))
+
+
+def build_causal_episodic_windows(
+    h_seq: torch.Tensor,
+    window: int,
+    *,
+    init_buf: torch.Tensor | None = None,
+    init_valid: torch.Tensor | None = None,
+    episode_start: torch.Tensor | None = None,
+    is_dormant: torch.Tensor | None = None,
+    is_zero_time_retry: torch.Tensor | None = None,
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+    """Construct strictly causal episodic ring-buffer windows across a sequence ``[B, T, D]``.
+
+    At step ``t``, ``mem_seq[:, t]`` and ``valid_seq[:, t]`` hold the ring buffer of the
+    previous ``window`` committed active ``h`` states **strictly before** step ``t``:
+
+    * ``episode_start[:, t]`` clears the buffer to ``(zeros, False)`` **before** step ``t``
+      attends.
+    * ``h_seq[:, t]`` is pushed into the newest slot ``W-1`` **after** step ``t`` ONLY when
+      ``~is_dormant[:, t] & ~is_zero_time_retry[:, t]``.
+
+    Returns ``(mem_seq [B, T, W, D], valid_seq [B, T, W], next_buf [B, W, D], next_valid [B, W])``.
+    """
+    if not isinstance(h_seq, torch.Tensor) or h_seq.ndim != 3 or not h_seq.is_floating_point():
+        raise ValueError(
+            f"h_seq must be a 3D floating-point tensor [B, T, D], got {type(h_seq).__name__}"
+        )
+    win = _require_nonneg_int(window, "window")
+    bsz, seq_len, dim = h_seq.shape
+    device = h_seq.device
+    dtype = h_seq.dtype
+
+    for name, mask in (
+        ("episode_start", episode_start),
+        ("is_dormant", is_dormant),
+        ("is_zero_time_retry", is_zero_time_retry),
+    ):
+        if mask is not None and (
+            mask.dtype != torch.bool or tuple(mask.shape) != (bsz, seq_len)
+        ):
+            raise ValueError(
+                f"{name} must be bool of shape {(bsz, seq_len)}, "
+                f"got {mask.dtype} {tuple(mask.shape)}"
+            )
+
+    if init_buf is None:
+        cur_buf = torch.zeros((bsz, win, dim), dtype=dtype, device=device)
+    else:
+        if tuple(init_buf.shape) != (bsz, win, dim):
+            raise ValueError(
+                f"init_buf must have shape {(bsz, win, dim)}, got {tuple(init_buf.shape)}"
+            )
+        cur_buf = init_buf.to(device=device, dtype=dtype)
+
+    if init_valid is None:
+        cur_valid = (
+            torch.zeros((bsz, win), dtype=torch.bool, device=device)
+            if init_buf is None
+            else torch.ones((bsz, win), dtype=torch.bool, device=device)
+        )
+    else:
+        if init_valid.dtype != torch.bool or tuple(init_valid.shape) != (bsz, win):
+            raise ValueError(
+                f"init_valid must be bool of shape {(bsz, win)}, "
+                f"got {init_valid.dtype} {tuple(init_valid.shape)}"
+            )
+        cur_valid = init_valid.to(device=device)
+
+    if seq_len == 0:
+        empty_mem = torch.empty((bsz, 0, win, dim), dtype=dtype, device=device)
+        empty_val = torch.empty((bsz, 0, win), dtype=torch.bool, device=device)
+        return empty_mem, empty_val, cur_buf, cur_valid
+
+    mem_list: list[torch.Tensor] = []
+    valid_list: list[torch.Tensor] = []
+    for t in range(seq_len):
+        if episode_start is not None:
+            ep_t = episode_start[:, t].to(device=device)
+            buf_for_t = torch.where(ep_t[:, None, None], torch.zeros_like(cur_buf), cur_buf)
+            valid_for_t = (~ep_t[:, None]) & cur_valid
+        else:
+            buf_for_t = cur_buf
+            valid_for_t = cur_valid
+
+        mem_list.append(buf_for_t)
+        valid_list.append(valid_for_t)
+
+        dorm_t = None if is_dormant is None else is_dormant[:, t]
+        retry_t: torch.Tensor | bool = (
+            False if is_zero_time_retry is None else is_zero_time_retry[:, t]
+        )
+        cur_buf, cur_valid = advance_episodic_ring_buffer(
+            buf_for_t,
+            valid_for_t,
+            h_seq[:, t, :],
+            episode_start=None,
+            is_dormant=dorm_t,
+            is_zero_time_retry=retry_t,
+        )
+
+    return torch.stack(mem_list, dim=1), torch.stack(valid_list, dim=1), cur_buf, cur_valid
+
+
+def _prepare_step_episodic_memory(
+    bsz: int,
+    window: int,
+    dim: int,
+    device: torch.device,
+    *,
+    episodic_memory: torch.Tensor | None,
+    episodic_valid_mask: torch.Tensor | None,
+    episode_start: torch.Tensor | None,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Resolve and episode-start-clear single-step episodic memory ``(buf, valid)``."""
+    if episodic_memory is None:
+        buf_in = torch.zeros((bsz, window, dim), dtype=torch.float32, device=device)
+        valid_in = (
+            torch.zeros((bsz, window), dtype=torch.bool, device=device)
+            if episodic_valid_mask is None
+            else episodic_valid_mask.to(device=device, dtype=torch.bool)
+        )
+    else:
+        buf_in = episodic_memory.to(device=device, dtype=torch.float32)
+        valid_in = (
+            torch.ones((bsz, buf_in.shape[1]), dtype=torch.bool, device=device)
+            if episodic_valid_mask is None
+            else episodic_valid_mask.to(device=device, dtype=torch.bool)
+        )
+    if episode_start is not None:
+        ep_b = episode_start.to(device=device, dtype=torch.bool)
+        buf_eff = torch.where(ep_b[:, None, None], torch.zeros_like(buf_in), buf_in)
+        valid_eff = (~ep_b[:, None]) & valid_in
+        return buf_eff, valid_eff
+    return buf_in, valid_in
 
 
 def encode_time_phase(
@@ -909,6 +1052,8 @@ class ActorStepOutput:
     aux_delta: torch.Tensor  # [B, 32]
     gru_gates: dict[str, torch.Tensor] | None = None
     attn_entropy: dict[str, torch.Tensor] | None = None
+    episodic_buf_next: torch.Tensor | None = None  # [B, W, gru_dim] when episodic_window > 0
+    episodic_valid_next: torch.Tensor | None = None  # [B, W] bool when episodic_window > 0
 
 
 @dataclass(frozen=True)
@@ -925,6 +1070,8 @@ class ActorSequenceOutput:
     aux_delta: torch.Tensor  # [B, T, 32]
     gru_gates: dict[str, torch.Tensor] | None = None
     attn_entropy: dict[str, torch.Tensor] | None = None
+    episodic_buf_last: torch.Tensor | None = None  # [B, W, gru_dim] when episodic_window > 0
+    episodic_valid_last: torch.Tensor | None = None  # [B, W] bool when episodic_window > 0
 
 
 def _sample_categorical_masked(
@@ -1721,6 +1868,7 @@ class ElderActorV2(nn.Module):
         mod_activities = self.m2e_film(encoded.local_activities, s_t)
         return mod_families, mod_activities
 
+    @overload
     def forward_step(
         self,
         obs: Mapping[str, torch.Tensor],
@@ -1739,6 +1887,7 @@ class ElderActorV2(nn.Module):
         episodic_valid_mask: torch.Tensor | None = None,
         action_history_dropout: float = 0.0,
         return_telemetry: bool = False,
+        return_episodic_next: Literal[False] = False,
     ) -> tuple[
         torch.Tensor,
         torch.Tensor,
@@ -1746,8 +1895,76 @@ class ElderActorV2(nn.Module):
         torch.Tensor,
         EncodedObservation,
         dict[str, torch.Tensor] | None,
+    ]: ...
+
+    @overload
+    def forward_step(
+        self,
+        obs: Mapping[str, torch.Tensor],
+        *,
+        h_prev: torch.Tensor | None = None,
+        prev_executed_action: torch.Tensor | None = None,
+        prev_feedback: torch.Tensor | None = None,
+        dt_prev: float | torch.Tensor = 0.0,
+        dt_next: float | torch.Tensor = 20.0,
+        season_phase: float | torch.Tensor = 0.0,
+        personality: torch.Tensor | None = None,
+        episode_start: torch.Tensor | None = None,
+        is_dormant: torch.Tensor | bool | None = None,
+        is_zero_time_retry: torch.Tensor | bool = False,
+        episodic_memory: torch.Tensor | None = None,
+        episodic_valid_mask: torch.Tensor | None = None,
+        action_history_dropout: float = 0.0,
+        return_telemetry: bool = False,
+        return_episodic_next: Literal[True],
+    ) -> tuple[
+        torch.Tensor,
+        torch.Tensor,
+        dict[str, torch.Tensor],
+        torch.Tensor,
+        EncodedObservation,
+        dict[str, torch.Tensor] | None,
+        torch.Tensor | None,
+        torch.Tensor | None,
+    ]: ...
+
+    def forward_step(
+        self,
+        obs: Mapping[str, torch.Tensor],
+        *,
+        h_prev: torch.Tensor | None = None,
+        prev_executed_action: torch.Tensor | None = None,
+        prev_feedback: torch.Tensor | None = None,
+        dt_prev: float | torch.Tensor = 0.0,
+        dt_next: float | torch.Tensor = 20.0,
+        season_phase: float | torch.Tensor = 0.0,
+        personality: torch.Tensor | None = None,
+        episode_start: torch.Tensor | None = None,
+        is_dormant: torch.Tensor | bool | None = None,
+        is_zero_time_retry: torch.Tensor | bool = False,
+        episodic_memory: torch.Tensor | None = None,
+        episodic_valid_mask: torch.Tensor | None = None,
+        action_history_dropout: float = 0.0,
+        return_telemetry: bool = False,
+        return_episodic_next: bool = False,
+    ) -> tuple[
+        torch.Tensor,
+        torch.Tensor,
+        dict[str, torch.Tensor],
+        torch.Tensor,
+        EncodedObservation,
+        dict[str, torch.Tensor] | None,
+    ] | tuple[
+        torch.Tensor,
+        torch.Tensor,
+        dict[str, torch.Tensor],
+        torch.Tensor,
+        EncodedObservation,
+        dict[str, torch.Tensor] | None,
+        torch.Tensor | None,
+        torch.Tensor | None,
     ]:
-        """Compute post-GRU state, modulated entity/activity tokens, and optional gates."""
+        """Compute post-GRU (+ optional GTrXL episodic) state, modulated entities, and gates."""
         assert_actor_batch_isolated(obs)
         encoded = self.encoder(obs, personality=personality, return_attn_entropy=return_telemetry)
         bsz = encoded.z_t.shape[0]
@@ -1819,10 +2036,40 @@ class ElderActorV2(nn.Module):
             s_t = u_t
             h_next = torch.zeros_like(h_in)
 
+        episodic_buf_next: torch.Tensor | None = None
+        episodic_valid_next: torch.Tensor | None = None
         if self.episodic_attn is not None:
-            s_t = self.episodic_attn(s_t, episodic_memory, memory_valid_mask=episodic_valid_mask)
+            buf_eff, valid_eff = _prepare_step_episodic_memory(
+                bsz,
+                self.config.episodic_window,
+                self.config.gru_dim,
+                device,
+                episodic_memory=episodic_memory,
+                episodic_valid_mask=episodic_valid_mask,
+                episode_start=episode_start,
+            )
+            s_t = self.episodic_attn(s_t, buf_eff, memory_valid_mask=valid_eff)
+            episodic_buf_next, episodic_valid_next = advance_episodic_ring_buffer(
+                buf_eff,
+                valid_eff,
+                h_next,
+                episode_start=None,
+                is_dormant=is_dormant,
+                is_zero_time_retry=is_zero_time_retry,
+            )
 
         mod_families, mod_activities = self._modulate_encoded(encoded, s_t)
+        if return_episodic_next:
+            return (
+                s_t,
+                h_next,
+                mod_families,
+                mod_activities,
+                encoded,
+                gru_gates,
+                episodic_buf_next,
+                episodic_valid_next,
+            )
         return s_t, h_next, mod_families, mod_activities, encoded, gru_gates
 
     def sample_step(
@@ -1850,7 +2097,16 @@ class ElderActorV2(nn.Module):
         return_telemetry: bool = False,
     ) -> ActorStepOutput:
         """Sample a complete Action Schema 13 step (or labor-only retry with frozen ``h_t``)."""
-        s_t, h_next, mod_families, mod_activities, encoded, gru_gates = self.forward_step(
+        (
+            s_t,
+            h_next,
+            mod_families,
+            mod_activities,
+            encoded,
+            gru_gates,
+            episodic_buf_next,
+            episodic_valid_next,
+        ) = self.forward_step(
             obs,
             h_prev=h_prev,
             prev_executed_action=prev_executed_action,
@@ -1866,6 +2122,7 @@ class ElderActorV2(nn.Module):
             episodic_valid_mask=episodic_valid_mask,
             action_history_dropout=action_history_dropout,
             return_telemetry=return_telemetry,
+            return_episodic_next=True,
         )
         bsz = s_t.shape[0]
         device = s_t.device
@@ -1900,7 +2157,73 @@ class ElderActorV2(nn.Module):
             aux_delta=aux_delta,
             gru_gates=gru_gates,
             attn_entropy=encoded.attn_entropy,
+            episodic_buf_next=episodic_buf_next,
+            episodic_valid_next=episodic_valid_next,
         )
+
+    @overload
+    def forward_sequence(
+        self,
+        obs_seq: Mapping[str, torch.Tensor],
+        *,
+        dt_prev_seq: torch.Tensor,
+        dt_next_seq: torch.Tensor,
+        season_phase_seq: torch.Tensor,
+        prev_executed_action_seq: torch.Tensor | None = None,
+        prev_feedback_seq: torch.Tensor | None = None,
+        personality_seq: torch.Tensor | None = None,
+        h_init: torch.Tensor | None = None,
+        episode_start: torch.Tensor | None = None,
+        is_dormant: torch.Tensor | None = None,
+        is_zero_time_retry: torch.Tensor | None = None,
+        episodic_memory_seq: torch.Tensor | None = None,
+        episodic_valid_mask_seq: torch.Tensor | None = None,
+        episodic_buf_init: torch.Tensor | None = None,
+        episodic_valid_init: torch.Tensor | None = None,
+        action_history_dropout: float = 0.0,
+        return_telemetry: bool = False,
+        return_episodic_next: Literal[False] = False,
+    ) -> tuple[
+        torch.Tensor,
+        torch.Tensor,
+        dict[str, torch.Tensor],
+        torch.Tensor,
+        EncodedObservation,
+        dict[str, torch.Tensor] | None,
+    ]: ...
+
+    @overload
+    def forward_sequence(
+        self,
+        obs_seq: Mapping[str, torch.Tensor],
+        *,
+        dt_prev_seq: torch.Tensor,
+        dt_next_seq: torch.Tensor,
+        season_phase_seq: torch.Tensor,
+        prev_executed_action_seq: torch.Tensor | None = None,
+        prev_feedback_seq: torch.Tensor | None = None,
+        personality_seq: torch.Tensor | None = None,
+        h_init: torch.Tensor | None = None,
+        episode_start: torch.Tensor | None = None,
+        is_dormant: torch.Tensor | None = None,
+        is_zero_time_retry: torch.Tensor | None = None,
+        episodic_memory_seq: torch.Tensor | None = None,
+        episodic_valid_mask_seq: torch.Tensor | None = None,
+        episodic_buf_init: torch.Tensor | None = None,
+        episodic_valid_init: torch.Tensor | None = None,
+        action_history_dropout: float = 0.0,
+        return_telemetry: bool = False,
+        return_episodic_next: Literal[True],
+    ) -> tuple[
+        torch.Tensor,
+        torch.Tensor,
+        dict[str, torch.Tensor],
+        torch.Tensor,
+        EncodedObservation,
+        dict[str, torch.Tensor] | None,
+        torch.Tensor | None,
+        torch.Tensor | None,
+    ]: ...
 
     def forward_sequence(
         self,
@@ -1918,8 +2241,11 @@ class ElderActorV2(nn.Module):
         is_zero_time_retry: torch.Tensor | None = None,
         episodic_memory_seq: torch.Tensor | None = None,
         episodic_valid_mask_seq: torch.Tensor | None = None,
+        episodic_buf_init: torch.Tensor | None = None,
+        episodic_valid_init: torch.Tensor | None = None,
         action_history_dropout: float = 0.0,
         return_telemetry: bool = False,
+        return_episodic_next: bool = False,
     ) -> tuple[
         torch.Tensor,
         torch.Tensor,
@@ -1927,8 +2253,17 @@ class ElderActorV2(nn.Module):
         torch.Tensor,
         EncodedObservation,
         dict[str, torch.Tensor] | None,
+    ] | tuple[
+        torch.Tensor,
+        torch.Tensor,
+        dict[str, torch.Tensor],
+        torch.Tensor,
+        EncodedObservation,
+        dict[str, torch.Tensor] | None,
+        torch.Tensor | None,
+        torch.Tensor | None,
     ]:
-        """Parallel Entity Transformer over ``(B*T)`` + sequential ``GRU-dt`` over ``T``."""
+        """Parallel Entity Transformer over ``(B*T)`` + sequential ``GRU-dt`` + causal GTrXL."""
         assert_actor_batch_isolated(obs_seq)
         bsz, seq_len = dt_prev_seq.shape
         device = dt_prev_seq.device
@@ -1968,9 +2303,10 @@ class ElderActorV2(nn.Module):
 
         u_seq = self.temporal_fuse((z_seq, prev_act, prev_fb, time_seq, pers_seq))
         gru_gates: dict[str, torch.Tensor] | None = None
+        h_seq_all: torch.Tensor
         if self.gru is not None:
-            if return_telemetry:
-                s_seq, h_last, gru_gates = self.gru.forward_sequence(
+            if return_telemetry or self.episodic_attn is not None:
+                s_seq, h_last, all_gates = self.gru.forward_sequence(
                     u_seq,
                     dt_prev_seq,
                     h_init=h_init,
@@ -1979,6 +2315,8 @@ class ElderActorV2(nn.Module):
                     is_zero_time_retry=is_zero_time_retry,
                     return_gates=True,
                 )
+                h_seq_all = all_gates["h"]
+                gru_gates = all_gates if return_telemetry else None
             else:
                 s_seq, h_last = self.gru.forward_sequence(
                     u_seq,
@@ -1989,30 +2327,60 @@ class ElderActorV2(nn.Module):
                     is_zero_time_retry=is_zero_time_retry,
                     return_gates=False,
                 )
+                h_seq_all = torch.zeros_like(u_seq)
         else:
             s_seq = u_seq
             h_last = torch.zeros((bsz, self.config.gru_dim), dtype=torch.float32, device=device)
+            h_seq_all = torch.zeros_like(u_seq)
 
         s_flat = s_seq.reshape(bsz * seq_len, self.config.gru_dim)
+        episodic_buf_last: torch.Tensor | None = None
+        episodic_valid_last: torch.Tensor | None = None
         if self.episodic_attn is not None:
-            em_flat = (
-                None
-                if episodic_memory_seq is None
-                else episodic_memory_seq.reshape(
+            if episodic_memory_seq is None:
+                mem_seq, valid_seq, episodic_buf_last, episodic_valid_last = (
+                    build_causal_episodic_windows(
+                        h_seq_all,
+                        self.config.episodic_window,
+                        init_buf=episodic_buf_init,
+                        init_valid=episodic_valid_init,
+                        episode_start=episode_start,
+                        is_dormant=is_dormant,
+                        is_zero_time_retry=is_zero_time_retry,
+                    )
+                )
+                em_flat: torch.Tensor | None = mem_seq.reshape(
+                    bsz * seq_len, self.config.episodic_window, self.config.gru_dim
+                )
+                ev_flat: torch.Tensor | None = valid_seq.reshape(
+                    bsz * seq_len, self.config.episodic_window
+                )
+            else:
+                em_flat = episodic_memory_seq.reshape(
                     bsz * seq_len, episodic_memory_seq.shape[2], self.config.gru_dim
                 )
-            )
-            ev_flat = (
-                None
-                if episodic_valid_mask_seq is None
-                else episodic_valid_mask_seq.reshape(
-                    bsz * seq_len, episodic_valid_mask_seq.shape[2]
+                ev_flat = (
+                    None
+                    if episodic_valid_mask_seq is None
+                    else episodic_valid_mask_seq.reshape(
+                        bsz * seq_len, episodic_valid_mask_seq.shape[2]
+                    )
                 )
-            )
             s_flat = self.episodic_attn(s_flat, em_flat, memory_valid_mask=ev_flat)
             s_seq = s_flat.view(bsz, seq_len, self.config.gru_dim)
 
         mod_families, mod_activities = self._modulate_encoded(encoded, s_flat)
+        if return_episodic_next:
+            return (
+                s_seq,
+                h_last,
+                mod_families,
+                mod_activities,
+                encoded,
+                gru_gates,
+                episodic_buf_last,
+                episodic_valid_last,
+            )
         return s_seq, h_last, mod_families, mod_activities, encoded, gru_gates
 
     def evaluate_sequence(
@@ -2034,12 +2402,23 @@ class ElderActorV2(nn.Module):
         is_zero_time_retry: torch.Tensor | None = None,
         episodic_memory_seq: torch.Tensor | None = None,
         episodic_valid_mask_seq: torch.Tensor | None = None,
+        episodic_buf_init: torch.Tensor | None = None,
+        episodic_valid_init: torch.Tensor | None = None,
         action_history_dropout: float = 0.0,
         return_telemetry: bool = False,
     ) -> ActorSequenceOutput:
         """Evaluate exact per-head log-probs, entropies, and aux deltas over ``[B, T]``."""
         bsz, seq_len = dt_prev_seq.shape
-        s_seq, h_last, mod_families, mod_activities, encoded, gru_gates = self.forward_sequence(
+        (
+            s_seq,
+            h_last,
+            mod_families,
+            mod_activities,
+            encoded,
+            gru_gates,
+            episodic_buf_last,
+            episodic_valid_last,
+        ) = self.forward_sequence(
             obs_seq,
             dt_prev_seq=dt_prev_seq,
             dt_next_seq=dt_next_seq,
@@ -2053,8 +2432,11 @@ class ElderActorV2(nn.Module):
             is_zero_time_retry=is_zero_time_retry,
             episodic_memory_seq=episodic_memory_seq,
             episodic_valid_mask_seq=episodic_valid_mask_seq,
+            episodic_buf_init=episodic_buf_init,
+            episodic_valid_init=episodic_valid_init,
             action_history_dropout=action_history_dropout,
             return_telemetry=return_telemetry,
+            return_episodic_next=True,
         )
         flat_masks = _flatten_seq_obs(obs_masks_seq, bsz, seq_len)
         flat_action_dict = {
@@ -2110,6 +2492,8 @@ class ElderActorV2(nn.Module):
             aux_delta=aux_delta.view(bsz, seq_len, ACTOR_AUX_DELTA_DIM),
             gru_gates=gru_gates,
             attn_entropy=encoded.attn_entropy,
+            episodic_buf_last=episodic_buf_last,
+            episodic_valid_last=episodic_valid_last,
         )
 
 
@@ -2146,6 +2530,8 @@ class TaskCriticOutput:
     aux_dynamics_events: torch.Tensor | None = None  # [..., 12]
     aux_viability: torch.Tensor | None = None  # [..., 4]
     gru_gates: dict[str, torch.Tensor] | None = None
+    episodic_buf_next: torch.Tensor | None = None  # [B, W, gru_dim] when episodic_window > 0
+    episodic_valid_next: torch.Tensor | None = None  # [B, W] bool when episodic_window > 0
 
 
 class ElderTaskCriticV2(nn.Module):
@@ -2369,14 +2755,31 @@ class ElderTaskCriticV2(nn.Module):
                 )
             s_qol, s_pop = s_shared, s_shared
 
+        episodic_buf_next: torch.Tensor | None = None
+        episodic_valid_next: torch.Tensor | None = None
         if self.episodic_attn is not None:
-            s_qol = self.episodic_attn(
-                s_qol, episodic_memory, memory_valid_mask=episodic_valid_mask
+            buf_eff, valid_eff = _prepare_step_episodic_memory(
+                bsz,
+                self.config.episodic_window,
+                self.config.gru_dim,
+                device,
+                episodic_memory=episodic_memory,
+                episodic_valid_mask=episodic_valid_mask,
+                episode_start=episode_start,
             )
+            s_qol = self.episodic_attn(s_qol, buf_eff, memory_valid_mask=valid_eff)
             s_pop = (
-                self.episodic_attn(s_pop, episodic_memory, memory_valid_mask=episodic_valid_mask)
+                self.episodic_attn(s_pop, buf_eff, memory_valid_mask=valid_eff)
                 if self.split_task_gru
                 else s_qol
+            )
+            episodic_buf_next, episodic_valid_next = advance_episodic_ring_buffer(
+                buf_eff,
+                valid_eff,
+                h_next,
+                episode_start=None,
+                is_dormant=is_dormant,
+                is_zero_time_retry=is_zero_time_retry,
             )
 
         qol_logits = self.qol_head(self.qol_adapter(s_qol, pers))
@@ -2402,6 +2805,8 @@ class ElderTaskCriticV2(nn.Module):
             aux_dynamics_events=aux_events,
             aux_viability=aux_viab,
             gru_gates=gru_gates,
+            episodic_buf_next=episodic_buf_next,
+            episodic_valid_next=episodic_valid_next,
         )
 
     def forward_sequence(
@@ -2422,6 +2827,8 @@ class ElderTaskCriticV2(nn.Module):
         executed_action_summary_seq: torch.Tensor | None = None,
         episodic_memory_seq: torch.Tensor | None = None,
         episodic_valid_mask_seq: torch.Tensor | None = None,
+        episodic_buf_init: torch.Tensor | None = None,
+        episodic_valid_init: torch.Tensor | None = None,
         return_telemetry: bool = False,
     ) -> TaskCriticOutput:
         bsz, seq_len = dt_prev_seq.shape
@@ -2509,21 +2916,38 @@ class ElderTaskCriticV2(nn.Module):
             h_seq_for_aux = shared_gates["h"]
             gru_gates = shared_gates if return_telemetry else None
 
+        episodic_buf_next: torch.Tensor | None = None
+        episodic_valid_next: torch.Tensor | None = None
         if self.episodic_attn is not None:
-            em_flat = (
-                None
-                if episodic_memory_seq is None
-                else episodic_memory_seq.reshape(
+            if episodic_memory_seq is None:
+                mem_seq, valid_seq, episodic_buf_next, episodic_valid_next = (
+                    build_causal_episodic_windows(
+                        h_seq_for_aux,
+                        self.config.episodic_window,
+                        init_buf=episodic_buf_init,
+                        init_valid=episodic_valid_init,
+                        episode_start=episode_start,
+                        is_dormant=is_dormant,
+                        is_zero_time_retry=is_zero_time_retry,
+                    )
+                )
+                em_flat: torch.Tensor | None = mem_seq.reshape(
+                    bsz * seq_len, self.config.episodic_window, self.config.gru_dim
+                )
+                ev_flat: torch.Tensor | None = valid_seq.reshape(
+                    bsz * seq_len, self.config.episodic_window
+                )
+            else:
+                em_flat = episodic_memory_seq.reshape(
                     bsz * seq_len, episodic_memory_seq.shape[2], self.config.gru_dim
                 )
-            )
-            ev_flat = (
-                None
-                if episodic_valid_mask_seq is None
-                else episodic_valid_mask_seq.reshape(
-                    bsz * seq_len, episodic_valid_mask_seq.shape[2]
+                ev_flat = (
+                    None
+                    if episodic_valid_mask_seq is None
+                    else episodic_valid_mask_seq.reshape(
+                        bsz * seq_len, episodic_valid_mask_seq.shape[2]
+                    )
                 )
-            )
             s_qol = self.episodic_attn(
                 s_qol.reshape(bsz * seq_len, self.config.gru_dim),
                 em_flat,
@@ -2564,6 +2988,8 @@ class ElderTaskCriticV2(nn.Module):
             aux_dynamics_events=aux_events,
             aux_viability=aux_viab,
             gru_gates=gru_gates,
+            episodic_buf_next=episodic_buf_next,
+            episodic_valid_next=episodic_valid_next,
         )
 
 
@@ -2601,7 +3027,7 @@ class _SingleCostCriticV2(nn.Module):
                 num_heads=4 if config.cost_gru_dim % 4 == 0 else 1,
                 gate_bias=DEFAULT_GTRXL_GATE_BIAS,
             )
-            if config.episodic_window > 0
+            if config.cost_episodic_window > 0
             else None
         )
         self.film = ZeroInitBoundedFiLM(
@@ -2687,7 +3113,16 @@ class _SingleCostCriticV2(nn.Module):
             h_next = torch.zeros_like(h_in)
 
         if self.episodic_attn is not None:
-            s_t = self.episodic_attn(s_t, episodic_memory, memory_valid_mask=episodic_valid_mask)
+            buf_eff, valid_eff = _prepare_step_episodic_memory(
+                bsz,
+                self.config.cost_episodic_window,
+                self.config.cost_gru_dim,
+                device,
+                episodic_memory=episodic_memory,
+                episodic_valid_mask=episodic_valid_mask,
+                episode_start=episode_start,
+            )
+            s_t = self.episodic_attn(s_t, buf_eff, memory_valid_mask=valid_eff)
         h_out = F.silu(self.head_norm(self.head_fc(self.film(s_t, pers))))
         val = self.value_head(h_out).squeeze(-1)
         return val, h_next
@@ -2744,37 +3179,63 @@ class _SingleCostCriticV2(nn.Module):
         priv_seq = encoded.priv_summary.view(bsz, seq_len, self.config.cost_d_model)
         u_seq = self.temporal_fuse((z_seq, prev_act, prev_fb, time_seq, pers_seq, priv_seq))
 
+        h_seq_all: torch.Tensor
         if self.gru is not None:
-            s_seq, h_last = self.gru.forward_sequence(
-                u_seq,
-                dt_prev_seq,
-                h_init=h_init,
-                episode_start=episode_start,
-                is_dormant=is_dormant,
-                is_zero_time_retry=is_zero_time_retry,
-                return_gates=False,
-            )
+            if self.episodic_attn is not None:
+                s_seq, h_last, c_gates = self.gru.forward_sequence(
+                    u_seq,
+                    dt_prev_seq,
+                    h_init=h_init,
+                    episode_start=episode_start,
+                    is_dormant=is_dormant,
+                    is_zero_time_retry=is_zero_time_retry,
+                    return_gates=True,
+                )
+                h_seq_all = c_gates["h"]
+            else:
+                s_seq, h_last = self.gru.forward_sequence(
+                    u_seq,
+                    dt_prev_seq,
+                    h_init=h_init,
+                    episode_start=episode_start,
+                    is_dormant=is_dormant,
+                    is_zero_time_retry=is_zero_time_retry,
+                    return_gates=False,
+                )
+                h_seq_all = torch.zeros_like(u_seq)
         else:
             s_seq = u_seq
             h_last = torch.zeros(
                 (bsz, self.config.cost_gru_dim), dtype=torch.float32, device=device
             )
+            h_seq_all = torch.zeros_like(u_seq)
 
         if self.episodic_attn is not None:
-            em_flat = (
-                None
-                if episodic_memory_seq is None
-                else episodic_memory_seq.reshape(
+            if episodic_memory_seq is None:
+                mem_seq, valid_seq, _, _ = build_causal_episodic_windows(
+                    h_seq_all,
+                    self.config.cost_episodic_window,
+                    episode_start=episode_start,
+                    is_dormant=is_dormant,
+                    is_zero_time_retry=is_zero_time_retry,
+                )
+                em_flat: torch.Tensor | None = mem_seq.reshape(
+                    bsz * seq_len, self.config.cost_episodic_window, self.config.cost_gru_dim
+                )
+                ev_flat: torch.Tensor | None = valid_seq.reshape(
+                    bsz * seq_len, self.config.cost_episodic_window
+                )
+            else:
+                em_flat = episodic_memory_seq.reshape(
                     bsz * seq_len, episodic_memory_seq.shape[2], self.config.cost_gru_dim
                 )
-            )
-            ev_flat = (
-                None
-                if episodic_valid_mask_seq is None
-                else episodic_valid_mask_seq.reshape(
-                    bsz * seq_len, episodic_valid_mask_seq.shape[2]
+                ev_flat = (
+                    None
+                    if episodic_valid_mask_seq is None
+                    else episodic_valid_mask_seq.reshape(
+                        bsz * seq_len, episodic_valid_mask_seq.shape[2]
+                    )
                 )
-            )
             s_seq = self.episodic_attn(
                 s_seq.reshape(bsz * seq_len, self.config.cost_gru_dim),
                 em_flat,
@@ -3140,5 +3601,6 @@ __all__ = [
     "EncodedObservation",
     "R6ModelConfig",
     "TaskCriticOutput",
+    "build_causal_episodic_windows",
     "encode_time_phase",
 ]

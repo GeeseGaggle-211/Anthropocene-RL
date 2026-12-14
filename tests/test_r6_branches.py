@@ -24,6 +24,7 @@ from anthropocene_rl.r6.r6_memory import (
     ElderMemorySpec,
     ElderMemoryState,
     RecurrentStateTable,
+    advance_episodic_ring_buffer,
 )
 
 
@@ -204,6 +205,22 @@ def _advance_state(
     )
     next_exec = torch.full_like(state.prev_executed_action, action_scalar)
     next_fb = torch.full_like(state.prev_feedback, obs_score)
+    ep_buf_n: torch.Tensor | None = None
+    ep_val_n: torch.Tensor | None = None
+    tc_ep_buf_n: torch.Tensor | None = None
+    tc_ep_val_n: torch.Tensor | None = None
+    if (
+        state.episodic_buf is not None
+        and state.episodic_valid is not None
+        and state.task_critic_episodic_buf is not None
+        and state.task_critic_episodic_valid is not None
+    ):
+        ep_buf_n, ep_val_n = advance_episodic_ring_buffer(
+            state.episodic_buf, state.episodic_valid, next_actor
+        )
+        tc_ep_buf_n, tc_ep_val_n = advance_episodic_ring_buffer(
+            state.task_critic_episodic_buf, state.task_critic_episodic_valid, next_task
+        )
     return ElderMemoryState(
         actor_h=next_actor,
         task_critic_h=next_task,
@@ -217,7 +234,10 @@ def _advance_state(
         parent_camp_id=state.parent_camp_id,
         is_dormant=False,
         task_critic_pop_h=next_pop,
-        episodic_buf=state.episodic_buf,
+        episodic_buf=ep_buf_n,
+        episodic_valid=ep_val_n,
+        task_critic_episodic_buf=tc_ep_buf_n,
+        task_critic_episodic_valid=tc_ep_val_n,
     )
 
 
@@ -232,8 +252,13 @@ def _snapshot_bytes_digest(snap: Any) -> str:
             st.cost_guard_h,
             st.prev_executed_action,
             st.prev_feedback,
+            st.episodic_buf,
+            st.episodic_valid,
+            st.task_critic_episodic_buf,
+            st.task_critic_episodic_valid,
         ):
-            h.update(tensor.detach().cpu().numpy().tobytes())
+            if tensor is not None:
+                h.update(tensor.detach().cpu().numpy().tobytes())
         h.update(f"{cid}:{st.is_dormant}:{st.dormant_elapsed_years:.6f}".encode())
     return h.hexdigest()
 
@@ -251,6 +276,7 @@ def test_assert_a_first_matches_rollout_cpu_and_cuda_tolerances() -> None:
         prev_action_dim=4,
         prev_feedback_dim=4,
         split_task_gru=True,
+        episodic_dim=8,
     )
     base = ElderMemoryState.zeros(spec, camp_id=2, parent_camp_id=0, last_days=365.0)
     exact_copy = base.clone_detached()
@@ -262,6 +288,10 @@ def test_assert_a_first_matches_rollout_cpu_and_cuda_tolerances() -> None:
         "cost_feas_h",
         "cost_guard_h",
         "task_critic_pop_h",
+        "episodic_buf",
+        "episodic_valid",
+        "task_critic_episodic_buf",
+        "task_critic_episodic_valid",
     }
     assert all(v == 0.0 for v in diffs_cpu.values())
 
@@ -281,6 +311,18 @@ def test_assert_a_first_matches_rollout_cpu_and_cuda_tolerances() -> None:
         task_critic_pop_h=base.task_critic_pop_h.clone()
         if base.task_critic_pop_h is not None
         else None,
+        episodic_buf=None if base.episodic_buf is None else base.episodic_buf.clone(),
+        episodic_valid=None if base.episodic_valid is None else base.episodic_valid.clone(),
+        task_critic_episodic_buf=(
+            None
+            if base.task_critic_episodic_buf is None
+            else base.task_critic_episodic_buf.clone()
+        ),
+        task_critic_episodic_valid=(
+            None
+            if base.task_critic_episodic_valid is None
+            else base.task_critic_episodic_valid.clone()
+        ),
     )
     with pytest.raises(AssertionError, match="actor_h"):
         assert_a_first_matches_rollout(tiny_drift, base, device_type="cpu")
@@ -304,9 +346,56 @@ def test_assert_a_first_matches_rollout_cpu_and_cuda_tolerances() -> None:
         task_critic_pop_h=base.task_critic_pop_h + 2e-6
         if base.task_critic_pop_h is not None
         else None,
+        episodic_buf=None if base.episodic_buf is None else base.episodic_buf.clone(),
+        episodic_valid=None if base.episodic_valid is None else base.episodic_valid.clone(),
+        task_critic_episodic_buf=(
+            None
+            if base.task_critic_episodic_buf is None
+            else base.task_critic_episodic_buf.clone()
+        ),
+        task_critic_episodic_valid=(
+            None
+            if base.task_critic_episodic_valid is None
+            else base.task_critic_episodic_valid.clone()
+        ),
     )
     with pytest.raises(AssertionError, match="task_critic_pop_h"):
         assert_a_first_matches_rollout(big_drift, base, device_type="cuda")
+
+    # Flipped episodic_valid fails BOTH CPU and CUDA immediately
+    assert base.episodic_valid is not None
+    flipped_val = base.episodic_valid.clone()
+    flipped_val[-1] = True
+    bad_ep_val = ElderMemoryState(
+        actor_h=base.actor_h.clone(),
+        task_critic_h=base.task_critic_h.clone(),
+        cost_feas_h=base.cost_feas_h.clone(),
+        cost_guard_h=base.cost_guard_h.clone(),
+        prev_executed_action=base.prev_executed_action.clone(),
+        prev_feedback=base.prev_feedback.clone(),
+        last_days=base.last_days,
+        dormant_elapsed_years=base.dormant_elapsed_years,
+        camp_id=base.camp_id,
+        parent_camp_id=base.parent_camp_id,
+        is_dormant=base.is_dormant,
+        task_critic_pop_h=base.task_critic_pop_h.clone()
+        if base.task_critic_pop_h is not None
+        else None,
+        episodic_buf=None if base.episodic_buf is None else base.episodic_buf.clone(),
+        episodic_valid=flipped_val,
+        task_critic_episodic_buf=(
+            None
+            if base.task_critic_episodic_buf is None
+            else base.task_critic_episodic_buf.clone()
+        ),
+        task_critic_episodic_valid=(
+            None
+            if base.task_critic_episodic_valid is None
+            else base.task_critic_episodic_valid.clone()
+        ),
+    )
+    with pytest.raises(AssertionError, match="episodic_valid"):
+        assert_a_first_matches_rollout(bad_ep_val, base, device_type="cuda")
 
     # Camp metadata mismatch refused
     wrong_camp = ElderMemoryState.zeros(spec, camp_id=9, parent_camp_id=0, last_days=365.0)
@@ -326,6 +415,7 @@ def test_wpb_shared_a_paired_branches_isolation_and_rollout_parity() -> None:
         cost_critic_h_dim=4,
         prev_action_dim=4,
         prev_feedback_dim=4,
+        episodic_dim=8,
     )
     decay_rates = DormantDecayRates.log_spaced(spec)
     world_seed = 90100
@@ -476,15 +566,25 @@ def test_wpb_shared_a_paired_branches_isolation_and_rollout_parity() -> None:
         assert rec.a_final_state is not None and rec.b_final_state is not None
 
         if rec.focal_camp_id == 0:
-            # Identical action under CRN -> bit-identical returns and final hidden states!
+            # Identical action under CRN -> bit-identical returns and final hidden/episodic states!
             assert rec.branch_prob == 0.5
             assert rec.a_return == rec.b_return
             assert torch.equal(rec.a_final_state.actor_h, rec.b_final_state.actor_h)
+            assert (
+                rec.a_final_state.episodic_buf is not None
+                and rec.b_final_state.episodic_buf is not None
+            )
+            assert torch.equal(rec.a_final_state.episodic_buf, rec.b_final_state.episodic_buf)
         elif rec.focal_camp_id == 1:
-            # Larger b action (+4.0 vs +1.5) -> strictly larger return & higher hidden state
+            # Larger b action (+4.0 vs +1.5) -> higher return, hidden state, and episodic buf
             assert rec.branch_prob == 0.25
             assert rec.b_return > rec.a_return
             assert not torch.equal(rec.a_final_state.actor_h, rec.b_final_state.actor_h)
+            assert (
+                rec.a_final_state.episodic_buf is not None
+                and rec.b_final_state.episodic_buf is not None
+            )
+            assert not torch.equal(rec.a_final_state.episodic_buf, rec.b_final_state.episodic_buf)
         elif rec.focal_camp_id == 2:
             # Smaller b action (-2.0 vs +0.5) -> strictly smaller return & lower hidden state
             assert rec.branch_prob == 0.25
@@ -506,6 +606,16 @@ def test_wpb_shared_a_paired_branches_isolation_and_rollout_parity() -> None:
         camp_id=st0.camp_id,
         parent_camp_id=st0.parent_camp_id,
         is_dormant=st0.is_dormant,
+        episodic_buf=None if st0.episodic_buf is None else st0.episodic_buf.clone(),
+        episodic_valid=None if st0.episodic_valid is None else st0.episodic_valid.clone(),
+        task_critic_episodic_buf=(
+            None if st0.task_critic_episodic_buf is None else st0.task_critic_episodic_buf.clone()
+        ),
+        task_critic_episodic_valid=(
+            None
+            if st0.task_critic_episodic_valid is None
+            else st0.task_critic_episodic_valid.clone()
+        ),
     )
     with pytest.raises(AssertionError, match="aFirstMatchesRollout failed"):
         runner.run_paired_recurrent_branches(

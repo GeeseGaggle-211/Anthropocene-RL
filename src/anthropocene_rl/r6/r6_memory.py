@@ -4,10 +4,12 @@ Implements the locked ``ElderMemoryState`` / ``RecurrentStateTable`` contract
 (``docs/ELDER_R6_ARCHITECTURE_AND_PLUMBING.md``, Sections 2.2, 3.1, 3.3, 7.3,
 and ``IF-2`` / ``IF-3`` / ``IF-7``):
 
-* Exact per-camp byte footprint: ``3,457`` B for the default shared TaskCritic
-  GRU-dt specification and ``4,481`` B for the optional split-GRU arm
-  (tensor payload + ``33`` B scalar metadata), plus optional Phase-2 Option C1
-  ``episodic_buf`` hook (``None`` when ``episodic_window == 0``).
+* Exact per-camp byte footprint:
+  - Default Option C1 (``episodic_window=16, episodic_dim=256, split_task_gru=False``):
+    ``3,457 + 2 * (16 * 256 * 4 + 16) = 36,257`` B (``~35.4 KiB``/camp) covering
+    actor and task-critic causal episodic ring buffers plus validity masks.
+  - Option A1 ablation (``episodic_window=0, split_task_gru=False``): exact ``3,457`` B
+    (``4,481`` B with ``split_task_gru=True``; tensor payload + ``33`` B scalar metadata).
 * Continuous-time semigroup-exact exponential decay in ``float64`` before
   casting back to the hidden tensor's dtype so subdivided ``SmoothCalendar``
   dormant steps match lumped decay cleanly.
@@ -15,9 +17,9 @@ and ``IF-2`` / ``IF-3`` / ``IF-7``):
   - Refuse any state mutation when ``is_zero_time_retry`` / ``isZeroTimeRetry``
     is ``True``.
   - Pure exponential decay on ``isDormant`` camps without mutating
-    ``prev_executed_action`` or ``prev_feedback``.
+    ``prev_executed_action``, ``prev_feedback``, or episodic ring buffers.
   - Zero-initialization of newly ``founded`` / ``episodeStart`` daughters
-    without touching the parent camp's hidden state.
+    without touching the parent camp's hidden state or episodic ring buffers.
   - Dropping ``terminated`` camps.
   - Deep-cloned detached ``snapshot()`` / ``restore()`` with camp-set
     verification and schema/spec-validated ``state_dict()`` round-tripping.
@@ -40,7 +42,8 @@ DEFAULT_TASK_CRITIC_H_DIM = 256
 DEFAULT_COST_CRITIC_H_DIM = 128
 DEFAULT_PREV_ACTION_DIM = 64
 DEFAULT_PREV_FEEDBACK_DIM = 24
-DEFAULT_EPISODIC_DIM = 128
+DEFAULT_EPISODIC_WINDOW = 16
+DEFAULT_EPISODIC_DIM = 256
 
 # Scalar metadata footprint per ElderMemoryState:
 #   last_days (float64, 8 B) + dormant_elapsed_years (float64, 8 B)
@@ -82,6 +85,7 @@ __all__ = [
     "DEFAULT_ACTOR_H_DIM",
     "DEFAULT_COST_CRITIC_H_DIM",
     "DEFAULT_EPISODIC_DIM",
+    "DEFAULT_EPISODIC_WINDOW",
     "DEFAULT_PREV_ACTION_DIM",
     "DEFAULT_PREV_FEEDBACK_DIM",
     "DEFAULT_TASK_CRITIC_H_DIM",
@@ -93,6 +97,7 @@ __all__ = [
     "RecurrentStateKey",
     "RecurrentStateSnapshot",
     "RecurrentStateTable",
+    "advance_episodic_ring_buffer",
     "apply_semigroup_decay",
     "log_spaced_decay_rates",
 ]
@@ -148,6 +153,20 @@ def _validate_float32_tensor(
     return tensor
 
 
+def _validate_bool_tensor(
+    tensor: Any,
+    name: str,
+    expected_shape: tuple[int, ...],
+) -> torch.Tensor:
+    if not isinstance(tensor, torch.Tensor):
+        raise ValueError(f"{name} must be a torch.Tensor, got {type(tensor).__name__}")
+    if tensor.dtype != torch.bool:
+        raise ValueError(f"{name} must have dtype bool, got {tensor.dtype}")
+    if tuple(tensor.shape) != expected_shape:
+        raise ValueError(f"{name} must have shape {expected_shape}, got {tuple(tensor.shape)}")
+    return tensor
+
+
 def _validate_decay_rate_tensor(
     tensor: Any,
     name: str,
@@ -199,7 +218,7 @@ class ElderMemorySpec:
     prev_action_dim: int = DEFAULT_PREV_ACTION_DIM
     prev_feedback_dim: int = DEFAULT_PREV_FEEDBACK_DIM
     split_task_gru: bool = False
-    episodic_window: int = 0
+    episodic_window: int = DEFAULT_EPISODIC_WINDOW
     episodic_dim: int = DEFAULT_EPISODIC_DIM
 
     def __post_init__(self) -> None:
@@ -221,9 +240,13 @@ class ElderMemorySpec:
             + 2 * self.cost_critic_h_dim
             + self.prev_action_dim
             + self.prev_feedback_dim
-            + (self.episodic_window * self.episodic_dim if self.episodic_window > 0 else 0)
         )
-        return num_floats * 4 + METADATA_NBYTES
+        episodic_bytes = (
+            2 * (self.episodic_window * self.episodic_dim * 4 + self.episodic_window)
+            if self.episodic_window > 0
+            else 0
+        )
+        return num_floats * 4 + episodic_bytes + METADATA_NBYTES
 
     def to_dict(self) -> dict[str, Any]:
         """Serialize this spec to a plain dictionary."""
@@ -253,14 +276,14 @@ class ElderMemorySpec:
             prev_action_dim=payload.get("prev_action_dim", DEFAULT_PREV_ACTION_DIM),
             prev_feedback_dim=payload.get("prev_feedback_dim", DEFAULT_PREV_FEEDBACK_DIM),
             split_task_gru=payload.get("split_task_gru", False),
-            episodic_window=payload.get("episodic_window", 0),
+            episodic_window=payload.get("episodic_window", DEFAULT_EPISODIC_WINDOW),
             episodic_dim=payload.get("episodic_dim", DEFAULT_EPISODIC_DIM),
         )
 
 
 @dataclass(frozen=True)
 class ElderMemoryState:
-    """Immutable per-camp recurrent hidden state and cached 1-step execution feedback."""
+    """Immutable per-camp recurrent hidden state, episodic buffers, and 1-step feedback."""
 
     actor_h: torch.Tensor
     task_critic_h: torch.Tensor
@@ -275,6 +298,9 @@ class ElderMemoryState:
     is_dormant: bool
     task_critic_pop_h: torch.Tensor | None = None
     episodic_buf: torch.Tensor | None = None
+    episodic_valid: torch.Tensor | None = None
+    task_critic_episodic_buf: torch.Tensor | None = None
+    task_critic_episodic_valid: torch.Tensor | None = None
 
     def validate(self, spec: ElderMemorySpec) -> None:
         """Validate tensor dtypes, shapes, finiteness, device consistency, and metadata."""
@@ -334,6 +360,16 @@ class ElderMemoryState:
         if spec.episodic_window > 0:
             if self.episodic_buf is None:
                 raise ValueError("episodic_buf is required when spec.episodic_window > 0")
+            if self.episodic_valid is None:
+                raise ValueError("episodic_valid is required when spec.episodic_window > 0")
+            if self.task_critic_episodic_buf is None:
+                raise ValueError(
+                    "task_critic_episodic_buf is required when spec.episodic_window > 0"
+                )
+            if self.task_critic_episodic_valid is None:
+                raise ValueError(
+                    "task_critic_episodic_valid is required when spec.episodic_window > 0"
+                )
             tensors.append(
                 (
                     "episodic_buf",
@@ -344,8 +380,49 @@ class ElderMemoryState:
                     ),
                 )
             )
-        elif self.episodic_buf is not None:
-            raise ValueError("episodic_buf must be None when spec.episodic_window == 0")
+            tensors.append(
+                (
+                    "episodic_valid",
+                    _validate_bool_tensor(
+                        self.episodic_valid,
+                        "episodic_valid",
+                        (spec.episodic_window,),
+                    ),
+                )
+            )
+            tensors.append(
+                (
+                    "task_critic_episodic_buf",
+                    _validate_float32_tensor(
+                        self.task_critic_episodic_buf,
+                        "task_critic_episodic_buf",
+                        (spec.episodic_window, spec.episodic_dim),
+                    ),
+                )
+            )
+            tensors.append(
+                (
+                    "task_critic_episodic_valid",
+                    _validate_bool_tensor(
+                        self.task_critic_episodic_valid,
+                        "task_critic_episodic_valid",
+                        (spec.episodic_window,),
+                    ),
+                )
+            )
+        else:
+            if self.episodic_buf is not None:
+                raise ValueError("episodic_buf must be None when spec.episodic_window == 0")
+            if self.episodic_valid is not None:
+                raise ValueError("episodic_valid must be None when spec.episodic_window == 0")
+            if self.task_critic_episodic_buf is not None:
+                raise ValueError(
+                    "task_critic_episodic_buf must be None when spec.episodic_window == 0"
+                )
+            if self.task_critic_episodic_valid is not None:
+                raise ValueError(
+                    "task_critic_episodic_valid must be None when spec.episodic_window == 0"
+                )
 
         expected_device = tensors[0][1].device
         for name, tensor in tensors[1:]:
@@ -378,6 +455,7 @@ class ElderMemoryState:
         cid = _require_int(camp_id, "camp_id", min_value=0)
         pid = _require_int(parent_camp_id, "parent_camp_id", min_value=-1)
         days = _require_finite_float(last_days, "last_days")
+        has_ep = spec.episodic_window > 0
         state = cls(
             actor_h=torch.zeros((1, spec.actor_h_dim), dtype=torch.float32, device=device),
             task_critic_h=torch.zeros(
@@ -409,7 +487,24 @@ class ElderMemoryState:
                 torch.zeros(
                     (spec.episodic_window, spec.episodic_dim), dtype=torch.float32, device=device
                 )
-                if spec.episodic_window > 0
+                if has_ep
+                else None
+            ),
+            episodic_valid=(
+                torch.zeros((spec.episodic_window,), dtype=torch.bool, device=device)
+                if has_ep
+                else None
+            ),
+            task_critic_episodic_buf=(
+                torch.zeros(
+                    (spec.episodic_window, spec.episodic_dim), dtype=torch.float32, device=device
+                )
+                if has_ep
+                else None
+            ),
+            task_critic_episodic_valid=(
+                torch.zeros((spec.episodic_window,), dtype=torch.bool, device=device)
+                if has_ep
                 else None
             ),
         )
@@ -444,6 +539,21 @@ class ElderMemoryState:
                 if self.episodic_buf is None
                 else _clone_detached_tensor(self.episodic_buf, device=device)
             ),
+            episodic_valid=(
+                None
+                if self.episodic_valid is None
+                else _clone_detached_tensor(self.episodic_valid, device=device)
+            ),
+            task_critic_episodic_buf=(
+                None
+                if self.task_critic_episodic_buf is None
+                else _clone_detached_tensor(self.task_critic_episodic_buf, device=device)
+            ),
+            task_critic_episodic_valid=(
+                None
+                if self.task_critic_episodic_valid is None
+                else _clone_detached_tensor(self.task_critic_episodic_valid, device=device)
+            ),
         )
 
     def nbytes(self) -> int:
@@ -456,10 +566,15 @@ class ElderMemoryState:
             self.prev_executed_action,
             self.prev_feedback,
         ]
-        if self.task_critic_pop_h is not None:
-            tensors.append(self.task_critic_pop_h)
-        if self.episodic_buf is not None:
-            tensors.append(self.episodic_buf)
+        for opt_t in (
+            self.task_critic_pop_h,
+            self.episodic_buf,
+            self.episodic_valid,
+            self.task_critic_episodic_buf,
+            self.task_critic_episodic_valid,
+        ):
+            if opt_t is not None:
+                tensors.append(opt_t)
         tensor_bytes = sum(t.numel() * t.element_size() for t in tensors)
         return tensor_bytes + METADATA_NBYTES
 
@@ -479,6 +594,19 @@ class ElderMemoryState:
             ),
             "episodic_buf": (
                 None if self.episodic_buf is None else self.episodic_buf.detach().cpu().clone()
+            ),
+            "episodic_valid": (
+                None if self.episodic_valid is None else self.episodic_valid.detach().cpu().clone()
+            ),
+            "task_critic_episodic_buf": (
+                None
+                if self.task_critic_episodic_buf is None
+                else self.task_critic_episodic_buf.detach().cpu().clone()
+            ),
+            "task_critic_episodic_valid": (
+                None
+                if self.task_critic_episodic_valid is None
+                else self.task_critic_episodic_valid.detach().cpu().clone()
             ),
             "last_days": float(self.last_days),
             "dormant_elapsed_years": float(self.dormant_elapsed_years),
@@ -532,9 +660,136 @@ class ElderMemoryState:
             is_dormant=_require_bool(payload["is_dormant"], "is_dormant"),
             task_critic_pop_h=_extract_optional_tensor("task_critic_pop_h"),
             episodic_buf=_extract_optional_tensor("episodic_buf"),
+            episodic_valid=_extract_optional_tensor("episodic_valid"),
+            task_critic_episodic_buf=_extract_optional_tensor("task_critic_episodic_buf"),
+            task_critic_episodic_valid=_extract_optional_tensor("task_critic_episodic_valid"),
         )
         state.validate(spec)
         return state
+
+
+def _coerce_step_bool_mask(
+    flag: torch.Tensor | bool | None,
+    ref_b: torch.Tensor,
+    bsz: int,
+    device: torch.device,
+    name: str,
+) -> torch.Tensor:
+    if flag is None:
+        return torch.zeros_like(ref_b, dtype=torch.bool, device=device)
+    if isinstance(flag, bool):
+        return (
+            torch.ones_like(ref_b, dtype=torch.bool, device=device)
+            if flag
+            else torch.zeros_like(ref_b, dtype=torch.bool, device=device)
+        )
+    if not isinstance(flag, torch.Tensor):
+        raise ValueError(f"{name} must be bool, Tensor, or None, got {type(flag).__name__}")
+    if flag.dtype != torch.bool:
+        raise ValueError(f"{name} must have dtype bool, got {flag.dtype}")
+    if flag.ndim == 0 and bsz == 1:
+        return flag.to(device=device).reshape(1)
+    if tuple(flag.shape) != (bsz,):
+        raise ValueError(f"{name} must have shape {(bsz,)}, got {tuple(flag.shape)}")
+    return flag.to(device=device)
+
+
+def advance_episodic_ring_buffer(
+    buf: torch.Tensor,
+    valid: torch.Tensor,
+    h_next: torch.Tensor,
+    *,
+    episode_start: torch.Tensor | bool | None = None,
+    is_dormant: torch.Tensor | bool | None = None,
+    is_zero_time_retry: torch.Tensor | bool = False,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Advance a causal episodic ring buffer by one step using pure functional tensor ops.
+
+    Accepts either batched ``(buf [B, W, D], valid [B, W], h_next [B, D])`` or unbatched
+    single-camp ``(buf [W, D], valid [W], h_next [D] or [1, D])`` tensors and preserves
+    input rank on return:
+
+    * Resets ``(buf, valid)`` to ``(zeros, False)`` on ``episode_start`` BEFORE shifting.
+    * Shifts ``[buf[:, 1:], h_next]`` and ``[valid[:, 1:], True]`` ONLY on active
+      non-dormant, non-retry steps.
+    * Leaves ``(buf, valid)`` unchanged on ``is_dormant`` and ``is_zero_time_retry``.
+    """
+    if not isinstance(buf, torch.Tensor) or not buf.is_floating_point():
+        raise ValueError("buf must be a floating-point torch.Tensor")
+    if not isinstance(valid, torch.Tensor) or valid.dtype != torch.bool:
+        raise ValueError("valid must be a bool torch.Tensor")
+    if not isinstance(h_next, torch.Tensor) or not h_next.is_floating_point():
+        raise ValueError("h_next must be a floating-point torch.Tensor")
+
+    if buf.ndim == 2:
+        unbatched = True
+        window, dim = buf.shape
+        if tuple(valid.shape) != (window,):
+            raise ValueError(f"valid must have shape {(window,)}, got {tuple(valid.shape)}")
+        if h_next.ndim == 1 and h_next.shape[0] == dim:
+            h_b = h_next.unsqueeze(0)
+        elif h_next.ndim == 2 and tuple(h_next.shape) == (1, dim):
+            h_b = h_next
+        else:
+            raise ValueError(
+                f"h_next must have shape {(dim,)} or {(1, dim)} for unbatched buf, "
+                f"got {tuple(h_next.shape)}"
+            )
+        buf_b = buf.unsqueeze(0)
+        valid_b = valid.unsqueeze(0)
+        bsz = 1
+    elif buf.ndim == 3:
+        unbatched = False
+        bsz, window, dim = buf.shape
+        if tuple(valid.shape) != (bsz, window):
+            raise ValueError(f"valid must have shape {(bsz, window)}, got {tuple(valid.shape)}")
+        if tuple(h_next.shape) != (bsz, dim):
+            raise ValueError(f"h_next must have shape {(bsz, dim)}, got {tuple(h_next.shape)}")
+        buf_b = buf
+        valid_b = valid
+        h_b = h_next
+    else:
+        raise ValueError(
+            f"buf must have shape [B, W, D] or [W, D], got {tuple(buf.shape)}"
+        )
+
+    device = buf_b.device
+    valid_b = valid_b.to(device=device)
+    h_b = h_b.to(device=device, dtype=buf_b.dtype)
+
+    ref_b = h_b[:, 0]
+    ep_mask = _coerce_step_bool_mask(episode_start, ref_b, bsz, device, "episode_start")
+    dorm_mask = _coerce_step_bool_mask(is_dormant, ref_b, bsz, device, "is_dormant")
+    retry_mask = _coerce_step_bool_mask(
+        is_zero_time_retry, ref_b, bsz, device, "is_zero_time_retry"
+    )
+
+    if not torch.onnx.is_in_onnx_export() and bool((dorm_mask & retry_mask).any().item()):
+        raise ValueError("a step cannot be both dormant and a zero-time retry")
+
+    if window == 0:
+        out_buf = buf_b.clone()
+        out_valid = valid_b.clone()
+        return (out_buf.squeeze(0), out_valid.squeeze(0)) if unbatched else (out_buf, out_valid)
+
+    # 1. Reset to zeros / False on episode_start BEFORE shifting (pure bool ops for ORT opset 17).
+    buf_eff = torch.where(ep_mask[:, None, None], torch.zeros_like(buf_b), buf_b)
+    valid_eff = (~ep_mask[:, None]) & valid_b
+
+    # 2. Candidate shifted buffer pushing h_next into newest slot W-1 (dynamic-batch ONNX safe).
+    shifted_buf = torch.cat((buf_eff[:, 1:, :], h_b.unsqueeze(1)), dim=1)
+    ones_col = torch.ones_like(valid_eff[:, :1])
+    shifted_valid = torch.cat((valid_eff[:, 1:], ones_col), dim=1)
+
+    # 3. Shift ONLY on active non-dormant non-retry steps.
+    should_push = (~dorm_mask) & (~retry_mask)
+    push_col = should_push[:, None]
+    next_buf = torch.where(should_push[:, None, None], shifted_buf, buf_eff)
+    next_valid = (push_col & shifted_valid) | ((~push_col) & valid_eff)
+
+    if unbatched:
+        return next_buf.squeeze(0), next_valid.squeeze(0)
+    return next_buf, next_valid
 
 
 def apply_semigroup_decay(
@@ -842,6 +1097,9 @@ class RecurrentStateTable:
         is_zero_time_retry: bool = False,
         task_critic_pop_h: torch.Tensor | None = None,
         episodic_buf: torch.Tensor | None = None,
+        episodic_valid: torch.Tensor | None = None,
+        task_critic_episodic_buf: torch.Tensor | None = None,
+        task_critic_episodic_valid: torch.Tensor | None = None,
         parent_camp_id: int | None = None,
     ) -> ElderMemoryState:
         """Commit Attempt-0's pre-action ``h_t`` and finalized step ``(executed_action, feedback)``.
@@ -861,21 +1119,66 @@ class RecurrentStateTable:
         else:
             resolved_parent = _require_int(parent_camp_id, "parent_camp_id", min_value=-1)
 
-        if episodic_buf is not None:
-            resolved_episodic: torch.Tensor | None = _clone_detached_tensor(
-                episodic_buf, "episodic_buf"
-            )
-        elif self._spec.episodic_window > 0 and existing is not None:
-            resolved_episodic = (
-                None
-                if existing.episodic_buf is None
-                else _clone_detached_tensor(existing.episodic_buf, "episodic_buf")
-            )
-        else:
-            resolved_episodic = None
+        actor_h_cloned = _clone_detached_tensor(actor_h, "actor_h")
+        target_device = actor_h_cloned.device
+
+        def _resolve_ep_buf(
+            provided: torch.Tensor | None,
+            existing_val: torch.Tensor | None,
+            name: str,
+        ) -> torch.Tensor | None:
+            if provided is not None:
+                return _clone_detached_tensor(provided, name)
+            if self._spec.episodic_window > 0:
+                if existing_val is not None:
+                    return _clone_detached_tensor(existing_val, name)
+                return torch.zeros(
+                    (self._spec.episodic_window, self._spec.episodic_dim),
+                    dtype=torch.float32,
+                    device=target_device,
+                )
+            return None
+
+        def _resolve_ep_valid(
+            provided: torch.Tensor | None,
+            existing_val: torch.Tensor | None,
+            name: str,
+        ) -> torch.Tensor | None:
+            if provided is not None:
+                return _clone_detached_tensor(provided, name)
+            if self._spec.episodic_window > 0:
+                if existing_val is not None:
+                    return _clone_detached_tensor(existing_val, name)
+                return torch.zeros(
+                    (self._spec.episodic_window,),
+                    dtype=torch.bool,
+                    device=target_device,
+                )
+            return None
+
+        resolved_episodic = _resolve_ep_buf(
+            episodic_buf,
+            None if existing is None else existing.episodic_buf,
+            "episodic_buf",
+        )
+        resolved_episodic_valid = _resolve_ep_valid(
+            episodic_valid,
+            None if existing is None else existing.episodic_valid,
+            "episodic_valid",
+        )
+        resolved_tc_episodic = _resolve_ep_buf(
+            task_critic_episodic_buf,
+            None if existing is None else existing.task_critic_episodic_buf,
+            "task_critic_episodic_buf",
+        )
+        resolved_tc_episodic_valid = _resolve_ep_valid(
+            task_critic_episodic_valid,
+            None if existing is None else existing.task_critic_episodic_valid,
+            "task_critic_episodic_valid",
+        )
 
         next_state = ElderMemoryState(
-            actor_h=_clone_detached_tensor(actor_h, "actor_h"),
+            actor_h=actor_h_cloned,
             task_critic_h=_clone_detached_tensor(task_critic_h, "task_critic_h"),
             cost_feas_h=_clone_detached_tensor(cost_feas_h, "cost_feas_h"),
             cost_guard_h=_clone_detached_tensor(cost_guard_h, "cost_guard_h"),
@@ -892,6 +1195,9 @@ class RecurrentStateTable:
                 else _clone_detached_tensor(task_critic_pop_h, "task_critic_pop_h")
             ),
             episodic_buf=resolved_episodic,
+            episodic_valid=resolved_episodic_valid,
+            task_critic_episodic_buf=resolved_tc_episodic,
+            task_critic_episodic_valid=resolved_tc_episodic_valid,
         )
         next_state.validate(self._spec)
         self._entries[key] = next_state
@@ -908,7 +1214,7 @@ class RecurrentStateTable:
         decay_rates: DormantDecayRates,
         is_zero_time_retry: bool = False,
     ) -> ElderMemoryState:
-        """Apply pure semigroup decay to a dormant camp without touching cached action/feedback."""
+        """Apply pure semigroup decay to a dormant camp; action/feedback/episodic stay fixed."""
         if _require_bool(is_zero_time_retry, "is_zero_time_retry"):
             raise ValueError("Cannot apply_dormant_step on a zero-time legality retry")
 
@@ -962,6 +1268,21 @@ class RecurrentStateTable:
                 None
                 if current.episodic_buf is None
                 else _clone_detached_tensor(current.episodic_buf)
+            ),
+            episodic_valid=(
+                None
+                if current.episodic_valid is None
+                else _clone_detached_tensor(current.episodic_valid)
+            ),
+            task_critic_episodic_buf=(
+                None
+                if current.task_critic_episodic_buf is None
+                else _clone_detached_tensor(current.task_critic_episodic_buf)
+            ),
+            task_critic_episodic_valid=(
+                None
+                if current.task_critic_episodic_valid is None
+                else _clone_detached_tensor(current.task_critic_episodic_valid)
             ),
         )
         next_state.validate(self._spec)

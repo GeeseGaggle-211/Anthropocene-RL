@@ -1636,6 +1636,8 @@ def run_live_p0_to_p4_smoke(
         step_samples: list[ActionSchema13Sample] = []
         step_latents: list[ActionLatents] = []
         h_t = torch.zeros((bsz, cfg.gru_dim), dtype=torch.float32)
+        ep_buf_t: torch.Tensor | None = None
+        ep_val_t: torch.Tensor | None = None
         for t_i in range(seq_len):
             s_out = teacher_actor.sample_step(
                 {k: v[:, t_i] for k, v in actor_obs_seq.items()},
@@ -1648,10 +1650,14 @@ def run_live_p0_to_p4_smoke(
                 season_phase=critic_batch.season_phase_seq[:, t_i],
                 episode_start=critic_batch.episode_start[:, t_i],
                 is_dormant=critic_batch.is_dormant[:, t_i],
+                episodic_memory=ep_buf_t,
+                episodic_valid_mask=ep_val_t,
                 deterministic=False,
                 generator=gen,
             )
             h_t = s_out.h_next
+            ep_buf_t = s_out.episodic_buf_next
+            ep_val_t = s_out.episodic_valid_next
             step_samples.append(s_out.sample)
             step_latents.append(s_out.latents)
 
@@ -1998,6 +2004,8 @@ def run_live_p0_to_p4_smoke(
             episode_start=mb.episode_start,
             is_dormant=mb.is_dormant,
             is_zero_time_retry=mb.is_retry,
+            episodic_buf_init=mb.episodic_buf_init_actor,
+            episodic_valid_init=mb.episodic_valid_init_actor,
         )
         cat_logits, _ = cur_actor.heads._stage1_logits(
             s_seq.reshape(mb.num_chunks * mb.seq_len, cur_actor.config.gru_dim)
@@ -2137,6 +2145,18 @@ def make_live_neural_continuation_fn(
 
         obs_t = obs_np_to_tensors(obs_map, normalizer=normalizer, unsqueeze_batch=True)
         masks_t = {k: v.unsqueeze(0) for k, v in extract_observation_action_masks(obs_map).items()}
+        actor_ep_in = None if state.episodic_buf is None else state.episodic_buf.unsqueeze(0)
+        actor_ep_val = None if state.episodic_valid is None else state.episodic_valid.unsqueeze(0)
+        tc_ep_in = (
+            None
+            if state.task_critic_episodic_buf is None
+            else state.task_critic_episodic_buf.unsqueeze(0)
+        )
+        tc_ep_val = (
+            None
+            if state.task_critic_episodic_valid is None
+            else state.task_critic_episodic_valid.unsqueeze(0)
+        )
 
         with torch.no_grad():
             a_out = actor.sample_step(
@@ -2148,6 +2168,8 @@ def make_live_neural_continuation_fn(
                 dt_prev=dt_prev,
                 dt_next=dt_next,
                 season_phase=season_phase,
+                episodic_memory=actor_ep_in,
+                episodic_valid_mask=actor_ep_val,
                 deterministic=True,
             )
             t_out = task_critic.forward_step(
@@ -2158,6 +2180,8 @@ def make_live_neural_continuation_fn(
                 dt_prev=dt_prev,
                 dt_next=dt_next,
                 season_phase=season_phase,
+                episodic_memory=tc_ep_in,
+                episodic_valid_mask=tc_ep_val,
             )
             c_out = cost_critics.forward_step(
                 obs_t,
@@ -2199,6 +2223,26 @@ def make_live_neural_continuation_fn(
             camp_id=camp_id,
             parent_camp_id=state.parent_camp_id,
             is_dormant=False,
+            episodic_buf=(
+                None
+                if a_out.episodic_buf_next is None
+                else a_out.episodic_buf_next.squeeze(0).detach().clone()
+            ),
+            episodic_valid=(
+                None
+                if a_out.episodic_valid_next is None
+                else a_out.episodic_valid_next.squeeze(0).detach().clone()
+            ),
+            task_critic_episodic_buf=(
+                None
+                if t_out.episodic_buf_next is None
+                else t_out.episodic_buf_next.squeeze(0).detach().clone()
+            ),
+            task_critic_episodic_valid=(
+                None
+                if t_out.episodic_valid_next is None
+                else t_out.episodic_valid_next.squeeze(0).detach().clone()
+            ),
         )
         return directive, next_state
 

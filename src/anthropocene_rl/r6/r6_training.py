@@ -78,6 +78,7 @@ from anthropocene_rl.r6.r6_memory import (
     ElderMemorySpec,
     ElderMemoryState,
     RecurrentStateTable,
+    advance_episodic_ring_buffer,
 )
 from anthropocene_rl.r6.r6_model import (
     ACTOR_AUX_DELTA_DIM,
@@ -320,6 +321,8 @@ class P3CriticWarmupBatch:
     episode_start: torch.Tensor | None = None
     is_dormant: torch.Tensor | None = None
     is_zero_time_retry: torch.Tensor | None = None
+    episodic_buf_init_task: torch.Tensor | None = None
+    episodic_valid_init_task: torch.Tensor | None = None
     world_seeds: tuple[int, ...] = ()
 
     def effective_mask(self) -> torch.Tensor:
@@ -411,6 +414,8 @@ def run_p3_critic_warmup_gate(
                         episode_start=eval_batch.episode_start,
                         is_dormant=eval_batch.is_dormant,
                         is_zero_time_retry=eval_batch.is_zero_time_retry,
+                        episodic_buf_init=eval_batch.episodic_buf_init_task,
+                        episodic_valid_init=eval_batch.episodic_valid_init_task,
                     )
                     ec_out = cost_critics.forward_sequence(
                         eval_batch.obs_seq,
@@ -506,6 +511,8 @@ def run_p3_critic_warmup_gate(
                 episode_start=batch.episode_start,
                 is_dormant=batch.is_dormant,
                 is_zero_time_retry=batch.is_zero_time_retry,
+                episodic_buf_init=batch.episodic_buf_init_task,
+                episodic_valid_init=batch.episodic_valid_init_task,
             )
             c_out = cost_critics.forward_sequence(
                 batch.obs_seq,
@@ -764,7 +771,7 @@ def run_r6_local_diagnostic_pipeline(
             ref_scale=25.0, train_returns=pop_returns, num_bins=cfg.hl_gauss_bins
         )
 
-        # Instantiate Option A1 models & apply dead-column weight zeroing.
+        # Instantiate Option C1 models & apply dead-column weight zeroing.
         actor = ElderActorV2(cfg)
         task_critic = ElderTaskCriticV2(cfg)
         cost_critics = ElderCostCriticsV2(cfg)
@@ -797,6 +804,8 @@ def run_r6_local_diagnostic_pipeline(
             step_samples: list[ActionSchema13Sample] = []
             step_latents: list[ActionLatents] = []
             h_t = torch.zeros((bsz, cfg.gru_dim), dtype=torch.float32)
+            ep_buf_t: torch.Tensor | None = None
+            ep_val_t: torch.Tensor | None = None
             for t_idx in range(seq_len):
                 s_out = actor.sample_step(
                     {k: v[:, t_idx] for k, v in actor_obs.items()},
@@ -809,10 +818,14 @@ def run_r6_local_diagnostic_pipeline(
                     season_phase=season_phase[:, t_idx],
                     episode_start=episode_start[:, t_idx],
                     is_dormant=is_dormant[:, t_idx],
+                    episodic_memory=ep_buf_t,
+                    episodic_valid_mask=ep_val_t,
                     deterministic=False,
                     generator=gen,
                 )
                 h_t = s_out.h_next
+                ep_buf_t = s_out.episodic_buf_next
+                ep_val_t = s_out.episodic_valid_next
                 step_samples.append(s_out.sample)
                 step_latents.append(s_out.latents)
 
@@ -1035,6 +1048,8 @@ def run_r6_local_diagnostic_pipeline(
                 episode_start=mb.episode_start,
                 is_dormant=mb.is_dormant,
                 is_zero_time_retry=mb.is_retry,
+                episodic_buf_init=mb.episodic_buf_init_actor,
+                episodic_valid_init=mb.episodic_valid_init_actor,
             )
             cat_logits, _ = cur_actor.heads._stage1_logits(
                 s_seq.reshape(mb.num_chunks * mb.seq_len, cur_actor.config.gru_dim)
@@ -1099,6 +1114,8 @@ def run_r6_local_diagnostic_pipeline(
             actor_h_dim=cfg.gru_dim,
             task_critic_h_dim=cfg.gru_dim,
             cost_critic_h_dim=cfg.cost_gru_dim,
+            episodic_window=cfg.episodic_window,
+            episodic_dim=cfg.gru_dim,
         )
         mem_table = RecurrentStateTable(mem_spec)
         mem_table.reset_camp(world_tuple[0], "diag", 0, last_days=0.0)
@@ -1113,9 +1130,29 @@ def run_r6_local_diagnostic_pipeline(
             def _fn(
                 decision: int, camp_id: int, obs: Any, state: ElderMemoryState
             ) -> tuple[float, ElderMemoryState]:
+                nxt_actor_h = state.actor_h * 0.9 + 0.1 * val
+                nxt_tc_h = state.task_critic_h.clone()
+                ep_buf_n: torch.Tensor | None = None
+                ep_val_n: torch.Tensor | None = None
+                tc_ep_buf_n: torch.Tensor | None = None
+                tc_ep_val_n: torch.Tensor | None = None
+                if (
+                    state.episodic_buf is not None
+                    and state.episodic_valid is not None
+                    and state.task_critic_episodic_buf is not None
+                    and state.task_critic_episodic_valid is not None
+                ):
+                    ep_buf_n, ep_val_n = advance_episodic_ring_buffer(
+                        state.episodic_buf, state.episodic_valid, nxt_actor_h
+                    )
+                    tc_ep_buf_n, tc_ep_val_n = advance_episodic_ring_buffer(
+                        state.task_critic_episodic_buf,
+                        state.task_critic_episodic_valid,
+                        nxt_tc_h,
+                    )
                 nxt = ElderMemoryState(
-                    actor_h=state.actor_h * 0.9 + 0.1 * val,
-                    task_critic_h=state.task_critic_h.clone(),
+                    actor_h=nxt_actor_h,
+                    task_critic_h=nxt_tc_h,
                     cost_feas_h=state.cost_feas_h.clone(),
                     cost_guard_h=state.cost_guard_h.clone(),
                     prev_executed_action=state.prev_executed_action.clone(),
@@ -1125,6 +1162,10 @@ def run_r6_local_diagnostic_pipeline(
                     camp_id=state.camp_id,
                     parent_camp_id=state.parent_camp_id,
                     is_dormant=False,
+                    episodic_buf=ep_buf_n,
+                    episodic_valid=ep_val_n,
+                    task_critic_episodic_buf=tc_ep_buf_n,
+                    task_critic_episodic_valid=tc_ep_val_n,
                 )
                 return val, nxt
 

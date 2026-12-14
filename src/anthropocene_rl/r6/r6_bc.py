@@ -152,6 +152,8 @@ class R6BCBatch:
     is_dormant: torch.Tensor | None = None
     is_zero_time_retry: torch.Tensor | None = None
     h_init: torch.Tensor | None = None
+    episodic_buf_init: torch.Tensor | None = None
+    episodic_valid_init: torch.Tensor | None = None
     aux_delta_targets: torch.Tensor | None = None
     role_weights: torch.Tensor | None = None
     world_seeds: tuple[int, ...] = ()
@@ -308,6 +310,8 @@ def compute_r6_bc_loss(
         episode_start=batch.episode_start,
         is_dormant=batch.is_dormant,
         is_zero_time_retry=batch.is_zero_time_retry,
+        episodic_buf_init=batch.episodic_buf_init,
+        episodic_valid_init=batch.episodic_valid_init,
         action_history_dropout=cfg.action_history_dropout,
         return_telemetry=return_telemetry,
     )
@@ -536,6 +540,8 @@ def run_copycat_stress_test(
                 episode_start=batch.episode_start,
                 is_dormant=batch.is_dormant,
                 is_zero_time_retry=batch.is_zero_time_retry,
+                episodic_buf_init=batch.episodic_buf_init,
+                episodic_valid_init=batch.episodic_valid_init,
                 action_history_dropout=0.0,
             )
 
@@ -567,6 +573,8 @@ def run_copycat_stress_test(
                 episode_start=batch.episode_start,
                 is_dormant=batch.is_dormant,
                 is_zero_time_retry=batch.is_zero_time_retry,
+                episodic_buf_init=batch.episodic_buf_init,
+                episodic_valid_init=batch.episodic_valid_init,
                 action_history_dropout=0.0,
             )
 
@@ -584,6 +592,9 @@ def run_copycat_stress_test(
                 dt_next=batch.dt_next_seq[:, 0],
                 season_phase=batch.season_phase_seq[:, 0],
                 personality=None if batch.personality_seq is None else batch.personality_seq[:, 0],
+                episode_start=None if batch.episode_start is None else batch.episode_start[:, 0],
+                episodic_memory=batch.episodic_buf_init,
+                episodic_valid_mask=batch.episodic_valid_init,
                 deterministic=True,
             )
             step_pert = actor.sample_step(
@@ -596,6 +607,9 @@ def run_copycat_stress_test(
                 dt_next=batch.dt_next_seq[:, 0],
                 season_phase=batch.season_phase_seq[:, 0],
                 personality=None if batch.personality_seq is None else batch.personality_seq[:, 0],
+                episode_start=None if batch.episode_start is None else batch.episode_start[:, 0],
+                episodic_memory=batch.episodic_buf_init,
+                episodic_valid_mask=batch.episodic_valid_init,
                 deterministic=True,
             )
             action_l1 = float(

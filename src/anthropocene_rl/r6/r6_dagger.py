@@ -44,6 +44,7 @@ from .r6_memory import (
     ElderMemoryState,
     RecurrentStateSnapshot,
     RecurrentStateTable,
+    advance_episodic_ring_buffer,
 )
 from .r6_trajectory_data import (
     EPISODE_INDEX_DTYPE,
@@ -247,11 +248,11 @@ def _actor_forward_or_step(
     season_phase: float,
     observer_only: bool,
     deterministic: bool,
-) -> tuple[Any, torch.Tensor, dict[str, float]]:
-    """Run one frozen no-grad step of ``actor`` returning ``(directive, h_next, telemetry)``."""
+) -> tuple[Any, torch.Tensor, dict[str, float], torch.Tensor | None, torch.Tensor | None]:
+    """Run one frozen no-grad step of ``actor`` returning ``(directive, h, telem, ep_b, ep_v)``."""
     with torch.no_grad():
         if hasattr(actor, "step_memory_state"):
-            directive, h_next, telem = actor.step_memory_state(
+            step_res = actor.step_memory_state(
                 obs,
                 state,
                 dt_prev=dt_prev,
@@ -260,11 +261,39 @@ def _actor_forward_or_step(
                 observer_only=observer_only,
                 deterministic=deterministic,
             )
-            return directive, h_next.detach(), dict(telem)
+            if len(step_res) == 5:
+                directive, h_next, telem, ep_buf, ep_valid = step_res
+                return (
+                    directive,
+                    h_next.detach(),
+                    dict(telem),
+                    None if ep_buf is None else ep_buf.detach(),
+                    None if ep_valid is None else ep_valid.detach(),
+                )
+            directive, h_next, telem = step_res
+            h_next_det = h_next.detach()
+            ep_buf_next = state.episodic_buf
+            ep_valid_next = state.episodic_valid
+            if (
+                ep_buf_next is not None
+                and ep_valid_next is not None
+                and ep_buf_next.shape[-1] == h_next_det.shape[-1]
+            ):
+                ep_buf_next, ep_valid_next = advance_episodic_ring_buffer(
+                    ep_buf_next,
+                    ep_valid_next,
+                    h_next_det,
+                    episode_start=False,
+                    is_dormant=False,
+                    is_zero_time_retry=False,
+                )
+            return directive, h_next_det, dict(telem), ep_buf_next, ep_valid_next
 
         if hasattr(actor, "forward_step"):
             device = state.actor_h.device
             obs_t = _extract_obs_tensors(obs, device)
+            ep_mem_in = None if state.episodic_buf is None else state.episodic_buf.unsqueeze(0)
+            ep_val_in = None if state.episodic_valid is None else state.episodic_valid.unsqueeze(0)
             res = actor.forward_step(
                 obs_t,
                 h_prev=state.actor_h,
@@ -274,22 +303,32 @@ def _actor_forward_or_step(
                 dt_next=dt_next,
                 season_phase=season_phase,
                 is_zero_time_retry=False,
+                episodic_memory=ep_mem_in,
+                episodic_valid_mask=ep_val_in,
                 return_telemetry=True,
+                return_episodic_next=True,
             )
-            # ElderActorV2.forward_step returns (s_t, entities, local_acts, h_next, telemetry)
-            h_next_t: torch.Tensor = res[3].detach()
-            telem_raw = res[4] if len(res) > 4 and isinstance(res[4], Mapping) else {}
+            # ElderActorV2.forward_step(..., return_episodic_next=True) returns:
+            # (s_t, h_next, mod_families, mod_activities, encoded, gates, ep_buf_next, ep_val_next).
+            h_next_t: torch.Tensor = res[1].detach()
+            telem_raw = res[5] if len(res) > 5 and isinstance(res[5], Mapping) else {}
             telem_out: dict[str, float] = {}
             for k, v in telem_raw.items():
                 if isinstance(v, (int, float)) and math.isfinite(float(v)):
                     telem_out[str(k)] = float(v)
+            ep_buf_out: torch.Tensor | None = (
+                None if len(res) <= 6 or res[6] is None else res[6].squeeze(0).detach()
+            )
+            ep_valid_out: torch.Tensor | None = (
+                None if len(res) <= 7 or res[7] is None else res[7].squeeze(0).detach()
+            )
             if observer_only:
-                return None, h_next_t, telem_out
+                return None, h_next_t, telem_out, ep_buf_out, ep_valid_out
             directive_payload: dict[str, Any] = {
                 "campId": state.camp_id,
                 "deterministic": deterministic,
             }
-            return directive_payload, h_next_t, telem_out
+            return directive_payload, h_next_t, telem_out, ep_buf_out, ep_valid_out
 
     raise TypeError(
         f"actor ({type(actor).__name__}) must implement step_memory_state or forward_step"
@@ -421,6 +460,7 @@ def collect_r6_dagger_episode(
 
         # Gather pre-action candidate hidden states for every active camp.
         pending_h: dict[int, torch.Tensor] = {}
+        pending_ep: dict[int, tuple[torch.Tensor | None, torch.Tensor | None]] = {}
         directives: dict[int, Any] = {}
         active_pre_views: dict[int, Any] = {}
         dormant_pre_views: dict[int, Any] = {}
@@ -444,7 +484,7 @@ def collect_r6_dagger_episode(
             dt_next = float(_extract_field(v, "dt_next_years", "dtNextYears", 20.0))
             obs = _extract_field(v, "observation", "observation")
 
-            directive, h_cand, _ = _actor_forward_or_step(
+            directive, h_cand, _, ep_buf_next, ep_valid_next = _actor_forward_or_step(
                 actor,
                 obs,
                 state,
@@ -455,6 +495,7 @@ def collect_r6_dagger_episode(
                 deterministic=cfg.deterministic_actor,
             )
             pending_h[cid] = h_cand
+            pending_ep[cid] = (ep_buf_next, ep_valid_next)
             active_pre_views[cid] = v
             if not is_prefix and directive is not None:
                 directives[cid] = directive
@@ -554,6 +595,7 @@ def collect_r6_dagger_episode(
 
             # Commit ONLY Attempt-0 h_t and physically executed_action (NEVER teacher_action!).
             prev_state = mem_table.get(seed, branch_id, cid)
+            ep_buf_c, ep_val_c = pending_ep[cid]
             mem_table.commit_step(
                 seed,
                 branch_id,
@@ -567,7 +609,10 @@ def collect_r6_dagger_episode(
                 world_days=next_world_days,
                 is_zero_time_retry=False,
                 task_critic_pop_h=prev_state.task_critic_pop_h,
-                episodic_buf=prev_state.episodic_buf,
+                episodic_buf=prev_state.episodic_buf if ep_buf_c is None else ep_buf_c,
+                episodic_valid=prev_state.episodic_valid if ep_val_c is None else ep_val_c,
+                task_critic_episodic_buf=prev_state.task_critic_episodic_buf,
+                task_critic_episodic_valid=prev_state.task_critic_episodic_valid,
             )
 
         # Preserve dormant camps contiguously in episode buffers (loss_valid=False, zero drops).

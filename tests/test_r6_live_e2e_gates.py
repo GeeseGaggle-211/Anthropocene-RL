@@ -251,6 +251,8 @@ def world_90100_bundle() -> World90100Bundle:
             actor_h_dim=cfg.gru_dim,
             task_critic_h_dim=cfg.gru_dim,
             cost_critic_h_dim=cfg.cost_gru_dim,
+            episodic_window=cfg.episodic_window,
+            episodic_dim=cfg.gru_dim,
         )
         decay_rates = DormantDecayRates.log_spaced(spec)
         table = RecurrentStateTable(spec)
@@ -278,7 +280,7 @@ def world_90100_bundle() -> World90100Bundle:
             actor, task_critic, cost_critics, normalizer=normalizer, policy_variant_override=1
         )
 
-        # Advance 2 warmup turns so hidden states h_t are strictly non-zero before forking!
+        # Advance 2 warmup turns so hidden states h_t and episodic buffers are strictly non-zero!
         for warmup_i in range(2):
             actions: dict[int, dict[str, Any]] = {}
             commits: list[tuple[int, ElderMemoryState]] = []
@@ -303,6 +305,10 @@ def world_90100_bundle() -> World90100Bundle:
                     feedback=nxt_st.prev_feedback,
                     world_days=step_resp.world_days,
                     is_zero_time_retry=False,
+                    episodic_buf=nxt_st.episodic_buf,
+                    episodic_valid=nxt_st.episodic_valid,
+                    task_critic_episodic_buf=nxt_st.task_critic_episodic_buf,
+                    task_critic_episodic_valid=nxt_st.task_critic_episodic_valid,
                     parent_camp_id=nxt_st.parent_camp_id,
                 )
             table.on_step_villages(
@@ -315,8 +321,16 @@ def world_90100_bundle() -> World90100Bundle:
 
         focal_camps = sorted(step_resp.active_camp_ids)[:2]
         assert len(focal_camps) >= 1
-        h0_max = float(table.get(WORLD_TRAIN_A, "main", focal_camps[0]).actor_h.abs().max().item())
+        focal0_st = table.get(WORLD_TRAIN_A, "main", focal_camps[0])
+        h0_max = float(focal0_st.actor_h.abs().max().item())
         assert h0_max > 0.0
+        assert (
+            focal0_st.episodic_valid is not None and int(focal0_st.episodic_valid.sum().item()) == 2
+        )
+        assert (
+            focal0_st.task_critic_episodic_valid is not None
+            and int(focal0_st.task_critic_episodic_valid.sum().item()) == 2
+        )
 
         root_cid = focal_camps[0]
         root_view = step_resp.active_villages[root_cid]
@@ -336,6 +350,14 @@ def world_90100_bundle() -> World90100Bundle:
                 st.task_critic_h.detach().clone(),
                 st.cost_feas_h.detach().clone(),
                 st.cost_guard_h.detach().clone(),
+                None if st.episodic_buf is None else st.episodic_buf.detach().clone(),
+                None if st.episodic_valid is None else st.episodic_valid.detach().clone(),
+                None
+                if st.task_critic_episodic_buf is None
+                else st.task_critic_episodic_buf.detach().clone(),
+                None
+                if st.task_critic_episodic_valid is None
+                else st.task_critic_episodic_valid.detach().clone(),
             )
             for cid, st in fork.mem_snapshot.entries.items()
         }
@@ -363,6 +385,10 @@ def world_90100_bundle() -> World90100Bundle:
                 feedback=nxt_st.prev_feedback,
                 world_days=main_post_step.world_days,
                 is_zero_time_retry=False,
+                episodic_buf=nxt_st.episodic_buf,
+                episodic_valid=nxt_st.episodic_valid,
+                task_critic_episodic_buf=nxt_st.task_critic_episodic_buf,
+                task_critic_episodic_valid=nxt_st.task_critic_episodic_valid,
                 parent_camp_id=nxt_st.parent_camp_id,
             )
         table.on_step_villages(
@@ -398,27 +424,43 @@ def world_90100_bundle() -> World90100Bundle:
         )
 
         snap_drift = 0.0
-        for cid, (ah, th, fh, gh) in snap_before.items():
+        for cid, (ah, th, fh, gh, eb, ev, tceb, tcev) in snap_before.items():
             cur = fork.mem_snapshot.entries[cid]
             for old_t, new_t in (
                 (ah, cur.actor_h),
                 (th, cur.task_critic_h),
                 (fh, cur.cost_feas_h),
                 (gh, cur.cost_guard_h),
+                (eb, cur.episodic_buf),
+                (ev, cur.episodic_valid),
+                (tceb, cur.task_critic_episodic_buf),
+                (tcev, cur.task_critic_episodic_valid),
             ):
-                snap_drift = max(snap_drift, float((old_t - new_t).abs().max().item()))
+                if old_t is not None and new_t is not None:
+                    snap_drift = max(
+                        snap_drift,
+                        float((old_t.double() - new_t.double()).abs().max().item()),
+                    )
 
         bridge.restore_with_memory(table, fork, branch_id="main")
         restore_drift = 0.0
-        for cid, (ah, th, fh, gh) in snap_before.items():
+        for cid, (ah, th, fh, gh, eb, ev, tceb, tcev) in snap_before.items():
             restored_st = table.get(WORLD_TRAIN_A, "main", cid)
             for old_t, new_t in (
                 (ah, restored_st.actor_h),
                 (th, restored_st.task_critic_h),
                 (fh, restored_st.cost_feas_h),
                 (gh, restored_st.cost_guard_h),
+                (eb, restored_st.episodic_buf),
+                (ev, restored_st.episodic_valid),
+                (tceb, restored_st.task_critic_episodic_buf),
+                (tcev, restored_st.task_critic_episodic_valid),
             ):
-                restore_drift = max(restore_drift, float((old_t - new_t).abs().max().item()))
+                if old_t is not None and new_t is not None:
+                    restore_drift = max(
+                        restore_drift,
+                        float((old_t.double() - new_t.double()).abs().max().item()),
+                    )
 
         distinct_cf = any(
             (abs(r.a_return - r.b_return) > 0.0)

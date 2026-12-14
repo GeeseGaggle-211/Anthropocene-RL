@@ -189,6 +189,8 @@ class R6AttemptPolicyBatch:
     advantages: torch.Tensor
     returns: torch.Tensor
     personality_seq: torch.Tensor | None = None
+    episodic_buf_init_actor: torch.Tensor | None = None
+    episodic_valid_init_actor: torch.Tensor | None = None
     behavior_head_logp: Mapping[str, torch.Tensor] | None = None
     qprop_stage_payloads: tuple[QPropStagePayload, ...] = ()
     fixed_audit_chunk_indices: tuple[int, ...] | None = None
@@ -217,6 +219,8 @@ class R6AttemptPolicyBatch:
         indices: Sequence[int],
         *,
         h_init_actor_override: torch.Tensor | None = None,
+        episodic_buf_init_override: torch.Tensor | None = None,
+        episodic_valid_init_override: torch.Tensor | None = None,
     ) -> R6AttemptPolicyBatch:
         """Slice whole contiguous chunks ``indices`` without ever permuting timesteps."""
         idx_t = torch.tensor(list(indices), dtype=torch.long, device=self.valid_mask.device)
@@ -238,6 +242,16 @@ class R6AttemptPolicyBatch:
             },
         )
         h_src = self.h_init_actor if h_init_actor_override is None else h_init_actor_override
+        ep_buf_src = (
+            self.episodic_buf_init_actor
+            if episodic_buf_init_override is None
+            else episodic_buf_init_override
+        )
+        ep_val_src = (
+            self.episodic_valid_init_actor
+            if episodic_valid_init_override is None
+            else episodic_valid_init_override
+        )
         sel_beh_heads = (
             None
             if self.behavior_head_logp is None
@@ -299,6 +313,12 @@ class R6AttemptPolicyBatch:
                 None
                 if self.personality_seq is None
                 else self.personality_seq.index_select(0, idx_t)
+            ),
+            episodic_buf_init_actor=(
+                None if ep_buf_src is None else ep_buf_src.index_select(0, idx_t)
+            ),
+            episodic_valid_init_actor=(
+                None if ep_val_src is None else ep_val_src.index_select(0, idx_t)
             ),
             behavior_head_logp=sel_beh_heads,
             qprop_stage_payloads=tuple(sel_qprop),
@@ -370,32 +390,55 @@ def compute_nonnegative_k3_kl(
     return max(0.0, val)
 
 
-def refresh_chunk_hidden_states(
+def _refresh_chunk_recurrent_states(
     actor: ElderActorV2,
     batch: R6AttemptPolicyBatch,
-) -> torch.Tensor:
-    """Refresh per-chunk initial actor hidden states via ``no_grad`` episode-ordered pass.
-
-    For multi-chunk episodes (``L > 64``), chains consecutive chunks sharing an episode ID
-    in order while keeping ``batch.behavior_logp`` strictly untouched/frozen.
-    """
+) -> tuple[torch.Tensor, torch.Tensor | None, torch.Tensor | None]:
+    """Refresh per-chunk initial actor hidden states AND Option C1 episodic buffers."""
     n_chunks = batch.num_chunks
     device = batch.h_init_actor.device
     gru_dim = actor.config.gru_dim
+    ep_win = actor.config.episodic_window
     refreshed = batch.h_init_actor.detach().clone()
+    refreshed_ep_buf: torch.Tensor | None = (
+        None
+        if ep_win == 0
+        else (
+            torch.zeros((n_chunks, ep_win, gru_dim), dtype=torch.float32, device=device)
+            if batch.episodic_buf_init_actor is None
+            else batch.episodic_buf_init_actor.detach().clone()
+        )
+    )
+    refreshed_ep_val: torch.Tensor | None = (
+        None
+        if ep_win == 0
+        else (
+            torch.zeros((n_chunks, ep_win), dtype=torch.bool, device=device)
+            if batch.episodic_valid_init_actor is None
+            else batch.episodic_valid_init_actor.detach().clone()
+        )
+    )
 
     was_training = actor.training
     actor.eval()
     try:
         with torch.no_grad():
             if batch.chunk_episode_ids is None:
-                # Independent chunks: zero on episode_start[:, 0], keep provided h_init otherwise.
+                # Independent chunks: zero on episode_start[:, 0], keep provided init otherwise.
                 ep0 = batch.episode_start[:, 0].to(device=device, dtype=torch.bool)
                 refreshed = torch.where(
                     ep0.unsqueeze(-1), torch.zeros_like(refreshed), refreshed
                 )
+                if refreshed_ep_buf is not None and refreshed_ep_val is not None:
+                    refreshed_ep_buf = torch.where(
+                        ep0[:, None, None], torch.zeros_like(refreshed_ep_buf), refreshed_ep_buf
+                    )
+                    refreshed_ep_val = torch.where(
+                        ep0[:, None], torch.zeros_like(refreshed_ep_val), refreshed_ep_val
+                    )
             else:
                 running_h: dict[int, torch.Tensor] = {}
+                running_ep: dict[int, tuple[torch.Tensor, torch.Tensor]] = {}
                 for c_idx in range(n_chunks):
                     ep_id = int(batch.chunk_episode_ids[c_idx])
                     starts_ep = bool(batch.episode_start[c_idx, 0].item())
@@ -405,8 +448,27 @@ def refresh_chunk_hidden_states(
                         h_in = running_h[ep_id]
                     refreshed[c_idx] = h_in.squeeze(0)
 
-                    sub = batch.select_chunks([c_idx], h_init_actor_override=refreshed)
-                    s_seq, h_last, _, _, _, _ = actor.forward_sequence(
+                    ep_buf_in: torch.Tensor | None = None
+                    ep_val_in: torch.Tensor | None = None
+                    if ep_win > 0:
+                        assert refreshed_ep_buf is not None and refreshed_ep_val is not None
+                        if starts_ep or ep_id not in running_ep:
+                            ep_buf_in = torch.zeros(
+                                (1, ep_win, gru_dim), dtype=torch.float32, device=device
+                            )
+                            ep_val_in = torch.zeros((1, ep_win), dtype=torch.bool, device=device)
+                        else:
+                            ep_buf_in, ep_val_in = running_ep[ep_id]
+                        refreshed_ep_buf[c_idx] = ep_buf_in.squeeze(0)
+                        refreshed_ep_val[c_idx] = ep_val_in.squeeze(0)
+
+                    sub = batch.select_chunks(
+                        [c_idx],
+                        h_init_actor_override=refreshed,
+                        episodic_buf_init_override=refreshed_ep_buf,
+                        episodic_valid_init_override=refreshed_ep_val,
+                    )
+                    s_seq, h_last, _, _, _, _, ep_buf_last, ep_val_last = actor.forward_sequence(
                         sub.obs_seq,
                         dt_prev_seq=sub.dt_prev_seq,
                         dt_next_seq=sub.dt_next_seq,
@@ -418,19 +480,45 @@ def refresh_chunk_hidden_states(
                         episode_start=sub.episode_start,
                         is_dormant=sub.is_dormant,
                         is_zero_time_retry=sub.is_retry,
+                        episodic_buf_init=ep_buf_in,
+                        episodic_valid_init=ep_val_in,
                         action_history_dropout=0.0,
+                        return_episodic_next=True,
                     )
                     valid_row = sub.valid_mask[0].to(dtype=torch.bool)
                     if bool(valid_row.all().item()):
                         running_h[ep_id] = h_last.detach()
+                        if ep_buf_last is not None and ep_val_last is not None:
+                            running_ep[ep_id] = (ep_buf_last.detach(), ep_val_last.detach())
                     elif bool(valid_row.any().item()):
                         last_idx = int(torch.nonzero(valid_row, as_tuple=False)[-1].item())
                         running_h[ep_id] = s_seq[:, last_idx].detach()
+                        if ep_buf_last is not None and ep_val_last is not None:
+                            running_ep[ep_id] = (ep_buf_last.detach(), ep_val_last.detach())
                     else:
                         running_h[ep_id] = h_in.detach()
+                        if ep_buf_in is not None and ep_val_in is not None:
+                            running_ep[ep_id] = (ep_buf_in.detach(), ep_val_in.detach())
     finally:
         actor.train(was_training)
-    return refreshed.detach()
+    return (
+        refreshed.detach(),
+        None if refreshed_ep_buf is None else refreshed_ep_buf.detach(),
+        None if refreshed_ep_val is None else refreshed_ep_val.detach(),
+    )
+
+
+def refresh_chunk_hidden_states(
+    actor: ElderActorV2,
+    batch: R6AttemptPolicyBatch,
+) -> torch.Tensor:
+    """Refresh per-chunk initial actor hidden states via ``no_grad`` episode-ordered pass.
+
+    For multi-chunk episodes (``L > 64``), chains consecutive chunks sharing an episode ID
+    in order while keeping ``batch.behavior_logp`` strictly untouched/frozen.
+    """
+    refreshed_h, _, _ = _refresh_chunk_recurrent_states(actor, batch)
+    return refreshed_h
 
 
 def _resolve_audit_chunks(batch: R6AttemptPolicyBatch) -> tuple[int, ...]:
@@ -538,11 +626,14 @@ def update_r6_policy(
         bc_ref_actor.eval()
         try:
             with torch.no_grad():
-                ref_h_init = (
-                    refresh_chunk_hidden_states(bc_ref_actor, batch)
-                    if batch.chunk_episode_ids is not None
-                    else torch.zeros_like(batch.h_init_actor)
-                )
+                if batch.chunk_episode_ids is not None:
+                    ref_h_init, ref_ep_buf_init, ref_ep_val_init = _refresh_chunk_recurrent_states(
+                        bc_ref_actor, batch
+                    )
+                else:
+                    ref_h_init = torch.zeros_like(batch.h_init_actor)
+                    ref_ep_buf_init = None
+                    ref_ep_val_init = None
                 ref_out = bc_ref_actor.evaluate_sequence(
                     batch.obs_seq,
                     batch.obs_masks_seq,
@@ -558,6 +649,8 @@ def update_r6_policy(
                     episode_start=batch.episode_start,
                     is_dormant=batch.is_dormant,
                     is_zero_time_retry=batch.is_retry,
+                    episodic_buf_init=ref_ep_buf_init,
+                    episodic_valid_init=ref_ep_val_init,
                     action_history_dropout=0.0,
                 )
                 bc_ref_logp = ref_out.total_log_prob.detach()
@@ -598,11 +691,21 @@ def update_r6_policy(
     was_training = actor.training
     actor.train()
     h_init_cur = batch.h_init_actor.detach().clone()
+    ep_buf_cur = (
+        None
+        if batch.episodic_buf_init_actor is None
+        else batch.episodic_buf_init_actor.detach().clone()
+    )
+    ep_val_cur = (
+        None
+        if batch.episodic_valid_init_actor is None
+        else batch.episodic_valid_init_actor.detach().clone()
+    )
 
     try:
         for epoch in range(config.epochs):
             if epoch > 0 and batch.chunk_episode_ids is not None:
-                h_init_cur = refresh_chunk_hidden_states(actor, batch)
+                h_init_cur, ep_buf_cur, ep_val_cur = _refresh_chunk_recurrent_states(actor, batch)
 
             # Shuffle strictly across chunks — NEVER across timesteps!
             rng = np.random.default_rng(config.seed + step_idx * 1009 + epoch)
@@ -610,7 +713,12 @@ def update_r6_policy(
 
             for start in range(0, n_chunks, mb_size):
                 mb_indices = perm[start : start + mb_size]
-                mb = batch.select_chunks(mb_indices, h_init_actor_override=h_init_cur)
+                mb = batch.select_chunks(
+                    mb_indices,
+                    h_init_actor_override=h_init_cur,
+                    episodic_buf_init_override=ep_buf_cur,
+                    episodic_valid_init_override=ep_val_cur,
+                )
                 train_mask = mb.train_mask()
                 active_count = int(train_mask.sum().item())
                 if active_count == 0:
@@ -631,6 +739,8 @@ def update_r6_policy(
                     episode_start=mb.episode_start,
                     is_dormant=mb.is_dormant,
                     is_zero_time_retry=mb.is_retry,
+                    episodic_buf_init=mb.episodic_buf_init_actor,
+                    episodic_valid_init=mb.episodic_valid_init_actor,
                     action_history_dropout=0.0,
                     return_telemetry=False,
                 )
@@ -859,12 +969,16 @@ def update_r6_policy(
             epochs_completed = epoch + 1
 
             # --- Whole-chunk fixed_audit_chunks nonnegative k3-KL & 6-tripwire check ---
-            audit_h = (
-                refresh_chunk_hidden_states(actor, batch)
-                if batch.chunk_episode_ids is not None
-                else h_init_cur
+            if batch.chunk_episode_ids is not None:
+                audit_h, audit_ep_buf, audit_ep_val = _refresh_chunk_recurrent_states(actor, batch)
+            else:
+                audit_h, audit_ep_buf, audit_ep_val = h_init_cur, ep_buf_cur, ep_val_cur
+            audit_batch = batch.select_chunks(
+                audit_indices,
+                h_init_actor_override=audit_h,
+                episodic_buf_init_override=audit_ep_buf,
+                episodic_valid_init_override=audit_ep_val,
             )
-            audit_batch = batch.select_chunks(audit_indices, h_init_actor_override=audit_h)
             audit_mask = audit_batch.train_mask()
             actor.eval()
             with torch.no_grad():
@@ -883,6 +997,8 @@ def update_r6_policy(
                     episode_start=audit_batch.episode_start,
                     is_dormant=audit_batch.is_dormant,
                     is_zero_time_retry=audit_batch.is_retry,
+                    episodic_buf_init=audit_batch.episodic_buf_init_actor,
+                    episodic_valid_init=audit_batch.episodic_valid_init_actor,
                     action_history_dropout=0.0,
                     return_telemetry=True,
                 )

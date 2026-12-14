@@ -456,6 +456,8 @@ def test_wp_c_stage2_a_refit_and_strict_bitwise_v_guard() -> None:
         actor_h_dim=cfg.gru_dim,
         task_critic_h_dim=cfg.gru_dim,
         cost_critic_h_dim=cfg.cost_gru_dim,
+        episodic_window=cfg.episodic_window,
+        episodic_dim=cfg.gru_dim,
     )
     root_state = ElderMemoryState.zeros(mem_spec, camp_id=10)
     root_snap = RecurrentStateSnapshot(
@@ -561,6 +563,8 @@ def test_amendment_b_warmup_actor_update_kl_cap_rollback_and_accept() -> None:
 
     # Sample actions & latents from the current actor.
     h = torch.zeros(bsz, cfg.gru_dim)
+    ep_buf: torch.Tensor | None = None
+    ep_val: torch.Tensor | None = None
     samples = []
     latents = []
     gen = torch.Generator().manual_seed(88)
@@ -574,9 +578,13 @@ def test_amendment_b_warmup_actor_update_kl_cap_rollback_and_accept() -> None:
                 dt_next=dt_next_seq[:, t],
                 season_phase=season_seq[:, t],
                 episode_start=ep_start[:, t],
+                episodic_memory=ep_buf,
+                episodic_valid_mask=ep_val,
                 generator=gen,
             )
             h = out.h_next
+            ep_buf = out.episodic_buf_next
+            ep_val = out.episodic_valid_next
             samples.append(out.sample)
             latents.append(out.latents)
     actions_seq = ActionSchema13Sample.from_mapping(

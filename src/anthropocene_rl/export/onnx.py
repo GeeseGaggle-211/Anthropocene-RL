@@ -19,6 +19,8 @@ from anthropocene_rl.r6.r6_onnx import (
     R6OnnxActorStepWrapper,
     export_r6_actor_onnx,
     make_dummy_onnx_actor_inputs,
+    onnx_actor_input_names,
+    onnx_actor_output_names,
     verify_onnx_rollout_parity,
 )
 
@@ -32,6 +34,8 @@ __all__ = [
     "export_onnx",
     "export_r6_actor_onnx",
     "make_dummy_onnx_actor_inputs",
+    "onnx_actor_input_names",
+    "onnx_actor_output_names",
     "verify_onnx_rollout_parity",
 ]
 
