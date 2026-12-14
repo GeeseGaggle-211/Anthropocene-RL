@@ -1,822 +1,792 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Reflection;
+using System.Text;
 using System.Text.Json;
 using Anthropocene.Simulation;
 
-// JSON-lines bridge for native Elder contract 8 (model9). One environment per process; the learner never
-// reimplements physics. Ops: schema, reset {seed, players, movement} | {snapshot[, continuation]}, step {actions}, verify_replay,
-// capture, fork, restore {fork}, drop {fork}, close. Missing actions run the native heuristic for that village.
-namespace Anthropocene.RLBridge
+namespace Anthropocene.Model9Bridge
 {
-    internal static class Model9BridgeProgram
+    // Round 6 Contract-14 / Schema-33 subprocess bridge speaking JSON-lines and binary-v1 (0x414E5436)
+    // aligned 1-to-1 with anthropocene_rl.r6.{r6_bridge, r6_binary_wire, r6_contracts, r6_action_codec}.
+    // All stdout writes flow through a single raw Stream so JSON headers and binary slabs never interleave.
+    internal static class Program
     {
-        private static string BuildMetadata(string key) => typeof(Model9BridgeProgram).Assembly
-            .GetCustomAttributes(typeof(System.Reflection.AssemblyMetadataAttribute), false)
-            .Cast<System.Reflection.AssemblyMetadataAttribute>().FirstOrDefault(a => a.Key == key)?.Value ?? "unknown";
-        private static readonly string BridgeSha256 = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
-            System.IO.File.ReadAllBytes(typeof(Model9BridgeProgram).Assembly.Location))).ToLowerInvariant();
-        private static readonly JsonSerializerOptions Json = new JsonSerializerOptions
+        private const uint BinarySlabMagic = 0x414E5436u;
+        private const string BinaryTransportName = "binary-v1";
+        private const string JsonTransportName = "json";
+
+        private static readonly JsonSerializerOptions WireJson = new JsonSerializerOptions
         {
-            IncludeFields = true, PropertyNameCaseInsensitive = true, WriteIndented = false
+            IncludeFields = true,
+            PropertyNamingPolicy = null
         };
-        private static readonly JsonSerializerOptions LaborJson = new JsonSerializerOptions
+        private static readonly JsonSerializerOptions ConfigJson = new JsonSerializerOptions
         {
-            IncludeFields = true, PropertyNameCaseInsensitive = true,
-            PropertyNamingPolicy = JsonNamingPolicy.CamelCase, WriteIndented = false
+            IncludeFields = true,
+            PropertyNameCaseInsensitive = true
         };
+
+        private static Stream stdout;
         private static ElderModel9Environment environment;
-        // Search forks of the current environment (op fork / restore / drop), cleared on reset.
-        private static readonly Dictionary<int, ElderModel9Fork> forks = new Dictionary<int, ElderModel9Fork>();
-        private static int nextFork = 1;
+        private static string negotiatedTransport = BinaryTransportName;
+        private static bool includePrivileged = true;
+        private static string activeOpeningProfile = "AnnualLandFoodOpeningConfig";
+        private static SimulationConfig activeProfileConfig;
+        private static readonly Dictionary<string, ForkRecord> forks = new Dictionary<string, ForkRecord>(StringComparer.Ordinal);
+        private static int nextForkId = 1;
+        private static ElderModel9Step lastStep;
+
+        private sealed class ForkRecord
+        {
+            public ElderModel9Fork Fork;
+            public string Digest;
+            public int[] ActiveCampIds;
+            public int[] DormantCampIds;
+        }
+
+        private sealed class SlabBuilder
+        {
+            private readonly List<object> entries = new List<object>();
+            private readonly List<byte[]> chunks = new List<byte[]>();
+            private int offset;
+
+            public void AddFloat32(string name, float[] data, int[] shape)
+            {
+                if (data == null) return;
+                byte[] bytes = new byte[data.Length * 4];
+                Buffer.BlockCopy(data, 0, bytes, 0, bytes.Length);
+                Append(name, "float32", shape, bytes);
+            }
+
+            public void AddUInt8(string name, bool[] data, int[] shape)
+            {
+                if (data == null) return;
+                byte[] bytes = new byte[data.Length];
+                for (int i = 0; i < data.Length; i++) bytes[i] = data[i] ? (byte)1 : (byte)0;
+                Append(name, "uint8", shape, bytes);
+            }
+
+            private void Append(string name, string dtype, int[] shape, byte[] bytes)
+            {
+                entries.Add(new Dictionary<string, object>
+                {
+                    ["name"] = name,
+                    ["dtype"] = dtype,
+                    ["shape"] = shape,
+                    ["offset"] = offset,
+                    ["nbytes"] = bytes.Length
+                });
+                chunks.Add(bytes);
+                offset += bytes.Length;
+            }
+
+            public Dictionary<string, object> Manifest() => new Dictionary<string, object>
+            {
+                ["transport"] = BinaryTransportName,
+                ["magic"] = BinarySlabMagic,
+                ["payloadBytes"] = offset,
+                ["entries"] = entries
+            };
+
+            public byte[] PackSlabBytes()
+            {
+                byte[] result = new byte[8 + offset];
+                Buffer.BlockCopy(BitConverter.GetBytes(BinarySlabMagic), 0, result, 0, 4);
+                Buffer.BlockCopy(BitConverter.GetBytes((uint)offset), 0, result, 4, 4);
+                int pos = 8;
+                foreach (var chunk in chunks)
+                {
+                    if (chunk.Length > 0) { Buffer.BlockCopy(chunk, 0, result, pos, chunk.Length); pos += chunk.Length; }
+                }
+                return result;
+            }
+        }
 
         private static int Main()
         {
+            stdout = Console.OpenStandardOutput();
+            using var stdin = new StreamReader(Console.OpenStandardInput(), new UTF8Encoding(false), false, 65536, true);
+            activeProfileConfig = TryLoadOpeningConfig(activeOpeningProfile) ?? SimulationConfig.Small(8);
             string line;
-            while ((line = Console.ReadLine()) != null)
+            while ((line = stdin.ReadLine()) != null)
             {
+                if (string.IsNullOrWhiteSpace(line)) continue;
                 try
                 {
-                    using var document = JsonDocument.Parse(line);
-                    var root = document.RootElement;
-                    string op = root.GetProperty("op").GetString() ?? "";
-                    if (op == "close") { Write(new { ok = true, op }); return 0; }
-                    Write(Handle(op, root));
+                    using var doc = JsonDocument.Parse(line);
+                    var root = doc.RootElement;
+                    string op = root.TryGetProperty("op", out var opProp) ? opProp.GetString()
+                        : root.TryGetProperty("cmd", out var cmdProp) ? cmdProp.GetString() : "";
+                    if (op == "quit") break;
+                    Handle(op, root);
                 }
-                catch (Exception error)
+                catch (Exception ex)
                 {
-                    Write(new { ok = false, error = error.GetType().Name + ": " + error.Message });
+                    WriteFrame(new Dictionary<string, object> { ["error"] = ex.GetType().Name + ": " + ex.Message }, null);
                 }
             }
             return 0;
         }
 
-        private static object Handle(string op, JsonElement root)
+        private static void Handle(string op, JsonElement root)
         {
             switch (op)
             {
                 case "schema":
-                    return new
+                {
+                    if (root.TryGetProperty("transport", out var tp) && tp.ValueKind == JsonValueKind.String)
+                        negotiatedTransport = NormalizeTransport(tp.GetString());
+                    if (root.TryGetProperty("openingProfile", out var prof) && prof.ValueKind == JsonValueKind.String && !string.IsNullOrWhiteSpace(prof.GetString()))
                     {
-                        ok = true, op,
-                        nativeContract = ElderModel9Contract.NativeContractVersion,
-                        actionSchema = ElderModel9Contract.ActionSchemaVersion,
-                        observationSchema = ElderModel9Contract.ObservationSchemaVersion,
-                        environmentSchema = ElderModel9Contract.EnvironmentSchemaVersion,
-                        replaySchema = ElderModel9Contract.ReplaySchemaVersion,
-                        actorLabor = new
-                        {
-                            schemaVersion = ElderActorLaborContract.RegistryVersion,
-                            nativeContract = ElderActorLaborContract.NativeContractVersion,
-                            actionSchema = ElderActorLaborContract.ActionSchemaVersion,
-                            observationSchema = ElderActorLaborContract.ObservationSchemaVersion,
-                            environmentSchema = ElderActorLaborContract.EnvironmentSchemaVersion,
-                            replaySchema = ElderActorLaborContract.ReplaySchemaVersion,
-                            featureFlag = "actorLaborRetryV1",
-                            specialties = ElderActorLaborContract.SpecialtyIds,
-                            activities = ElderActorLaborContract.ActivityIds,
-                            specialtyRows = ElderActorLaborContract.SpecialtyRows,
-                            roleRows = ElderActorLaborContract.RoleRows,
-                            activityRows = ElderActorLaborContract.ActivityRows,
-                            resourceRows = ElderActorLaborContract.ResourceRows,
-                            resources = ElderActorLaborContract.ResourceIds,
-                            registryDigest = ElderActorLaborContract.RegistryDigest,
-                            reasonRegistryVersion = ElderActorLaborContract.ReasonRegistryVersion,
-                            reasonIds = ElderActorLaborContract.ReasonIds,
-                            reasonRegistryDigest = ElderActorLaborContract.ReasonRegistryDigest,
-                            populationAuthority = "full-decision-boundary-controllable-population",
-                            apportionment = "largest-remainder-stable-ordinal",
-                            activitySemantics = "staffing-work-share-not-output-promise",
-                            maxProposals = ElderActorLaborContract.MaxProposals,
-                            attemptFeasibilityCostMaximum = ElderActorLaborContract.FeasibilityCostMaximum,
-                            decisionFeasibilityCostMaximum = ElderActorLaborContract.DecisionFeasibilityCostMaximum,
-                            fallbackSurcharge = 0,
-                            settlementGuardCostMaximum = 1
-                        },
-                        decisionDiagnosticsSchema = 1,
-                        diagnosticEnvelopeSchema = 3,
-                        economicDiagnosticsSchema = 1,
-                        rawMaterialDiagnosticsSchema = 2,
-                        bridgeBuildHash = typeof(Model9BridgeProgram).Module.ModuleVersionId.ToString("N"),
-                        bridgeSha256 = BridgeSha256,
-                        configurationHash = SaveCodec.ConfigurationHash(Config(root)),
-                        players = Config(root).Players,
-                        featureFlags = FeatureFlags(Config(root)),
-                        producerFlags = new Dictionary<string, string> { ["sim_rules"] = Environment.GetEnvironmentVariable("ANTHROPOCENE_SIM_RULES") ?? "",
-                            ["sim_statics"] = Environment.GetEnvironmentVariable("ANTHROPOCENE_SIM_STATICS") ?? "" },
-                        simulatorCommit = BuildMetadata("AnthropoceneSimulatorCommit"),
-                        simulatorSourceClean = BuildMetadata("AnthropoceneSimulatorClean") == "true",
-                        coreWidth = ElderModel9Contract.CoreWidth,
-                        coreFeatures = ElderModel9Encoder.CoreFeatureNames(),
-                        // Critic-only privileged view (simulator ElderModel9Privileged). Never part of the observation.
-                        privilegedSchemaVersion = ElderModel9Contract.PrivilegedSchemaVersion,
-                        rowSchemaVersion = ElderModel9Contract.RowSchemaVersion,
-                        privilegedLayout = ElderModel9Privileged.Layout(),
-                        sets = ElderModel9Contract.Sets.Select(s => new { name = s.Name, rows = s.Rows, width = s.Width }).ToArray(),
-                        services = ElderModel9Contract.GoodsServices,
-                        strategic = ElderModel9Contract.StrategicControls,
-                        economyMix = ElderModel9Contract.EconomyMix,
-                        movementSlots = ElderModel9Contract.MovementSlots,
-                        nativeMovement = ElderModel9Contract.NativeMovement,
-                        regionMovementSlots = ElderModel9Contract.RegionMovementSlots,
-                        keepIntent = ElderMovement.KeepIntent, regionBase = ElderMovement.RegionBase,
-                        regionFeatures = ElderModel9Encoder.RegionFeatureNames(),
-                        tradeGroups = ElderTrade.Groups, tradeFeatures = ElderModel9Encoder.TradeFeatureNames(),
-                        tradeValueRange = new[] { ElderTrade.MinValue, ElderTrade.MaxValue },
-                        activityFeatures = ElderModel9Encoder.ActivityFeatureNames(),
-                        buildHash = ElderModel9Environment.BuildHash,
-                        // reset {continuation: {startTurn, trajectoryId[, transient]}} and capture_transient
-                        // (collection resume) are supported.
-                        resumeContinuation = 3 // transient schema 1: tiles, camps, labor plans, hunters, fixed-housing order
-                    };
+                        activeOpeningProfile = prof.GetString();
+                        activeProfileConfig = TryLoadOpeningConfig(activeOpeningProfile) ?? activeProfileConfig;
+                    }
+                    WriteFrame(BuildSchemaPayload(negotiatedTransport, activeProfileConfig), null);
+                    return;
+                }
                 case "reset":
                 {
-                    int declaredSeed = root.GetProperty("seed").GetInt32();
-                    RequireUnsealedSeed(declaredSeed);
-                    // withheld: SimulationConfig.TrainingWithheldTechnologies for capability fixtures (0 = the game).
-                    int withheld = root.TryGetProperty("withheld", out var wh) ? wh.GetInt32() : 0;
-                    // Optional world size (scale probes): width, height, separation; absent keeps SimulationConfig.Small.
-                    int width = root.TryGetProperty("width", out var wd) ? wd.GetInt32() : 0;
-                    int height = root.TryGetProperty("height", out var ht) ? ht.GetInt32() : 0;
-                    int separation = root.TryGetProperty("separation", out var sp) ? sp.GetInt32() : 0;
-                    var previous = ElderModel9Environment.ConfigOverride;
-                    // Optional simulator-rule override for paired re-measurement (ANTHROPOCENE_SIM_RULES, e.g.
-                    // "SettlingGraceOnce=false;PlantTentsEnabled=true"): public SimulationConfig/NeolithicConfig fields by
-                    // name, set by reflection so the bridge still builds against simulators without them.
-                    string rules = Environment.GetEnvironmentVariable("ANTHROPOCENE_SIM_RULES");
-                    // Measurement-only static switches (ANTHROPOCENE_SIM_STATICS, e.g. "NeolithicProduction.SiteTenureRepointDiagnosticOff=true").
-                    foreach (var item in (Environment.GetEnvironmentVariable("ANTHROPOCENE_SIM_STATICS") ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries))
-                    {
-                        var kv = item.Split('=', 2); int dot = kv[0].LastIndexOf('.');
-                        var type = typeof(SimulationConfig).Assembly.GetType("Anthropocene.Simulation." + kv[0].Substring(0, dot).Trim());
-                        var field = type?.GetField(kv[0].Substring(dot + 1).Trim(), System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
-                        if (field == null) throw new InvalidOperationException("Unknown simulator static " + kv[0]);
-                        field.SetValue(null, Convert.ChangeType(kv[1].Trim(), field.FieldType, System.Globalization.CultureInfo.InvariantCulture));
-                    }
-                    if (width > 0 || height > 0 || separation > 0 || !string.IsNullOrWhiteSpace(rules))
-                        ElderModel9Environment.ConfigOverride = c =>
-                        {
-                            if (width > 0) c.Width = width;
-                            if (height > 0) c.Height = height;
-                            if (separation > 0) c.StartSeparation = separation;
-                            foreach (var item in (rules ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries))
-                            {
-                                var kv = item.Split('=', 2);
-                                object target = c; var field = typeof(SimulationConfig).GetField(kv[0].Trim());
-                                if (field == null) { target = c.Neolithic; field = typeof(NeolithicConfig).GetField(kv[0].Trim()); }
-                                if (field == null) throw new InvalidOperationException("Unknown simulator rule " + kv[0]);
-                                field.SetValue(target, Convert.ChangeType(kv[1].Trim(), field.FieldType, System.Globalization.CultureInfo.InvariantCulture));
-                            }
-                        };
+                    if (root.TryGetProperty("transport", out var tp) && tp.ValueKind == JsonValueKind.String)
+                        negotiatedTransport = NormalizeTransport(tp.GetString());
+                    includePrivileged = !root.TryGetProperty("includePrivileged", out var ip) || ip.GetBoolean();
+                    string profileName = root.TryGetProperty("openingProfile", out var prof) && prof.ValueKind == JsonValueKind.String && !string.IsNullOrWhiteSpace(prof.GetString())
+                        ? prof.GetString() : activeOpeningProfile;
+                    double horizonYears = root.TryGetProperty("episodeHorizonYears", out var hy) && hy.ValueKind == JsonValueKind.Number
+                        ? hy.GetDouble() : 1000.0;
+                    bool movementEnabled = !root.TryGetProperty("movement", out var mv) || mv.GetBoolean();
+                    int withheld = root.TryGetProperty("withheld", out var wh) && wh.ValueKind == JsonValueKind.Number ? wh.GetInt32() : 0;
+
                     byte[] snapshot;
-                    try
+                    if (root.TryGetProperty("snapshotB64", out var sb64) && sb64.ValueKind == JsonValueKind.String && !string.IsNullOrEmpty(sb64.GetString()))
                     {
-                        snapshot = root.TryGetProperty("snapshot", out var s) && s.ValueKind == JsonValueKind.String
-                            ? Convert.FromBase64String(s.GetString())
-                            : ElderModel9Environment.GenerateOpening(declaredSeed,
-                                root.TryGetProperty("players", out var p) ? p.GetInt32() : 8, out _, 40, withheld);
+                        snapshot = Convert.FromBase64String(sb64.GetString());
                     }
-                    finally { ElderModel9Environment.ConfigOverride = previous; }
-                    var snapshotWorld = SaveCodec.Load(snapshot);
-                    RequireUnsealedSeed(snapshotWorld.Seed);
-                    if (snapshotWorld.Seed != declaredSeed) throw new InvalidOperationException("Snapshot root differs from declared seed.");
-                    bool movement = root.TryGetProperty("movement", out var m) && m.GetBoolean();
-                    environment = new ElderModel9Environment { WithheldTechnologies = withheld,
-                        EconomicDiagnosticsEnabled = root.TryGetProperty("economicDiagnostics", out var economic) && economic.GetBoolean(),
-                        ActorLaborEnabled = root.TryGetProperty("actorLabor", out var actorLabor) && actorLabor.GetBoolean() };
+                    else if (root.TryGetProperty("snapshot", out var snapProp) && snapProp.ValueKind == JsonValueKind.String && !string.IsNullOrEmpty(snapProp.GetString()))
+                    {
+                        snapshot = Convert.FromBase64String(snapProp.GetString());
+                    }
+                    else
+                    {
+                        int seed = root.TryGetProperty("seed", out var sd) ? sd.GetInt32() : 17;
+                        RequireUnsealedSeed(seed);
+                        int players = root.TryGetProperty("players", out var pl) && pl.ValueKind == JsonValueKind.Number ? pl.GetInt32() : 4;
+                        int openingTurns = root.TryGetProperty("openingTurns", out var ot) && ot.ValueKind == JsonValueKind.Number ? ot.GetInt32() : 20;
+                        var cfg = LoadOpeningConfigOrThrow(profileName, players);
+                        activeOpeningProfile = profileName;
+                        activeProfileConfig = cfg;
+                        var world = new WorldGenerator().Generate(seed, cfg);
+                        world.Config.TrainingWithheldTechnologies = withheld;
+                        var resolver = new TurnResolver();
+                        for (int t = 0; t < openingTurns && !world.Finished; t++)
+                        {
+                            var plan = AiPlanning.Decide(world);
+                            resolver.Resolve(world, plan.Orders, plan.Traces);
+                        }
+                        snapshot = SaveCodec.Save(world);
+                    }
+
                     forks.Clear();
-                    var step = environment.Reset(snapshot, movement);
-                    // Optional collection resume (learner labor_collect_resume): a reset from a mid-episode boundary
-                    // snapshot keeps the interrupted episode's start turn (privileged episode-age) and trajectory id
-                    // (labor parentDecisionId / decision-diagnostic ids), and restores the live-only tile state that
-                    // SaveCodec does not persist (capture_transient). The reset step itself is NOT a faithful boundary
-                    // (its per-village contexts are empty); the caller replays the recorded preceding decision and
-                    // verifies the successor against the uninterrupted one.
-                    if (root.TryGetProperty("continuation", out var cont) && cont.ValueKind == JsonValueKind.Object)
-                        step = ApplyContinuation(environment, step, cont);
-                    return new { ok = true, op, step = Encode(step), fingerprint = environment.Replay.InitialFingerprint,
-                        actorLaborEnabled = environment.ActorLaborEnabled,
-                        rawMaterialsEnabled = environment.World.Config.ElderRawMaterialsEnabled,
-                        sourceSeed = environment.World.Seed,
-                        configurationHash = environment.Replay.ConfigurationHash, buildHash = environment.Replay.BuildHash };
-                }
-                case "validate_snapshot":
-                {
-                    var bytes = Convert.FromBase64String(root.GetProperty("snapshot").GetString());
-                    var world = SaveCodec.Load(bytes);
-                    RequireUnsealedSeed(world.Seed);
-                    return new { ok = true, op, sourceSeed = world.Seed, turn = world.Turn,
-                        fingerprint = SaveCodec.Fingerprint(world), payloadFingerprint = PayloadFingerprint(bytes),
-                        rawMaterialsEnabled = world.Config.ElderRawMaterialsEnabled, featureFlags = FeatureFlags(world.Config),
-                        configurationHash = SaveCodec.ConfigurationHash(world.Config), players = world.Config.Players,
-                        livePlayerCount = world.PlayerCount };
-                }
-                case "reset_metadata":
-                {
-                    int seed = root.GetProperty("seed").GetInt32(); RequireUnsealedSeed(seed);
-                    if (root.TryGetProperty("snapshot", out var snap))
+                    nextForkId = 1;
+                    environment = new ElderModel9Environment
                     {
-                        var world = SaveCodec.Load(Convert.FromBase64String(snap.GetString()));
-                        RequireUnsealedSeed(world.Seed);
-                        if (world.Seed != seed) throw new InvalidOperationException("Snapshot root differs from declared seed.");
-                        return new { ok = true, op, sourceSeed = world.Seed, turn = (int?)world.Turn,
-                            rawMaterialsEnabled = world.Config.ElderRawMaterialsEnabled, featureFlags = FeatureFlags(world.Config),
-                            configurationHash = SaveCodec.ConfigurationHash(world.Config), players = world.Config.Players,
-                            livePlayerCount = world.PlayerCount };
-                    }
-                    var config = Config(root); config.Validate();
-                    return new { ok = true, op, sourceSeed = seed, turn = (int?)null,
-                        rawMaterialsEnabled = config.ElderRawMaterialsEnabled, featureFlags = FeatureFlags(config),
-                        configurationHash = SaveCodec.ConfigurationHash(config), players = config.Players };
-                }
-                case "validate_fingerprint_snapshot":
-                {
-                    byte[] bytes = Convert.FromBase64String(root.GetProperty("snapshot").GetString());
-                    var world = ValidateFingerprintSnapshot(bytes);
-                    return new { ok = true, op, sourceSeed = world.Seed, turn = world.Turn,
-                        payloadFingerprint = PayloadFingerprint(bytes) };
-                }
-                case "step":
-                {
-                    if (environment == null) throw new InvalidOperationException("reset required");
-                    var actions = new Dictionary<int, ElderDirective>();
-                    if (root.TryGetProperty("actions", out var a) && a.ValueKind == JsonValueKind.Object)
-                        foreach (var item in a.EnumerateObject())
-                            actions[int.Parse(item.Name)] = Directive(item.Value);
-                    var step = environment.Step(actions);
-                    return new { ok = true, op, step = Encode(step) };
-                }
-                case "validate_labor":
-                {
-                    if (environment == null) throw new InvalidOperationException("reset required");
-                    int attempt = root.TryGetProperty("attempt", out var at) ? at.GetInt32() : 0;
-                    var actions = ParseActions(root.GetProperty("actions"), actorLabor: true);
-                    var digests = ParseDigests(root);
-                    var attempts = environment.ValidateLabor(actions, attempt, digests);
-                    return new { ok = true, op, attempts = attempts.OrderBy(p => p.Key)
-                        .ToDictionary(p => p.Key, p => LaborElement(p.Value)) };
+                        ActorLaborEnabled = true,
+                        EmitV14Observation = true,
+                        EpisodeHorizonYears = horizonYears,
+                        WithheldTechnologies = withheld,
+                        TeacherLabels = root.TryGetProperty("teacher", out var tl) && tl.GetBoolean()
+                    };
+                    var step = environment.Reset(snapshot, movementEnabled);
+                    lastStep = step;
+                    WriteStepFrame(step, isZeroTimeRetry: false, extraHeader: null);
+                    return;
                 }
                 case "step_labor":
                 {
-                    if (environment == null) throw new InvalidOperationException("reset required");
-                    var actions = ParseActions(root.GetProperty("actions"), actorLabor: true);
-                    var retries = new Dictionary<int, ElderDirective>();
-                    if (root.TryGetProperty("retryActions", out var retryActions) &&
-                        retryActions.ValueKind == JsonValueKind.Object)
-                        foreach (var item in retryActions.EnumerateObject())
-                            retries[int.Parse(item.Name)] = LaborRetry(item.Value);
-                    var step = environment.StepLabor(actions, retries, ParseDigests(root));
-                    return new { ok = true, op, step = Encode(step),
-                        laborFeedback = step.Villages.Where(v => v.LaborPrevious != null)
-                            .OrderBy(v => v.Camp).ToDictionary(v => v.Camp,
-                                v => LaborElement(v.LaborPrevious)) };
+                    RequireEnvironment();
+                    JsonElement actElem;
+                    if (root.TryGetProperty("directives", out actElem) || root.TryGetProperty("actions", out actElem))
+                    {
+                        var directives = ParseDirectives(actElem);
+                        Dictionary<int, ElderDirective> retry = null;
+                        if (root.TryGetProperty("retry", out var retryElem) && retryElem.ValueKind == JsonValueKind.Object)
+                            retry = ParseLaborRetries(retryElem);
+                        Dictionary<int, string> digests = null;
+                        if (root.TryGetProperty("catalogDigests", out var digElem) && digElem.ValueKind == JsonValueKind.Object)
+                            digests = ParseDigests(digElem);
+                        var step = environment.StepLabor(directives, retry, digests);
+                        lastStep = step;
+                        WriteStepFrame(step, isZeroTimeRetry: false, extraHeader: null);
+                        return;
+                    }
+                    throw new ArgumentException("step_labor requires 'directives' or 'actions' object");
+                }
+                case "validate_labor":
+                {
+                    RequireEnvironment();
+                    JsonElement actElem;
+                    if (!root.TryGetProperty("directives", out actElem) && !root.TryGetProperty("actions", out actElem))
+                        throw new ArgumentException("validate_labor requires 'directives' or 'actions' object");
+                    int attemptIndex = root.TryGetProperty("attempt", out var att) && att.ValueKind == JsonValueKind.Number ? att.GetInt32() : 0;
+                    Dictionary<int, string> digests = null;
+                    if (root.TryGetProperty("catalogDigests", out var digElem) && digElem.ValueKind == JsonValueKind.Object)
+                        digests = ParseDigests(digElem);
+                    var directives = ParseDirectives(actElem);
+                    var attempts = environment.ValidateLabor(directives, attemptIndex, digests);
+                    // Build a zero-time retry frame from the current committed decision boundary (zero world mutation).
+                    WriteZeroTimeRetryFrame(lastStep, attempts);
+                    return;
                 }
                 case "fork":
                 {
-                    // Search branch point: returns its id and the decision step; every restore replays from here exactly.
-                    if (environment == null) throw new InvalidOperationException("reset required");
-                    int id = nextFork++;
-                    forks[id] = environment.Fork(out var step);
-                    return new { ok = true, op, fork = id, step = Encode(step) };
+                    RequireEnvironment();
+                    var fork = environment.Fork(out var forkStep);
+                    lastStep = forkStep;
+                    string forkId = "fork-" + (nextForkId++).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                    var activeIds = forkStep.Villages.Where(v => !v.Terminated && !v.IsDormant).Select(v => v.Camp).OrderBy(x => x).ToArray();
+                    var dormantIds = forkStep.Villages.Where(v => !v.Terminated && v.IsDormant).Select(v => v.Camp).OrderBy(x => x).ToArray();
+                    forks[forkId] = new ForkRecord { Fork = fork, Digest = forkStep.Fingerprint, ActiveCampIds = activeIds, DormantCampIds = dormantIds };
+                    WriteFrame(new Dictionary<string, object>
+                    {
+                        ["forkId"] = forkId,
+                        ["forkDigest"] = forkStep.Fingerprint,
+                        ["activeCampIds"] = activeIds,
+                        ["dormantCampIds"] = dormantIds
+                    }, null);
+                    return;
                 }
                 case "restore":
                 {
-                    if (environment == null) throw new InvalidOperationException("reset required");
-                    int id = root.GetProperty("fork").GetInt32();
-                    if (!forks.TryGetValue(id, out var fork)) throw new ArgumentException("unknown fork " + id);
-                    return new { ok = true, op, step = Encode(environment.Restore(fork)) };
-                }
-                case "drop":
-                    forks.Remove(root.GetProperty("fork").GetInt32());
-                    return new { ok = true, op };
-                case "verify_replay":
-                    if (environment == null) throw new InvalidOperationException("reset required");
-                    ElderModel9Environment.VerifyReplay(environment.Replay);
-                    return new { ok = true, op, steps = environment.Replay.Steps.Count };
-                case "inspect":
-                {
-                    // Audit-only, read-only (docs/MODEL9_MOVEMENT_AUDIT.md): per-camp location, lifestyle, capital, last
-                    // turn's food by source and the harvest-footprint stock via the pure LazyEcology.ProjectEcology read.
-                    // Never MaterializeEcology; the fingerprint is taken before and after and must match.
-                    if (environment == null) throw new InvalidOperationException("reset required");
-                    string before = SaveCodec.Fingerprint(environment.World);
-                    int[] extra = root.TryGetProperty("tiles", out var tl) && tl.ValueKind == JsonValueKind.Array ? tl.Deserialize<int[]>(Json) : new int[0];
-                    var report = Inspect(environment.World, extra);
-                    string after = SaveCodec.Fingerprint(environment.World);
-                    if (before != after) throw new InvalidOperationException("inspect changed the world fingerprint");
-                    return new { ok = true, op, fingerprint = after, inspect = report };
-                }
-                case "capture_transient":
-                    if (environment == null) throw new InvalidOperationException("reset required");
-                    return new { ok = true, op, transient = CaptureTransient(environment) };
-                case "capture":
-                    if (environment == null) throw new InvalidOperationException("reset required");
-                    return new { ok = true, op, snapshot = Convert.ToBase64String(SaveCodec.Save(environment.World)) };
-                case "fingerprint_snapshot":
-                {
-                    if (environment == null) throw new InvalidOperationException("reset required");
-                    var w = environment.World;
-                    string fingerprint = SaveCodec.Fingerprint(w);
-                    // Exact canonical ordering/exclusions used by SaveCodec.Fingerprint. Export fails closed if
-                    // that simulator contract changes: the full decompressed payload must hash to the native value.
-                    var copy = new WorldState { MaterialSources = w.MaterialSources, MaterialKnowledge = w.MaterialKnowledge,
-                        FixedHousing = w.FixedHousing?.OrderBy(s => s.CampId).ThenBy(s => s.Tile).ToList(),
-                        FisherySites = w.FisherySites?.OrderBy(s => s.TileId).ToList(), DemographicMigrations = w.DemographicMigrations,
-                        Version = w.Version, Seed = w.Seed, Turn = w.Turn, NextId = w.NextId, PlayerCount = w.PlayerCount,
-                        Days = w.Days, Config = w.Config, Tiles = w.Tiles, Camps = w.Camps.OrderBy(c => c.Id).ToList(),
-                        Societies = w.Societies.OrderBy(s => s.Id).ToList(), Improvements = w.Improvements.OrderBy(i => i.Id).ToList(),
-                        Hunters = w.Hunters.OrderBy(h => h.Id).ToList(), Herds = w.Herds.OrderBy(h => h.Id).ToList(),
-                        Rivers = w.Rivers, History = w.History, Generation = null, Resources = w.Resources,
-                        AutonomousReceipts = w.AutonomousReceipts };
-                    byte[] snapshot = SaveCodec.Save(copy);
-                    if (PayloadFingerprint(snapshot) != fingerprint || SaveCodec.Fingerprint(w) != fingerprint)
-                        throw new InvalidOperationException("Canonical fingerprint payload mismatch or export mutated live state.");
-                    return new { ok = true, op, snapshot = Convert.ToBase64String(snapshot), fingerprint,
-                        sourceSeed = w.Seed, turn = w.Turn, fingerprintContract = "savecodec-canonical-writepayload-sha256-v1" };
+                    RequireEnvironment();
+                    string forkId = root.TryGetProperty("forkId", out var fid) ? fid.GetString()
+                        : root.TryGetProperty("fork", out var fOld) ? fOld.GetString() : null;
+                    if (string.IsNullOrEmpty(forkId) || !forks.TryGetValue(forkId, out var rec))
+                        throw new ArgumentException("unknown forkId: " + forkId);
+                    var restoredStep = environment.Restore(rec.Fork);
+                    lastStep = restoredStep;
+                    var activeIds = restoredStep.Villages.Where(v => !v.Terminated && !v.IsDormant).Select(v => v.Camp).OrderBy(x => x).ToArray();
+                    var dormantIds = restoredStep.Villages.Where(v => !v.Terminated && v.IsDormant).Select(v => v.Camp).OrderBy(x => x).ToArray();
+                    var extra = new Dictionary<string, object>
+                    {
+                        ["forkId"] = forkId,
+                        ["forkDigest"] = restoredStep.Fingerprint,
+                        ["activeCampIds"] = activeIds,
+                        ["dormantCampIds"] = dormantIds
+                    };
+                    WriteStepFrame(restoredStep, isZeroTimeRetry: false, extraHeader: extra);
+                    return;
                 }
                 default:
-                    throw new ArgumentException("Unknown model9 operation: " + op);
+                    throw new ArgumentException("unsupported op: " + op);
             }
         }
 
-        private static ElderModel9Step ApplyContinuation(ElderModel9Environment env, ElderModel9Step step, JsonElement cont)
+        private static void RequireEnvironment()
         {
-            int startTurn = cont.GetProperty("startTurn").GetInt32();
-            string trajectory = cont.GetProperty("trajectoryId").GetString();
-            if (string.IsNullOrEmpty(trajectory)) throw new ArgumentException("continuation trajectoryId is required");
-            if (startTurn < 0 || startTurn > env.World.Turn) throw new ArgumentException("continuation startTurn is outside the episode");
-            if (env.Replay.Steps.Count != 0) throw new InvalidOperationException("continuation applies only right after reset");
-            env.Replay.StartTurn = startTurn;
-            const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
-            foreach (var name in new[] { "trajectoryId", "rootTrajectoryId" })
-            {
-                var field = typeof(ElderModel9Environment).GetField(name, flags);
-                if (field == null || field.FieldType != typeof(string))
-                    throw new InvalidOperationException("simulator environment lacks the continuation field " + name);
-                field.SetValue(env, trajectory);
-            }
-            if (!cont.TryGetProperty("transient", out var transient)) return step;
-            // Live-only state (capture_transient) a SaveCodec snapshot drops; restore it, then rebuild the boundary
-            // observation from the restored world.
-            ApplyTransient(env.World, transient);
-            var observe = typeof(ElderModel9Environment).GetMethod("Observe", flags);
-            if (observe == null) throw new InvalidOperationException("simulator environment lacks Observe");
-            var fresh = new ElderModel9Step { Turn = env.World.Turn, Fingerprint = env.Replay.InitialFingerprint };
-            observe.Invoke(env, new object[] { fresh, new Dictionary<int, int>() });
-            return fresh;
+            if (environment == null || environment.World == null)
+                throw new InvalidOperationException("reset required before " + "operation");
         }
 
-        // Live-only state SaveCodec does not persist (collection checkpoints; reset continuation restores it): every
-        // [NonSerialized] scalar/array field of Camp and of its EconomicLaborPlan, and Tile.CultivationOperatingFraction.
-        // Measured (simulator 8bd480b): after an actor-labor step the live camps keep EconomicLaborPlan.ActorActivity-
-        // Authority/Actor*Workers ("turn-local", but not cleared at the boundary), which the next turn's heuristic
-        // planning reads; a loaded world has them unset. Doubles travel as IEEE-754 bit patterns (exact, NaN-safe).
-        private const System.Reflection.BindingFlags TransientFlags =
-            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
-
-        private static System.Reflection.FieldInfo[] TransientFields(Type type) => type.GetFields(TransientFlags)
-            .Where(f => f.IsNotSerialized && !f.IsInitOnly && (f.FieldType == typeof(bool) || f.FieldType == typeof(int) ||
-                f.FieldType == typeof(double) || f.FieldType == typeof(double?) || f.FieldType == typeof(double[]) ||
-                f.FieldType == typeof(double[][])))
-            .OrderBy(f => f.Name, StringComparer.Ordinal).ToArray();
-
-        private static object EncodeValue(object value) => value switch
+        private static string NormalizeTransport(string value)
         {
-            null => null,
-            double d => BitConverter.DoubleToInt64Bits(d),
-            double[] a => a.Select(d => BitConverter.DoubleToInt64Bits(d)).ToArray(),
-            double[][] m => m.Select(r => r?.Select(d => BitConverter.DoubleToInt64Bits(d)).ToArray()).ToArray(),
-            _ => value
-        };
-
-        private static object DecodeValue(JsonElement e, Type type)
-        {
-            if (e.ValueKind == JsonValueKind.Null) return null;
-            if (type == typeof(bool)) return e.GetBoolean();
-            if (type == typeof(int)) return e.GetInt32();
-            if (type == typeof(double) || type == typeof(double?)) return BitConverter.Int64BitsToDouble(e.GetInt64());
-            if (type == typeof(double[])) return e.EnumerateArray().Select(x => BitConverter.Int64BitsToDouble(x.GetInt64())).ToArray();
-            return e.EnumerateArray().Select(r => r.ValueKind == JsonValueKind.Null ? null
-                : r.EnumerateArray().Select(x => BitConverter.Int64BitsToDouble(x.GetInt64())).ToArray()).ToArray();
-        }
-
-        private static Dictionary<string, object> EncodeFields(object target, System.Reflection.FieldInfo[] fields) =>
-            fields.ToDictionary(f => f.Name, f => EncodeValue(f.GetValue(target)));
-
-        private static void DecodeFields(object target, System.Reflection.FieldInfo[] fields, JsonElement values)
-        {
-            foreach (var f in fields)
-            {
-                if (!values.TryGetProperty(f.Name, out var v))
-                    throw new InvalidOperationException("transient state lacks field " + f.DeclaringType.Name + "." + f.Name);
-                f.SetValue(target, DecodeValue(v, f.FieldType));
-            }
-        }
-
-        private static object CaptureTransient(ElderModel9Environment env)
-        {
-            var w = env.World;
-            var campFields = TransientFields(typeof(Camp)); var laborFields = TransientFields(typeof(EconomicLaborPlan));
-            var hunterFields = TransientFields(typeof(Hunter));
-            return new
-            {
-                schema = 1,
-                cultivationOperatingFraction = w.Tiles.Where(t => t.CultivationOperatingFraction != 0)
-                    .Select(t => new object[] { t.Id, BitConverter.DoubleToInt64Bits(t.CultivationOperatingFraction) }).ToArray(),
-                camps = w.Camps.OrderBy(c => c.Id).Select(c => new
-                {
-                    id = c.Id, fields = EncodeFields(c, campFields),
-                    labor = c.EconomicLabor == null ? null : EncodeFields(c.EconomicLabor, laborFields)
-                }).ToArray(),
-                hunters = w.Hunters.OrderBy(h => h.Id).Select(h => new { id = h.Id, fields = EncodeFields(h, hunterFields) }).ToArray(),
-                // The live list order (SaveCodec writes it canonically sorted); later passes iterate it in list order.
-                fixedHousing = w.FixedHousing?.Select(f => new[] { f.CampId, f.Tile }).ToArray()
-            };
-        }
-
-        private static void ApplyTransient(WorldState w, JsonElement transient)
-        {
-            if (transient.GetProperty("schema").GetInt32() != 1) throw new ArgumentException("unsupported transient schema");
-            foreach (var tile in w.Tiles) tile.CultivationOperatingFraction = 0;
-            foreach (var pair in transient.GetProperty("cultivationOperatingFraction").EnumerateArray())
-                w.Tiles[pair[0].GetInt32()].CultivationOperatingFraction = BitConverter.Int64BitsToDouble(pair[1].GetInt64());
-            var campFields = TransientFields(typeof(Camp)); var laborFields = TransientFields(typeof(EconomicLaborPlan));
-            var camps = w.Camps.ToDictionary(c => c.Id);
-            var listed = new HashSet<int>();
-            foreach (var row in transient.GetProperty("camps").EnumerateArray())
-            {
-                int id = row.GetProperty("id").GetInt32(); listed.Add(id);
-                if (!camps.TryGetValue(id, out var camp)) throw new InvalidOperationException("transient state names unknown camp " + id);
-                DecodeFields(camp, campFields, row.GetProperty("fields"));
-                var labor = row.GetProperty("labor");
-                if (labor.ValueKind == JsonValueKind.Null) { if (camp.EconomicLabor != null) throw new InvalidOperationException("transient labor plan presence differs for camp " + id); }
-                else if (camp.EconomicLabor == null) throw new InvalidOperationException("transient labor plan presence differs for camp " + id);
-                else DecodeFields(camp.EconomicLabor, laborFields, labor);
-            }
-            if (!listed.SetEquals(camps.Keys)) throw new InvalidOperationException("transient state camp set differs from the snapshot");
-            var hunterFields = TransientFields(typeof(Hunter));
-            var hunters = w.Hunters.ToDictionary(h => h.Id);
-            var listedHunters = new HashSet<int>();
-            foreach (var row in transient.GetProperty("hunters").EnumerateArray())
-            {
-                int id = row.GetProperty("id").GetInt32(); listedHunters.Add(id);
-                if (!hunters.TryGetValue(id, out var hunter)) throw new InvalidOperationException("transient state names unknown hunter " + id);
-                DecodeFields(hunter, hunterFields, row.GetProperty("fields"));
-            }
-            if (!listedHunters.SetEquals(hunters.Keys)) throw new InvalidOperationException("transient state hunter set differs from the snapshot");
-            var order = transient.GetProperty("fixedHousing");
-            if (order.ValueKind == JsonValueKind.Null) { if (w.FixedHousing != null && w.FixedHousing.Count > 0) throw new InvalidOperationException("transient fixed-housing order missing"); }
-            else
-            {
-                var sites = w.FixedHousing.ToDictionary(f => (f.CampId, f.Tile));
-                var reordered = order.EnumerateArray().Select(e => sites[(e[0].GetInt32(), e[1].GetInt32())]).ToList();
-                if (reordered.Count != sites.Count || reordered.Distinct().Count() != sites.Count)
-                    throw new InvalidOperationException("transient fixed-housing order differs from the snapshot");
-                w.FixedHousing.Clear(); w.FixedHousing.AddRange(reordered);
-                NeolithicProduction.FixedHousingChanged(w);
-            }
-        }
-
-        private static SimulationConfig Config(JsonElement root)
-        {
-            var config = SimulationConfig.Small(root.TryGetProperty("players", out var p) ? p.GetInt32() : 8);
-            foreach (var item in (Environment.GetEnvironmentVariable("ANTHROPOCENE_SIM_RULES") ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries))
-            {
-                var kv = item.Split('=', 2); object target = config;
-                var field = typeof(SimulationConfig).GetField(kv[0].Trim());
-                if (field == null) { target = config.Neolithic; field = typeof(NeolithicConfig).GetField(kv[0].Trim()); }
-                if (field == null) throw new InvalidOperationException("Unknown simulator rule " + kv[0]);
-                field.SetValue(target, Convert.ChangeType(kv[1].Trim(), field.FieldType, System.Globalization.CultureInfo.InvariantCulture));
-            }
-            if (root.TryGetProperty("width", out var width)) config.Width = width.GetInt32();
-            if (root.TryGetProperty("height", out var height)) config.Height = height.GetInt32();
-            if (root.TryGetProperty("separation", out var separation)) config.StartSeparation = separation.GetInt32();
-            return config;
-        }
-
-        private static Dictionary<string, bool> FeatureFlags(SimulationConfig config)
-        {
-            var flags = new Dictionary<string, bool>();
-            foreach (var field in typeof(SimulationConfig).GetFields(System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public))
-                if (field.FieldType == typeof(bool)) flags["SimulationConfig." + field.Name] = (bool)field.GetValue(config);
-            foreach (var field in typeof(NeolithicConfig).GetFields(System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public))
-                if (field.FieldType == typeof(bool)) flags["NeolithicConfig." + field.Name] = (bool)field.GetValue(config.Neolithic);
-            return flags;
-        }
-
-        private static string PayloadFingerprint(byte[] snapshot)
-        {
-            using var input = new System.IO.MemoryStream(snapshot);
-            using var zip = new System.IO.Compression.GZipStream(input, System.IO.Compression.CompressionMode.Decompress);
-            using var hash = System.Security.Cryptography.SHA256.Create();
-            return BitConverter.ToString(hash.ComputeHash(zip)).Replace("-", "");
-        }
-
-        private static byte[] Header(WorldState world)
-        {
-            using var output = new System.IO.MemoryStream();
-            var serializer = new System.Runtime.Serialization.DataContractSerializer(typeof(WorldState),
-                new System.Runtime.Serialization.DataContractSerializerSettings { MaxItemsInObjectGraph = int.MaxValue });
-            using (var xml = System.Xml.XmlDictionaryWriter.CreateBinaryWriter(output, null, null, false)) serializer.WriteObject(xml, world);
-            return output.ToArray();
-        }
-
-        private static WorldState ValidateFingerprintSnapshot(byte[] snapshot)
-        {
-            using var input = new System.IO.MemoryStream(snapshot);
-            using var zip = new System.IO.Compression.GZipStream(input, System.IO.Compression.CompressionMode.Decompress);
-            using var reader = new System.IO.BinaryReader(zip);
-            string magic = reader.ReadString();
-            if (!new[] { "ANTHROPOCENE-11", "ANTHROPOCENE-12", "ANTHROPOCENE-13", "ANTHROPOCENE-14", "ANTHROPOCENE-15" }.Contains(magic))
-                throw new InvalidOperationException("Unknown fingerprint-save envelope.");
-            bool hasFlags = magic == "ANTHROPOCENE-14" || magic == "ANTHROPOCENE-15";
-            byte flags = hasFlags ? reader.ReadByte() : (byte)0;
-            int size = reader.ReadInt32();
-            if (size < 1 || size > 512 * 1024 * 1024) throw new InvalidOperationException("Invalid fingerprint-save header size.");
-            byte[] header = reader.ReadBytes(size);
-            var serializer = new System.Runtime.Serialization.DataContractSerializer(typeof(WorldState),
-                new System.Runtime.Serialization.DataContractSerializerSettings { MaxItemsInObjectGraph = int.MaxValue });
-            WorldState world;
-            using (var xml = System.Xml.XmlDictionaryReader.CreateBinaryReader(header, System.Xml.XmlDictionaryReaderQuotas.Max))
-                world = (WorldState)serializer.ReadObject(xml);
-            RequireUnsealedSeed(world.Seed);
-            if (world.Generation != null || !Header(world).SequenceEqual(header))
-                throw new InvalidOperationException("Fingerprint-save header is not the complete canonical serialized header.");
-            // Fingerprint deliberately omits nonphysical Generation, while ordinary SaveCodec.Load requires it.
-            // Supply only that validator metadata in a temporary copy; never rewrite the compared artifact/tail.
-            world.Generation = new GenerationReport();
-            byte[] validationHeader = Header(world);
-            using var output = new System.IO.MemoryStream();
-            using (var compressed = new System.IO.Compression.GZipStream(output, System.IO.Compression.CompressionLevel.Fastest, true))
-            using (var writer = new System.IO.BinaryWriter(compressed))
-            {
-                writer.Write(magic); if (hasFlags) writer.Write(flags);
-                writer.Write(validationHeader.Length); writer.Write(validationHeader);
-                zip.CopyTo(compressed);
-            }
-            return SaveCodec.Load(output.ToArray());
+            if (string.Equals(value, BinaryTransportName, StringComparison.Ordinal)) return BinaryTransportName;
+            if (string.Equals(value, JsonTransportName, StringComparison.Ordinal)) return JsonTransportName;
+            throw new ArgumentException("unsupported transport: " + value);
         }
 
         private static void RequireUnsealedSeed(int seed)
         {
-            if (seed >= 3000 && seed <= 3059) throw new InvalidOperationException("Confirmation seed is sealed.");
+            if (seed >= 3000 && seed <= 3059)
+                throw new InvalidOperationException("Confirmation seeds 3000-3059 are sealed.");
         }
 
-        private static JsonElement LaborElement(object value)
-            => value == null ? JsonSerializer.SerializeToElement<object>(null,
-                LaborJson) : JsonSerializer.SerializeToElement(value,
-                    value.GetType(), LaborJson);
+        private static string AssemblyMeta(string key)
+            => typeof(Program).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
+                .FirstOrDefault(a => a.Key == key)?.Value ?? "";
 
-        private static Dictionary<int, ElderDirective> ParseActions(
-            JsonElement value, bool actorLabor)
+        private static SimulationConfig TryLoadOpeningConfig(string profileName)
         {
-            if (value.ValueKind != JsonValueKind.Object)
-                throw new ArgumentException("actions must be an object");
-            var result = new Dictionary<int, ElderDirective>();
-            foreach (var item in value.EnumerateObject())
-                result[int.Parse(item.Name)] = actorLabor
-                    ? ActorLaborDirective(item.Value) : Directive(item.Value);
-            return result;
+            try { return LoadOpeningConfigOrThrow(profileName, 8); }
+            catch { return null; }
         }
 
-        private static Dictionary<int, string> ParseDigests(JsonElement root)
+        private static SimulationConfig LoadOpeningConfigOrThrow(string profileName, int players)
         {
-            if (!root.TryGetProperty("catalogDigests", out var value) ||
-                value.ValueKind != JsonValueKind.Object)
-                throw new ArgumentException("catalogDigests must bind every labor action");
-            var result = new Dictionary<int, string>();
-            foreach (var item in value.EnumerateObject())
-                result[int.Parse(item.Name)] = item.Value.GetString();
-            return result;
+            string fileName = profileName.EndsWith(".json", StringComparison.OrdinalIgnoreCase)
+                ? profileName : profileName + ".json";
+            var searchRoots = new List<string>();
+            string envRoot = Environment.GetEnvironmentVariable("ANTHROPOCENE_SIM_ROOT");
+            if (!string.IsNullOrWhiteSpace(envRoot)) searchRoots.Add(envRoot);
+            string metaRoot = AssemblyMeta("AnthropoceneSimRoot");
+            if (!string.IsNullOrWhiteSpace(metaRoot)) searchRoots.Add(metaRoot);
+            searchRoots.Add(Directory.GetCurrentDirectory());
+            searchRoots.Add(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "Anthropocene")));
+            searchRoots.Add(Path.GetFullPath(Path.Combine(Directory.GetCurrentDirectory(), "..", "Anthropocene")));
+
+            string path = null;
+            foreach (var root in searchRoots.Distinct())
+            {
+                string candidate = Path.Combine(root, "Assets", "_Anthropocene", "Resources", fileName);
+                if (File.Exists(candidate)) { path = candidate; break; }
+            }
+            if (path == null)
+                throw new FileNotFoundException("Opening profile JSON not found: " + fileName);
+            var cfg = JsonSerializer.Deserialize<SimulationConfig>(File.ReadAllText(path), ConfigJson);
+            if (cfg == null) throw new InvalidOperationException("Failed to deserialize opening profile: " + path);
+            cfg.Players = players;
+            // Ensure active PR #59 features and SmoothCalendar flag alignment if desired by profile; validate cleanly.
+            cfg.Validate();
+            return cfg;
         }
 
-        private static ElderDirective ActorLaborDirective(JsonElement e)
+        private static Dictionary<string, object> BuildSchemaPayload(string transport, SimulationConfig cfg)
         {
-            string[] exact = { "schemaVersion", "movement", "fission",
-                "tradeValue", "tradeGate", "tradeShare",
-                "laborSpecialtyAllocation", "laborActivityAllocation" };
-            var names = new HashSet<string>(e.EnumerateObject().Select(p => p.Name),
-                StringComparer.Ordinal);
-            if (!names.SetEquals(exact))
-                throw new ArgumentException("schema-12 action fields must be exactly: " +
-                    string.Join(",", exact));
-            if (e.GetProperty("schemaVersion").GetInt32() !=
-                ElderActorLaborContract.ActionSchemaVersion)
-                throw new ArgumentException("unsupported actor-labor action schema");
+            var effectiveCfg = cfg ?? SimulationConfig.Small(8);
+            var flags = ElderModel9ContractV14.FeatureFlags(effectiveCfg);
+            // Advertise all shipped Contract-14 capabilities supported by this compiled binary.
+            string simCommit = AssemblyMeta("AnthropoceneSimulatorCommit");
+            if (string.IsNullOrWhiteSpace(simCommit)) simCommit = "local-dev";
+            return new Dictionary<string, object>
+            {
+                ["nativeContract"] = ElderModel9ContractV14.NativeContractVersion,
+                ["actionSchema"] = ElderModel9ContractV14.ActionSchemaVersion,
+                ["observationSchema"] = ElderModel9ContractV14.ObservationSchemaVersion,
+                ["environmentSchema"] = ElderModel9ContractV14.EnvironmentSchemaVersion,
+                ["replaySchema"] = ElderModel9ContractV14.ReplaySchemaVersion,
+                ["agentObservationSchema"] = ElderModel9ContractV14.AgentObservationSchemaVersion,
+                ["privilegedSchema"] = ElderModel9ContractV14.PrivilegedSchemaVersion,
+                ["rowSchema"] = ElderModel9ContractV14.RowSchemaVersion,
+                ["registryVersion"] = ElderActorLaborContract.RegistryVersion,
+                ["reasonRegistryVersion"] = ElderActorLaborContract.ReasonRegistryVersion,
+                ["saveCodecMagic"] = SaveCodec.UnifiedMagic,
+                ["resumeContinuation"] = ElderModel9ContractV14.ResumeContinuationVersion,
+                ["transport"] = transport,
+                ["binarySlabMagic"] = BinarySlabMagic,
+                ["coreWidth"] = ElderModel9ContractV14.CoreWidth,
+                ["coreFeatures"] = ElderModel9ContractV14.CoreFeatureNames,
+                ["sets"] = ElderModel9ContractV14.WireSets.Select(s => new Dictionary<string, object>
+                {
+                    ["name"] = s.Name, ["rows"] = s.Rows, ["width"] = s.Width
+                }).ToArray(),
+                ["specialtyIds"] = ElderActorLaborContract.SpecialtyIds,
+                ["activityIds"] = ElderActorLaborContract.ActivityIds,
+                ["resourceIds"] = ElderActorLaborContract.ResourceIds,
+                ["craftGoodIds"] = ElderActorLaborContract.CraftGoodIds,
+                ["tradeGroupIds"] = ElderActorLaborContract.TradeGroupIds,
+                ["livestockSpeciesIds"] = ElderActorLaborContract.LivestockSpeciesIds,
+                ["capabilityIds"] = ElderActorLaborContract.CapabilityIds,
+                ["reasonIds"] = ElderActorLaborContract.ReasonIds,
+                ["registryDigest"] = ElderActorLaborContract.RegistryDigest,
+                ["reasonRegistryDigest"] = ElderActorLaborContract.ReasonRegistryDigest,
+                ["privilegedLayout"] = ElderModel9Privileged.Layout(),
+                ["privilegedLayoutDigest"] = ElderModel9Privileged.LayoutDigest,
+                ["elderR6"] = new Dictionary<string, object>
+                {
+                    ["featureFlags"] = flags,
+                    ["stepEnvelopeFields"] = ElderModel9ContractV14.StepEnvelopeFields,
+                    ["forkRestoreEnvelopeFields"] = ElderModel9ContractV14.ForkRestoreEnvelopeFields,
+                    ["villageEnvelopeFields"] = ElderModel9ContractV14.VillageEnvelopeFields,
+                    ["actorGlobalTokenCap"] = ElderModel9ContractV14.ActorGlobalTokenCap,
+                    ["criticGlobalTokenCap"] = ElderModel9ContractV14.CriticGlobalTokenCap
+                },
+                ["buildHash"] = ElderModel9Environment.BuildHash,
+                ["simulatorCommit"] = simCommit,
+                ["configurationHash"] = SaveCodec.ConfigurationHash(effectiveCfg)
+            };
+        }
+
+        private static void WriteStepFrame(ElderModel9Step step, bool isZeroTimeRetry, Dictionary<string, object> extraHeader)
+        {
+            bool useBinary = negotiatedTransport == BinaryTransportName;
+            var slab = useBinary ? new SlabBuilder() : null;
+            var villages = new List<Dictionary<string, object>>(step.Villages.Count);
+
+            foreach (var v in step.Villages.OrderBy(x => x.Camp))
+            {
+                bool active = !v.Terminated && !v.IsDormant && v.ObservationV14 != null;
+                var row = new Dictionary<string, object>
+                {
+                    ["campId"] = v.Camp,
+                    ["parentCampId"] = v.ParentCampId,
+                    ["isDormant"] = v.IsDormant,
+                    ["episodeStart"] = !isZeroTimeRetry && v.EpisodeStart,
+                    ["terminated"] = v.Terminated,
+                    ["founded"] = v.Founded,
+                    ["dtPrevYears"] = isZeroTimeRetry ? 0.0 : v.DtPrevYears,
+                    ["dtNextYears"] = v.DtNextYears,
+                    ["isZeroTimeRetry"] = isZeroTimeRetry,
+                    ["executedAction"] = (v.IsDormant || isZeroTimeRetry || v.ExecutedAction == null)
+                        ? null : EncodeExecutedAction(v.ExecutedAction),
+                    ["reward"] = (v.IsDormant || isZeroTimeRetry) ? 0.0 : v.Welfare,
+                    ["population"] = v.Population,
+                    ["priorPopulation"] = v.PriorPopulation,
+                    ["qol"] = v.QoL,
+                    ["nutrition"] = v.Nutrition,
+                    ["clothing"] = v.Clothing,
+                    ["housing"] = v.Housing,
+                    ["catalogDigest"] = v.LaborCatalog?.Digest
+                };
+
+                if (active)
+                {
+                    if (useBinary)
+                    {
+                        row["observation"] = null;
+                        PackActorObservationToSlab(slab, v.Camp, v.ObservationV14);
+                        if (includePrivileged && v.PrivilegedView != null)
+                        {
+                            row["privileged"] = null;
+                            PackPrivilegedToSlab(slab, v.Camp, v.PrivilegedView);
+                        }
+                    }
+                    else
+                    {
+                        row["observation"] = EncodeActorObservationJson(v.ObservationV14);
+                        if (includePrivileged && v.PrivilegedView != null)
+                            row["privileged"] = EncodePrivilegedJson(v.PrivilegedView);
+                    }
+                }
+                else
+                {
+                    row["observation"] = null;
+                }
+                villages.Add(row);
+            }
+
+            var header = new Dictionary<string, object>
+            {
+                ["turn"] = step.Turn,
+                ["worldDays"] = step.WorldDays,
+                ["nextIntervalYears"] = step.NextIntervalYears,
+                ["season"] = step.Season,
+                ["seasonPhase"] = step.SeasonPhase,
+                ["smoothCalendarActive"] = step.SmoothCalendarActive,
+                ["cumulativeEpisodeYears"] = step.CumulativeEpisodeYears,
+                ["horizonTruncated"] = step.HorizonTruncated,
+                ["fingerprint"] = step.Fingerprint,
+                ["villages"] = villages
+            };
+            if (extraHeader != null)
+                foreach (var pair in extraHeader) header[pair.Key] = pair.Value;
+            WriteFrame(header, slab);
+        }
+
+        private static void WriteZeroTimeRetryFrame(ElderModel9Step basis, Dictionary<int, ElderActorLaborAttempt> attempts)
+        {
+            // Clone village observations and inject Attempt-0 retry columns on specialties[26..35] & activities[72..83].
+            var retryStep = new ElderModel9Step
+            {
+                Turn = basis.Turn,
+                WorldDays = basis.WorldDays,
+                NextIntervalYears = basis.NextIntervalYears,
+                Season = basis.Season,
+                SeasonPhase = basis.SeasonPhase,
+                SmoothCalendarActive = basis.SmoothCalendarActive,
+                CumulativeEpisodeYears = basis.CumulativeEpisodeYears,
+                HorizonTruncated = basis.HorizonTruncated,
+                Fingerprint = basis.Fingerprint
+            };
+            foreach (var v in basis.Villages)
+            {
+                var copy = new ElderModel9Village
+                {
+                    Camp = v.Camp, ParentCampId = v.ParentCampId, IsDormant = v.IsDormant,
+                    EpisodeStart = false, Terminated = v.Terminated, Founded = v.Founded,
+                    DtPrevYears = 0.0, DtNextYears = v.DtNextYears, IsZeroTimeRetry = true,
+                    Population = v.Population, PriorPopulation = v.PriorPopulation,
+                    QoL = v.QoL, Nutrition = v.Nutrition, Clothing = v.Clothing, Housing = v.Housing,
+                    LaborCatalog = v.LaborCatalog?.Copy(),
+                    PrivilegedView = v.PrivilegedView?.Copy(),
+                    ObservationV14 = v.ObservationV14?.Copy()
+                };
+                if (copy.ObservationV14 != null && attempts.TryGetValue(v.Camp, out var att))
+                    ApplyRetryColumns(copy.ObservationV14, att);
+                retryStep.Villages.Add(copy);
+            }
+            var extra = new Dictionary<string, object>
+            {
+                ["attempts"] = attempts.OrderBy(p => p.Key).ToDictionary(
+                    p => p.Key.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                    p => (object)new Dictionary<string, object>
+                    {
+                        ["valid"] = p.Value.Valid,
+                        ["attempt"] = p.Value.Attempt,
+                        ["remainingProposals"] = p.Value.RemainingProposals,
+                        ["feasibilityCost"] = p.Value.FeasibilityCost,
+                        ["violationCount"] = p.Value.Violations?.Length ?? 0
+                    })
+            };
+            WriteStepFrame(retryStep, isZeroTimeRetry: true, extraHeader: extra);
+        }
+
+        private static void ApplyRetryColumns(ElderModel9TensorV14 t, ElderActorLaborAttempt att)
+        {
+            if (att == null) return;
+            var spec = t.Sets["specialties"];
+            int sw = ElderActorLaborContract.SpecialtyFeatureWidth;
+            for (int r = 0; r < ElderActorLaborContract.SpecialtyRows; r++)
+            {
+                int off = r * sw;
+                spec[off + 26] = 1f;
+                spec[off + 27] = (float)att.RequestedSpecialtyAllocation[r];
+                spec[off + 28] = att.AcceptedSpecialtyResidents[r];
+                var rViols = (att.Violations ?? Array.Empty<ElderActorLaborViolation>())
+                    .Where(v => v.SpecialtyRows != null && v.SpecialtyRows.Contains(r)).ToArray();
+                spec[off + 29] = rViols.Length > 0 ? 1f : 0f;
+                spec[off + 30] = rViols.Length;
+                spec[off + 31] = rViols.Length > 0 ? (float)rViols.Max(v => v.Severity) : 0f;
+                spec[off + 32] = rViols.Any(v => v.Reason == "specialty-sum") ? 1f : 0f;
+                spec[off + 33] = rViols.Any(v => v.Reason == "specialty-negative") ? 1f : 0f;
+                spec[off + 34] = rViols.Any(v => v.Reason == "specialty-masked-nonzero") ? 1f : 0f;
+                spec[off + 35] = rViols.Any(v => v.Reason == "specialty-nonfinite") ? 1f : 0f;
+            }
+            var act = t.Sets["activities"];
+            int aw = ElderActorLaborContract.ActivityFeatureWidth;
+            for (int role = 0; role < ElderActorLaborContract.RoleRows; role++)
+                for (int a = 0; a < ElderActorLaborContract.ActivityRows; a++)
+                {
+                    int flat = ElderActorLaborContract.FlatActivity(role, a);
+                    int off = flat * aw;
+                    act[off + 72] = 1f;
+                    act[off + 73] = (float)att.RequestedActivityAllocation[role][a];
+                    act[off + 74] = (float)att.RequestedActivityWorkerYears[role][a];
+                    act[off + 75] = (float)att.PlannedActivityWorkerYears[role][a];
+                    var rViols = (att.Violations ?? Array.Empty<ElderActorLaborViolation>())
+                        .Where(v => v.ActivityRows != null && v.ActivityRows.Contains(flat)).ToArray();
+                    act[off + 76] = rViols.Length > 0 ? 1f : 0f;
+                    act[off + 77] = rViols.Length;
+                    act[off + 78] = rViols.Length > 0 ? (float)rViols.Max(v => v.Severity) : 0f;
+                    act[off + 79] = rViols.Any(v => v.Reason == "activity-sum") ? 1f : 0f;
+                    act[off + 80] = rViols.Any(v => v.Reason == "activity-negative") ? 1f : 0f;
+                    act[off + 81] = rViols.Any(v => v.Reason == "activity-masked-nonzero") ? 1f : 0f;
+                    act[off + 82] = rViols.Any(v => v.Reason == "activity-nonfinite") ? 1f : 0f;
+                    act[off + 83] = (float)att.FeasibilityCost;
+                }
+        }
+
+        private static void PackActorObservationToSlab(SlabBuilder slab, int campId, ElderModel9TensorV14 t)
+        {
+            string p = "camp_" + campId.ToString(System.Globalization.CultureInfo.InvariantCulture) + "/obs/";
+            slab.AddFloat32(p + "village_core", t.Core, new[] { t.Core.Length });
+            slab.AddUInt8(p + "village_core_present", t.CorePresent, new[] { t.CorePresent.Length });
+            foreach (var spec in ElderModel9ContractV14.WireSets)
+            {
+                slab.AddFloat32(p + spec.Name, t.Sets[spec.Name], new[] { spec.Rows, spec.Width });
+                slab.AddUInt8(p + spec.Name + "_present", t.RowPresent[spec.Name], new[] { spec.Rows });
+            }
+            slab.AddFloat32(p + "resources_history", t.ResourcesHistory,
+                new[] { ElderActorLaborContract.ResourceRows, ElderActorLaborContract.ResourceHistoryWidth });
+            slab.AddUInt8(p + "movement_mask", t.MovementMask, new[] { t.MovementMask.Length });
+            slab.AddUInt8(p + "region_movement_mask", t.RegionMovementMask, new[] { t.RegionMovementMask.Length });
+        }
+
+        private static void PackPrivilegedToSlab(SlabBuilder slab, int campId, ElderModel9PrivilegedView pv)
+        {
+            string p = "camp_" + campId.ToString(System.Globalization.CultureInfo.InvariantCulture) + "/priv/";
+            for (int f = 0; f < ElderModel9Privileged.Families.Length; f++)
+            {
+                var fam = ElderModel9Privileged.Families[f];
+                slab.AddFloat32(p + "privileged__" + fam.Name, pv.Rows[f], new[] { fam.Rows, fam.Width });
+                slab.AddUInt8(p + "privileged__" + fam.Name + "_present", pv.Present[f], new[] { fam.Rows });
+            }
+        }
+
+        private static Dictionary<string, object> EncodeActorObservationJson(ElderModel9TensorV14 t)
+        {
+            var dict = new Dictionary<string, object>
+            {
+                ["village_core"] = InlineTensor("float32", new[] { t.Core.Length }, t.Core),
+                ["village_core_present"] = InlineBoolTensor(new[] { t.CorePresent.Length }, t.CorePresent),
+                ["resources_history"] = InlineTensor("float32",
+                    new[] { ElderActorLaborContract.ResourceRows, ElderActorLaborContract.ResourceHistoryWidth }, t.ResourcesHistory),
+                ["movement_mask"] = InlineBoolTensor(new[] { t.MovementMask.Length }, t.MovementMask),
+                ["region_movement_mask"] = InlineBoolTensor(new[] { t.RegionMovementMask.Length }, t.RegionMovementMask)
+            };
+            foreach (var spec in ElderModel9ContractV14.WireSets)
+            {
+                dict[spec.Name] = InlineTensor("float32", new[] { spec.Rows, spec.Width }, t.Sets[spec.Name]);
+                dict[spec.Name + "_present"] = InlineBoolTensor(new[] { spec.Rows }, t.RowPresent[spec.Name]);
+            }
+            return dict;
+        }
+
+        private static Dictionary<string, object> EncodePrivilegedJson(ElderModel9PrivilegedView pv)
+        {
+            var dict = new Dictionary<string, object>();
+            for (int f = 0; f < ElderModel9Privileged.Families.Length; f++)
+            {
+                var fam = ElderModel9Privileged.Families[f];
+                dict["privileged__" + fam.Name] = InlineTensor("float32", new[] { fam.Rows, fam.Width }, pv.Rows[f]);
+                dict["privileged__" + fam.Name + "_present"] = InlineBoolTensor(new[] { fam.Rows }, pv.Present[f]);
+            }
+            return dict;
+        }
+
+        private static Dictionary<string, object> InlineTensor(string dtype, int[] shape, float[] flat)
+            => new Dictionary<string, object> { ["dtype"] = dtype, ["shape"] = shape, ["data"] = flat };
+
+        private static Dictionary<string, object> InlineBoolTensor(int[] shape, bool[] flat)
+        {
+            var vals = new int[flat.Length];
+            for (int i = 0; i < flat.Length; i++) vals[i] = flat[i] ? 1 : 0;
+            return new Dictionary<string, object> { ["dtype"] = "uint8", ["shape"] = shape, ["data"] = vals };
+        }
+
+        private static Dictionary<string, object> EncodeExecutedAction(ElderDirective d) => new Dictionary<string, object>
+        {
+            ["schemaVersion"] = d.SchemaVersion,
+            ["movement"] = d.MovementCandidate,
+            ["fissionPolicy"] = Math.Max(0, d.FissionPolicy),
+            ["immigrationPolicy"] = Math.Max(0, d.ImmigrationPolicy),
+            ["civicFocus"] = Math.Max(0, d.CivicFocus),
+            ["subsistenceAutomatic"] = d.SubsistenceAutomatic,
+            ["subsistenceFishHomePercent"] = d.SubsistenceFishHomePercent,
+            ["subsistencePastureHomePercent"] = d.SubsistencePastureHomePercent,
+            ["subsistenceOveruseFish"] = d.SubsistenceOveruseFish,
+            ["subsistenceOverusePasture"] = d.SubsistenceOverusePasture,
+            ["pastureMode"] = Math.Max(0, d.PastureMode),
+            ["pastureDestinationRow"] = d.PastureDestinationRow,
+            ["pastureAwayPercent"] = d.PastureAwayPercent,
+            ["pastureAcceptPaid"] = d.PastureAcceptPaid,
+            ["pastureMaxPrice"] = d.PastureMaxPrice,
+            ["livestockAutomatic"] = d.LivestockAutomatic,
+            ["livestockBuy"] = d.LivestockBuy,
+            ["livestockSell"] = d.LivestockSell,
+            ["livestockUseTraction"] = d.LivestockUseTraction,
+            ["livestockSpecies"] = d.LivestockSpecies ?? "cattle",
+            ["livestockSpeciesIndex"] = d.LivestockSpeciesIndex,
+            ["livestockTargetAnimals"] = d.LivestockTargetAnimals,
+            ["livestockMaxSalePercent"] = d.LivestockMaxSalePercent,
+            ["livestockMinPrice"] = d.LivestockMinPrice,
+            ["livestockMaxPrice"] = d.LivestockMaxPrice,
+            ["livestockSavingsFraction"] = d.LivestockSavingsFraction,
+            ["expeditionMode"] = Math.Max(0, d.ExpeditionMode),
+            ["expeditionSiteRow"] = d.ExpeditionSiteRow,
+            ["expeditionMaxCrewPercent"] = d.ExpeditionMaxCrewPercent,
+            ["allowScouting"] = d.AllowScouting,
+            ["weirTargetRow"] = d.WeirTargetRow,
+            ["irrigationTargetRow"] = d.IrrigationTargetRow,
+            ["protectedClothingFraction"] = d.ProtectedClothingFraction < 0 ? 0.0 : d.ProtectedClothingFraction,
+            ["tradeGate"] = d.TradeGate ?? Enumerable.Repeat(ElderTrade.Make, ElderTrade.Groups.Length).ToArray(),
+            ["tradeValue"] = d.TradeValue ?? Enumerable.Repeat(1.0, ElderTrade.Groups.Length).ToArray(),
+            ["tradeExportShare"] = d.TradeExportShare < 0 ? 0.0 : d.TradeExportShare,
+            ["laborSpecialtyAllocation"] = d.LaborSpecialtyAllocation,
+            ["laborActivityAllocation"] = d.LaborActivityAllocation
+        };
+
+        private static Dictionary<int, ElderDirective> ParseDirectives(JsonElement obj)
+        {
+            if (obj.ValueKind != JsonValueKind.Object)
+                throw new ArgumentException("directives must be a JSON object");
+            var map = new Dictionary<int, ElderDirective>();
+            foreach (var item in obj.EnumerateObject())
+                map[int.Parse(item.Name)] = ParseDirectiveV13(item.Value);
+            return map;
+        }
+
+        private static Dictionary<int, ElderDirective> ParseLaborRetries(JsonElement obj)
+        {
+            var map = new Dictionary<int, ElderDirective>();
+            foreach (var item in obj.EnumerateObject())
+                map[int.Parse(item.Name)] = new ElderDirective
+                {
+                    SchemaVersion = ElderActorLaborContract.ActionSchemaVersion,
+                    LaborSpecialtyAllocation = item.Value.GetProperty("laborSpecialtyAllocation").Deserialize<double[]>(WireJson),
+                    LaborActivityAllocation = item.Value.GetProperty("laborActivityAllocation").Deserialize<double[][]>(WireJson)
+                };
+            return map;
+        }
+
+        private static Dictionary<int, string> ParseDigests(JsonElement obj)
+        {
+            var map = new Dictionary<int, string>();
+            foreach (var item in obj.EnumerateObject()) map[int.Parse(item.Name)] = item.Value.GetString();
+            return map;
+        }
+
+        private static ElderDirective ParseDirectiveV13(JsonElement e)
+        {
+            int schema = e.TryGetProperty("schemaVersion", out var sv) ? sv.GetInt32() : ElderActorLaborContract.ActionSchemaVersion;
             var d = new ElderDirective
             {
-                SchemaVersion = ElderActorLaborContract.ActionSchemaVersion,
-                MovementCandidate = e.GetProperty("movement").GetInt32(),
-                FissionPolicy = e.GetProperty("fission").GetInt32(),
-                TradeValue = e.GetProperty("tradeValue").Deserialize<double[]>(Json),
-                TradeGate = e.GetProperty("tradeGate").Deserialize<int[]>(Json),
-                TradeExportShare = e.GetProperty("tradeShare").GetDouble(),
-                LaborSpecialtyAllocation = e.GetProperty(
-                    "laborSpecialtyAllocation").Deserialize<double[]>(Json),
-                LaborActivityAllocation = e.GetProperty(
-                    "laborActivityAllocation").Deserialize<double[][]>(Json)
+                SchemaVersion = schema,
+                MovementCandidate = e.TryGetProperty("movement", out var mv) ? mv.GetInt32() : -1,
+                FissionPolicy = e.TryGetProperty("fissionPolicy", out var fp) ? fp.GetInt32()
+                    : e.TryGetProperty("fission", out var fOld) ? fOld.GetInt32() : 0,
+                TradeValue = e.TryGetProperty("tradeValue", out var tv) && tv.ValueKind == JsonValueKind.Array
+                    ? tv.Deserialize<double[]>(WireJson) : Enumerable.Repeat(1.0, ElderTrade.Groups.Length).ToArray(),
+                TradeGate = e.TryGetProperty("tradeGate", out var tg) && tg.ValueKind == JsonValueKind.Array
+                    ? tg.Deserialize<int[]>(WireJson) : Enumerable.Repeat(ElderTrade.Make, ElderTrade.Groups.Length).ToArray(),
+                TradeExportShare = e.TryGetProperty("tradeExportShare", out var tes) && tes.ValueKind == JsonValueKind.Number ? tes.GetDouble()
+                    : e.TryGetProperty("tradeShare", out var tsOld) && tsOld.ValueKind == JsonValueKind.Number ? tsOld.GetDouble() : 0.0,
+                LaborSpecialtyAllocation = e.TryGetProperty("laborSpecialtyAllocation", out var lsa) && lsa.ValueKind == JsonValueKind.Array
+                    ? lsa.Deserialize<double[]>(WireJson) : null,
+                LaborActivityAllocation = e.TryGetProperty("laborActivityAllocation", out var laa) && laa.ValueKind == JsonValueKind.Array
+                    ? laa.Deserialize<double[][]>(WireJson) : null
             };
+            if (e.TryGetProperty("immigrationPolicy", out var imm) && imm.ValueKind == JsonValueKind.Number) d.ImmigrationPolicy = imm.GetInt32();
+            if (e.TryGetProperty("civicFocus", out var cf) && cf.ValueKind == JsonValueKind.Number) d.CivicFocus = cf.GetInt32();
+            if (e.TryGetProperty("subsistenceFishHomePercent", out var sfh) && sfh.ValueKind == JsonValueKind.Number)
+            {
+                d.SubsistencePolicySpecified = true;
+                d.SubsistenceAutomatic = e.TryGetProperty("subsistenceAutomatic", out var sa) && sa.GetBoolean();
+                d.SubsistenceFishHomePercent = sfh.GetDouble();
+                if (e.TryGetProperty("subsistencePastureHomePercent", out var sph) && sph.ValueKind == JsonValueKind.Number) d.SubsistencePastureHomePercent = sph.GetDouble();
+                if (e.TryGetProperty("subsistenceOveruseFish", out var sof)) d.SubsistenceOveruseFish = sof.GetBoolean();
+                if (e.TryGetProperty("subsistenceOverusePasture", out var sop)) d.SubsistenceOverusePasture = sop.GetBoolean();
+            }
+            if (e.TryGetProperty("pastureMode", out var pm) && pm.ValueKind == JsonValueKind.Number)
+            {
+                d.PastureMode = pm.GetInt32();
+                if (e.TryGetProperty("pastureDestinationRow", out var pd) && pd.ValueKind == JsonValueKind.Number) d.PastureDestinationRow = pd.GetInt32();
+                if (e.TryGetProperty("pastureAwayPercent", out var pa) && pa.ValueKind == JsonValueKind.Number) d.PastureAwayPercent = pa.GetDouble();
+                if (e.TryGetProperty("pastureAcceptPaid", out var pp)) d.PastureAcceptPaid = pp.GetBoolean();
+                if (e.TryGetProperty("pastureMaxPrice", out var pmp) && pmp.ValueKind == JsonValueKind.Number) d.PastureMaxPrice = pmp.GetDouble();
+            }
+            if (e.TryGetProperty("livestockBuy", out var lb))
+            {
+                d.LivestockPolicySpecified = true;
+                d.LivestockAutomatic = e.TryGetProperty("livestockAutomatic", out var la) && la.GetBoolean();
+                d.LivestockBuy = lb.GetBoolean();
+                if (e.TryGetProperty("livestockSell", out var ls)) d.LivestockSell = ls.GetBoolean();
+                if (e.TryGetProperty("livestockUseTraction", out var lt)) d.LivestockUseTraction = lt.GetBoolean();
+                if (e.TryGetProperty("livestockSpecies", out var lsp) && lsp.ValueKind == JsonValueKind.String) d.LivestockSpecies = lsp.GetString();
+                if (e.TryGetProperty("livestockSpeciesIndex", out var lsi) && lsi.ValueKind == JsonValueKind.Number) d.LivestockSpeciesIndex = lsi.GetInt32();
+                if (e.TryGetProperty("livestockTargetAnimals", out var lta) && lta.ValueKind == JsonValueKind.Number) d.LivestockTargetAnimals = lta.GetInt32();
+                if (e.TryGetProperty("livestockMaxSalePercent", out var lms) && lms.ValueKind == JsonValueKind.Number) d.LivestockMaxSalePercent = lms.GetDouble();
+                if (e.TryGetProperty("livestockMinPrice", out var lmin) && lmin.ValueKind == JsonValueKind.Number) d.LivestockMinPrice = lmin.GetDouble();
+                if (e.TryGetProperty("livestockMaxPrice", out var lmax) && lmax.ValueKind == JsonValueKind.Number) d.LivestockMaxPrice = lmax.GetDouble();
+                if (e.TryGetProperty("livestockSavingsFraction", out var lsf) && lsf.ValueKind == JsonValueKind.Number) d.LivestockSavingsFraction = lsf.GetDouble();
+            }
+            if (e.TryGetProperty("expeditionMode", out var em) && em.ValueKind == JsonValueKind.Number)
+            {
+                d.ExpeditionMode = em.GetInt32();
+                if (e.TryGetProperty("expeditionSiteRow", out var es) && es.ValueKind == JsonValueKind.Number) d.ExpeditionSiteRow = es.GetInt32();
+                if (e.TryGetProperty("expeditionMaxCrewPercent", out var ec) && ec.ValueKind == JsonValueKind.Number) d.ExpeditionMaxCrewPercent = ec.GetDouble();
+                if (e.TryGetProperty("allowScouting", out var asc)) d.AllowScouting = asc.GetBoolean();
+            }
+            if (e.TryGetProperty("weirTargetRow", out var wt) && wt.ValueKind == JsonValueKind.Number) d.WeirTargetRow = wt.GetInt32();
+            if (e.TryGetProperty("irrigationTargetRow", out var it) && it.ValueKind == JsonValueKind.Number) d.IrrigationTargetRow = it.GetInt32();
+            if (e.TryGetProperty("protectedClothingFraction", out var pcf) && pcf.ValueKind == JsonValueKind.Number) d.ProtectedClothingFraction = pcf.GetDouble();
             return d;
         }
 
-        private static ElderDirective LaborRetry(JsonElement e)
+        private static void WriteFrame(Dictionary<string, object> header, SlabBuilder slab)
         {
-            string[] exact = { "laborSpecialtyAllocation",
-                "laborActivityAllocation" };
-            var names = new HashSet<string>(e.EnumerateObject().Select(p => p.Name),
-                StringComparer.Ordinal);
-            if (!names.SetEquals(exact))
-                throw new ArgumentException("labor retry fields must be exactly: " +
-                    string.Join(",", exact));
-            return new ElderDirective
+            byte[] slabBytes = null;
+            if (slab != null)
             {
-                SchemaVersion = ElderActorLaborContract.ActionSchemaVersion,
-                LaborSpecialtyAllocation = e.GetProperty(
-                    "laborSpecialtyAllocation").Deserialize<double[]>(Json),
-                LaborActivityAllocation = e.GetProperty(
-                    "laborActivityAllocation").Deserialize<double[][]>(Json)
-            };
-        }
-
-        private static ElderDirective Directive(JsonElement e)
-        {
-            if (e.TryGetProperty("schemaVersion", out var actionSchema) &&
-                actionSchema.GetInt32() == ElderActorLaborContract.ActionSchemaVersion)
-                return ActorLaborDirective(e);
-            var d = new ElderDirective { SchemaVersion = ElderModel9Contract.ActionSchemaVersion };
-            double[] strategic = e.TryGetProperty("strategic", out var st) ? st.Deserialize<double[]>(Json) : null;
-            if (strategic != null && (strategic.Length == 4 || strategic.Length == 5))
-            {
-                d.RetainedFieldOperation = strategic[0]; d.RetainedHerdFraction = strategic[1]; d.DevelopmentBudget = strategic[2]; d.FieldDevelopmentShare = strategic[3];
-                if (strategic.Length == 5) d.FishingDevelopmentShare = strategic[4];
+                header["binarySlab"] = slab.Manifest();
+                slabBytes = slab.PackSlabBytes();
             }
-            if (e.TryGetProperty("service", out var sv) && sv.ValueKind == JsonValueKind.Array) d.ServiceLevels = sv.Deserialize<double[]>(Json);
-            d.ClothingRoute = e.TryGetProperty("clothingRoute", out var cr) ? cr.GetInt32() : -1;
-            d.ShelterRoute = e.TryGetProperty("shelterRoute", out var sr) ? sr.GetInt32() : -1;
-            d.MovementCandidate = e.TryGetProperty("movement", out var mv) ? mv.GetInt32() : ElderModel9Contract.NativeMovement;
-            d.FissionPolicy = e.TryGetProperty("fission", out var fp) ? fp.GetInt32() : -1;
-            // Contract 9: capital commitment span (0 hold, 1 this turn only, 2-6 commit); absent is 1.
-            d.CommitTurns = e.TryGetProperty("commit", out var ct) ? ct.GetInt32() : 1;
-            // Contract 11 trade posture (absent: native).
-            if (e.TryGetProperty("tradeValue", out var tv) && tv.ValueKind == JsonValueKind.Array) d.TradeValue = tv.Deserialize<double[]>(Json);
-            if (e.TryGetProperty("tradeGate", out var tg) && tg.ValueKind == JsonValueKind.Array) d.TradeGate = tg.Deserialize<int[]>(Json);
-            d.TradeExportShare = e.TryGetProperty("tradeShare", out var ts) && ts.ValueKind == JsonValueKind.Number ? ts.GetDouble() : -1;
-            return d;
-        }
-
-        private static object Encode(ElderModel9Step step)
-        {
-            var ordinary = new
-            {
-            turn = step.Turn, years = step.Years, fingerprint = step.Fingerprint, nativeMs = step.NativeMilliseconds,
-            diagnosticSchemaVersion = step.DiagnosticSchemaVersion,
-            // Explicit envelope zero means no preceding decision, including an immediate reset fork.
-            // Do not infer absence from generic head records: envelope two may carry raw-only diagnostics.
-            trajectoryId = step.DiagnosticSchemaVersion == 0 ? null : step.TrajectoryId,
-            rawMaterialDiagnostics = step.RawMaterialDiagnostics.OrderBy(p => p.Key, StringComparer.Ordinal)
-                .ToDictionary(p => p.Key, p => new
-                {
-                    schemaVersion = p.Value.SchemaVersion, campId = p.Value.CampId, decisionTurn = p.Value.DecisionTurn,
-                    material = (int)p.Value.Material, requestId = p.Value.RequestId,
-                    requestedUnits = p.Value.RequestedUnits, acceptedUnits = p.Value.AcceptedUnits,
-                    realisedUnits = p.Value.RealisedUnits
-                }),
-            villages = step.Villages.Select(v => new
-            {
-                camp = v.Camp, society = v.Society, parentSociety = v.ParentSociety, player = v.Player,
-                priorPopulation = v.PriorPopulation, population = v.Population, qol = v.QoL, nutrition = v.Nutrition,
-                clothing = v.Clothing, housing = v.Housing, years = v.Years, welfare = v.Welfare,
-                terminated = v.Terminated, founded = v.Founded, interventions = v.Interventions.Length, privileged = v.Privileged,
-                // Critic-only typed view, captured with `observation` at the next decision boundary (row schema 1);
-                // the learner parses it into a separate critic batch and never into the actor batch.
-                privilegedSchemaVersion = v.PrivilegedSchemaVersion,
-                privilegedView = v.PrivilegedView == null ? null : new
-                {
-                    schemaVersion = v.PrivilegedView.SchemaVersion, rows = v.PrivilegedView.Rows, present = v.PrivilegedView.Present
-                },
-                tradeUtility = v.TradeUtility, specialistShare = v.SpecialistShare, goodsOutput = v.GoodsOutput,
-                decisionDiagnostics = v.DecisionDiagnostics,
-                observation = EncodeObservation(v),
-                teacher = v.Teacher == null ? null : new
-                {
-                    strategic = new[] { v.Teacher.Action.RetainedFieldOperation, v.Teacher.Action.RetainedHerdFraction,
-                        v.Teacher.Action.DevelopmentBudget, v.Teacher.Action.FieldDevelopmentShare, v.Teacher.Action.FishingDevelopmentShare },
-                    strategicMask = new[] { v.Teacher.StrategicFieldMask, v.Teacher.StrategicHerdMask, v.Teacher.DevelopmentMask, v.Teacher.DevelopmentShareMask, v.Teacher.FishingShareMask },
-                    service = v.Teacher.Action.ServiceLevels, serviceMask = v.Teacher.ServiceMask,
-                    clothingRoute = v.Teacher.Action.ClothingRoute, clothingRouteLabel = v.Teacher.ClothingRouteMask,
-                    shelterRoute = v.Teacher.Action.ShelterRoute, shelterRouteLabel = v.Teacher.ShelterRouteMask,
-                    movement = v.Teacher.Action.MovementCandidate, movementLabel = v.Teacher.MovementMask,
-                    fission = v.Teacher.Action.FissionPolicy, repair = v.Teacher.RepairSize,
-                    tradeValue = v.Teacher.Action.TradeValue, tradeGate = v.Teacher.Action.TradeGate,
-                    tradeShare = v.Teacher.Action.TradeExportShare, tradeLabel = v.Teacher.TradeMask
-                }
-            }).ToArray()
-            };
-            if (environment?.EconomicDiagnosticsEnabled != true) return ordinary;
-            var encoded = JsonSerializer.SerializeToElement(ordinary, Json).EnumerateObject().ToDictionary(p => p.Name, p => (object)p.Value);
-            encoded["restoredObservation"] = step.RestoredObservation;
-            encoded["economicDiagnostics"] = step.EconomicDiagnostics.OrderBy(p => p.Key).ToDictionary(p => p.Key, p => p.Value);
-            return encoded;
-        }
-
-        private static object EncodeObservation(ElderModel9Village village)
-        {
-            if (village?.Observation == null) return null;
-            var observation = village.Observation;
-            var ordinary = new
-            {
-                core = observation.Core, corePresent = observation.CorePresent,
-                sets = observation.Sets, rowPresent = observation.RowPresent,
-                movementMask = observation.MovementMask,
-                clothingRouteMask = observation.ClothingRouteMask,
-                shelterRouteMask = observation.ShelterRouteMask,
-                economyMixMask = observation.EconomyMixMask,
-                commitHoldMask = observation.CommitmentHoldMask,
-                regionMovementMask = observation.RegionMovementMask
-            };
-            if (environment?.ActorLaborEnabled != true) return ordinary;
-            if (village.LaborCatalog == null)
-                throw new InvalidOperationException(
-                    "Actor-labor observation lacks its origin catalog.");
-            var encoded = JsonSerializer.SerializeToElement(ordinary, Json)
-                .EnumerateObject().ToDictionary(p => p.Name,
-                    p => (object)p.Value);
-            encoded["laborCatalog"] = LaborElement(village.LaborCatalog);
-            encoded["laborPrevious"] = LaborElement(village.LaborPrevious);
-            return encoded;
-        }
-
-        // Footprint stock of a camp standing on `tile`: accessible human food now (pure projection) and its
-        // season-mean capacity, separately for land and aquatic tiles of the gather radius.
-        private static object Footprint(WorldState w, int tile)
-        {
-            double land = 0, landCap = 0, aqua = 0, aquaCap = 0; int shallows = 0, landTiles = 0;
-            foreach (int n in w.Map.Radius(tile, w.Config.GatherRadius))
-            {
-                var t = w.Tiles[n];
-                if (t.Terrain == Terrain.Ocean || t.ElevationLevel >= 10) continue;
-                var view = LazyEcology.ProjectEcology(w, n, w.Days);
-                double cap = 0;
-                for (int s = 0; s < 4; s++) cap += new EcologyCapacity(w, t, view, s).Food / 4;
-                if (t.TraversableLand) { land += Math.Max(0, view.Food); landCap += cap; landTiles++; }
-                else if (t.Aquatic) { aqua += Math.Max(0, view.Food); aquaCap += cap; if (t.Environment == EnvironmentKind.Shallows) shallows++; }
-            }
-            return new { tile, land, landCap, aqua, aquaCap, shallows, landTiles };
-        }
-
-        private static object Inspect(WorldState w, int[] extra)
-        {
-            var n = w.Config.Neolithic;
-            var last = w.History.Count > 0 ? w.History[w.History.Count - 1] : null;
-            var demo = last?.Demographics?.GroupBy(d => d.Camp).ToDictionary(g => g.Key, g => g.Last()) ?? new Dictionary<int, DemographicReport>();
-            var camps = w.Camps.Where(c => c.Population > 0).OrderBy(c => c.Id).Select(c =>
-            {
-                var shelter = NeolithicProduction.HousingCapacity(w, c, w.Days);
-                double e = c.RudimentaryExpectation;
-                double cloth = c.ClothPerCapita, house = c.HousingPerCapita;
-                double gear = n.RudimentaryWeightClothing * (1 - e * (1 - cloth)) + n.RudimentaryWeightHousing * (1 - e * (1 - house));
-                double gearSettled = n.RudimentaryWeightClothing * cloth + n.RudimentaryWeightHousing * house;
-                double cohesion = NeolithicProduction.SocialCohesion(n, NeolithicProduction.HousingShare(n, shelter, c.Population), c.Population);
-                var owned = (w.FixedHousing ?? new List<FixedHousingStock>()).Where(s => s.CampId == c.Id).Select(s => s.Tile).Distinct().OrderBy(t => t)
-                    .Select(t => new { tile = t, units = NeolithicProduction.FixedHousingAt(w, c.Id, t, w.Days) }).ToArray();
-                var fields = Enumerable.Range(0, w.Tiles.Length).Where(i => w.Tiles[i].CultivationOperator == c.Id).ToArray();
-                double fieldCapital = fields.Sum(i => LazyEcology.ProjectEcology(w, i, w.Days).CultivationCapital);
-                double localCapital = w.Map.Radius(c.Tile, 1).Sum(i => Math.Max(0, LazyEcology.ProjectEcology(w, i, w.Days).CultivationCapital));
-                demo.TryGetValue(c.Id, out var d);
-                var memory = c.ElderMemory;
-                return new
-                {
-                    camp = c.Id, society = c.SocietyId, player = c.Player, tile = c.Tile, elevation = w.Tiles[c.Tile].ElevationLevel,
-                    population = c.Population, isVillage = c.IsVillage, villageTurns = c.VillageTurns, moves = c.Moves,
-                    stationaryTurns = c.StationaryTurns, stationaryYears = c.StationaryYears, expectation = e,
-                    hasIntent = memory != null && memory.HasIntent, intentTile = memory != null && memory.HasIntent ? memory.IntentTile : -1,
-                    cultivation = CultivationEconomy.Enabled(c), husbandry = CultivationEconomy.HusbandryEnabled(c),
-                    qol = c.QoL, food = c.FoodNeedsMetRatio, water = c.WaterNeedsMetRatio, cloth, house, gear, gearSettled, cohesion,
-                    fixedHere = NeolithicProduction.FixedHousingAt(w, c, w.Days), fixedOwned = owned,
-                    lightUnits = c.Inventory?.LightHousingUnits ?? 0, shelterFixed = shelter.Fixed, shelterLight = shelter.Light,
-                    fieldTiles = fields.Length, fieldCapital, localCapital,
-                    stores = c.Food, pots = c.Inventory?.Pots ?? 0,
-                    harvest = d == null ? null : new
-                    {
-                        start = d.StartingPopulation, produced = d.FoodProduced, terrestrial = d.TerrestrialFood, marine = d.MarineFood,
-                        lake = d.LakeFood, hunt = d.HuntFood, fish = d.FishFood, forage = d.ForageFood, animal = d.AnimalFood,
-                        slaughter = d.SlaughterFood, consumed = d.FoodConsumed, required = d.FoodRequired, split = d.SplitOff,
-                        emigrated = d.Emigrated, immigrated = d.Immigrated, births = d.GrossBirths, deaths = d.GrossDeaths
-                    },
-                    footprint = Footprint(w, c.Tile),
-                    neighbours = w.Map.Neighbors(c.Tile).OrderBy(t => t).Select(t => Footprint(w, t)).ToArray()
-                };
-            }).ToArray();
-            var fissions = last?.Fissions?.Select(f => new { parent = f.ParentCamp, daughter = f.DaughterCamp, parentSociety = f.ParentSociety,
-                daughterSociety = f.DaughterSociety, tile = f.Tile, people = f.Daughter, trigger = f.Trigger.ToString() }).ToArray();
-            return new { turn = w.Turn, days = w.Days, camps, fissions, migrations = last?.Migrations?.Count ?? 0,
-                tiles = extra.Distinct().OrderBy(t => t).Select(t => Footprint(w, t)).ToArray() };
-        }
-
-        private static void Write(object value)
-        {
-            Console.Out.WriteLine(JsonSerializer.Serialize(value, Json));
-            Console.Out.Flush();
+            byte[] jsonBytes = JsonSerializer.SerializeToUtf8Bytes(header, WireJson);
+            stdout.Write(jsonBytes, 0, jsonBytes.Length);
+            stdout.WriteByte((byte)'\n');
+            if (slabBytes != null)
+                stdout.Write(slabBytes, 0, slabBytes.Length);
+            stdout.Flush();
         }
     }
 }
