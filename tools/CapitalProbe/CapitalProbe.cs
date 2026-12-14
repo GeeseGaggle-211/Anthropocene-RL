@@ -1,0 +1,45 @@
+using System;
+using System.Globalization;
+using System.Linq;
+using System.Text.Json;
+using Anthropocene.Simulation;
+
+// Research harness only. No production host or gameplay changes. Use the same
+// executable for emitting frozen roots and for validating/settling proposals.
+internal static class CapitalProbe
+{
+    public static int Main(string[] args)
+    {
+        if (args.Length != 2 || args[0] != "--roots") return Program.Main(args);
+        CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+        int seed = int.Parse(args[1]);
+        if (seed != 41 && seed != 43 && seed != 47) return 2;
+        var rng = new Random(seed);
+        double Range(double min, double max) => min + rng.NextDouble() * (max - min);
+        foreach (string regime in new[] { "labor", "materials", "tools", "mixed" })
+        for (int index = 0; index < 3; index++)
+        {
+            var w = Scenarios.Village(seed);
+            var camp = w.Camps.Single();
+            w.Config.Kilns = new KilnSettings();
+            w.Config.TurnDays = (6 + 2 * index) * w.Config.DaysPerYear;
+            w.Config.Validate();
+            camp.People.NeolithicTechnologies.Add(NeolithicTech.KilnFiring);
+            camp.StationaryTurns = 5;
+            camp.StationaryYears = 100;
+            // Deliberately vary tool grade. The flat physical baseline treats
+            // one regular tool as four hand tools and ignores grade productivity.
+            double coverage = regime == "tools" || regime == "mixed" ? Range(0.75, 4.5) : 20;
+            double regular = Range(0, 1);
+            camp.Inventory.HandTools = coverage * (1 - regular);
+            camp.Inventory.Tools = coverage * regular / 4;
+            camp.Inventory.HousingMaterial = regime == "materials" || regime == "mixed" ? Range(1, 10) : 40;
+            int builders = regime == "labor" || regime == "mixed" ? 1 : 6;
+            double[] demand = { Range(1, 3), Range(1.5, 4), Range(0.55, 1) };
+            Console.WriteLine(JsonSerializer.Serialize(new {
+                regime, index, builders, demand, checkpoint = DecisionSession.Encode(SaveCodec.Save(w))
+            }));
+        }
+        return 0;
+    }
+}
