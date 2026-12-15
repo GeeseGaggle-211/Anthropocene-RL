@@ -1,0 +1,137 @@
+"""Check the distinction between continuing a controller and replaying one order."""
+
+import copy
+
+import numpy as np
+import pytest
+
+from anthropocene_rl.three_graph import one_order_report as o
+
+u = o.trial
+
+
+def sample():
+    first = dict(t=7, days=42, owners=[2, 5])
+    origin = dict(shape="Pangaea", t=6, DaysPerYear=2, initial=dict(people=18))
+    native = dict(
+        origin=origin,
+        build="fixture",
+        log=[first],
+        intervals=[dict(births=2, deaths=2, exposure=18)] * 6,
+    )
+    events = [dict(**first, duration=2, after=[2, 5, 7], requests="abc", audit={"plans": 2})]
+    for i in range(1, 6):
+        events.append(
+            dict(
+                t=i + 7,
+                days=42 + 2 * i,
+                duration=2,
+                owners=[2, 5, 7],
+                native=[2, 5, 7],
+                after=[2, 5, 7],
+            )
+        )
+    ledgers = [
+        dict(
+            StartDays=42 + i * 2,
+            Duration=2,
+            births=2,
+            deaths=1,
+            exposure=19,
+            required=21,
+            missing=2,
+            trades=4,
+        )
+        for i in range(6)
+    ]
+    branch = dict(
+        origin=origin,
+        build="fixture",
+        terminal="ab" * 32,
+        log=events,
+        intervals=ledgers,
+        closing=dict(Turn=13, Days=54, people=24, parties=3, camps=4),
+    )
+    return native, branch
+
+
+def test_native_continuation_accepts_all_successors_and_counts_person_years():
+    native, branch = sample()
+    u.check(branch, native, "abc")
+    fields = dict(zip(o.FIELDS, o.metrics(branch, native), strict=True))
+    assert fields["relative_person_years"] == pytest.approx(19 / 18)
+    assert fields["step_6"] == pytest.approx(24 / 18)
+    assert fields["years"] == 6 and fields["survival"] == 1
+    assert fields["coverage"] == pytest.approx(19 / 21) and fields["away"] == 0.125
+    assert fields["trades"] == 24
+
+
+def test_cannot_relabel_another_first_order_or_drop_new_owners():
+    ref, branch = sample()
+    with pytest.raises(ValueError, match="opening"):
+        u.check(branch, ref, "another")
+    branch["log"][1]["native"] = [2, 5]
+    with pytest.raises(ValueError, match="continuation"):
+        u.check(branch, ref, "abc")
+    branch["log"][1]["owners"] = [2, 5]
+    with pytest.raises(ValueError, match="roster"):
+        u.check(branch, ref, "abc")
+
+
+def test_receipts_and_first_ledger_must_match_the_learned_path():
+    _, branch = sample()
+    repeat = copy.deepcopy(branch)
+    repeat.update(name="test", failure=None)
+    repeat["log"][0]["metadata"] = {"2": {}, "5": {}}
+    submission = ("abc", repeat["log"][0]["metadata"])
+    o.match(branch, repeat, "first", submission)
+    repeat["intervals"][1]["trades"] = 99
+    o.match(branch, repeat, "first", submission)
+    repeat["intervals"][0]["trades"] = 3
+    with pytest.raises(ValueError, match="first response"):
+        o.match(branch, repeat, "first", submission)
+    repeat["intervals"][0]["trades"] = 4
+    repeat["log"][0]["audit"]["plans"] = 5
+    with pytest.raises(ValueError, match="first response"):
+        o.match(branch, repeat, "first", submission)
+
+
+def test_losses_are_signed_and_partition_requires_matching_opening():
+    a = np.ones((2, 3, len(o.FIELDS)))
+    b = a.copy()
+    a[:, :, 5] = 1.1
+    b[:, :, 5] = 0.95
+    y = o.partition(a, b)
+    np.testing.assert_allclose(y[..., 0], -0.1)
+    np.testing.assert_allclose(y[..., 1], 0.15)
+    np.testing.assert_allclose(y[..., 2], 0.05)
+    b[0, 0, 0] = 0.95
+    with pytest.raises(ValueError, match="unpaired"):
+        o.partition(a, b)
+
+
+def test_extinction_pads_people_and_incomplete_active_path_fails():
+    ref, branch = sample()
+    branch["log"] = branch["log"][:2]
+    branch["intervals"] = branch["intervals"][:2]
+    branch["closing"].update(Turn=9, Days=46, people=20)
+    with pytest.raises(ValueError, match="horizon"):
+        u.check(branch, ref, "abc")
+    with pytest.raises(ValueError, match="incomplete"):
+        o.metrics(branch, ref)
+    branch["closing"].update(people=0, parties=0, camps=0)
+    branch["log"][-1]["after"] = []
+    branch["intervals"][-1]["deaths"] += 20
+    u.check(branch, ref, "abc")
+    metrics = o.metrics(branch, ref)
+    np.testing.assert_array_equal(metrics[1:6], 0)
+
+
+def test_json_party_ids_are_restored_without_changing_the_joint_program():
+    raw = {"hunts": {"3": "Abstain", "21": "Opportunistic"}, "orders": [], "plans": []}
+    converted = u.request_for_client(raw)
+    assert set(converted["hunts"]) == {3, 21}
+    assert u.w.pc.signature(raw) == u.w.pc.signature(converted)
+    assert "3" in raw["hunts"]
+    with pytest.raises(ValueError, match="party key"):
+        u.request_for_client(dict(raw, hunts={"03": "Abstain"}))

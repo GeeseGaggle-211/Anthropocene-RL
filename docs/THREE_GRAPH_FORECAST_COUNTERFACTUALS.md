@@ -174,3 +174,35 @@ person-years. Keep both proposal generators, both selection rules,
 all neural fits, all simple controls, dates and maps. No repeated
 selection within the native continuation. Inspect actual elapsed
 time because a matched decision count need not match the calendar.
+
+### Reproducing the continuation comparison
+
+Finish the [general deployments](THREE_GRAPH_FORECAST_PLAY.md#reproduction-and-version-checks)
+and the [early comparison](THREE_GRAPH_CONDITIONAL_RETURNS.md#how-the-early-trajectories-are-checked)
+for the combined report. Use the same executable that created the
+WEGO save files. The first group can run as soon as the original
+frozen public scores are available, omitting `--early`. Adding
+`--early` later checks existing resolutions and includes the
+additional profiles.
+
+```bash
+python -m "$tg.one_order" "$lab/wego" --probe "$probe" --out "$out" --early
+python -m "$tg.one_order_report" "$lab/wego" --out "$out"
+```
+
+For separate workers add `--parts 2 --part 0` and `--parts 2 --part 1`
+to the first command. Partition by the digest of the entire
+submission. Worker zero checks the native replay of every start,
+including the terminal checkpoint, with no manual decisions.
+
+The [collector](../src/anthropocene_rl/three_graph/one_order.py)
+restores integer keys on the dictionary of party instructions
+after reading JSON. It verifies the canonical order hash before
+submitting it. The same [receipt audit](../src/anthropocene_rl/three_graph/wego_probe.py#L53-L85)
+checks workforce totals and ordinary orders as in continued play.
+The [comparison](../src/anthropocene_rl/three_graph/one_order_report.py)
+binds the entire first log, sampling metadata and physical interval
+to the repeated trial. The [tests](../tests/test_one_order.py)
+cover a missing successor, a changed receipt, early extinction,
+misaligned first outcomes, the sign of a recovery and the party
+identifier round trip.
