@@ -91,7 +91,7 @@ internal static class OpportunityCases
     // participates in the second handshake. No branch sees the other orders.
     internal static Result Period(WorldState w, TradeGood good, double ask,
         OpportunityAction action = null, bool native = false, double history = 0,
-        Action<ElderForaging.FishingReceipt> observeGround = null)
+        Action<ElderForaging.FishingReceipt> observeGround = null, Action<int, TurnRecord> observeTurn = null)
     {
         var h = Home(w);
         var s = Peer(w);
@@ -112,6 +112,7 @@ internal static class OpportunityCases
                 throw new InvalidOperationException("Unexpected staffing authority");
             var resolver = new TurnResolver();
             var record = resolver.Resolve(w, prep);
+            observeTurn?.Invoke(step, record);
             if (observeGround != null)
                 observeGround(resolver.LastFishing.Single(x => x.Player == 0 && x.Camp == h.Id && x.Tile == Sea(w, h)));
             if (record.Duration != w.Config.TurnDays || w.Camps.Count != 2 || h.Population <= 0 || s.Population <= 0)

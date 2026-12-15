@@ -8,7 +8,7 @@ using Anthropocene.Simulation;
 internal sealed record OpportunityToken(int address, double[] x);
 internal sealed record OpportunityAction(ElderPlan plan, List<Order> orders, List<OpportunityToken> tokens);
 
-internal sealed class OpportunityMenu
+internal sealed partial class OpportunityMenu
 {
     private readonly ElderObservation view;
     private readonly Dictionary<string, ElderEntity> entities;
