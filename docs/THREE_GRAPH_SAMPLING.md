@@ -30,6 +30,13 @@ menus with the same total budget of four, using
 * one from each of the previous-workforce, tree, interaction and
   nearest-neighbor controls
 
+The original heterogeneous menus reuse the first draw key across
+their four methods. Four samples from one method use distinct keys.
+Following review, repeat each heterogeneous menu with four distinct
+keys, rotating their assignment through all four cyclic positions.
+This separates sharing random draws from changing suppliers of orders.
+Treat those rotations as dependent views of the same stored decisions.
+
 Use the unmodified simulation for settlement and the same automatic
 continuation as the original mixed curriculum. Submit each proposed
 order at its original opening against common neighbors. The following
@@ -46,7 +53,7 @@ likelihood, index, future trace, scenario tag or actual outcome.
    from each proposal family and each heterogeneous menu. Split exact
    ties equally over draws. Evaluate public scores independently for
    first residents, first food, subsequent residents, non-slaughter
-   production, trade and sites. Also measure food under the first
+   production, trade and infrastructure labor. Also measure food under the first
    residents objective using first food as a tie break, as in the
    original teacher. Do not turn these into one reward.
 3. Count openings where four samples never reach the native result

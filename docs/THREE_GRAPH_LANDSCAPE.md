@@ -34,7 +34,7 @@ coverage separately from discovery, execution and positive return.
 
 The primary comparison is physical food received per unit of opening
 consumption demand over the same duration. Also inspect demand coverage,
-population, mortality, harvest, industry, innovation, bilateral trade, civic
+population, mortality, harvest, production labor, innovation, bilateral trade, civic
 and fission effects. Report the conflict between short-run production and
 herd liquidation. No combined return is a policy reward. Keep comparisons on
 the same owner, opening world and continuation. No policy or architecture

@@ -58,6 +58,9 @@ def menu(y, z):
         switches = ~shared
         price = (best[i] + best[j] - (y[:, i] + y[:, j]).max(0)) * 0.5
         right, flip = joint_ties(ties[:, :, i], ties[:, :, j], accurate[:, i], accurate[:, j])
+        a, b = ties[:, :, i], ties[:, :, j]
+        same_correct = (a & b & accurate[:, i] & accurate[:, j]).sum(1) / (a | b).sum(1)
+        costly = (flip - right + same_correct).clip(0, 1)
         result = (gaps[:, i] + gaps[:, j]) * 0.5
         contrasts[tag] = dict(
             switch=switches,
@@ -65,7 +68,8 @@ def menu(y, z):
             bound=price,
             loss=result,
             hit=right,
-            false=flip,
+            false=costly,
+            flip=flip,
             uniform=price + 0.5 * ((y[:, i] + y[:, j]).max(0) - (y[:, i] + y[:, j]).mean(0)),
         )
     return dict(regret=gaps, mae=np.abs(error).mean(1), contrasts=contrasts)
@@ -105,6 +109,10 @@ def validate(data, prior):
 
 def summary(data, prior):
     validate(data, prior)
+    return graded(data, FIELDS)
+
+
+def graded(data, fields):
     rows = []
     j = 0
     for n in data["sizes"]:
@@ -136,16 +144,20 @@ def summary(data, prior):
             .round(8)
             .tolist()
         )
+    # A dimensionless priority rule has a ranking but no prediction in physical units.
+    losses["mae"][rankers.index("workload")] = None
     tables = {}
     for tag in COMPARISONS:
         values = [row["contrasts"][tag] for row in rows]
         refs = {
             k: np.stack([a[k] for a in values]) for k in ("switch", "stable", "bound", "uniform")
         }
-        measured = {k: np.stack([a[k] for a in values], 1) for k in ("hit", "false", "loss")}
+        measured = {
+            k: np.stack([a[k] for a in values], 1) for k in ("hit", "false", "flip", "loss")
+        }
         parts = {}
         for group, keep in panels.items():
-            scope = FIELDS if group in ("all", "maps", d.mix.u.TOWN) else FIELDS[:3]
+            scope = fields if group in ("all", "maps", d.mix.u.TOWN) else fields[:3]
             entry = {"n": int(keep.sum()), "two_or_more": int((keep & (data["work"] >= 2)).sum())}
             for i, k in enumerate(scope):
                 flips = refs["switch"][:, i] & keep
@@ -158,6 +170,7 @@ def summary(data, prior):
                     loss=average(measured["loss"][:, :, i], keep),
                     hit=average(measured["hit"][:, :, i], flips),
                     false=average(measured["false"][:, :, i], stable),
+                    flip=average(measured["flip"][:, :, i], stable),
                 )
             parts[group] = entry
         tables[tag] = parts
@@ -168,7 +181,7 @@ def summary(data, prior):
         tasks=int(data["work"].sum()),
         absent=int(data["absent"].sum()),
         conditions=list(d.orders.LISTS),
-        fields=list(FIELDS),
+        fields=list(fields),
     )
 
 

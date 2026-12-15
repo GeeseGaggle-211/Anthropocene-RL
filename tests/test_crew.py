@@ -143,6 +143,11 @@ def test_matched_native_transfer_and_forecast_gradient(tmp_path):
 
 
 def test_controlled_work_changes_the_winner_and_ties_are_fair():
+    lower = np.array([[[0.1], [0.3]], [[0.9], [0.1]]])
+    oracle, cost, _ = score.decision(lower, np.stack([lower, np.zeros_like(lower)]), ["deaths"])
+    np.testing.assert_allclose(oracle[0], 0.1)
+    np.testing.assert_allclose(cost[:, 3, 0], [1, 0.5])
+    np.testing.assert_allclose(cost[:, 0, 0], [0, 0.25])
     y = np.array([[[10, 2], [1, 4]], [[6, 1], [3, 1]]], float)
     prediction = np.stack([y, np.zeros_like(y), np.repeat(y.mean(1, keepdims=True), 2, 1)])
     oracle, cost, errors = score.decision(y, prediction)

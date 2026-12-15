@@ -13,7 +13,7 @@ import torch
 from . import crew_probe as q
 from . import landscape_controls as linear
 from . import opportunity_report as r
-from .landscape_report import checksum
+from .landscape_report import LOWER, checksum
 
 d = q.d
 mix = d.mix
@@ -267,8 +267,11 @@ def parse_names(names):
     return out
 
 
-def decision(y, z):
+def decision(y, z, fields=None):
     """One decision. Expected outcome at exact ties. Distinguish action access from fit quality."""
+    sign = np.array([-1 if k in LOWER else 1 for k in fields]) if fields is not None else 1
+    diff = (z - z.mean(1, keepdims=True)) - (y - y.mean(0, keepdims=True))
+    y, z = y * sign, z * sign
     best = y.max(0)
     blind = y.mean(1).max(0)
     maximum = best.mean(0)
@@ -276,10 +279,10 @@ def decision(y, z):
     ties = z == arg
     picked = (ties * y).sum(1) / ties.sum(1)
     gaps = best - picked
-    diff = (z - z.mean(1, keepdims=True)) - (y - y.mean(0, keepdims=True))
+    hit = (ties & (best - y <= 1e-7)).sum(1) / ties.sum(1)
     oracle = np.stack(
         [
-            maximum,
+            maximum * sign,
             maximum - y.mean((0, 1)),
             maximum - blind,
             ((best - y.min(0)).max(0) > 1e-7).astype(float),
@@ -291,7 +294,7 @@ def decision(y, z):
             gaps.mean(1),
             gaps[:, 0],
             gaps[:, 1],
-            (gaps < 1e-7).mean(1),
+            hit.mean(1),
             np.abs(diff).mean((1, 2)),
             np.abs(diff.mean(2)).mean(1),
         ],
@@ -330,7 +333,7 @@ def summary(data):
         public = data["estimates"][:, ix]
         scored = data["controlled"][:, ix]
         series = np.concatenate((np.repeat(public[:, :, None, :], 2, axis=2), scored)).astype(float)
-        ref, cost, error = decision(truth, series)
+        ref, cost, error = decision(truth, series, d.FIELDS)
         oracle.append(ref)
         models.append(cost)
         by_job.append(error)

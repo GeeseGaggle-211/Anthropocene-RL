@@ -32,10 +32,17 @@ def test_ties_comparison_and_ordinal_keys():
     ix = np.arange(20 * 2 * 4).reshape(20, 2, 4)
     raw = dict(indices=ix, counts=np.array([80, 80]))
     panels = dict(d.menus(raw))
-    assert len(panels) == 32
+    assert len(panels) == 40
     assert panels["diverse"].shape == (2, 2, 4)
     for j, k in enumerate(q.PANELS["diverse"]):
         np.testing.assert_array_equal(panels["diverse"][:, :, j], panels[k + "/1"][:, :, 0])
+    for name, names in q.PANELS.items():
+        for start in range(4):
+            selected = panels[f"{name}_independent{start}"]
+            for i, k in enumerate(names):
+                np.testing.assert_array_equal(
+                    selected[:, :, i], panels[k + "/4"][:, :, (start + i) % 4]
+                )
 
 
 @pytest.mark.skipif(not PROBE, reason="native order")

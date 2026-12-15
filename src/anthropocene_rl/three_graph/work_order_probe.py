@@ -142,10 +142,15 @@ def fit(train, held, seed, variant, order):
 def run(path, seed):
     train = d.core.r.arrays(path / "fit.npz")
     held = d.core.r.arrays(path / "held.npz")
-    for key in ("names", "links_schema", "fields"):
-        np.testing.assert_array_equal(train[key], held[key])
     check(train, False)
     check(held, True)
+    train_readouts(path, seed, train, held)
+
+
+def train_readouts(path, seed, train, held):
+    """Use the same information sets and paired minibatches for each outcome panel."""
+    for key in ("names", "links_schema", "fields"):
+        np.testing.assert_array_equal(train[key], held[key])
     order = list(batches(torch.tensor(train["sizes"]), BASE.EPOCHS))
     names = []
     scores = []

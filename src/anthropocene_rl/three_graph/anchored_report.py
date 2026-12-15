@@ -165,15 +165,16 @@ def audit(raw, old, service):
 
 
 def select(y, scores, sizes):
-    """Lexicographic choice. Food only resolves exact score ties in population."""
+    """Food resolves exact population ties. Average remaining ties over distinct orders."""
     starts = sizes.cumsum() - sizes
     subsets = np.split(scores.astype(float), starts[1:], axis=1)
     picks = []
-    for i, z in enumerate(subsets):
+    for values, z in zip(np.split(y, starts[1:]), subsets, strict=True):
         tie = z[..., 0] == z[..., 0].max(1, keepdims=True)
-        win = np.where(tie, z[..., 1], -np.inf).argmax(1)
-        picks.append(starts[i] + win)
-    return y[np.stack(picks, 1)]
+        food = np.where(tie, z[..., 1], -np.inf)
+        selected = food == food.max(1, keepdims=True)
+        picks.append((selected / selected.sum(1, keepdims=True)) @ values)
+    return np.stack(picks, 1)
 
 
 def summarize(data, weights, columns, *, paired=True):

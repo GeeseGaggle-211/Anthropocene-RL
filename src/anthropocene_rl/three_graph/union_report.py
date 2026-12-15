@@ -220,7 +220,8 @@ def tables(data):
         for z, q in zip(
             np.split(pred, starts[1:], 1), np.split(y[:, field], starts[1:]), strict=True
         ):
-            picked.append(q[z.argmax(1)])
+            tie = z == z.max(1, keepdims=True)
+            picked.append((tie @ q) / tie.sum(1))
             d = z - q
             err.append(np.abs(d - d.mean(1, keepdims=True)).mean(1))
         regrets.append(top[:, j] - np.stack(picked, 1))

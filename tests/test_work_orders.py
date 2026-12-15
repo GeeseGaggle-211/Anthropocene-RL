@@ -38,6 +38,12 @@ def test_joint_ties_follow_the_same_role_order():
 
 
 def test_conditional_selection_and_irreducible_blind_gap():
+    tied_truth = np.array([[5, 5, 1, 1, 1], [5, 1, 1, 1, 1], [1, 5, 1, 1, 1]], float)[:, :, None]
+    tied_pred = np.array([[1, 1, 1, 1, 1], [5, 1, 1, 1, 1], [1, 5, 1, 1, 1]], float)[
+        None, :, :, None
+    ]
+    harmless = report.menu(tied_truth, tied_pred)["contrasts"]["cancel"]
+    assert harmless["stable"][0] and harmless["false"][0, 0] == 0 and harmless["flip"][0, 0] == 1
     answers = np.array([[3, 5, 1, 1, 4], [7, 1, 7, 4, 1]], float)[:, :, None]
     z = np.stack([answers, np.zeros_like(answers)])
     out = report.menu(answers, z)

@@ -134,6 +134,20 @@ def menus(data):
             yield f"{k}/{budget}", proposals[i, :, :, :budget]
     for k, src in q.PANELS.items():
         yield k, np.stack([proposals[q.KINDS.index(a), :, :, 0] for a in src], -1)
+        # Disjoint draw keys, as in the one-policy four-proposal menus.
+        # Rotate the key assignment to keep any one member from always
+        # receiving the original sample.
+        for start in range(q.COUNT):
+            yield (
+                f"{k}_independent{start}",
+                np.stack(
+                    [
+                        proposals[q.KINDS.index(a), :, :, (i + start) % q.COUNT]
+                        for i, a in enumerate(src)
+                    ],
+                    -1,
+                ),
+            )
 
 
 def evaluate(y, z, native):

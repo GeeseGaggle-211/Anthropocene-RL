@@ -33,6 +33,8 @@ def test_tie_breaks_use_only_a_second_forecast():
     z = np.array([[[1, 0], [1, 5], [1, 9], [2, 0]]])
     picked = report.select(labels, z, np.array([2, 2]))
     np.testing.assert_array_equal(picked.ravel(), [3, 2])
+    tied = report.select(labels, np.ones_like(z), np.array([2, 2]))
+    np.testing.assert_array_equal(tied.ravel(), [3.5, 1.5])
     raw = dict(
         index=[0, 1, 2, 3],
         t=10,
