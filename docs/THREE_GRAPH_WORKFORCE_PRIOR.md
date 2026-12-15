@@ -62,3 +62,86 @@ $\ell_r$ to zero with all other settings unchanged.
    decoder bundle different teachers, exploration and work priors.
    The internal comparison of workforce starting locations keeps
    those factors fixed. No result selects a production policy.
+
+## What the direct actors actually requested
+
+Starting near the existing workforce made a large difference for an
+untrained sampler. For the learned actors the effect was much smaller.
+**Many learned orders moved or dispatched people instead of naming a
+workforce.** At the anchored location, the mean shares of opening
+population covered by a jointly trained actor's submitted economic
+plans were .109, .101 and .075 for graph, flat and combined. Their
+average number of settlement Move plus Dispatch requests per decision
+was .773, .725 and .788 respectively. An absent plan carries no
+assignment observation. It cannot be interpreted as choosing to keep
+the workforce unchanged.
+
+The exploratory fit had 3,817 distinct proposals on 320 openings.
+Of the winning profiles, 49 were called Move and 40 Dispatch. A
+profile affects a distribution. It does not guarantee the corresponding
+act. At inspection the 240 decisions represented 224,797 opening
+inhabitants counted across repeated histories. Resolve 2,867 distinct
+exploratory programs and separately 4,546 distinct fresh orders.
+Each direct row below gets one draw per decision and start. Count an
+employment change when a managed plan transfers at least one worker
+relative to the visible starting allocation. There are 480 chances
+per paired policy. Price terms count submitted curves per decision.
+
+| Direct method | First people | First people weighted by size | First food weighted by size | Second people weighted by size | Changes | Price terms |
+|---|---:|---:|---:|---:|---:|---:|
+| Native | 1.141 | 1.013 | 1.085 | 1.061 | — | — |
+| Public continuity | 1.086 | .972 | 1.091 | 1.003 | — | — |
+| Training mean | 1.014 | .791 | .968 | .945 | 314 | 5.72 |
+| Nearest | 1.025 | .808 | .943 | .967 | 180 | 3.91 |
+| Ridge | 1.021 | .819 | .947 | .966 | 178 | 3.93 |
+| Interaction | 1.012 | .784 | .896 | .931 | 188 | 4.12 |
+| Trees | 1.050 | .839 | .988 | .988 | 81 | 2.68 |
+| Equal location | .886 | .652 | .312 | .852 | 326 | 5.56 |
+| Previous location | .987 | .785 | .928 | .947 | 318 | 5.56 |
+| Graph neutral | 1.021 | .814 | .932 | .957 | 41 | .84 |
+| Graph detached | 1.031 | .838 | .994 | .978 | 24 | .53 |
+| Graph joint | 1.031 | .835 | 1.016 | .978 | 45 | .97 |
+| Flat neutral | 1.030 | .831 | .968 | .981 | 59 | 1.09 |
+| Flat detached | 1.039 | .842 | 1.002 | .990 | 52 | .99 |
+| Flat joint | 1.032 | .838 | .996 | .986 | 46 | .93 |
+| Combined neutral | 1.025 | .834 | .969 | .979 | 36 | .80 |
+| Combined detached | 1.034 | .836 | 1.007 | .977 | 32 | .67 |
+| Combined joint | 1.029 | .828 | .994 | .970 | 35 | .68 |
+
+Population is relative to opening linked residents. Food is relative
+to first demand at the opening population. The first numeric column
+gives each decision an equal vote. Weighted columns use the opening
+population. First and second population measure stocks at those two
+dates. The public script keeps staff and requests recent output with
+both upkeep programs. Neutral includes the contrast gradient. Detached
+and joint both start from visible employment.
+
+Under equal decision weighting, the three original food-trained joint
+actors reached 1.037, 1.035 and 1.037 on first population. On the new
+joint fits, the corresponding ratios on Archipelagos alone were
+1.007, 1.013 and 1.001 against native 1.126. On the last two dates
+across all maps the same three reached .855, .837 and .857 against
+native .996 and continuity .990. These large late villages account
+for a greater share of the size-weighted loss.
+
+### Distinguish proposal generation and scoring
+
+First maximize predicted first population, break ties by predicted
+first food, then split any remaining ties. The joint model's ordinary
+and dedicated forecasts reached 1.063 / 1.061 for graph, 1.065 / 1.070
+for flat and 1.067 / 1.076 for combined on realized first population
+in the exploratory menu. Mean, nearest, ridge, interaction and trees
+reached 1.024, 1.061, 1.057, 1.058 and 1.071 respectively. The menu's
+best possible selection reached 1.119. Native exceeded its best first
+population on 91 of 240 openings. Combining all 32 fresh methods and
+starts as an additional **separate** menu would give a ceiling of
+1.123 or .924 weighted by size. These are retrospective ceilings,
+unavailable to any one actor. Giving a learner a better estimate of
+labor costs alone cannot create an absent action.
+
+See the [decision tables](../evidence/three-graph-elder/opportunity/anchored.json)
+and [paired outcomes](../evidence/three-graph-elder/opportunity/anchored.npz).
+The [mixed study](THREE_GRAPH_UNION.md) adds controlled trade and
+technology combinations. The [crew study](THREE_GRAPH_CREW.md) tests
+a way to give the actor supervision on the value of an occupation
+while holding its other choices fixed.
