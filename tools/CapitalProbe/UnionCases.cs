@@ -84,6 +84,7 @@ internal static class UnionCases
         var outcomes = new List<Dictionary<string,double>>();
         var labels = new List<LandscapeCases.Effects>();
         var execution = new List<Dictionary<string,int>>();
+        var funding = new List<List<object>>();
         LandscapeCases.Effects Run(LandscapeCases.Proposal a)
         {
             var tally = new Dictionary<string,double>();
@@ -119,6 +120,7 @@ internal static class UnionCases
             if (result.deliveries != tally.GetValueOrDefault("2/trades") || tally.ContainsKey("1/trades"))
                 throw new InvalidOperationException("Unexpected exchange date.");
             execution.Add(audit.Count);
+            if (a != null && ResolutionMetrics.CaptureCraftWorkDiagnostics) funding.Add(audit.Funding);
             outcomes.Add(tally);
             return result;
         }
@@ -129,16 +131,24 @@ internal static class UnionCases
             catch (Exception ex) { throw new InvalidOperationException($"Case {index}, choice {labels.Count}", ex); }
         }
         // The peer choice, panel and all accounting are released after settlement only.
-        Console.WriteLine(JsonSerializer.Serialize(new
+        var result = new
         {
             panel, species, offered = good.ToString(), native, labels,
             execution = execution.Skip(1).ToArray(), nativeExecution = execution[0], outcomes
-        }, Json));
+        };
+        if (ResolutionMetrics.CaptureCraftWorkDiagnostics)
+            Console.WriteLine(JsonSerializer.Serialize(new
+            {
+                result.panel, result.species, result.offered, result.native, result.labels,
+                result.execution, result.nativeExecution, result.outcomes, funding
+            }, Json));
+        else Console.WriteLine(JsonSerializer.Serialize(result, Json));
     }
 
     internal static int Emit(string[] args)
     {
         if (args.Length != 3) return 2;
+        ResolutionMetrics.CaptureCraftWorkDiagnostics = args[0] == "--union-supplies";
         int seed = int.Parse(args[1], CultureInfo.InvariantCulture);
         int count = int.Parse(args[2], CultureInfo.InvariantCulture);
         if (seed is not (73 or 79 or 83) || count < 1 || count > (seed == 83 ? 144 : 160)) return 2;

@@ -90,10 +90,19 @@ if __name__ == "__main__":
     parser.add_argument("path", type=Path)
     parser.add_argument("--probe", type=Path, required=True)
     parser.add_argument("--shapes", choices=c.PANEL, nargs="+", default=c.PANEL)
+    parser.add_argument("--supplies", action="store_true")
     args = parser.parse_args()
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     for shape in args.shapes:
-        c.collect(args.path, args.probe, 83, shape, proposer=propose, validator=verify)
+        c.collect(
+            args.path,
+            args.probe,
+            83,
+            shape,
+            proposer=propose,
+            validator=verify,
+            supplies=args.supplies,
+        )
         if c.filename(args.path.parent / "crew", 83, shape).exists():
             print("replayed", shape, sum(1 for _ in records(args.path, shape)), flush=True)

@@ -168,7 +168,9 @@ def filename(path, seed, shape):
     return path / f"crew-{seed}-{shape}.gz"
 
 
-def collect(path, probe, seed, shape, limit=None, *, proposer=propose, validator=verify):
+def collect(
+    path, probe, seed, shape, limit=None, *, proposer=propose, validator=verify, supplies=False
+):
     towns = shape == u.TOWN
     count = u.COUNT[seed] if towns else len(c.lc.AGES) * 10
     if (seed, shape) not in (*FIT, *HELD) or (limit is not None and not 0 < limit <= count):
@@ -178,9 +180,15 @@ def collect(path, probe, seed, shape, limit=None, *, proposer=propose, validator
     count = limit or count
     cmd = ["dotnet", str(probe)]
     cmd += (
-        ["--union", str(seed), str(count)]
+        ["--union-supplies" if supplies else "--union", str(seed), str(count)]
         if towns
-        else ["--landscape-audit", str(seed), shape, ",".join(map(str, c.lc.AGES)), "10"]
+        else [
+            "--landscape-supplies" if supplies else "--landscape-audit",
+            str(seed),
+            shape,
+            ",".join(map(str, c.lc.AGES)),
+            "10",
+        ]
     )
     start = time.monotonic()
     cells = path / f"cells-{seed}-{shape}"
@@ -221,6 +229,8 @@ def collect(path, probe, seed, shape, limit=None, *, proposer=propose, validator
                         raise ValueError("different prices or assignments")
                     if towns and any(prev[k] != v for k, v in result.items()):
                         raise ValueError("changed outcomes")
+                    if supplies and len(prev.get("funding", [])) != len(menu["requests"]):
+                        raise ValueError("missing requested production receipts")
                     validator(menu, raw, prev)
                 else:
                     validator(menu, raw, result)
@@ -254,9 +264,10 @@ if __name__ == "__main__":
     parser.add_argument("--probe", type=Path, required=True)
     parser.add_argument("--shapes", nargs="+", choices=PANEL, default=PANEL)
     parser.add_argument("--split", choices=("fit", "held", "all"), default="all")
+    parser.add_argument("--supplies", action="store_true")
     a = parser.parse_args()
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     for s, shape in {"fit": FIT, "held": HELD, "all": (*FIT, *HELD)}[a.split]:
         if shape in a.shapes:
-            collect(a.path, a.probe, s, shape)
+            collect(a.path, a.probe, s, shape, supplies=a.supplies)

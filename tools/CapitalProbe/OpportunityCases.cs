@@ -74,15 +74,22 @@ internal static class OpportunityCases
     {
         var original = p.Intent;
         var got = r.Accepted;
-        if (r.Idle != p.Idle || !got.Assignments.Select(a => (a.Role, a.Population)).OrderBy(a => a.Role)
+        // Freeze supplies a default labor plan for omitted instructions.
+        // Empty and absent trade schedules remain distinguishable.
+        var labor = original.Labor ?? new EconomicLaborPlan();
+        if (r.Camp != p.Camp || r.Idle != p.Idle || !got.Assignments.Select(a => (a.Role, a.Population)).OrderBy(a => a.Role)
                 .SequenceEqual(original.Assignments.Select(a => (a.Role, a.Population)).OrderBy(a => a.Role)) ||
-            !got.Labor.TradeValues.Select(t => (t.Good, t.V, t.N, t.K, t.Floor, t.Exponential))
-                .SequenceEqual(original.Labor.TradeValues.Select(t => (t.Good, t.V, t.N, t.K, t.Floor, t.Exponential))) ||
-            got.Labor.ExpansionFarmers != original.Labor.ExpansionFarmers || got.Labor.MaterialGatherers != original.Labor.MaterialGatherers ||
-            got.Pasture.Stamp != original.Pasture.Stamp || got.Livestock.Stamp != original.Livestock.Stamp ||
-            got.Subsistence.Stamp != original.Subsistence.Stamp || got.ManagedBreedingIntensity != original.ManagedBreedingIntensity ||
+            got.Labor.TradeValues?.Count != labor.TradeValues?.Count ||
+            labor.TradeValues != null && !got.Labor.TradeValues.Select(t => (t.Good, t.V, t.N, t.K, t.Floor, t.Exponential))
+                .SequenceEqual(labor.TradeValues.Select(t => (t.Good, t.V, t.N, t.K, t.Floor, t.Exponential))) ||
+            !got.Labor.Values().SequenceEqual(labor.Values()) ||
+            got.Labor.LabourPriceSet != labor.LabourPriceSet || got.Labor.LabourPrice != labor.LabourPrice ||
+            got.Labor.FarmLabourPriceSet != labor.FarmLabourPriceSet || got.Labor.FarmLabourPrice != labor.FarmLabourPrice ||
+            got.Labor.FulfilmentPositionSet != labor.FulfilmentPositionSet || got.Labor.FulfilmentPosition != labor.FulfilmentPosition ||
+            got.Pasture?.Stamp != original.Pasture?.Stamp || got.Livestock?.Stamp != original.Livestock?.Stamp ||
+            got.Subsistence?.Stamp != original.Subsistence?.Stamp || got.ManagedBreedingIntensity != original.ManagedBreedingIntensity ||
             got.HerdTargetSet != original.HerdTargetSet || got.HerdTarget != original.HerdTarget ||
-            got.Expedition.Mode != original.Expedition.Mode || got.Expedition.TargetTile != original.Expedition.TargetTile ||
+            got.Expedition?.Stamp != original.Expedition?.Stamp || got.Focus != original.Focus ||
             !p.Work.Select(x => (x.Good, x.Quantity)).SequenceEqual(r.Work.Select(x => (x.Good, x.Requested))))
             throw new InvalidOperationException("Native receipt changed the requested intervention");
     }

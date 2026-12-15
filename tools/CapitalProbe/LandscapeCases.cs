@@ -175,9 +175,7 @@ internal static class LandscapeCases
             foreach (var r in receipts)
             {
                 var plan = proposed.plans.Single(q => q.Camp == r.Camp);
-                if (plan.Idle != r.Idle || !plan.Intent.Assignments.Select(a => (a.Role, a.Population)).OrderBy(a => a.Role)
-                    .SequenceEqual(r.Accepted.Assignments.Select(a => (a.Role, a.Population)).OrderBy(a => a.Role)))
-                    throw new InvalidOperationException("Changed staff");
+                OpportunityCases.Verify(plan, r);
                 audit?.Direct(r, record);
                 result.requests += r.Work.Length;
                 result.delivered += r.Work.Count(x => x.Output > 0);
