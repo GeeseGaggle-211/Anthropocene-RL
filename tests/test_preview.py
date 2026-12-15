@@ -4,6 +4,7 @@ import copy
 import gzip
 import json
 import os
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -16,6 +17,23 @@ from anthropocene_rl.three_graph import preview_report as report
 d = p.d
 q = d.q
 PROBE = os.getenv("ANTHROPOCENE_CAPITAL_PROBE")
+OUT = Path(__file__).resolve().parents[1] / "evidence" / "three-graph-elder" / "opportunity"
+
+
+def test_published_forecasts_and_individual_products():
+    raw = report.r.arrays(OUT / "preview.npz")
+    doc = json.loads((OUT / "preview.json").read_text())
+    assert len(raw["sizes"]) == 384
+    for k, v in report.report(raw).items():
+        assert json.loads(json.dumps(v)) == doc[k]
+    components = report.r.arrays(OUT / "components.npz")
+    sub = json.loads((OUT / "components.json").read_text())
+    assert sub.pop("source") == report.checksum(OUT / "preview.npz")
+    assert json.loads(json.dumps(c.report(components, raw))) == sub
+    broken = raw["bounds"].copy()
+    broken[0, 0, 0] = broken[0, 0, 1] + 1
+    with pytest.raises(ValueError, match="invalid preview"):
+        report.check(dict(raw, bounds=broken))
 
 
 def example():

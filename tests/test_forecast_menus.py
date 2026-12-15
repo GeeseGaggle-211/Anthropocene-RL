@@ -1,6 +1,7 @@
 """The public reference is a feature, never an implicit extra action."""
 
 import json
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -8,6 +9,24 @@ import pytest
 from anthropocene_rl.three_graph import forecast_report as f
 
 c = f.c
+OUT = Path(__file__).resolve().parents[1] / "evidence" / "three-graph-elder" / "opportunity"
+
+
+def test_realized_external_proposals_replay_same_native_openings():
+    new = f.p.r.arrays(OUT / "forecast-fresh.npz")
+    old = f.p.r.arrays(OUT / "preview.npz")
+    doc = json.loads((OUT / "forecast-fresh.json").read_text())
+    assert doc["sha256"]["preview.npz"] == f.checksum(OUT / "preview.npz")
+    for name in ("owner", "panel", "population", "names"):
+        np.testing.assert_array_equal(new[name], old[name])
+    np.testing.assert_array_equal(new["t"], old["time"])
+    np.testing.assert_array_equal(new["native"], old["native"][:, f.d.TARGET])
+    for k, v in f.report(new).items():
+        assert json.loads(json.dumps(v)) == doc[k]
+    altered = new["ids"].copy()
+    altered[0, 0] = new["limits"][0, -1]
+    with pytest.raises(ValueError, match="non-nested"):
+        f.validate(dict(new, ids=altered))
 
 
 def test_generated_hunt_compares_by_request():

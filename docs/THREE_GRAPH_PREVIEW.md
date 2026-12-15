@@ -161,7 +161,7 @@ Freeze the adapters. Offer them orders sampled by the
 [pooled policies](THREE_GRAPH_UNION.md) and the
 [corrected gate policies](THREE_GRAPH_GATE_WEIGHT.md) on the
 same 384 inspection openings. Form nested sets of the 20 pooled
-proposers including fixed staffing, all 68 original proposers, and
+proposers including previous and equal staffing priors, all 68 original proposers, and
 all 116 including the adapted modes. Keep each distinct submission
 once. The continuation still defines the public reference for
 differences. It can win only if a proposer actually submits it.

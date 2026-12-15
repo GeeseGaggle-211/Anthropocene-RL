@@ -11,6 +11,21 @@ from anthropocene_rl.three_graph import proposal_shortfall as p
 OUT = Path(__file__).resolve().parents[1] / "evidence" / "three-graph-elder" / "opportunity"
 
 
+def test_nested_gap_audit_preserves_earlier_policy_means():
+    doc = json.loads((OUT / "shortfall-nested.json").read_text())
+    assert p.audit(OUT, "nested") == doc
+    src = json.loads((OUT / "forecast-fresh.json").read_text())
+    for i, name in enumerate(src["names"]):
+        prior = None
+        for level in p.fresh.c.LEVELS:
+            panel = np.array(doc["records"][f"{level}/{name}"]["all"])
+            expected = src["levels"][level]["all"]["achieved"][i]
+            np.testing.assert_allclose(panel[:, 7], expected, atol=1e-7, rtol=0)
+            if prior is not None:
+                assert np.all(panel[:, 3] <= prior)
+            prior = panel[:, 3]
+
+
 def test_ties_are_clipped_before_averaging_and_selection_is_separate():
     # Question one straddles native, question two has no sufficient action.
     y = np.array([[2, 8], [6, 4], [4, 4]])
