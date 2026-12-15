@@ -282,3 +282,50 @@ Run `gate_pressure` on the pressure directory in order with `draft`,
 `--probe` for the first two. The [arrays](../evidence/three-graph-elder/opportunity/gate-pressure.npz)
 and [report](../evidence/three-graph-elder/opportunity/gate-pressure.json)
 include both starts, all six price cases and the actions that differ.
+
+## One fresh order on the full mixed inspection set
+
+We also tested the changes on all 384 [inspection decisions](THREE_GRAPH_UNION.md)
+with each frozen actor submitting a new order. The results in this
+section measure linked residents after the common continuation divided
+by initial population. Weight decisions equally in the left set of
+columns. Weight them by opening people on the right. The latter
+favors large settlements. These are paired averages over the same
+two initializations, with all legal movement, labor, trade and project
+choices still available.
+
+| Mode distribution | Graph | Flat | Combined | Graph weighted by people | Flat weighted by people | Combined weighted by people |
+|---|---:|---:|---:|---:|---:|---:|
+| Pooled original | 1.1589 | 1.1662 | 1.1622 | .9545 | .9406 | .9301 |
+| Residual, original inverse count | 1.1789 | 1.1728 | 1.1788 | .9918 | .9759 | .9881 |
+| Residual, equal | 1.1541 | 1.1642 | 1.1575 | .9165 | .9173 | .9055 |
+| Ledger | 1.1556 | 1.1632 | 1.1548 | .9197 | .9161 | .9089 |
+| Auxiliary forecast | 1.1583 | 1.1647 | 1.1584 | .9309 | .9231 | .9135 |
+| Linked forecast | 1.1590 | 1.1655 | 1.1589 | .9311 | .9247 | .9162 |
+| Same weights, link muted | 1.1571 | 1.1619 | 1.1575 | .9273 | .9214 | .9099 |
+| Frequency only | 1.1414 | 1.1406 | 1.1399 | .9234 | .8835 | .8919 |
+| Inverse-count frequency | 1.1474 | 1.1339 | 1.1452 | .9592 | .8555 | .8919 |
+
+Native achieved 1.2078 and 1.0580 for the two weightings. Pooled
+trees achieved 1.1837 and .9930. The linked correction increased
+the share of opening residents covered by explicit management plans
+from 24.9%, 24.8%, 29.3% to 63.5%, 65.6%, 64.1%. Deliveries rose
+from .096, .106 and .112 to .169, .172 and .154 per decision. Unmet
+food also rose from 14.96%, 15.78% and 15.68% to 15.90%, 16.75% and
+16.86%. The simple frequency control covered about 62% of residents.
+Better access to a labor or price choice cannot by itself guarantee a
+good allocation.
+
+This is a different population from the urgent household test. Applying
+the linked correction helped slightly relative to the same weights with
+the link suppressed but failed to close the overall gap. An inverse
+count residual did better on this aggregate measure while managing
+even fewer people than the original graph and combined policies.
+That observation warrants the [full likelihood comparison](THREE_GRAPH_LIKELIHOOD.md)
+and [repeated test](THREE_GRAPH_DEPLOYMENT.md). Avoid selecting a
+weighting on these exploratory outcomes.
+
+See the [summary](../evidence/three-graph-elder/opportunity/gate-play.json)
+and [per-order measurements](../evidence/three-graph-elder/opportunity/gate-play.npz).
+After collecting the mixed gate draws run
+`python -m anthropocene_rl.three_graph.gate_report "$lab/gate" --direct --out "$out"`.
