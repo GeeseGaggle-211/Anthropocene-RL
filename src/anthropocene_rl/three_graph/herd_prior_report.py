@@ -65,8 +65,8 @@ def compress(a, x, scores, physical):
     )
 
 
-def combined(a, z):
-    t.validate(a)
+def combined(a, z, n=t.c.f.ROOTS):
+    t.validate(a, n)
     names = list(a["selectors"])
     controls = [
         n
@@ -237,9 +237,9 @@ def transitions(a):
     return summarised
 
 
-def report(a, z):
-    u = combined(a, z)
-    doc = t.report(u)
+def report(a, z, n=t.c.f.ROOTS):
+    u = combined(a, z, n)
+    doc = t.report(u, n)
     names = doc["groups"]["all"]["selected"]
     groups = {}
     for k, row in doc["groups"].items():

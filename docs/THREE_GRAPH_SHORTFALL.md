@@ -73,7 +73,7 @@ result from either good selection or poor proposals.
 | Equal | .1604 | .1401 | .1214 | .0168 | .0020 | 86.6% |
 
 The graph's signed difference against native is .0602 in shortfalls
-less .0110 in surpluses, giving .0492. Avoiding .0158 of shortfalls
+less .0110 in surpluses, giving .0492. Avoiding .0157 of shortfalls
 with a perfect scorer would still leave .0445 in losses. The actor
 would need to propose different orders to remove the rest. A different
 proposer could also be harder to score. The measured bound applies
@@ -92,9 +92,12 @@ only to these sampled programs and this physical question.
   heads left .0588, .0558 and .0547 respectively. Trees left .0546
   on those proposals and .0510 on its own four. A simple union of
   previous, trees, interaction ridge and nearest reached a floor of
-  .0391, with .0524 left after tree selection.
+  .0391, with .0524 left after tree selection. Compared with four
+  tree proposals, the diverse floor was .01576 lower on Continents
+  but .00527 higher on Pangaea. Rotating four keys reuses draws.
 * Scoring exclusively for food excluding slaughter over two decisions
-  produced deficits of .0760, .1065 and .0834 per opening need.
+  produced deficits of .0760, .1065 and .0834 per unit of demand
+  at the opening population scaled to the elapsed time.
   Perfect selection could bring them down to .0440, .0511 and .0436.
   The corresponding trading deficits were .0404, .0365 and .0365
   transactions, with floors .0365, .0326 and .0326 when selecting

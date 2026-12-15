@@ -103,7 +103,7 @@ def check(view, public, supplied):
     return v, drafts, slots
 
 
-def verify(view, supplied, slots, drafts, results, prior):
+def verify_pair(drafts, results):
     if tuple(t["ask"] for t in results) != f.ASK or any(
         len(t["labels"]) != len(drafts) for t in results
     ):
@@ -123,6 +123,10 @@ def verify(view, supplied, slots, drafts, results, prior):
     for lo, hi in zip(*pair, strict=True):
         if any(lo[k] != hi[k] for k in ("first", "animals", "sources")):
             raise ValueError("first receipt differs across asks")
+
+
+def verify(view, supplied, slots, drafts, results, prior):
+    verify_pair(drafts, results)
     for key, tags in SOURCES.items():
         old = prior[key]
         if any(old[k] != v for k, v in view.items()) or any(

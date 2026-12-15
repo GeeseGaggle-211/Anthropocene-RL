@@ -91,7 +91,7 @@ def batch(block, actors, spec):
     return raw, facts, indices
 
 
-def build(path, n=c.f.ROOTS):
+def build(path, n=c.f.ROOTS, *, records=None):
     actors, spec = d.d.controllers(path)
     tables, receipts = [], []
     rows = []
@@ -104,7 +104,7 @@ def build(path, n=c.f.ROOTS):
             receipts.append(dict(**index, **labels(facts0, slots, outcomes, len(receipts))))
         rows.clear()
 
-    for t, record in enumerate(read(path, n)):
+    for t, record in enumerate(read(path, n) if records is None else records):
         rows.append(record)
         if len(rows) == BATCH:
             flush()

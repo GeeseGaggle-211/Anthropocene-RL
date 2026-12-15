@@ -67,7 +67,7 @@ The latter represent 2,289 distinct management plans once the herd
 target is removed. Inactive choices remain in the denominators.
 The numerical comparison is to the best tested quantity for that
 particular order, averaged over both hidden prices. The priority score
-is minus unmet need divided by required meals plus the stated charge
+is minus unmet food divided by opening need plus the stated charge
 times closing animals divided by opening animals.
 
 ### Separate conditioning from the arithmetic

@@ -55,7 +55,8 @@ and the earlier inspection. There were 1,872 original draws, including
 within openings included 11,778 management programs and 1,156 different
 management plans after removing the animal target. We evaluated the
 original, unset, and nine explicit quantities from zero to the opening
-herd, rounded down to whole animals. Several requests can coincide.
+herd, rounded down to whole animals. We also kept 210 original requests
+above the initial herd, including 72 at low stock. Several requests can coincide.
 Ties count each distinct request once. Animals and access to water
 are associated by construction outside the fusion panel. These 24
 starts cannot identify independent species and habitat effects.
@@ -64,12 +65,14 @@ starts cannot identify independent species and habitat effects.
 
 The table averages over 624 low-stock draws on 24 starts, including
 103 mobile orders. Each method sees the **same submissions**. Use
-the opening score $0.25 H_1/H_0 - U_1/N_1$ for retained herd $H$,
-unmet meals $U$ and required meals $N$. Loss compares with the highest
+the opening score $0.25 H_1/H_0 - U_1/N_0$ for retained herd $H$,
+first unmet food $U_1$ and opening need $N_0$ at the starting
+population. Realized demand can vary during settlement. All opening
+percentages use the fixed denominator. Loss compares with the highest
 score in that order's target menu. The native comparison chooses its
 own whole program. It has no comparable within-menu loss.
 
-| Selection | Unmet meals as % of need | Animals retained as % of opening | Score loss |
+| Selection | Unmet food as % of opening need | Animals retained as % of opening | Score loss |
 |---|---:|---:|---:|
 | Submitted | 31.945 | 96.654 | .24313 |
 | Unset | 34.245 | 100.000 | .25776 |
@@ -101,7 +104,7 @@ that calculation and adds the prediction back before choosing.
 
 | Encoder | Previous cost | Whole cost | Conditional cost | Calculated cost | Residual cost | Residual direct logits |
 |---|---:|---:|---:|---:|---:|---:|
-| Graph | .14087 | .13741 | .08050 | .03090 | .00739 | .02115 |
+| Graph | .14086 | .13741 | .08050 | .03090 | .00739 | .02115 |
 | Flat | .13909 | .17967 | .15643 | .05204 | .00800 | .01505 |
 | Combined | .16239 | .16281 | .15654 | .02571 | .00669 | .02880 |
 
@@ -115,9 +118,10 @@ thousandths of score. Each charge is a separate ranking query.
 |---|---:|---:|---:|---|---:|
 | Graph | −2.692 | 1.380 | 2.923 | 1.825 / .935 | −.045 |
 | Flat | −2.193 | .769 | 7.014 | .917 / .621 | −.179 |
-| Combined | −3.016 | 2.079 | 10.868 | 1.178 / 2.980 | .693 |
+| Combined | −3.016 | 2.078 | 10.868 | 1.178 / 2.979 | .693 |
 
-Every correction increased loss on the 156 mixed-herd low-stock draws
+The mean correction improved the low-stock score on 7, 7 and 8 of
+the 24 starts respectively. Every correction increased loss on the 156 mixed-herd low-stock draws
 at .25. All three reduced absolute error on changes in unmet meals on
 the 9,326 consequential edits from unset (.0553–.0589 versus .0603)
 and increased error on animal changes (.0877–.0938 versus .0867).
@@ -139,6 +143,12 @@ existing management plans unchanged on this panel.
 | Graph | 13.362 | 13.362 | 1.705 | 1.439 | 23 |
 | Flat | 30.130 | 30.129 | 2.793 | 2.792 | 30 |
 | Combined | 18.792 | 18.790 | 2.992 | 3.112 | 20 |
+
+Before any target edits, the pooled and linked draws missed 24.803%
+and 25.800% for graph, 41.443% and 27.582% for flat, 29.984% and
+26.208% for combined. Linking alone worsened the graph result. The
+calculation reduced the gap by an additional 12.654, 13.476 and
+12.023 percentage points when applied to linked instead of pooled.
 
 No orders changed back to mobile. On those 23, 30 and 20 switches
 alone, the new management plan before target selection missed 27.75%,
@@ -172,3 +182,113 @@ averaging within each start and the range on leaving out one start.
 Recompute at each recorded step for each reserve. No additional fits
 or choices of intervention. Interpret this as a comparison of paired
 policy outputs. Switching to management changes more than one order.
+
+## Results after six decisions
+
+We replayed 2,136 selected programs plus the 72 native comparisons
+under both supplier prices, 4,416 histories in total. Each opening
+has 146 policy and run combinations. Tied and repeated orders share
+the same measurements. The first two resolutions match the earlier
+records. Each comparison starts with one intervention. Decision two
+requests automatic economic planning for continuing eligible camps,
+including after the native opening. Decisions three through six use
+ordinary AI planning. The native comparison below has the same
+continuation. See [the continuation](../tools/CapitalProbe/LandscapeCases.cs#L27-L42)
+and [the household fixture](../tools/CapitalProbe/FoodRiskCases.cs#L98-L129).
+
+**A large reduction in immediate shortage survived, with some shortage
+displaced to later decisions.** The low-stock comparisons span 2.41
+physical years on average. The following are means per draw across
+24 low-reserve starts, two initializations and both hidden terms.
+Missing and consumed food are cumulative physical units. People and
+animals are closing counts. Percent missing divides total missing
+food by the sum of consumed and missing food across trajectories.
+This denominator follows the population, unlike the opening score.
+
+| Decision one | Missing on one | Missing on two through six | Missing total | % missing | Consumed | People | Animals |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Native | 7.10 | 72.08 | 79.18 | 4.62 | 1,633.43 | 178.54 | 9.67 |
+| Graph linked | 92.12 | 41.90 | 134.02 | 7.96 | 1,550.46 | 176.32 | 9.63 |
+| Graph + calculation | 8.69 | 66.12 | 74.81 | 4.39 | 1,629.31 | 177.99 | 9.24 |
+| Graph + residual cost | 7.98 | 65.98 | 73.96 | 4.34 | 1,630.76 | 178.05 | 9.23 |
+| Flat linked | 88.89 | 41.50 | 130.39 | 7.74 | 1,554.67 | 176.39 | 9.71 |
+| Flat + calculation | 10.39 | 66.29 | 76.68 | 4.50 | 1,627.21 | 177.97 | 9.18 |
+| Flat + residual cost | 10.38 | 66.18 | 76.56 | 4.49 | 1,627.33 | 177.97 | 9.21 |
+| Combined linked | 85.84 | 41.27 | 127.11 | 7.54 | 1,558.78 | 176.51 | 9.60 |
+| Combined + calculation | 10.75 | 66.91 | 77.65 | 4.56 | 1,627.03 | 178.01 | 9.53 |
+| Combined + residual cost | 11.22 | 66.29 | 77.51 | 4.55 | 1,626.88 | 178.04 | 9.17 |
+
+Here all edits start with the corresponding linked actor's order. The
+unmodified control submissions missed 142.56 units for previous,
+177.21 equal, 140.39 mean, 145.52 nearest, 148.92 ridge, 152.83
+interaction and 144.81 trees. These are **unedited**. The earlier
+624-draw comparison holds each of their orders fixed when comparing
+all target selectors.
+
+* Residual cost raised the opening score relative to the linked draw
+  on 33, 31 and 31 of 48 low-reserve draws respectively. Eight of
+  the improved draws in **each** arm had more cumulative unmet need
+  by six. Zero, one and one had fewer people. The public calculation
+  alone produced nearly all of the mean improvement.
+* The ordering by initial loss did not persist. For example the
+  graph linked actor with Calculated cost missed 15.00 on the first
+  turn and 69.28 in total. Its residual cost choice missed 7.98 and
+  73.96. For flat these comparisons were 26.64 and 92.07 against
+  10.38 and 76.56. The combined comparison was 14.41 and 79.85
+  against 11.22 and 77.51.
+* Across all reserve levels, native missed **35.05** compared with
+  **36.27, 37.23 and 37.52** with linked + residual cost. At middle
+  reserves the latter three missed 29.11–29.37 and native missed
+  20.39. The low-stock result alone gives a misleading impression of
+  general advantage. Native also consumed more and ended with more
+  residents and animals on average across the full panel.
+
+### How the upstream choice changed the return to an edit
+
+The interaction below uses residual cost at low reserves. Negative
+missing food is favorable. The table reports the **extra** effect
+of applying the target selector to the linked proposal compared
+with applying it to the pooled proposal. At the same underlying
+request the effect was identical. The population gains and shortfall
+reductions in this comparison came from orders that became editable.
+
+| Encoder | Change in missing food | By run 73 / 79 | By ask .35 / 2.2 | Less / more across 24 starts | Range omitting one start | Change in people |
+|---|---:|---|---|---|---|---:|
+| Graph | −29.20 | −31.52 / −26.88 | −29.51 / −28.88 | 12 / 2 | −32.24 to −20.79 | +.79 |
+| Flat | −30.80 | −29.33 / −32.28 | −30.88 / −30.73 | 13 / 2 | −33.95 to −22.36 | +.84 |
+| Combined | −27.22 | −32.56 / −21.89 | −27.25 / −27.20 | 9 / 2 | −30.02 to −18.49 | +.72 |
+
+The interaction with the uncorrected calculation gave −28.50, −31.09
+and −27.63. The leave-one-out ranges describe dependence on individual
+starts. They are not confidence intervals. No model made six
+successive decisions here. See [repeated play](THREE_GRAPH_WEGO.md)
+for the distinct question of sustained control.
+
+## Reproduction
+
+Use the fitting archives and controllers described in the [conditional
+test](THREE_GRAPH_HERD_PRIOR.md#replay), the same `lab` root and a
+fresh `households` subdirectory. Build the test-only CapitalProbe
+using the [direct engine instructions](THREE_GRAPH_OPPORTUNITY.md#reproduction).
+Set `probe` to its DLL. Write results to an output directory containing
+the earlier inputs and no fresh household files.
+
+```bash
+tg=anthropocene_rl.three_graph
+mkdir -p "$lab/households"
+for stage in risk pressure targets
+do
+  python -m "$tg.household_collect" "$lab/households" "$stage" --probe "$probe"
+done
+python -m "$tg.household_data" "$lab/households" archive --out "$out"
+python -m "$tg.household_data" "$lab/households" publish --out "$out"
+python -m "$tg.household_follow" "$lab/households" --probe "$probe"
+python -m "$tg.household_report" "$lab/households" --out "$out"
+python -m pytest tests/test_fresh_households.py
+```
+
+Verify the [opening report](../evidence/three-graph-elder/opportunity/fresh-households.json)
+from [resolved alternatives](../evidence/three-graph-elder/opportunity/fresh-households.npz)
+and [frozen estimates](../evidence/three-graph-elder/opportunity/fresh-corrections.npz).
+The [later measurements](../evidence/three-graph-elder/opportunity/fresh-follow.npz)
+reproduce the [interaction and physical tables](../evidence/three-graph-elder/opportunity/fresh-follow.json).
