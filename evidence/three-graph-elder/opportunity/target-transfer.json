@@ -773,6 +773,11 @@
     "all": {
       "draws": 3744,
       "active": 2948,
+      "least_missing": {
+        "all": 0.0221075,
+        "editable": 0.0030316,
+        "inactive": 0.0927554
+      },
       "above_opening": 305,
       "useful": 1055,
       "fixed": {
@@ -8333,6 +8338,11 @@
     "active": {
       "draws": 2948,
       "active": 2948,
+      "least_missing": {
+        "all": 0.0030316,
+        "editable": 0.0030316,
+        "inactive": null
+      },
       "above_opening": 305,
       "useful": 1055,
       "fixed": {
@@ -8516,6 +8526,11 @@
     "low": {
       "draws": 1248,
       "active": 990,
+      "least_missing": {
+        "all": 0.0602501,
+        "editable": 0.0030262,
+        "inactive": 0.2798302
+      },
       "above_opening": 104,
       "useful": 775,
       "fixed": {
@@ -16076,6 +16091,11 @@
     "middle": {
       "draws": 1248,
       "active": 979,
+      "least_missing": {
+        "all": 0.0030399,
+        "editable": 0.0030346,
+        "inactive": 0.003059
+      },
       "above_opening": 103,
       "useful": 140,
       "fixed": {
@@ -16259,6 +16279,11 @@
     "ample": {
       "draws": 1248,
       "active": 979,
+      "least_missing": {
+        "all": 0.0030325,
+        "editable": 0.0030341,
+        "inactive": 0.0030269
+      },
       "above_opening": 98,
       "useful": 140,
       "fixed": {
@@ -16442,6 +16467,11 @@
     "mixed": {
       "draws": 936,
       "active": 731,
+      "least_missing": {
+        "all": 0.0186654,
+        "editable": 0.0030668,
+        "inactive": 0.0742874
+      },
       "above_opening": 76,
       "useful": 316,
       "fixed": {
@@ -16625,6 +16655,11 @@
     "mixed_low": {
       "draws": 312,
       "active": 243,
+      "least_missing": {
+        "all": 0.0499659,
+        "editable": 0.0030566,
+        "inactive": 0.2151685
+      },
       "above_opening": 26,
       "useful": 218,
       "fixed": {
@@ -16808,6 +16843,11 @@
     "above": {
       "draws": 305,
       "active": 305,
+      "least_missing": {
+        "all": 0.0030453,
+        "editable": 0.0030453,
+        "inactive": null
+      },
       "above_opening": 305,
       "useful": 78,
       "fixed": {
@@ -16991,6 +17031,11 @@
     "original_unset": {
       "draws": 2213,
       "active": 2213,
+      "least_missing": {
+        "all": 0.0030506,
+        "editable": 0.0030506,
+        "inactive": null
+      },
       "above_opening": 0,
       "useful": 577,
       "fixed": {
@@ -17174,6 +17219,11 @@
     "within": {
       "draws": 430,
       "active": 430,
+      "least_missing": {
+        "all": 0.002924,
+        "editable": 0.002924,
+        "inactive": null
+      },
       "above_opening": 0,
       "useful": 400,
       "fixed": {
@@ -17360,6 +17410,11 @@
       "low": {
         "draws": 96,
         "active": 92,
+        "least_missing": {
+          "all": 0.0067551,
+          "editable": 0.0030228,
+          "inactive": 0.0925972
+        },
         "above_opening": 12,
         "useful": 75,
         "fixed": {
@@ -18019,6 +18074,11 @@
       "low": {
         "draws": 96,
         "active": 94,
+        "least_missing": {
+          "all": 0.0081026,
+          "editable": 0.0026861,
+          "inactive": 0.2626773
+        },
         "above_opening": 8,
         "useful": 93,
         "fixed": {
@@ -18678,6 +18738,11 @@
       "low": {
         "draws": 96,
         "active": 92,
+        "least_missing": {
+          "all": 0.0141267,
+          "editable": 0.0030244,
+          "inactive": 0.2694795
+        },
         "above_opening": 14,
         "useful": 74,
         "fixed": {
@@ -19337,6 +19402,11 @@
       "low": {
         "draws": 96,
         "active": 93,
+        "least_missing": {
+          "all": 0.003036,
+          "editable": 0.0030387,
+          "inactive": 0.0029524
+        },
         "above_opening": 10,
         "useful": 76,
         "fixed": {
@@ -19996,6 +20066,11 @@
       "low": {
         "draws": 96,
         "active": 43,
+        "least_missing": {
+          "all": 0.1631674,
+          "editable": 0.0030582,
+          "inactive": 0.2930674
+        },
         "above_opening": 6,
         "useful": 36,
         "fixed": {
@@ -20655,6 +20730,11 @@
       "low": {
         "draws": 96,
         "active": 29,
+        "least_missing": {
+          "all": 0.223167,
+          "editable": 0.00328,
+          "inactive": 0.318342
+        },
         "above_opening": 5,
         "useful": 25,
         "fixed": {
@@ -21314,6 +21394,11 @@
       "low": {
         "draws": 96,
         "active": 39,
+        "least_missing": {
+          "all": 0.1184217,
+          "editable": 0.0029761,
+          "inactive": 0.1974108
+        },
         "above_opening": 4,
         "useful": 30,
         "fixed": {
@@ -21973,6 +22058,11 @@
       "low": {
         "draws": 96,
         "active": 83,
+        "least_missing": {
+          "all": 0.0510264,
+          "editable": 0.0031699,
+          "inactive": 0.3565719
+        },
         "above_opening": 8,
         "useful": 59,
         "fixed": {
@@ -22632,6 +22722,11 @@
       "low": {
         "draws": 96,
         "active": 95,
+        "least_missing": {
+          "all": 0.0085593,
+          "editable": 0.0031308,
+          "inactive": 0.5242746
+        },
         "above_opening": 8,
         "useful": 66,
         "fixed": {
@@ -23291,6 +23386,11 @@
       "low": {
         "draws": 96,
         "active": 91,
+        "least_missing": {
+          "all": 0.0162591,
+          "editable": 0.0029894,
+          "inactive": 0.2577684
+        },
         "above_opening": 8,
         "useful": 65,
         "fixed": {
@@ -23950,6 +24050,11 @@
       "low": {
         "draws": 96,
         "active": 64,
+        "least_missing": {
+          "all": 0.1091059,
+          "editable": 0.0030682,
+          "inactive": 0.3211812
+        },
         "above_opening": 5,
         "useful": 44,
         "fixed": {
@@ -24609,6 +24714,11 @@
       "low": {
         "draws": 96,
         "active": 81,
+        "least_missing": {
+          "all": 0.0529651,
+          "editable": 0.0029209,
+          "inactive": 0.3232037
+        },
         "above_opening": 8,
         "useful": 61,
         "fixed": {
@@ -25268,6 +25378,11 @@
       "low": {
         "draws": 96,
         "active": 94,
+        "least_missing": {
+          "all": 0.0085589,
+          "editable": 0.0031521,
+          "inactive": 0.2626773
+        },
         "above_opening": 8,
         "useful": 71,
         "fixed": {

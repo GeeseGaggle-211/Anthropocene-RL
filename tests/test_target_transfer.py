@@ -113,6 +113,7 @@ def test_native_physical_denominators_stay_matched_to_multiple_proposers():
     np.testing.assert_allclose(native[:, 1], 4)
     np.testing.assert_allclose(audit["groups"]["low"]["fixed"]["native"][1][0], 10)
     assert full["active"] == 3 * (len(c.ACTORS) - 1)
+    assert full["least_missing"] == dict(all=0.0, editable=0.0, inactive=0.0)
     assert full["useful"] == full["active"]
     fine = full["selected"]["test"]
     assert fine[0][len(t.PHYSICAL)] > 0

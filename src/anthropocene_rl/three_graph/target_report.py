@@ -177,11 +177,20 @@ def table(x):
     )
     masks = {k: q for k, q in masks.items() if q.any()}
     extra = ~(ids[:, :, None] == short[:, None, :]).any(-1)
+    food_only = tested[:, :, 2].min(1)
 
     def totals(mask):
+        def minimum(include):
+            return round(float(food_only[include].mean()), 7) if include.any() else None
+
         return dict(
             draws=int(mask.sum()),
             active=int(active[mask].sum()),
+            least_missing=dict(
+                all=minimum(mask),
+                editable=minimum(mask & active),
+                inactive=minimum(mask & ~active),
+            ),
             above_opening=int(((x["which"][ids[:, 0]] > x["animals"][opening]) & mask).sum()),
             useful=int((((ceiling - actual) > 1e-7).any(1) & mask).sum()),
             fixed={
@@ -293,8 +302,10 @@ def summary(doc):
                         n: r
                         for n, r in v["low"]["selected"].items()
                         if n in ("rough", "trees_preview")
-                        or (n.endswith(("_preview_cost", "_outlook_cost"))
-                        and not n.startswith("common_"))
+                        or (
+                            n.endswith(("_preview_cost", "_outlook_cost"))
+                            and not n.startswith("common_")
+                        )
                     },
                 )
             )

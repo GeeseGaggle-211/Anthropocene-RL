@@ -155,7 +155,9 @@ gap to simple arithmetic nor sensitivity to the reference disappeared.
 
 ### Where a head can intervene
 
-Each row uses its own 96 low-reserve draws and matched predictor. Here
+Each row uses its own 96 low-reserve draws. The predictor is the
+original pooled relief model of the corresponding architecture and
+initialization in both rows, including the linked proposals. Here
 the entries are first missing shares under the .25 comparison. A row
 includes the orders in which the policy chose to move instead. The
 linked actors come from the earlier gate intervention, which changes
@@ -173,8 +175,14 @@ the causal effect of forcing a gate.
 
 The graph's additional hint worsened the missing share on its own
 pooled orders. The improvement across all donors is not universal.
-Even perfect herd selection within those pooled proposals leaves
-large shortages. In the 312 mixed-herd low-reserve draws, submitted
+Minimizing the missing share **alone** at the editable pooled orders
+gives .00298, .00328 and .00306 for graph, flat and combined. Including
+inactive orders raises those minima to .11842, .22317 and .16317.
+Almost the entire remaining gap in the pooled bounds comes from those
+inactive orders. On the linked proposals the all-draw food minima are
+.00304, .01413 and .00676. The .25 objective in the table also values
+animals. The difference in minima cannot tell us what those villages
+would have done if they had stayed. In the 312 mixed-herd low-reserve draws, submitted
 and best tested missed .2540 and .0503. At ample reserves across all
 1,248 orders both missed .0030 and herd retention rose from .9438
 to 1.0000. Across all three stocks the original missed .0892, the

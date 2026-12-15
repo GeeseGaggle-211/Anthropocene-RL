@@ -103,8 +103,8 @@ to or from ties. Input sensitivity and useful extra precision differ.
 
 The best tested-in-hindsight **fixed rule by this measure** was the
 quantity ratio at 4.573. Labor ratio scored 13.980, always first
-19.534 and uniform 53.459. The literal joint forecast scored 47.695,
-its direction 49.591 and quarter increments 45.877. With the rough
+19.534 and uniform 53.459. The literal joint forecast scored 46.289,
+its direction 48.205 and quarter increments 45.877. With the rough
 columns, nearest scored 32.854, ridge 10.362 and trees 11.420.
 The prior individual tree baseline scored 7.845. The original
 full-book dedicated graph, flat and combined scores were 5.462,
@@ -112,6 +112,13 @@ full-book dedicated graph, flat and combined scores were 5.462,
 cannot be treated as identical training with a different input.
 The new treatment did not give a general advantage over the
 original models or simple controls.
+
+Independent replay found small floating point differences on 54 pairs
+where at least one literal change should be tied at the declared
+$10^{-7}$ tolerance. The original comparator scores of 47.695 and
+49.591 used raw values. Apply the input tolerance before scoring all
+three literal rules. Keep the raw estimates for inspection. The fits,
+neural choices and quarter rule are unchanged.
 
 ### Which expenditures were missed?
 

@@ -138,6 +138,12 @@ def coverage(a):
     )
 
 
+def comparators(literal):
+    """Match the numerical tolerance in visible() before determining signs or weights."""
+    s = np.where(abs(literal) > d.EPS, literal, 0.0)
+    return np.stack([s, np.sign(s), np.sign(s) * np.floor(4 * abs(s) + 0.5) / 4])
+
+
 def report(a, source):
     inspect(a, source)
     y = a["truth"].astype(float)
@@ -147,8 +153,7 @@ def report(a, source):
     for i, k in enumerate(d.COLUMNS):
         side[k] = np.abs(a["delta"][:, :, i] - truth[:, i]).mean(-1)
     extra = ["literal_capacity", "literal_direction", "literal_quarters"]
-    s = a["literal"]
-    terms = np.stack([s, np.sign(s), np.sign(s) * np.floor(4 * abs(s) + 0.5) / 4])
+    terms = comparators(a["literal"])
     joint = dict(
         source,
         policies=np.concatenate([a["policies"], extra, source["policies"]]),

@@ -91,6 +91,15 @@ def test_replay_original_forecasts_retains_pair_identity():
         d.replay_check(source, dict(rev, delta=rev["delta"] + 0.00001))
 
 
+def test_noise_below_the_input_tolerance_does_not_break_a_tie():
+    raw = np.array([[d.EPS, -0.97 * d.EPS], [1.01 * d.EPS, -0.625]])
+    t = f.comparators(raw)
+    np.testing.assert_array_equal(t[:, 0], 0)
+    np.testing.assert_array_equal(t[0, 1], raw[1])
+    np.testing.assert_array_equal(t[1, 1], [1, -1])
+    np.testing.assert_array_equal(t[2, 1], [0, -0.75])
+
+
 def test_saved_order_traces():
     doc = json.loads((d.OUT / "order-forecast.json").read_text())
     old = d.OUT / "order-book.npz"
