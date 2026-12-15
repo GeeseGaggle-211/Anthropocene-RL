@@ -120,7 +120,7 @@ def outcomes(row, native):
     totals.update(
         first_relative=float(ratios[0]),
         relative_population=float(ratios[-1]),
-        relative_exposure=totals["people_time"] / wr.totals(native)["people_time"],
+        relative_exposure=totals["person_years"] / wr.totals(native)["person_years"],
         **production.investments(row),
         **{f"step_{i}": float(v) for i, v in enumerate(ratios, 1)},
     )

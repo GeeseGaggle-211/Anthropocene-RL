@@ -146,13 +146,50 @@ def alternatives(path, seed, shape):
             m.verify(menu, r, trial)
             if trial["benchmark"] != r["benchmark"]:
                 raise ValueError("different benchmark outcome")
-            yield v, trial, name
+            yield v, dict(trial, aliases=aliases(r, trial)), name
+
+
+def unordered(order):
+    # Joint instructions are keyed by subject and kind. Do not sort a
+    # camp's work queue, price schedule, priority or expedition route.
+    keys = [(a["Entity"], a["Kind"]) for a in order["orders"]]
+    if len(set(keys)) != len(keys):
+        raise ValueError("repeated instruction key")
+    return signature(
+        dict(order, orders=[a for _, a in sorted(zip(keys, order["orders"], strict=True))])
+    )
+
+
+def aliases(previous, trial):
+    lookup = {unordered(x): j for j, x in enumerate(previous["requests"])}
+    if len(lookup) != len(previous["requests"]):
+        raise ValueError("ambiguous practice order")
+    results = {}
+    entries = ("execution", "labels", "comparison", "observations", "outlook", "sources", "ledgers")
+    seen = set()
+    for i, order in enumerate(trial["requests"]):
+        key = unordered(order)
+        if i != trial["control"]:
+            if key in seen:
+                raise ValueError("duplicate intervention")
+            seen.add(key)
+        if key not in lookup:
+            continue
+        j = lookup[key]
+        for entry in entries:
+            off = int(entry in ("sources", "ledgers"))
+            if previous[entry][j + off] != trial[entry][i + off]:
+                raise ValueError("instruction ordering changed " + entry)
+        if signature(order) != signature(previous["requests"][j]):
+            results[i] = signature(previous["requests"][j])
+    return results
 
 
 def row_map(before, after, control):
     old = {key: j for j, key in enumerate(before)}
     extra, positions = [], []
-    if len(old) != len(before) or len(set(after)) != len(after) or after[control] != before[0]:
+    within = [a for i, a in enumerate(after) if i != control]
+    if len(old) != len(before) or len(set(within)) != len(within) or after[control] != before[0]:
         raise ValueError("missing replay or duplicate proposals")
     for i, key in enumerate(after):
         if key in old:
@@ -182,6 +219,10 @@ def extend(batch, old, starts, actors, spec):
         here = slice(offsets[u], offsets[u] + z["sizes"][u])
         extra = {k: z[k][here] for k in PROGRAM if k != "truth"}
         extra["truth"] = answers[1:]
+        # Use the earlier representative only after comparing the physical
+        # outcomes above. The next check also compares every public feature.
+        for trial, canonical in r["aliases"].items():
+            extra["digest"][trial] = canonical
         previous = slice(starts[j], starts[j] + old["sizes"][j])
         positions, added = row_map(old["digest"][previous], extra["digest"], r["control"])
         a = np.flatnonzero(np.asarray(positions) < old["sizes"][j])
@@ -200,8 +241,10 @@ def extend(batch, old, starts, actors, spec):
             economy=r["economy"],
             groups=reindex(r["groups"], positions),
             stay=positions[r["slots"]["stay"]],
-            overlap=len(a),
-            submitted=len(positions),
+            overlap=len(set(b)),
+            submitted=len(set(positions)),
+            wire=len(positions),
+            reordered=len(r["aliases"]),
             control=positions[r["control"]],
         )
         yield j, {k: x[added] for k, x in extra.items()}, meta

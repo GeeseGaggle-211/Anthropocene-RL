@@ -171,9 +171,54 @@ def test_comparison_alters_one_subject_with_an_exact_stationary_control(monkeypa
 def test_deduplication_keeps_old_program_indices_and_binds_the_control():
     order, new = data.row_map(["a", "b", "d"], ["d", "a", "e", "c"], 1)
     assert order == [2, 0, 3, 4] and new.tolist() == [2, 3]
-    for edits, control in [(["d", "e"], 0), (["a", "a"], 0), (["a", "b"], 1)]:
+    # The separately submitted control may already be a stationary option.
+    same, added = data.row_map(["a", "d"], ["a", "a"], 1)
+    assert same == [0, 0] and not len(added)
+    for edits, control in [(["d", "e"], 0), (["a", "b", "b"], 0), (["a", "b"], 1)]:
         with pytest.raises(ValueError, match="replay"):
             data.row_map(["a", "d"], edits, control)
+
+
+def test_simultaneous_orders_permute_but_work_and_observed_results_must_match():
+    original = dict(
+        orders=[dict(Kind="Fish", Entity=6, Target=9), dict(Kind="NoOp", Entity=1)],
+        plans=[dict(Camp=7, Work=["Kiln", "Housing"])],
+        hunts={},
+    )
+    changed = dict(original, orders=list(reversed(original["orders"])))
+    assert data.unordered(original) == data.unordered(changed)
+    assert data.unordered(original) != data.unordered(
+        dict(changed, plans=[dict(Camp=7, Work=["Housing", "Kiln"])])
+    )
+    answers = dict(
+        execution=[1],
+        labels=[2],
+        observations=[3],
+        comparison=[4],
+        outlook=[5],
+        sources=[0, 6],
+        ledgers=[0, 7],
+    )
+    trial = dict(requests=[changed], control=0, **answers)
+    before = dict(requests=[original], **answers)
+    assert data.aliases(before, trial) == {0: data.signature(original)}
+    for k in answers:
+        with pytest.raises(ValueError, match="ordering"):
+            data.aliases(before, dict(trial, **{k: [0, 0]}))
+
+
+def test_reintegration_intent_is_visible_without_spending_next_turns_labor():
+    public = geo.Public(fixture())
+    home = dict(Kind="NoOp", Entity=8)
+
+    def assess(party):
+        return public.describe(dict(orders=[home, party], plans=[], hunts={}), [])
+
+    stay = assess(dict(Kind="NoOp", Entity=4))
+    join = assess(dict(Kind="Reintegrate", Entity=4, Target=8))
+    assert stay[0][4] == 0 and join[0][4] > 0
+    assert stay[2][1] == join[2][1]
+    np.testing.assert_array_equal(stay[1][:3], join[1][:3])
 
 
 def test_visibility_uses_equal_width_and_keeps_receipts_out():

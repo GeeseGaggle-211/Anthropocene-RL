@@ -121,12 +121,15 @@ The units follow the [public tile observations](https://github.com/GeeseGaggle-2
 For a camp without a submitted economic plan, sum these quantities
 over each visible resource type at and beside the proposed site.
 Exclude ocean and elevation levels at least 10 from this
-approximation. With $n$ residents, after subtracting a dispatch and
-counting explicit returns to a stationary home, apply a fraction
+approximation. With $n$ residents, after subtracting a dispatch,
+apply a fraction
 $\min(1,(1-.78^I)n/24)$, then cap the total at $1.8nI$ and prorate
 by resource type. These are based on the [configured rates](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Resources/AnnualLandFoodOpeningConfig.json#L201-L215)
 and [gathering requests](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/GenerationalEconomy.cs#L633-L674).
 For a submitted plan take its public midpoint for food once.
+An explicit return to a stationary home is a separate feature.
+[Native reintegration follows production](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/TurnResolver.cs#L199-L221),
+so the camp cannot spend returning labor immediately.
 
 For a party of size $p$, estimate a [fishing claim](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/GenerationalEconomy.cs#L356-L370)
 of $\min(S,2.6pI)$ at its target. Treat a known hunter path of cost
@@ -144,7 +147,12 @@ This estimate ignores simultaneous depletion, failed moves, hidden
 competition, animal movement, actual regeneration, disconnected
 delivery and new parties' economic behavior. It can double count
 a contested site. It can treat provisions far from camp as
-available locally. It predicts no births, deaths, slaughter, trades
+available locally. [Native supply](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/Logistics.cs#L9-L29)
+checks reachability from camp with passability rules. The estimate
+uses visible weighted edges from the party. It omits the carrying
+floor and the expedition bonus, and discounts a forage request
+for carried food where native demand does not. It predicts no
+births, deaths, slaughter, trades
 or capital. Score its own food, food excluding slaughter and gap
 as simple controls. No order is masked by it.
 
@@ -179,3 +187,25 @@ as simple controls. No order is masked by it.
   parties within the same opening first. Native can change the
   whole order and is a reference for that reason. It is not a
   feasible optimum over a single subject.
+
+### Corrections before comparing held choices
+
+The independent review caught two problems. The initial rough
+estimate counted intended returns too soon. We regenerated the
+public features and repeated the original projected fits using
+the corrected chronology. We checked the other columns against
+their earlier values. The expanded practice fits use the corrected
+estimate throughout. No result from the earlier version is pooled
+with this comparison.
+
+The two collectors can serialize a party's instruction before or
+after the camp's instruction. For matching only, sort simultaneous
+instructions by subject and kind. Preserve construction priorities,
+prices and routes in their original order. Check equality of
+duplicate labels, native work, economic accounts, public forecasts,
+food sources and actual inputs before reusing the earlier index.
+Allow only small floating point differences in frozen neural
+embeddings. Serialize and execute the original request unchanged.
+The control may duplicate a group option. Its index cannot
+create an extra training example. See the
+[deduplication and timing tests](../tests/test_movement_returns.py).

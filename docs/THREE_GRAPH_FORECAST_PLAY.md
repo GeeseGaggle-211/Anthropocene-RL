@@ -204,3 +204,55 @@ All these changes involved ordinary orders or hunting directives.
 The model still predicts outcomes from its other public inputs
 when no economic projection is present. Changes in these choices
 cannot be credited to information in a settlement projection.
+
+## Reproduction and version checks
+
+The original saved starts and the native reference in
+[wego.json.gz](../evidence/three-graph-elder/opportunity/wego.json.gz)
+use build `c5f17563f27f4b40a08ea8600713f768`. Preserve that build
+with its saved sessions. For a fresh run build
+[CapitalProbe](https://github.com/GeeseGaggle-211/Anthropocene-RL/tree/d2ace5588e020283c5135b06977a0f0552021928/tools/CapitalProbe)
+against [the pinned host and simulation](https://github.com/GeeseGaggle-211/Anthropocene/tree/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2).
+Use this same executable throughout a new [joint replay](THREE_GRAPH_WEGO.md#replay)
+and regenerate the matching native results. The full-program
+fits, pooled encoders and regression data follow the
+[forecast procedure](THREE_GRAPH_PREVIEW.md). Use a new output
+directory containing those matching reports. Never combine a
+new checkpoint with an old executable or edit its build tag.
+
+We also regenerated all nine starts using the newer diagnostic
+build `ac0f2411b53047e586e3db8328898799`. The two builds contained
+the same 103 simulator and host source files by debug-symbol
+checksum. Raw save hashes differed across generations. The
+[generator records wall time](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/WorldGenerator.cs#L70-L75)
+in the serialized world. Comparing decompressed bytes found no
+differences outside those 18 stage timings per world. No bytes
+were changed for play. Using each build's own starts, we checked
+the six-step native accounts, closing totals and rosters, the two
+sets of opening orders, public projections and all 755,496 scores.
+These matched exactly. The second build did not rerun the entire
+learned rollout comparison. Keep all ordinary save integrity
+checks enabled when reproducing with one build.
+
+```bash
+tg=anthropocene_rl.three_graph
+python -m "$tg.forecast_openings" "$lab/wego" --probe "$probe" --out "$out"
+python -m "$tg.forecast_access" "$lab/wego" --probe "$probe" --out "$out"
+python -m "$tg.forecast_switches" --out "$out"
+python -m "$tg.forecast_play" "$lab/wego" --probe "$probe"
+python -m "$tg.forecast_play" "$lab/wego" --probe "$probe" --anchored
+python -m "$tg.forecast_play_report" "$lab/wego" --out "$out"
+```
+
+The [live controller](../src/anthropocene_rl/three_graph/forecast_play.py)
+can partition independent trajectories by method, map and start.
+Each worker owns its own session. The
+[opening replay](../src/anthropocene_rl/three_graph/forecast_openings.py)
+scores all methods together before reading a submission. Its
+[tests](../tests/test_forecast_openings.py) also exercise a corrupted
+owner list and an unbalanced proposed workforce. The
+[report](../src/anthropocene_rl/three_graph/forecast_play_report.py)
+reconstructs the first order for each branch, compares the complete
+joint digest and per-owner draw details, then checks the physical
+records. It compares cumulative person-years as well as ending
+population because calendar duration can differ.

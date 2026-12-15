@@ -192,7 +192,9 @@ class Public:
             herd = self.values.get("herd:" + str(x.get("Target"))) if kind == "Hunt" else None
             info = self.values[who]
             pop = info["population"]
-            n = pop - x.get("Population", 0) + returned[who]
+            # Dispatch precedes production. Reintegration follows production
+            # and trade. Report intended returns but never spend their labor.
+            n = pop - x.get("Population", 0)
             if n < 0:
                 raise ValueError("negative residents")
             weight = pop / self.n
