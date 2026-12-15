@@ -1,10 +1,14 @@
 """Check civic service hints, deliberate misalignment and demographic identity."""
 
+import json
+from pathlib import Path
 from types import SimpleNamespace as Row
 
+import numpy as np
 import pytest
 import torch
 
+from anthropocene_rl.three_graph import service_return_report as report
 from anthropocene_rl.three_graph import service_returns as s
 
 
@@ -95,3 +99,72 @@ def test_keep_original_inputs_and_do_not_shuffle_plan_counts():
     assert y != rows and set(y) == set(rows) and [z[0] for z in rows] == [z[0] for z in y]
     with pytest.raises(ValueError, match="width"):
         s.select(x[:, :-1], "projected")
+
+
+def test_signed_forecasts_and_effect_of_splitting_accounting():
+    z = np.array([[1.1, 0.4, 0.21, 0.1, 0.02, 0.01], [1.2, 0.5, 0.13, 0.1, 0.02, 0.05]])
+    np.testing.assert_allclose(report.changes(z), [[1.1, 1.2], [0.12, 0.0], [0.4, 0.5]], atol=1e-10)
+    actual = np.array([0.07, -0.09, 0, 0.003])
+    predicted = np.stack([actual, -actual, np.zeros_like(actual)])
+    result = report.evaluate(actual, predicted)
+    assert (result["positive"], result["negative"], result["neutral"]) == (1, 1, 2)
+    assert result["material_ties"] == [0, 0, 2]
+    np.testing.assert_array_equal(result["accuracy"], [1, 0, 0.5])
+    np.testing.assert_allclose(
+        result["regret"], [0, np.abs(actual).mean(), np.abs(actual).mean() / 2]
+    )
+    assert report.evaluate(actual * 0, predicted)["accuracy"] is None
+
+
+def test_separate_weights_on_the_same_decisions():
+    selected = np.array([[[[1.1, 0.5], [1.2, 0.9], [1.0, 1.0]]]])
+    table = report.panel_summary(
+        np.array([[1.2, 0.8], [1.3, 0.9], [1.04, 1.0]]),
+        selected,
+        selected[0, 0],
+        np.array([1, 2, 3]),
+        {},
+        np.array([True, True, False]),
+    )
+    np.testing.assert_allclose(table["equal"]["selected"], [[[1.15, 0.7]]])
+    np.testing.assert_allclose(table["people"]["selected"], [[[3.5 / 3, 2.3 / 3]]])
+    np.testing.assert_allclose(table["people"]["regret"], 0.1)
+    np.testing.assert_allclose(table["people"]["food_regret"], 0.1)
+    chosen, ties = report.tied_selection(
+        np.array([[[1.0, 1.0, 0.0]]]), selected[0, 0], np.array([0, 2]), np.array([2, 1])
+    )
+    np.testing.assert_allclose(chosen, [[[[1.15, 0.7], [1.0, 1.0]]]])
+    np.testing.assert_array_equal(ties, [[[True, False]]])
+
+
+def test_saved_service_forecasts():
+    out = Path(__file__).resolve().parents[1] / "evidence" / "three-graph-elder" / "opportunity"
+    path = out / "services.npz"
+    previous = report.r.r.arrays(path)
+    raw = report.r.r.arrays(out / (report.e.TAG + ".npz"))
+    doc = json.loads((out / (report.e.TAG + ".json")).read_text())
+    assert doc.pop("reference") == report.r.lr.checksum(path)
+    assert doc == report.summary(raw, previous)
+    assert len(doc["methods"]) == 81
+    assert len(raw["history"]) == len(raw["runs"]) == 30
+    assert doc["panels"]["all"]["residents"] == previous["n"].sum()
+    assert doc["panels"]["all"]["openings"] == 240
+    assert doc["panels"]["late"]["openings"] == 60
+    assert doc["pairs"]["withdraw_stewards"]["n"] == 86
+    audit = json.loads((out / "return-audit.json").read_text())["services"]["groups"]
+    assert doc["restricted"]["distinct"] == 1411
+    for k, item in (("all", "equal"), ("person", "people")):
+        for z, method in enumerate(doc["methods"][:33]):
+            assert doc["restricted"][item][z] == pytest.approx(
+                audit[k]["individual"][method]["gap"], abs=1e-8
+            )
+        assert len(doc["restricted"][item]) == len(doc["edits"]) - 2
+    assert (np.asarray(doc["panels"]["all"]["people"]["regret"]) >= -1e-8).all()
+    changed = dict(raw, predictions=raw["predictions"].copy())
+    changed["predictions"][0, 0, 0] += 1
+    with pytest.raises(AssertionError):
+        report.check(changed, previous)
+    altered = dict(raw, capacity=raw["capacity"].copy())
+    altered["capacity"][-1, 0, -1] += 1
+    with pytest.raises(ValueError):
+        report.check(altered, previous)

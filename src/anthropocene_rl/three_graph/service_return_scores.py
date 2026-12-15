@@ -86,7 +86,10 @@ def run(path, out, stage):
     cache = path / f"{stage}.npz"
     live = path.parent / "live"
     ref = r.r.arrays(out / "services.npz")
-    setup = p.setup(sr.panel(live, p.ld.FIT))
+    old = stage == "reference"
+    # Rebuild the original reduction at its original width. Splitting a wider
+    # floating-point reduction afterwards can change the last few bits.
+    setup = p.setup((p.panel if old else sr.panel)(live, p.ld.FIT))
     spec = setup[1]
     print("Loaded original fitting cases", flush=True)
     held = sr.panel(live, p.ld.HELD)
@@ -98,10 +101,9 @@ def run(path, out, stage):
     cases = np.stack([sr.select(estimates, v).numpy()[:, : 1 + sr.LENGTH] for v in sr.EXTRA])
     values = {}
     history = {}
-    old = stage == "reference"
     active = VIEWS[:2] if old else sr.EXTRA
     for cohort in active:
-        fit, local, _ = sr.dedicated(setup, cohort)
+        fit, local, _ = setup if old else sr.dedicated(setup, cohort)
         batch = [replace(b, estimates=sr.select(b.estimates, cohort)) for b in batches]
         scores_for_view, log = scores(path, cohort, fit, local, batch, old)
         history.update(log)
