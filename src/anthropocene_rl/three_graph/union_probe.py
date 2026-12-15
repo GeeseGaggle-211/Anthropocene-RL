@@ -160,6 +160,59 @@ def generate_for(path, views, destination):
                 f.write(json.dumps(v, separators=(",", ":"), allow_nan=False) + "\n")
 
 
+@torch.no_grad()
+def paired_actors(path, shapes, methods, load, sampler=None):
+    models = {}
+    spec = None
+    for tag in methods:
+        model, record = load(path, tag)
+        if spec is not None and not matches(spec, record["spec"]):
+            raise ValueError("different public data")
+        spec = record["spec"]
+        models[tag] = model
+    source = path.parent / "common"
+    for shape in shapes:
+        rows = public(source, shape)
+        with gzip.open(path / f"drafts-{shape}.gz", "xt", compresslevel=2) as f:
+            for i in range(0, len(rows), 8):
+                group = rows[i : i + 8]
+                b = p.d.compile_batch(
+                    [play.pc.observation(v["view"]) for v in group],
+                    p.d.Registry(spec["names"]),
+                    spec["columns"],
+                )
+                table = [
+                    dict(
+                        t=x["t"],
+                        owner=x["owner"],
+                        view_hash=play.pc.signature(x["view"]),
+                        requests=[],
+                        traces={},
+                    )
+                    for x in group
+                ]
+                keys = [{} for _ in group]
+                for name, actor in models.items():
+                    arm, _, seed = methods[name]
+                    streams = [p.a.key(shape, v["t"], v["owner"], seed) for v in group]
+                    result = (
+                        sampler(b, actor, streams)
+                        if sampler is not None
+                        else play.draw(b, f"{arm}_joint_{seed}", actor, streams)
+                    )
+                    for entry, lookup, v, (body, trace) in zip(
+                        table, keys, b.graph.views, result, strict=True
+                    ):
+                        p.ld.Catalog(v).program(body, Counter())
+                        index = p.c.store(body, lookup, entry["requests"])
+                        entry["traces"][name] = dict(index=index, **trace)
+                for item in table:
+                    if set(item["traces"]) != set(methods):
+                        raise ValueError("missing actor")
+                    f.write(json.dumps(item, allow_nan=False, separators=(",", ":")) + "\n")
+        print("generated", shape, len(rows), flush=True)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("path", type=Path)

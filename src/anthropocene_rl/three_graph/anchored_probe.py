@@ -104,14 +104,14 @@ def actor(arm, variant, spec):
     return a.Actor(arm, "detached" if variant == "detached" else "joint", spec)
 
 
-def fit(path, seed, prepared, *, repeats=None, variants=VARIANTS):
+def fit(path, seed, prepared, *, repeats=None, variants=VARIANTS, arms=a.base.ARMS, factory=actor):
     samples, spec, order = prepared
     for variant in variants:
-        for arm in a.base.ARMS:
+        for arm in arms:
             tag = f"{arm}_{variant}_{seed}"
             start = time.monotonic()
             torch.manual_seed(seed)
-            model = actor(arm, variant, spec)
+            model = factory(arm, variant, spec)
             opt = torch.optim.AdamW(model.parameters(), lr=0.003)
             shared = [p for k, p in model.named_parameters() if not k.startswith("heads.")]
             history = []
