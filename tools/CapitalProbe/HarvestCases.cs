@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text.Json;
@@ -44,6 +45,34 @@ internal static class HarvestCases
             required = d.FoodRequired,
             missing = Math.Max(0, d.FoodRequired - d.FoodConsumed)
         };
+    }
+
+    internal sealed class Sources
+    {
+        public double crop, terrestrial, lake, marine, fishing, products, forage, hunt, slaughter;
+    }
+
+    // Measure only the camps present at the start of this resolution.
+    // The next resolution may also contain their new daughter camps.
+    internal static Sources Summarize(TurnRecord r, HashSet<int> camps)
+    {
+        var summaries = r.Demographics.Where(x => camps.Contains(x.Camp)).ToArray();
+        var living = summaries.Select(s => s.Camp).ToHashSet();
+        double Of(string kind) => r.Transfers.Where(x => living.Contains(x.Entity) && x.Kind == kind).Sum(x => x.Food);
+        var s = new Sources
+        {
+            crop = Of("Cultivation"), terrestrial = Of("Gathering"),
+            lake = summaries.Sum(x => x.LakeFood), marine = summaries.Sum(x => x.MarineFood),
+            fishing = summaries.Sum(x => x.FishFood), products = summaries.Sum(x => x.AnimalFood),
+            forage = summaries.Sum(x => x.ForageFood), hunt = summaries.Sum(x => x.HuntFood),
+            slaughter = summaries.Sum(x => x.SlaughterFood)
+        };
+        Near(s.crop + s.terrestrial, summaries.Sum(x => x.TerrestrialFood));
+        Near(s.lake, Of("Aquatic gathering"));
+        Near(s.marine, Of("Marine gathering"));
+        Near(s.crop + s.terrestrial + s.lake + s.marine + s.fishing + s.products + s.forage + s.hunt + s.slaughter,
+            summaries.Sum(x => x.FoodProduced));
+        return s;
     }
 
     internal static int Emit(string[] args)

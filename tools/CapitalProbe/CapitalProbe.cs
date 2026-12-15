@@ -12,7 +12,8 @@ internal static class CapitalProbe
     {
         if (args.Length > 0 && args[0] == "--food-risk") return FoodRiskCases.Emit(args);
         if (args.Length > 0 && args[0] == "--participation") return TradeParticipation.Emit(args);
-        if (args.Length > 0 && args[0] is "--union" or "--union-zero" or "--union-supplies" or "--union-offers") return UnionCases.Emit(args);
+        LandscapeCases.DetailedFood = args.Length > 0 && args[0] is "--union-food" or "--landscape-food";
+        if (args.Length > 0 && args[0] is "--union" or "--union-zero" or "--union-supplies" or "--union-offers" or "--union-food") return UnionCases.Emit(args);
         if (args.Length > 0 && args[0] is "--horizon" or "--horizon-ordinary") return HorizonCases.Emit(args);
         if (args.Length > 0 && args[0] == "--practice") return PracticeCases.Emit(args);
         if (args.Length > 0 && args[0] is "--herds" or "--herd-food" or "--herd-gradient" or
@@ -27,7 +28,7 @@ internal static class CapitalProbe
         if (args.Length > 0 && args[0] == "--supplier-sequence") return RollingMarket.Sequences(args);
         if (args.Length > 0 && args[0] == "--skill-pairs") return SkillPairs.Emit(args);
         if (args.Length > 0 && args[0] is "--landscape" or "--landscape-audit" or "--landscape-supplies"
-            or "--landscape-routes" or "--landscape-services") return LandscapeCases.Emit(args);
+            or "--landscape-routes" or "--landscape-services" or "--landscape-food") return LandscapeCases.Emit(args);
         if (args.Length > 0 && args[0] == "--opportunity") return OpportunityCases.Emit(args);
         if (args.Length == 2 && (args[0] == "--history" || args[0] == "--history-delay" || args[0] == "--history-reverse"))
             return HistoryCases.Emit(int.Parse(args[1], CultureInfo.InvariantCulture), args[0]);

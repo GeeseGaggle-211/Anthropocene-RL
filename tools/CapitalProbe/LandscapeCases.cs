@@ -9,6 +9,7 @@ using Anthropocene.Simulation;
 internal static class LandscapeCases
 {
     private static readonly JsonSerializerOptions Json = new() { IncludeFields = true };
+    internal static bool DetailedFood;
 
     internal static WorldState World(int seed, WorldShape shape)
     {
@@ -67,6 +68,8 @@ internal static class LandscapeCases
         public double enterprise, industry, sites, starvation, welfare, requests, delivered;
         public int daughters, migrants;
         public double firstFood, firstPeople, firstYears, firstSlaughter, firstHarvest, firstRequired;
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public List<HarvestCases.Sources> sources;
     }
 
     internal static double People(WorldState w, HashSet<int> camps)
@@ -74,6 +77,8 @@ internal static class LandscapeCases
 
     internal static void Observe(Effects e, HashSet<int> camps, TurnRecord r, WorldState w)
     {
+        if (DetailedFood)
+            (e.sources ??= new List<HarvestCases.Sources>()).Add(HarvestCases.Summarize(r, camps));
         e.years += r.Duration / w.Config.DaysPerYear;
         foreach (var d in r.Demographics.Where(x => camps.Contains(x.Camp)))
         {
@@ -271,7 +276,7 @@ internal static class LandscapeCases
                 limits = proposals.Select(q => Site(frozen, q)).ToArray()
             }, Json));
             else if (mode == "--landscape-supplies") Console.WriteLine(JsonSerializer.Serialize(new { native, labels, execution, funding }, Json));
-            else if (mode == "--landscape-audit") Console.WriteLine(JsonSerializer.Serialize(new { native, labels, execution }, Json));
+            else if (mode is "--landscape-audit" or "--landscape-food") Console.WriteLine(JsonSerializer.Serialize(new { native, labels, execution }, Json));
             else Console.WriteLine(JsonSerializer.Serialize(new { native, labels }, Json));
         }
     }

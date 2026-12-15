@@ -7,6 +7,7 @@ import gzip
 import json
 import subprocess
 import time
+from contextlib import nullcontext
 from pathlib import Path
 
 import torch
@@ -45,7 +46,9 @@ def check(raw):
         raise ValueError("wrong set of proposals")
 
 
-def settle(path, probe, seed, *, direct=False, n=None, zero=False, source=None):
+def settle(path, probe, seed, *, direct=False, n=None, zero=False, source=None, food=False):
+    if food and zero:
+        raise ValueError("food replays use ordinary slots")
     if zero and direct:
         raise ValueError("the zero-slot control receives only the shared exploratory orders")
     if direct and seed != 83:
@@ -53,16 +56,13 @@ def settle(path, probe, seed, *, direct=False, n=None, zero=False, source=None):
     count = n or COUNT[seed]
     start = time.monotonic()
     tag = c.stem(seed, TOWN, direct)
-    if direct:
-        with gzip.open(path / f"drafts-{TOWN}.gz", "rt") as f:
-            menus = [json.loads(line) for line in f]
-        with gzip.open(filename(source or path, seed), "rt") as f:
-            original = [json.loads(line) for line in f]
-        if len(menus) != len(original) or len(menus) != count:
-            raise ValueError("incomplete deployment")
     owner = 0 if zero else 2
     cmd = ["dotnet", str(probe), "--union-zero" if zero else "--union", str(seed), str(count)]
+    if food:
+        cmd[2] = "--union-food"
     with (
+        gzip.open(path / f"drafts-{TOWN}.gz", "rt") if direct else nullcontext() as menus,
+        gzip.open(filename(source or path, seed), "rt") if direct else nullcontext() as original,
         subprocess.Popen(cmd, text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE) as proc,
         gzip.open(filename(path, seed, direct), "xt", compresslevel=2) as file,
     ):
@@ -74,17 +74,27 @@ def settle(path, probe, seed, *, direct=False, n=None, zero=False, source=None):
                 key = c.pc.signature(view["view"])
                 # The focal village retains the same random stream in both
                 # controller slots, before its submitted orders are settled.
-                menu = menus[i] if direct else c.propose(dict(view, owner=0), seed, TOWN)
-                if direct and (menu["view_hash"] != key or view["view"] != original[i]["view"]):
-                    raise ValueError("different town")
+                if direct:
+                    menu = json.loads(menus.readline())
+                    prior = json.loads(original.readline())
+                    if (
+                        menu["view_hash"] != key
+                        or view["view"] != prior["view"]
+                        or any(item["t"] != i or item["owner"] != owner for item in (menu, prior))
+                    ):
+                        raise ValueError("different town")
+                else:
+                    menu = c.propose(dict(view, owner=0), seed, TOWN)
                 print(
                     json.dumps(menu["requests"], allow_nan=False, separators=(",", ":")),
                     file=proc.stdin,
                     flush=True,
                 )
                 result = json.loads(proc.stdout.readline())
+                if food:
+                    c.separate_food(result)
                 if direct and any(
-                    result[k] != original[i][k]
+                    result[k] != prior[k]
                     for k in ("panel", "species", "offered", "native", "nativeExecution")
                 ):
                     raise ValueError("different settlement")
@@ -94,6 +104,8 @@ def settle(path, probe, seed, *, direct=False, n=None, zero=False, source=None):
                 file.write(json.dumps(raw, allow_nan=False, separators=(",", ":")) + "\n")
                 if (i + 1) % 10 == 0 or i + 1 == count:
                     print(tag, i + 1, round(time.monotonic() - start, 1), flush=True)
+            if direct and (menus.readline() or original.readline()):
+                raise ValueError("excess deployment rows")
             if proc.stdout.readline() or proc.wait() != 0:
                 raise ValueError("extra decisions or incomplete process")
         finally:
@@ -123,6 +135,7 @@ if __name__ == "__main__":
     parser.add_argument("--probe", type=Path, required=True)
     parser.add_argument("--seeds", type=int, nargs="+", choices=COUNT, default=list(COUNT))
     parser.add_argument("--direct", action="store_true")
+    parser.add_argument("--food", action="store_true")
     parser.add_argument("--zero", action="store_true")
     parser.add_argument("--town-source", type=Path)
     parser.add_argument("--shapes", nargs="+", choices=(TOWN, *ld.SHAPES), default=[TOWN])
@@ -139,8 +152,9 @@ if __name__ == "__main__":
                     direct=args.direct,
                     zero=args.zero,
                     source=args.town_source,
+                    food=args.food,
                 )
         elif args.direct and args.seeds == [83]:
-            c.settle(args.path, args.probe, 83, shape, direct=True)
+            c.settle(args.path, args.probe, 83, shape, direct=True, food=args.food)
         else:
             parser.error("map draws require --direct --seeds 83")

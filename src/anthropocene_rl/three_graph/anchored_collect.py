@@ -10,6 +10,7 @@ import math
 import subprocess
 import time
 from collections import Counter
+from contextlib import nullcontext
 from pathlib import Path
 
 import torch
@@ -158,23 +159,65 @@ def stem(seed, shape, direct):
     return f"{'direct' if direct else 'menu'}-{seed}-{shape}"
 
 
-def settle(path, probe, seed, shape, *, direct=False, limit=10, ages=lc.AGES):
+FOOD = (
+    "crop",
+    "terrestrial",
+    "lake",
+    "marine",
+    "fishing",
+    "products",
+    "forage",
+    "hunt",
+    "slaughter",
+)
+
+
+def audit_food(y, records):
+    if not 1 <= len(records) <= 2 or any(
+        set(row) != set(FOOD) or any(not math.isfinite(v) or v < 0 for v in row.values())
+        for row in records
+    ):
+        raise ValueError("invalid harvest ledger")
+    amount = {k: sum(x[k] for x in records) for k in FOOD}
+    funded = dict(
+        land=amount["crop"] + amount["terrestrial"],
+        gather=amount["lake"] + amount["marine"] + amount["forage"],
+        fish=amount["fishing"],
+        products=amount["products"],
+        hunt=amount["hunt"],
+        slaughter=amount["slaughter"],
+        firstSlaughter=records[0]["slaughter"],
+        firstHarvest=sum(records[0].values()),
+        harvest=sum(amount.values()),
+    )
+    if any(not math.isclose(y[k], v, abs_tol=1e-6, rel_tol=1e-7) for k, v in funded.items()):
+        raise ValueError("harvest ledger does not reconcile")
+    if y["food"] > y["harvest"] + 1e-6 or y["firstFood"] > y["firstHarvest"] + 1e-6:
+        raise ValueError("negative food loss")
+    return amount
+
+
+def separate_food(result):
+    rows = []
+    for y in (result["native"], *result["labels"]):
+        item = y.pop("sources")
+        audit_food(y, item)
+        rows.append(item)
+    result["sources"] = rows
+
+
+def settle(path, probe, seed, shape, *, direct=False, limit=10, ages=lc.AGES, food=False):
     live = path.parent / "live"
     original = ld.read(live, seed, shape)
     selected = [ref for t in ages for ref in [x for x in original if x["t"] == t][:limit]]
     tag = stem(seed, shape, direct)
-    by_key = {}
-    if direct:
-        if seed != 83:
-            raise ValueError("unexpected new panel")
-        with gzip.open(path / f"drafts-{shape}.gz", "rt") as f:
-            for row in map(json.loads, f):
-                by_key[row["t"], row["owner"]] = row
+    if direct and seed != 83:
+        raise ValueError("unexpected new panel")
     start = time.monotonic()
     cmd = [
         "dotnet",
         str(probe),
-        "--landscape-audit",
+        "--landscape-food" if food else "--landscape-audit",
         str(seed),
         shape,
         ",".join(map(str, ages)),
@@ -184,7 +227,10 @@ def settle(path, probe, seed, shape, *, direct=False, limit=10, ages=lc.AGES):
     # if the harness stops in the middle of a long map replay.
     cells = path / ("cells-" + tag)
     cells.mkdir(exist_ok=True, parents=True)
-    with subprocess.Popen(cmd, text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE) as proc:
+    with (
+        gzip.open(path / f"drafts-{shape}.gz", "rt") if direct else nullcontext() as menus,
+        subprocess.Popen(cmd, text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE) as proc,
+    ):
         try:
             for i, ref in enumerate(selected):
                 view = json.loads(proc.stdout.readline())
@@ -193,8 +239,8 @@ def settle(path, probe, seed, shape, *, direct=False, limit=10, ages=lc.AGES):
                     raise ValueError("different procedural decision")
                 h = pc.signature(view["view"])
                 if direct:
-                    menu = by_key[t, owner]
-                    if menu["view_hash"] != h:
+                    menu = json.loads(menus.readline())
+                    if menu["view_hash"] != h or (menu["t"], menu["owner"]) != (t, owner):
                         raise ValueError("different public decision")
                 else:
                     menu = propose(view, seed, shape)
@@ -207,6 +253,8 @@ def settle(path, probe, seed, shape, *, direct=False, limit=10, ages=lc.AGES):
                     flush=True,
                 )
                 result = json.loads(proc.stdout.readline())
+                if food:
+                    separate_food(result)
                 if result["native"] != ref["native"]:
                     raise ValueError("changed native outcome")
                 if skip:
@@ -214,6 +262,12 @@ def settle(path, probe, seed, shape, *, direct=False, limit=10, ages=lc.AGES):
                         old = json.load(f)
                     if not all(old[k] == v for k, v in menu.items()) or old["view_hash"] != h:
                         raise ValueError("different proposals")
+                    if food and (
+                        "sources" not in old
+                        or old["sources"][0] != result["sources"][0]
+                        or len(old["sources"]) != len(requests) + 1
+                    ):
+                        raise ValueError("missing source receipts")
                 else:
                     if not len(requests) == len(result["labels"]) == len(result["execution"]):
                         raise ValueError("incomplete outcomes")
@@ -222,6 +276,8 @@ def settle(path, probe, seed, shape, *, direct=False, limit=10, ages=lc.AGES):
                         json.dump(record, f, separators=(",", ":"), allow_nan=False)
                 if (i + 1) % 10 == 0:
                     print(tag, i + 1, round(time.monotonic() - start, 1), flush=True)
+            if direct and menus.readline():
+                raise ValueError("excess map deployment rows")
             if proc.stdout.readline() or proc.wait() != 0:
                 raise ValueError("incomplete world")
         finally:
@@ -238,6 +294,7 @@ if __name__ == "__main__":
     parser.add_argument("path", type=Path)
     parser.add_argument("--probe", type=Path, required=True)
     parser.add_argument("--direct", action="store_true")
+    parser.add_argument("--food", action="store_true")
     parser.add_argument("--shapes", nargs="+", choices=ld.SHAPES, default=ld.SHAPES)
     parser.add_argument("--split", choices=("fit", "held", "all"), default="all")
     args = parser.parse_args()
@@ -246,4 +303,4 @@ if __name__ == "__main__":
     panel = {"fit": ld.FIT, "held": ld.HELD, "all": ld.FIT + ld.HELD}[args.split]
     for seed, shape in panel:
         if shape in args.shapes:
-            settle(args.path, args.probe, seed, shape, direct=args.direct)
+            settle(args.path, args.probe, seed, shape, direct=args.direct, food=args.food)

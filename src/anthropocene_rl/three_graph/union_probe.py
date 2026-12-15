@@ -125,20 +125,9 @@ def generate(path, shapes):
 def generate_for(path, views, destination):
     # A given method uses only its fitted spec. Do not create a test-world
     # vocabulary or include the labels when scoring the fresh requests.
-    pending = {
-        s: [
-            dict(
-                t=v["t"],
-                owner=v["owner"],
-                view_hash=play.pc.signature(v["view"]),
-                lookup={},
-                requests=[],
-                traces={},
-            )
-            for v in group
-        ]
-        for s, group in views.items()
-    }
+    # Build the estimators first. Keep at most eight complete menus
+    # live alongside them, including for the large cross-curriculum run.
+    fitted = {}
     for course in CURRICULA:
         train, spec, _ = setup(path, course)
         baseline = play.pc.ProposalControls(train, spec)
@@ -147,17 +136,30 @@ def generate_for(path, views, destination):
         models.update(dict.fromkeys(BASE, baseline))
         if course == "maps":
             models.update(dict.fromkeys(FIXED))
-        for shape, group in views.items():
-            for i in range(0, len(group), 8):
-                publish(group[i : i + 8], pending[shape][i : i + 8], shape, course, spec, models)
-            print(course, shape, len(group), flush=True)
-    for shape, items in pending.items():
+        fitted[course] = (spec, models)
+    for shape, group in views.items():
         with gzip.open(destination / f"drafts-{shape}.gz", "xt", compresslevel=2) as f:
-            for v in items:
-                del v["lookup"]
-                if set(v["traces"]) != set(METHODS):
-                    raise ValueError("missing mixed policy")
-                f.write(json.dumps(v, separators=(",", ":"), allow_nan=False) + "\n")
+            for i in range(0, len(group), 8):
+                batch = group[i : i + 8]
+                pending = [
+                    dict(
+                        t=v["t"],
+                        owner=v["owner"],
+                        view_hash=play.pc.signature(v["view"]),
+                        lookup={},
+                        requests=[],
+                        traces={},
+                    )
+                    for v in batch
+                ]
+                for course, (spec, models) in fitted.items():
+                    publish(batch, pending, shape, course, spec, models)
+                for v in pending:
+                    del v["lookup"]
+                    if set(v["traces"]) != set(METHODS):
+                        raise ValueError("missing mixed policy")
+                    f.write(json.dumps(v, separators=(",", ":"), allow_nan=False) + "\n")
+        print("drafted", shape, len(group), flush=True)
 
 
 @torch.no_grad()
