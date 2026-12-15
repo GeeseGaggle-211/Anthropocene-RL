@@ -10,7 +10,7 @@ internal static class CapitalProbe
 {
     public static int Main(string[] args)
     {
-        if (args.Length > 0 && args[0] == "--food-risk") return FoodRiskCases.Emit(args);
+        if (args.Length > 0 && args[0] is "--food-risk" or "--reserves") return FoodRiskCases.Emit(args);
         if (args.Length > 0 && args[0] == "--participation") return TradeParticipation.Emit(args);
         LandscapeCases.DetailedFood = args.Length > 0 && args[0] is "--union-food" or "--landscape-food";
         if (args.Length > 0 && args[0] is "--union" or "--union-zero" or "--union-supplies" or "--union-offers" or "--union-food") return UnionCases.Emit(args);

@@ -120,7 +120,8 @@ internal static class LandscapeCases
 
     internal static Effects Run(byte[] frozen, int owner, PlanningResult ai, Proposal proposed, LandscapeAudit audit = null,
         Action<TurnRecord, HashSet<int>> first = null, Func<WorldState, ElderPlan> partner = null,
-        Action<TurnRecord, HashSet<int>> second = null)
+        Action<TurnRecord, HashSet<int>> second = null,
+        Action<WorldState, HashSet<int>, TurnRecord> inspect = null)
     {
         var w = SaveCodec.Load(frozen);
         var own = w.Camps.Where(c => c.Player == owner).ToArray();
@@ -187,6 +188,7 @@ internal static class LandscapeCases
             }
         }
         first?.Invoke(record, camps);
+        inspect?.Invoke(w, new HashSet<int>(camps), record);
         Observe(result, camps, record, w);
         // A common native continuation after the intervention, with its
         // physical consequences and standing schedules still in force.
@@ -200,6 +202,7 @@ internal static class LandscapeCases
         {
             var next = Native(w, camps);
             second?.Invoke(next, camps);
+            inspect?.Invoke(w, new HashSet<int>(camps), next);
             Observe(result, camps, next, w);
         }
         if (audit != null) audit.Learned(LandscapeAudit.Technologies(societies).Except(skills), 2);

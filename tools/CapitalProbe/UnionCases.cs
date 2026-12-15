@@ -65,7 +65,7 @@ internal static class UnionCases
     }
 
     internal static void Query(WorldState world, int owner, int index, string panel, string species, TradeGood good,
-        double[] asks, bool viewsOnly = false, bool cross = false)
+        double[] asks, bool viewsOnly = false, bool cross = false, bool reserves = false)
     {
         var raw = SaveCodec.Save(world);
         var view = ElderObservation.Build(SaveCodec.Load(raw), owner);
@@ -73,6 +73,13 @@ internal static class UnionCases
         if (viewsOnly) return;
         var proposals = JsonSerializer.Deserialize<LandscapeCases.Proposal[]>(Console.ReadLine(), Request);
         if (proposals == null || proposals.Length == 0) throw new InvalidOperationException("Missing catalog");
+        if (reserves)
+        {
+            if (good != TradeGood.Food || cross) throw new InvalidOperationException("Expected food suppliers");
+            foreach (var ask in asks) Console.WriteLine(JsonSerializer.Serialize(
+                FoodRiskCases.Extend(raw, owner, ask, proposals), Json));
+            return;
+        }
         foreach (var g in cross ? Goods : new[] { good })
             foreach (var ask in asks) Settle(raw, owner, index, panel, species, g, ask, proposals);
     }
