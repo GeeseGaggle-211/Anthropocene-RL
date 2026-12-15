@@ -233,7 +233,8 @@ internal static class LandscapeCases
     {
         var raw = SaveCodec.Save(w);
         var frozen = SaveCodec.Load(raw);
-        var ai = AiPlanning.Decide(frozen);
+        bool query = mode == "--landscape-outlook";
+        var ai = query ? null : AiPlanning.Decide(frozen);
         var roster = frozen.Camps.Where(c => c.Population > 0).Select(c => c.Player).Distinct().OrderBy(x => x).ToArray();
         if (roster.Length == 0) return;
         var options = new JsonSerializerOptions
@@ -247,6 +248,14 @@ internal static class LandscapeCases
             var view = ElderObservation.Build(frozen, owner);
             Console.WriteLine(JsonSerializer.Serialize(new { t, owner, view }, Json));
             var proposals = JsonSerializer.Deserialize<Proposal[]>(Console.ReadLine(), options);
+            if (query)
+            {
+                // Re-query only the public production bands for archived orders.
+                // Empty lists preserve the original owner sequence.
+                if (proposals.Length == 0) Console.WriteLine("{\"outlook\":[]}");
+                else PreviewCases.Project(raw, owner, proposals);
+                continue;
+            }
             if (mode == "--landscape-preview")
             {
                 PreviewCases.Emit(raw, owner, proposals);
