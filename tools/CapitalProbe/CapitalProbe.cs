@@ -10,7 +10,8 @@ internal static class CapitalProbe
 {
     public static int Main(string[] args)
     {
-        if (args.Length > 0 && args[0] is "--food-risk" or "--reserves" or "--relief") return FoodRiskCases.Emit(args);
+        if (args.Length > 0 && args[0] is "--food-risk" or "--reserves" or "--relief" or "--household")
+            return FoodRiskCases.Emit(args);
         if (args.Length > 0 && args[0] == "--participation") return TradeParticipation.Emit(args);
         LandscapeCases.DetailedFood = args.Length > 0 && args[0] is "--union-food" or "--landscape-food"
             or "--union-preview" or "--landscape-preview";
@@ -29,7 +30,8 @@ internal static class CapitalProbe
         if (args.Length > 0 && args[0] == "--grounds") return GroundTrials.Emit(args);
         if (args.Length > 0 && args[0] == "--transfer") return SkillTransfer.Emit(args);
         if (args.Length > 0 && args[0] is "--rolling" or "--rolling-audit") return RollingMarket.Emit(args);
-        if (args.Length > 0 && args[0] == "--supplier-sequence") return RollingMarket.Sequences(args);
+        if (args.Length > 0 && args[0] is "--supplier-sequence" or "--supplier-receipts" or "--supplier-quiet")
+            return RollingMarket.Sequences(args);
         if (args.Length > 0 && args[0] == "--skill-pairs") return SkillPairs.Emit(args);
         if (args.Length > 0 && args[0] is "--landscape" or "--landscape-audit" or "--landscape-supplies"
             or "--landscape-routes" or "--landscape-services" or "--landscape-food") return LandscapeCases.Emit(args);

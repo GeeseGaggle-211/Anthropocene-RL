@@ -272,18 +272,19 @@ internal sealed partial class OpportunityMenu
         }, basis.orders, tokens);
     }
 
-    private List<OpportunityAction> Grid(Camp home, bool held, string project)
+    private List<OpportunityAction> Grid(Camp home, bool held, string project, bool probe = false, double reserve = 0)
     {
         // The first twelve actions permit controlled pairwise contrasts even
         // inside irregular menus. No coordinates from this grid enter a model.
         var menu = new List<OpportunityAction>();
         var basis = Basis(new[] { project }, true);
         int crew = (int)(n * (held ? U(.28, .41) : U(.07, .27)));
-        double[] bids = { 0, U(.4, 1.6), held ? U(4.5, 6) : U(2, 4.4) };
+        double[] bids = { 0, probe ? U(.2, .35) : U(.4, 1.6),
+            probe ? U(3.2, 4.1) : held ? U(4.5, 6) : U(2, 4.4) };
         foreach (var role in Food)
         {
             var a = Assign(basis, role, crew);
-            foreach (double bid in bids) menu.Add(Quote(home, a, bid, 0));
+            foreach (double bid in bids) menu.Add(Quote(home, a, bid, reserve));
         }
         return menu;
     }
@@ -291,15 +292,16 @@ internal sealed partial class OpportunityMenu
     internal OpportunityAction[] Matched(Camp home) =>
         Grid(home, true, "HousingMaterial").ToArray();
 
-    internal OpportunityAction[] Rolling(Camp home)
+    internal OpportunityAction[] Rolling(Camp home, bool probe = false)
     {
-        var menu = Grid(home, true, "HousingMaterial");
+        double reserve = probe ? Math.Max(0, home.Inventory.Wood - 8) : 0;
+        var menu = Grid(home, true, "HousingMaterial", probe, reserve);
         var quotes = menu.Take(3).Select(a => Bid(view, a)).ToArray();
         for (int k = 0; k < 4; k++)
         {
             var projects = work.Keys.OrderBy(_ => rng.Next()).Take(rng.Next(1, 6)).ToArray();
             var a = Assign(Basis(projects, false), "Farmer", 0);
-            foreach (double price in quotes) menu.Add(Quote(home, a, price, 0));
+            foreach (double price in quotes) menu.Add(Quote(home, a, price, reserve));
         }
         return menu.ToArray();
     }

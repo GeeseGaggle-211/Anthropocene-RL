@@ -11,7 +11,8 @@ internal static class RollingMarket
 {
     private static readonly JsonSerializerOptions Json = new() { IncludeFields = true };
     private const int Steps = 5;
-    private sealed record Trial(byte[] start, TradeGood good, double initial, double other, int[] draw, int changeAt = 2);
+    private sealed record Trial(byte[] start, TradeGood good, double initial, double other, int[] draw,
+        int changeAt = 2, bool probe = false);
     private sealed record Input(ElderObservation view, OpportunityAction[] options, object payload);
     private sealed class Live
     {
@@ -33,7 +34,7 @@ internal static class RollingMarket
         {
             var w = SaveCodec.Load(state);
             var view = ElderObservation.Build(w, 0);
-            var menu = new OpportunityMenu(view, trial.good, new Random(trial.draw[step])).Rolling(Home(w));
+            var menu = new OpportunityMenu(view, trial.good, new Random(trial.draw[step])).Rolling(Home(w), trial.probe);
             return new(view, menu, new { trial.good, view, past, branches = menu.Select(x => new { x.tokens }).ToArray() });
         }
 
@@ -118,24 +119,33 @@ internal static class RollingMarket
         bool held = seed == 83;
         if (seed is not (73 or 79 or 83) || count < 1 || count > (held ? 48 : 32)) return 2;
         const int steps = 8;
+        bool quiet = args[0] == "--supplier-quiet";
+        bool probe = quiet || args[0] == "--supplier-receipts";
+        if (quiet && !held) return 2;
         var rng = new Random(seed);
-        for (int i = 0; i < 9075119; ++i) rng.Next();
+        for (int i = 0; i < (probe ? 10832159 : 9075119); ++i) rng.Next();
         for (int i = 0; i < count; i++)
         {
             string panel = !held || i % 3 == 1 ? "mix" : i % 3 == 0 ? "fusion" : "frontier";
             var world = Make(seed, i, panel, rng);
-            double low = .4 + .48 * rng.NextDouble(), high = 1.55 + 1.1 * rng.NextDouble();
+            if (probe) Home(world).Inventory.Wood += 240;
+            double low = probe ? .45 + .25 * rng.NextDouble() : .4 + .48 * rng.NextDouble();
+            double high = 1.55 + (probe ? .4 : 1.1) * rng.NextDouble();
             bool expensive = (i / 2) % 2 == 0;
             int changeAt = held ? (rng.Next(2) == 0 ? 2 : 5) : rng.Next(3, 5);
             bool pause = (i / 4) % 2 == 0;
             var trial = new Trial(SaveCodec.Save(world), i % 2 == 0 ? TradeGood.Food : TradeGood.Cloth,
                 expensive ? high : low, expensive ? low : high,
-                Enumerable.Range(0, steps).Select(_ => rng.Next()).ToArray(), changeAt);
+                Enumerable.Range(0, steps).Select(_ => rng.Next()).ToArray(), changeAt, probe);
             var paths = new[] { new Live(trial, i, false), new Live(trial, i, true) };
             for (int t = 0; t < steps; ++t)
             {
                 int job = rng.Next(8);
-                int bid = pause && t is 2 or 3 ? 0 : t < 2 ? rng.Next(1, 3) : rng.Next(3);
+                // No price, change date or counterfactual outcome can affect
+                // which proposal is carried to the next publication.
+                int bid = probe
+                    ? (quiet || pause && t is 2 or 3 or 5 or 6 ? 0 : 2)
+                    : (pause && t is 2 or 3 ? 0 : t < 2 ? rng.Next(1, 3) : rng.Next(3));
                 int choice = 3 * job + bid;
                 string first = null;
                 for (int side = 0; side < 2; ++side)

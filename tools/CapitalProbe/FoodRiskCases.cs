@@ -14,17 +14,21 @@ internal static class FoodRiskCases
 
     internal static int Emit(string[] args)
     {
-        bool relief = args[0] == "--relief";
-        if (relief ? args.Length != 4 : args.Length is not (3 or 4) || (args.Length == 4 && args[3] != "views")) return 2;
-        int seed = relief ? int.Parse(args[3], CultureInfo.InvariantCulture) : 83;
+        bool fresh = args[0] == "--household";
+        if (fresh && (args.Length != 4 || args[3] is not ("views" or "targets" or "follow"))) return 2;
+        bool relief = args[0] == "--relief" || fresh && args[3] == "targets";
+        if (!fresh && (relief ? args.Length != 4 : args.Length is not (3 or 4) ||
+            (args.Length == 4 && args[3] != "views"))) return 2;
+        int seed = relief && !fresh ? int.Parse(args[3], CultureInfo.InvariantCulture) : 83;
         if (seed is not (73 or 79 or 83)) return 2;
         bool held = seed == 83;
         var stocks = held ? Stocks : new[] { .3, 1, 4 };
         int start = int.Parse(args[1], CultureInfo.InvariantCulture);
         int count = int.Parse(args[2], CultureInfo.InvariantCulture);
-        if (start < 0 || start >= 48 || count <= 0 || count > 48 - start) return 2;
+        int roots = fresh ? 24 : 48;
+        if (start < 0 || start >= roots || count <= 0 || count > roots - start) return 2;
         var rng = new Random(seed);
-        for (int k = 0; k < 15000439; ++k) rng.Next();
+        for (int k = 0; k < (fresh ? 17833769 : 15000439); ++k) rng.Next();
         for (int i = 0; i < start + count; ++i)
         {
             string panel = !held || i % 3 == 0 ? "mix" : i % 3 == 1 ? "fusion" : "frontier";
@@ -46,7 +50,8 @@ internal static class FoodRiskCases
                 c.PlantFood = stocks[j] * c.Population * w.Config.Consumption * w.Config.GenerationIntervals;
                 int owner = TradeParticipation.OrdinarySlot(w);
                 UnionCases.Query(w, owner, stocks.Length * i + j, panel, species, TradeGood.Food, Asks,
-                    !relief && args.Length == 4, reserves: args[0] == "--reserves", relief: relief);
+                    args.Length == 4 && args[3] == "views",
+                    reserves: args[0] == "--reserves" || fresh && args[3] == "follow", relief: relief);
             }
         }
         return 0;
