@@ -148,7 +148,7 @@ columns (six projects and six food sources), retaining their original
 four-question fit. In the labor menu, keep crop, terrestrial, lake,
 marine, total fishing and herd products separate. The fishing
 target here includes party Fishing and resident FisheryHarvest
-([native aggregation](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/Decision/GenerationalEconomy.cs#L1786)).
+([native aggregation](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/GenerationalEconomy.cs#L1786)).
 Only the resident portion enters the band calibration above. Report the
 accuracy of contrasts and which fraction of the opportunity remains
 when selecting the best of the options. Treat the outlook midpoint
