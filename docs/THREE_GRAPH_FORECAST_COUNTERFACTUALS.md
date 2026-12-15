@@ -88,3 +88,34 @@ the new expected population choices. Compare the older maxima in
 expectation with the new population top choices. The movement fits
 are tested on recorded alternatives. Their later joint trajectories
 are not observed.
+
+## Reproduction
+
+Use the [repeated openings](THREE_GRAPH_FORECAST_PLAY.md#reproduction-and-version-checks)
+with their original public estimates, the [rival setup](THREE_GRAPH_RIVALS.md)
+through `rival_collect prepare` and the
+[movement fits](THREE_GRAPH_MOVEMENT_RETURNS.md#reproduction) scored
+with `--opening`. Run the last command after both joint deployments
+and their report.
+
+```bash
+tg=anthropocene_rl.three_graph
+python -m "$tg.forecast_unilateral" "$lab/unilateral" --probe "$probe" --out "$out"
+python -m "$tg.forecast_gap" "$lab/unilateral" --out "$out"
+python -m "$tg.movement_transfer_report" "$lab/mobile" --out "$out"
+python -m "$tg.forecast_decomposition" --out "$out"
+```
+
+The [collector](../src/anthropocene_rl/three_graph/forecast_unilateral.py)
+uses the existing [rival fixture](../tools/CapitalProbe/RivalCases.cs)
+in settlement mode. It binds the frozen joint owner roster to the
+world fingerprint and replays the native benchmark. The
+[first report](../src/anthropocene_rl/three_graph/forecast_gap.py)
+verifies the native births, deaths, receipts, date and people
+including daughters. The
+[transfer report](../src/anthropocene_rl/three_graph/movement_transfer_report.py)
+binds all predictions to those orders. The
+[decomposition](../src/anthropocene_rl/three_graph/forecast_decomposition.py)
+matches the archived responses and the joint trajectories by their
+starting save. No actor receives the fingerprint or other
+participants' actions.

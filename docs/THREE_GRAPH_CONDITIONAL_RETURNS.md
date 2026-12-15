@@ -71,3 +71,33 @@ differences between two distributions uniform over the maximizing
 sets. It is the smallest possible probability of disagreement over
 all ways of pairing these ties. It does not measure the number of
 changes in submitted orders.
+
+## Reproduction
+
+Use the reviewed mixed openings and the expanded training and
+held panels from [movement reproduction](THREE_GRAPH_MOVEMENT_RETURNS.md#reproduction).
+The data construction and public visibility flags are identical.
+No new native execution is needed. Use a fresh directory for the
+new checkpoints under the same `mobile` directory.
+
+```bash
+tg=anthropocene_rl.three_graph
+for s in 73 79
+do
+    python -m "$tg.conditional_probe" "$lab/mobile" --seed "$s"
+done
+python -m "$tg.conditional_probe" "$lab/mobile" --evaluate
+python -m "$tg.conditional_report" "$lab/mobile" --out "$out"
+```
+
+The [conditional trainer](../src/anthropocene_rl/three_graph/conditional_probe.py)
+uses the existing optimizer loop, with a callback for the choice
+loss of each pre-shuffled opening batch. The
+[unit tests](../tests/test_conditional_returns.py) compare the
+unconditional loss exactly, check the sign on unmet demand and
+verify equality of subject weights. The
+[report](../src/anthropocene_rl/three_graph/conditional_report.py)
+scores the original and wider menus independently, then each
+of the single-subject decisions. Only the questions supervised by
+this experiment enter these comparisons. Absolute optimizer losses
+from different question sets are not comparable.

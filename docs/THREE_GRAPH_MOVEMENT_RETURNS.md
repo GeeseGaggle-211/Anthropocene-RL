@@ -227,3 +227,64 @@ under uniform ties. It is optimistic. Two rows separated by one
 floating point bit count as distinguishable. A small bound cannot
 establish that learning is easy. No neural architecture, example,
 checkpoint, input or loss is selected based on this diagnostic.
+
+## Reproduction
+
+Prepare the [public forecast study](THREE_GRAPH_PREVIEW.md), including
+the live, anchored, reviewed and fresh mixed orders. For the
+additional transfer check, prepare the [joint starts and scored
+submissions](THREE_GRAPH_FORECAST_PLAY.md#reproduction-and-version-checks)
+and the visible files and fingerprint map from the
+[rival comparison](THREE_GRAPH_RIVALS.md) through
+`rival_collect prepare`. The rest of that rival matrix is not
+needed here. Use the matching host executable with the opening
+saves. Use the newer diagnostic [CapitalProbe](https://github.com/GeeseGaggle-211/Anthropocene-RL/tree/d2ace5588e020283c5135b06977a0f0552021928/tools/CapitalProbe)
+for the native preview collector. Run on one CPU thread per
+process as in the earlier studies. Reuse the working directory
+for the input files. New scores and reports require unused output
+names.
+
+```bash
+tg=anthropocene_rl.three_graph
+dir="$lab/mobile"
+mkdir -p "$dir"
+python -m "$tg.movement_collect" "$dir" --probe "$probe" --seeds 73 79
+python -m "$tg.movement_data" "$dir" old-fit
+python -m "$tg.movement_data" "$dir" fit
+for practice in same extra
+do
+    for s in 73 79
+    do
+        python -m "$tg.movement_probe" "$dir" "$practice" --seed "$s"
+    done
+done
+python -m "$tg.movement_collect" "$dir" --probe "$probe" --seeds 83
+for mode in old-held wide held
+do
+    python -m "$tg.movement_data" "$dir" "$mode"
+done
+python -m "$tg.movement_transfer" "$dir" --out "$out"
+for practice in same extra
+do
+    python -m "$tg.movement_probe" "$dir" "$practice" --evaluate --opening
+done
+python -m "$tg.movement_choices" "$dir" --out "$out"
+python -m "$tg.movement_report" --out "$out"
+```
+
+Omit the `movement_transfer` step and `--opening` if reproducing
+only the original and intervention menus. The
+[collector](../src/anthropocene_rl/three_graph/movement_collect.py)
+binds each ordinary order to a specific subject. The
+[materializer](../src/anthropocene_rl/three_graph/movement_data.py)
+verifies the old responses. The [probe](../src/anthropocene_rl/three_graph/movement_probe.py)
+uses the same fitting records and both seeds for each treatment.
+The [archiver](../src/anthropocene_rl/three_graph/movement_choices.py)
+records every maximizing set as packed bits, the physical outcomes,
+predictions' equivalence classes, per-decision prediction errors
+and outcomes under the categorical distributions. The
+[report](../src/anthropocene_rl/three_graph/movement_report.py)
+recomputes the realized top choices, bounds and aggregates without
+a model or simulator. To independently regenerate numerical errors
+and probability expectations from raw scores, retain the local fit
+directory or repeat the fitting commands.
