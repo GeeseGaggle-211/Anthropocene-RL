@@ -179,7 +179,13 @@ def test_controlled_work_changes_the_winner_and_ties_are_fair():
         ],
         labels=[0, 1],
     )
-    assert report.pair(fake, "a", "b") == [2, 0.4, True, True, 5, True, True]
+    pair = report.pair(fake, "a", "b")
+    assert pair[:7] == [2, 0.4, True, True, 5, True, True] and not any(pair[7:])
+    fake["requests"][1]["plans"][0]["Intent"]["Labor"] = {"ExpansionFarmers": 2}
+    fields = dict(zip(report.AUDIT, report.pair(fake, "a", "b"), strict=True))
+    assert fields["additional_order"] and fields["expansion"] and not fields["other"]
+    fake["requests"][1]["plans"][0]["Intent"]["Labor"]["TradeValues"] = [2]
+    assert report.pair(fake, "a", "b")[report.AUDIT.index("other")]
     fake["traces"]["b"]["workers"] = 0
     with pytest.raises(ValueError):
         report.pair(fake, "a", "b")

@@ -290,3 +290,146 @@ and [estimates](../evidence/three-graph-elder/opportunity/crew.npz)
 include opening counts, losses, occupation-specific errors, training
 traces and input checksums. The [work order test](THREE_GRAPH_WORK_ORDERS.md)
 checks whether providing the proposed jobs changes these results.
+
+## Does a predicted return actually move people?
+
+**Yes, on a minority of draws. The average population effect
+was small.** Fix a trained actor, the decision and every random
+key. Turn on just the learned connection from predicted job
+outcomes to the center of the staffing draw. This leaves the
+same actor and same local inputs on both sides. Prices, existing
+obligations and the rest of the decoder remain in force. This is
+a direct draw from the actor, with no comparison of proposals.
+
+Across 384 openings, three actors and two starts, only 592 of
+2,304 comparisons reached the staffing draws. Of those, 567
+changed the integer workforce. The other 25 had the same submitted
+labor after sampling and apportionment. No change occurred in the
+69 openings where this experiment had no transfer available.
+
+* A changed assignment can also alter other instructions in the
+  decoder. In 351 of the 567 cases at least one other field
+  changed. These included 247 changes in extraction, 179 in
+  farming expansion, 173 in material gathering, 16 in idle labor
+  and one in fishing grounds. Categories overlap. No other field
+  changed, including work lists and prices. The effect measured
+  below includes those dependent changes.
+* In 563 cases the outcome records differed. Across all six
+  comparisons, first food improved in 342 draws and worsened in
+  169. Closing population improved in 74 draws and worsened in 26.
+  Changes smaller than $10^{-7}$ count as ties here. The number
+  of settled exchanges never changed.
+
+Each row below has 384 openings. Active counts draws with a
+staffing decision. Changed counts altered assignments, Extra
+counts those with a dependent change and Moved sums people
+reallocated over those draws. No individual is tracked across
+decisions. The four signed columns are **linked minus muted**,
+averaging all 384 openings and multiplying by 100. Food uses first
+consumption needs at the initial population. People use opening
+residents. Shortfall divides unmet food by actual requirement over
+both decisions. A negative shortfall change is desirable. The last
+column counts opening gains and losses in closing population.
+
+| Fit | Active | Changed | Extra | Moved | First food | First people | Closing people | Shortfall | Gains/losses |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Graph 73 | 106 | 104 | 58 | 1,496 | +0.1866 | +0.0868 | +0.0851 | -0.0948 | 19/2 |
+| Graph 79 | 98 | 91 | 56 | 1,658 | +0.2247 | +0.0946 | +0.0309 | -0.0474 | 11/9 |
+| Flat 73 | 102 | 97 | 63 | 1,375 | +0.4227 | +0.1048 | +0.0302 | -0.0193 | 13/7 |
+| Flat 79 | 76 | 71 | 44 | 2,480 | +0.3198 | +0.0400 | +0.1044 | -0.0063 | 9/2 |
+| Combined 73 | 124 | 120 | 81 | 1,956 | +0.8066 | +0.0829 | +0.0460 | -0.0582 | 13/3 |
+| Combined 79 | 86 | 84 | 49 | 2,126 | +0.4045 | +0.0039 | +0.1367 | +0.0419 | 9/3 |
+
+All six comparisons improved the three first food and population
+measures. Across them, closing population improved by .0722
+percentage points. With initial population weights instead, the
+average gains for graph, flat and combined were .292, .057 and
+.105 points. These estimates apply to the link *after training*.
+They do not measure the contribution of additional supervision
+during training.
+
+### Actual orders compared with earlier actors and native play
+
+All columns use the original physical ratios above without the
+factor of 100. Trades count external deliveries. Industry and
+Sites use the same production and infrastructure accounting as
+the transfer test. The first action is sampled once per policy
+and start. The following decision uses native continuation.
+Give each opening equal weight and average paired starts.
+Previous and Equal use sampling priors. The five simple controls
+select a profile. Pooled is the original actor. Separate trains
+the extra job readout without a connection to staffing. Averaged
+keeps the connection and averages local inputs. Muted and Linked
+share the same weights.
+
+| Policy | First people | First food | Closing people | Trades | Shortfall | Industry | Sites |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Native | 1.0925 | 2.1500 | 1.2078 | 0.0703 | 0.1200 | 0.2222 | 0.0065 |
+| Previous | 0.9961 | 1.0435 | 1.1415 | 0.1953 | 0.1543 | 0.1271 | 0.0037 |
+| Equal | 0.9335 | 0.6714 | 1.0816 | 0.1927 | 0.2031 | 0.1516 | 0.0094 |
+| Mean | 1.0129 | 1.1563 | 1.1623 | 0.2031 | 0.1537 | 0.1274 | 0.0037 |
+| Nearest | 1.0237 | 1.1169 | 1.1708 | 0.1875 | 0.1485 | 0.1287 | 0.0037 |
+| Ridge | 1.0175 | 1.1186 | 1.1747 | 0.1732 | 0.1509 | 0.1310 | 0.0036 |
+| Interaction | 1.0084 | 1.1078 | 1.1574 | 0.1810 | 0.1537 | 0.1282 | 0.0041 |
+| Trees | 1.0369 | 1.1101 | 1.1837 | 0.1680 | 0.1468 | 0.1294 | 0.0036 |
+| Graph pooled | 1.0201 | 1.4942 | 1.1589 | 0.0964 | 0.1496 | 0.1265 | 0.0029 |
+| Graph separate | 1.0144 | 1.4851 | 1.1573 | 0.1211 | 0.1524 | 0.1261 | 0.0031 |
+| Graph averaged | 1.0191 | 1.5308 | 1.1579 | 0.0990 | 0.1501 | 0.1271 | 0.0032 |
+| Graph muted | 1.0174 | 1.4943 | 1.1576 | 0.1159 | 0.1525 | 0.1255 | 0.0031 |
+| Graph linked | 1.0183 | 1.4963 | 1.1582 | 0.1159 | 0.1518 | 0.1252 | 0.0031 |
+| Flat pooled | 1.0190 | 1.2787 | 1.1662 | 0.1055 | 0.1578 | 0.1311 | 0.0027 |
+| Flat separate | 1.0198 | 1.2330 | 1.1649 | 0.1094 | 0.1570 | 0.1309 | 0.0027 |
+| Flat averaged | 1.0157 | 1.2386 | 1.1620 | 0.1094 | 0.1590 | 0.1312 | 0.0027 |
+| Flat muted | 1.0177 | 1.2265 | 1.1616 | 0.1068 | 0.1574 | 0.1308 | 0.0027 |
+| Flat linked | 1.0184 | 1.2302 | 1.1623 | 0.1068 | 0.1573 | 0.1305 | 0.0027 |
+| Combined pooled | 1.0181 | 1.5259 | 1.1622 | 0.1120 | 0.1568 | 0.1288 | 0.0030 |
+| Combined separate | 1.0154 | 1.5604 | 1.1590 | 0.1159 | 0.1583 | 0.1290 | 0.0030 |
+| Combined averaged | 1.0207 | 1.4779 | 1.1615 | 0.1068 | 0.1565 | 0.1289 | 0.0028 |
+| Combined muted | 1.0219 | 1.6373 | 1.1635 | 0.1133 | 0.1543 | 0.1293 | 0.0032 |
+| Combined linked | 1.0223 | 1.6434 | 1.1644 | 0.1133 | 0.1542 | 0.1290 | 0.0031 |
+
+All three linked variants ended with fewer residents than the
+tree proposer and native. Comparing a separately trained linked actor
+to its original pooled actor, closing population was down for graph
+and flat and up for combined. Improving an existing actor by unmuting
+its learned projection did not establish an improvement of the
+training procedure.
+
+### Dependence on the available work
+
+The first five outcome columns show closing population per opening
+resident. The last two show mean changes in percentage points from
+unmuting the connection across all six comparisons. The Eligible
+and Mixed herds rows overlap the other panels.
+
+| Panel | Openings | Graph | Flat | Combined | Trees | Native | First food change | Closing people change |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Eligible | 315 | 1.0911 | 1.0909 | 1.0958 | 1.1186 | 1.1522 | +0.4805 | +0.0880 |
+| Continents | 80 | 1.2487 | 1.2503 | 1.2654 | 1.2933 | 1.3576 | +0.1176 | -0.0069 |
+| Pangaea | 80 | 1.2457 | 1.2476 | 1.2498 | 1.2678 | 1.2842 | +0.1577 | +0.0158 |
+| Archipelagos | 80 | 1.2248 | 1.2416 | 1.2335 | 1.2786 | 1.3098 | +0.2616 | +0.3320 |
+| Frontier | 48 | 1.0261 | 1.0255 | 1.0263 | 1.0277 | 1.0296 | +0.8720 | +0.0028 |
+| Fusion | 48 | 1.0201 | 1.0199 | 1.0202 | 1.0213 | 1.0237 | +0.5923 | +0.0000 |
+| Mix | 48 | 1.0206 | 1.0205 | 1.0207 | 1.0215 | 1.0228 | +0.7942 | +0.0066 |
+| Mixed herds | 36 | 1.0275 | 1.0273 | 1.0276 | 1.0291 | 1.0306 | +0.6430 | +0.0063 |
+
+The largest change in closing population came on Archipelagos.
+Continents averaged a small decline. Towns gained food with
+little change in population. This illustrates why an accurate
+marginal readout for food and a population benefit should be
+measured separately.
+
+### Replay of direct orders
+
+With the fitted models above and the original union results in
+`$out`, regenerate the [direct comparison](../evidence/three-graph-elder/opportunity/crew-direct.json)
+and [paired records](../evidence/three-graph-elder/opportunity/crew-direct.npz)
+as follows.
+
+```bash
+python -m "$tg.crew_play" "$lab/crew"
+python -m "$tg.union_collect" "$lab/crew" --probe "$probe" --seeds 83 --direct \
+  --town-source "$lab/common" --shapes Towns Continents Pangaea Archipelagos
+python -m "$tg.crew_report" "$lab/crew" --out "$out"
+python -m pytest tests/test_crew.py
+```

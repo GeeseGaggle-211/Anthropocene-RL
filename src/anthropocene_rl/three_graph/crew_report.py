@@ -1,4 +1,4 @@
-"""Grade paired samples, including the exact probability that a job value can change staffing."""
+"""Grade paired samples, including induced changes in orders after changing staffing."""
 
 from __future__ import annotations
 
@@ -17,6 +17,7 @@ q = c.q
 p = c.p
 mix = c.mix
 r = c.r
+INDUCED = ("material", "expansion", "idle", "extraction", "grounds", "hunts", "work", "other")
 AUDIT = (
     "gaussians",
     "abs_shift_sum",
@@ -25,6 +26,8 @@ AUDIT = (
     "relocated",
     "different_order",
     "different_outcome",
+    "additional_order",
+    *INDUCED,
 )
 
 
@@ -34,6 +37,28 @@ def assigned(request):
         for plan in request["plans"]
         for item in plan["Intent"]["Assignments"]
     }
+
+
+def following(request):
+    """Isolate submitted fields beyond the assignments, including dependent quantities."""
+    result = {k: {} for k in INDUCED}
+    result["hunts"] = request.get("hunts")
+    if request.keys() - {"plans", "orders", "hunts"}:
+        raise ValueError("untracked direct fields")
+    for row in request["plans"]:
+        plan = row.copy()
+        camp = plan.pop("Camp")
+        if camp in result["other"]:
+            raise ValueError("duplicate staffing decision")
+        for name in ("Idle", "Grounds", "Extraction", "Work"):
+            result[name.lower()][camp] = plan.pop(name, None)
+        intent = plan.pop("Intent").copy()
+        intent.pop("Assignments")
+        labor = intent.pop("Labor", {}).copy()
+        result["material"][camp] = labor.pop("MaterialGatherers", None)
+        result["expansion"][camp] = labor.pop("ExpansionFarmers", None)
+        result["other"][camp] = (plan, intent, labor)
+    return result
 
 
 def pair(raw, linked, muted):
@@ -56,7 +81,19 @@ def pair(raw, linked, muted):
     if before != after or (not changed and a != b) or (changed and not on["workers"]):
         raise ValueError("assignment contrast is not conserving labor")
     result = raw["labels"][on["index"]] != raw["labels"][off["index"]]
-    return [on["workers"], on["shift"], on["workers"] > 0, changed > 0, changed, a != b, result]
+    lft, rgt = following(a), following(b)
+    extra = [lft[k] != rgt[k] for k in INDUCED]
+    return [
+        on["workers"],
+        on["shift"],
+        on["workers"] > 0,
+        changed > 0,
+        changed,
+        a != b,
+        result,
+        any(extra),
+        *extra,
+    ]
 
 
 def changes(path):
@@ -115,6 +152,8 @@ def join(data, old, crew):
         or np.any(changes[..., 4] > data["population"])
         or np.any(changes[..., 3] != changes[..., 5])
         or np.any(changes[..., 6] > changes[..., 5])
+        or np.any(changes[..., 7] > changes[..., 3])
+        or np.any(changes[..., 7] != changes[..., 8:].max(-1))
     ):
         raise ValueError("invalid paired movement")
     flags = crew["sizes"] > 0
