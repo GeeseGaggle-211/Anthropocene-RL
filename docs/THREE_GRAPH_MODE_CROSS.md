@@ -99,7 +99,8 @@ and native plans had 1.1837 and 1.2078 people after two decisions,
 [All original comparisons](THREE_GRAPH_LIKELIHOOD.md) remain available.
 
 **About 70% of the decline in second population is attributable to
-which mode was taken** under this symmetric decomposition. The mode
+which mode was taken** under this symmetric decomposition with equal
+opening weights. The mode
 term was negative in all twelve comparisons and the other term in
 ten. These are related comparisons on reused openings. A second
 choice of weights for one encoder does not create new worlds.
@@ -115,8 +116,9 @@ choice of weights for one encoder does not create new worlds.
 | Archipelagos | 408 | −.01719 | −.00359 | −.01360 |
 
 Every switch favored managing the settlement. The following
-breakdown conditions on actual switches, so the denominators differ
-from the table above. Foregoing Dispatch on 559 occasions, all on
+breakdown conditions the symmetric mode contribution on actual
+switches, so the denominators differ from the table above.
+Forgoing Dispatch on 559 occasions, all on
 maps, cost .04731 people per opening resident and added 8.03
 percentage points of unmet food on average. Foregoing Move on
 1,499 occasions cost .02185 and added .55 points. Within those Move
@@ -125,7 +127,25 @@ lost .05116. The affected openings differ. This cannot identify
 the better of Move and Dispatch on the same opening.
 
 Which settlement to manage and what work to fund both matter.
-The Archipelagos split is especially sensitive to the later orders.
+The Archipelagos split is especially sensitive to the later orders
+when giving each opening equal weight. A sensitivity check shows why
+that distinction matters.
+
+| Group | Weight | Total change | Mode contribution | Share of decline |
+|---|---|---:|---:|---:|
+| All | Each opening | −.01840 | −.01285 | 69.8% |
+| All | Each opening resident | −.04489 | −.03755 | 83.7% |
+| Without Pangaea | Each opening | −.00952 | −.00414 | 43.5% |
+| Without Pangaea | Each opening resident | −.04181 | −.03676 | 87.9% |
+| Archipelagos | Each opening | −.01719 | −.00359 | 20.9% |
+| Archipelagos | Each opening resident | −.06291 | −.05461 | 86.8% |
+
+Compute the ratio after averaging the two contributions over both
+initializations and all refits. The resident weighting uses the
+opening linked population in each paired observation. These are
+repeated histories. The table shows how much the interpretation
+depends on the sampled mix of sizes and map histories.
+
 An intervention that simply makes management more frequent will
 also increase explicit work and exchange without establishing their
 return. The [repeated deployment](THREE_GRAPH_DEPLOYMENT.md) follows

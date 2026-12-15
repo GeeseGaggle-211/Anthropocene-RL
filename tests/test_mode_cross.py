@@ -95,6 +95,16 @@ def test_decision_source_splits_in_published_cross():
     a, b = raw["decision"][:, 0], raw["decision"][:, 3]
     mode = r.decompose(cube.astype(float).transpose(1, 0, 2, 3))["mode"]
     np.testing.assert_array_equal(mode[~changed], 0)
+    total = (cube[:, 3] - cube[:, 0]).astype(float)
+    for subset, uniform, weighted in (
+        (raw["population"] > 0, 0.69834, 0.83653),
+        (raw["regime"] != "Pangaea", 0.43535, 0.87920),
+        (raw["regime"] == "Archipelagos", 0.20888, 0.86803),
+    ):
+        for weights, expected in ((np.ones(len(subset)), uniform), (raw["population"], weighted)):
+            z = weights * subset
+            ratio = (mode[:, :, 2] @ z).sum() / (total[:, :, 2] @ z).sum()
+            assert ratio == pytest.approx(expected, abs=1e-5)
     assert (b[a != b] == r.modes.index("Economy")).all()
     fields = raw["fields"].tolist()
     for original, count, dy, short in (

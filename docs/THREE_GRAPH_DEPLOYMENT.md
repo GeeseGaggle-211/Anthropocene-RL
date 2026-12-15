@@ -62,7 +62,7 @@ and sanitation upkeep types separately as `maintenance_turns`. A
 fractional output counts as activity and can leave a project unfinished.
 These metrics use the [production records](../tools/CapitalProbe/WegoCases.cs#L69-L71).
 
-The 83 trajectories are reused for diagnosis. These outcomes cannot
+The trajectories on stream 83 are reused for diagnosis. These outcomes cannot
 choose a training variant or establish that a change will transfer to
 other worlds, other opponents or a longer horizon. No online training,
 reward changes or alterations to economic rules.
@@ -130,7 +130,7 @@ independent trials.
 
 | Intervention | Change in positive items | Change in build types over turns | Coverage change in points | Change in native-relative population | Lower population out of 54 |
 |---|---:|---:|---:|---:|---:|
-| Frequency | +106.6 | +1.39 | −1.81 | −.0528 | 52 |
+| Frequency | +106.6 | +1.39 | −1.81 | −.0527 | 52 |
 | Linked | +108.8 | +1.65 | −1.26 | −.0397 | 45 |
 | Constant | +154.7 | +2.83 | −2.75 | −.0848 | 49 |
 | Separate | +138.4 | +2.13 | −1.68 | −.0739 | 48 |
@@ -158,7 +158,7 @@ combined met 68.6%, 64.5% and 62.8%. The recorded terrestrial food
 component per unit of demand was .906 for native, .662, .585 and .561
 for the three actors and .798 for the previous-workforce control.
 Over all ages the actors supplied **more** fish per unit of demand
-(.080–.092 versus .037) but much less terrestrial food (.517–.563
+(.080–.092 versus .037) but much less terrestrial food (.518–.563
 versus .791). There was little canal construction and no positive
 weir construction in these histories. They give limited evidence
 about those investments. See the [dedicated work-order comparisons](THREE_GRAPH_WORK_ORDERS.md)
