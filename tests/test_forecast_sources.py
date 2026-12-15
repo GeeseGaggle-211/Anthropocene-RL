@@ -75,3 +75,45 @@ def test_published_terms_replay_both_menus_and_preserve_the_same_question():
         s.report(dict(terms, terms=terms["terms"][::-1]), *raw, doc)
     with pytest.raises(AssertionError):
         s.verify(raw[1], terms["wide"][:, [2, 1, 0, 3]], terms["factors"])
+
+
+def test_remove_named_forecasts_matches_explicit_logits_on_each_menu():
+    from anthropocene_rl.three_graph import forecast_fields as audit
+
+    rng = np.random.default_rng(73)
+    a, b = rng.normal(size=(2, 8, 5))
+    w = rng.normal(size=(3, 10))
+    direct, actual = rng.normal(size=(2, 8, 3))
+    both = np.hstack((a, b))
+    logits = direct + both @ w.T
+    sizes = np.array([2, 1, 5])
+    z = audit.omit(actual, logits, direct, sizes, (a, b, w))
+    for j in range(5):
+        remaining = both.copy()
+        remaining[:, [j, j + 5]] = 0
+        alt = direct + remaining @ w.T
+        for i, (k, n) in enumerate(zip([0, 2, 3], sizes, strict=True)):
+            ix = slice(k, k + n)
+            np.testing.assert_allclose(
+                z[i, j], s.value(actual[ix], logits[ix]) - s.value(actual[ix], alt[ix]), atol=1e-12
+            )
+    with pytest.raises(AssertionError):
+        audit.omit(actual, logits, direct, sizes, (b, a, w))
+    with pytest.raises(ValueError):
+        audit.omit(actual, logits, direct, sizes - 1, (a, b, w))
+
+
+def test_published_field_removals_match_own_forecast_deletion_in_both_archives():
+    from anthropocene_rl.three_graph import forecast_fields as audit
+
+    out = s.r.OUTPUT
+    raw = [s.r.arrays(out / k) for k in audit.INPUTS[:3]]
+    scans = s.r.arrays(out / (audit.KEY + ".npz"))
+    doc = json.loads((out / audit.INPUTS[-1]).read_text())
+    summary = json.loads((out / (audit.KEY + ".json")).read_text())
+    assert summary.pop("sha256") == {k: s.fresh.checksum(out / k) for k in audit.INPUTS}
+    assert summary == audit.report(scans, *raw, doc)
+    with pytest.raises(ValueError, match="range"):
+        audit.report(dict(scans, wide=scans["wide"] + 1e6), *raw, doc)
+    with pytest.raises(ValueError, match="labels"):
+        audit.report(dict(scans, fields=scans["fields"][::-1]), *raw, doc)

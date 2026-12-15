@@ -46,7 +46,7 @@ def scores(raw, mode, head="policy"):
 
 
 @torch.inference_mode()
-def extract(path, inputs, raw, take):
+def extract(path, inputs, raw, take, capture=None):
     result, coefficients = [], []
     for j, ((arm, seed), key) in enumerate(zip(f.PAIRS, RUNS, strict=True)):
         model, _ = p.restore(path, key, inputs["source"])
@@ -71,10 +71,12 @@ def extract(path, inputs, raw, take):
             ).numpy()
         )
         result.append(parts.numpy()[:, take])
+        if capture is not None:
+            capture.append((a.numpy()[take], b.numpy()[take], layer.numpy()))
     return np.stack(result), np.stack(coefficients)
 
 
-def generate(path, out, edits, held):
+def generate(path, out, edits, held, capture=None):
     root = path.parent / "reviewed"
     archives = [json.loads((out / (k + ".json")).read_text())["sha256"] for k in f.SOURCES]
     for file in [root / "held.npz", *(root / (k + ".pt") for k in RUNS)]:
@@ -86,7 +88,7 @@ def generate(path, out, edits, held):
     rows = p.load(root, True)
     for k in ("panel", "time", "owner", "sizes", "truth"):
         np.testing.assert_array_equal(rows[k], edits[k])
-    edit, factor = extract(root, rows, edits, slice(None))
+    edit, factor = extract(root, rows, edits, slice(None), capture)
     print("verified edited programs", edit.shape, flush=True)
     del rows
     actors, spec = d.controllers(root)
@@ -96,7 +98,7 @@ def generate(path, out, edits, held):
     keep = np.concatenate(
         [np.arange(n) < m for n, m in zip(public["sizes"], held["limits"][:, -1], strict=True)]
     )
-    wide, again = extract(root, public, held, keep)
+    wide, again = extract(root, public, held, keep, capture)
     np.testing.assert_array_equal(factor, again)
     print("verified fresh programs", wide.shape, flush=True)
     return dict(
