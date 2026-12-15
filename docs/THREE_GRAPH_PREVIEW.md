@@ -146,8 +146,42 @@ projects making progress and can disagree with this narrower question.
 Give the simple predictors a separate fit on the same twelve output
 columns (six projects and six food sources), retaining their original
 four-question fit. In the labor menu, keep crop, terrestrial, lake,
-marine, managed fishing and herd products separate. Report the
+marine, total fishing and herd products separate. The fishing
+target here includes party Fishing and resident FisheryHarvest
+([native aggregation](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/Decision/GenerationalEconomy.cs#L1786)).
+Only the resident portion enters the band calibration above. Report the
 accuracy of contrasts and which fraction of the opportunity remains
 when selecting the best of the options. Treat the outlook midpoint
 for that specific project as another predictor. These measurements
 are exploratory and share the original towns.
+
+### Can a scorer work on proposals from other policies?
+
+Freeze the adapters. Offer them orders sampled by the
+[pooled policies](THREE_GRAPH_UNION.md) and the
+[corrected gate policies](THREE_GRAPH_GATE_WEIGHT.md) on the
+same 384 inspection openings. Form nested sets of the 20 pooled
+proposers including fixed staffing, all 68 original proposers, and
+all 116 including the adapted modes. Keep each distinct submission
+once. The continuation still defines the public reference for
+differences. It can win only if a proposer actually submits it.
+
+Compute the outlook again on those orders. The probe sends the public
+projection ahead of settlement, then writes a separate outcome record.
+Verify the reference against the earlier record using canonical JSON
+for hunting keys. Check every replay against the independent executions
+for both submitting groups. Use actual first production across all owned
+camps, including anyone who continued working after a dispatch. Count
+disagreements with the narrower set of explicit work receipts.
+Keep the supply terms, intervention labels, demand and price
+outcomes, candidate sources and proposer identity out of the model.
+
+For each nested menu report the attainable physical outcomes and
+the realized choices. Separate the extra opportunity in a larger menu
+from mistakes caused by choosing a worse alternative when the old
+one is still present. New orders here are a distribution shift in
+the policy generating actions. They reuse the same inspection states.
+The inputs to a scorer and its reference stay fixed across comparisons.
+The diagnostic holds scores on shared programs exactly fixed. It
+does not test the cost of encoding every order again or sensitivity
+to changes in a controller's internal numerical order.
