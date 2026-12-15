@@ -25,6 +25,7 @@ from .model import CONTROLS, Features
 from .sampling import Path as Trace
 
 VARIANTS = ("detached", "joint")
+LOSS_CONTROLS = ("imitate", "contrast")
 WIDTH = 3 * (1 + len(CONTROLS))
 
 
@@ -183,14 +184,29 @@ class Actor(net.Network):
         return a, m, torch.stack(active).mean()
 
 
-def train(path, seed):
+def actor_for(arm, variant, spec):
+    mode = "joint" if variant in LOSS_CONTROLS else variant
+    return Actor(arm, mode, spec)
+
+
+def objective(variant, level, contrast, imitation):
+    if variant == "imitate":
+        return imitation
+    if variant == "contrast":
+        return contrast + imitation
+    if variant in VARIANTS:
+        return level + contrast + imitation
+    raise ValueError("unknown supervision")
+
+
+def train(path, seed, variants=VARIANTS):
     batches, spec, order = setup(path)
-    for variant in VARIANTS:
+    for variant in variants:
         for arm in base.ARMS:
             start = time.time()
             tag = f"actor-{arm}-{variant}-{seed}"
             torch.manual_seed(seed)
-            model = Actor(arm, variant, spec)
+            model = actor_for(arm, variant, spec)
             opt = torch.optim.AdamW(model.parameters(), lr=0.003)
             shared = [z for k, z in model.named_parameters() if not k.startswith("heads.")]
             history = []
@@ -199,7 +215,7 @@ def train(path, seed):
                 for i in indices:
                     a, b, c = model.losses(*batches[i])
                     opt.zero_grad(set_to_none=True)
-                    (a + b + c).backward()
+                    objective(variant, a, b, c).backward()
                     for group in [shared, model.heads.parameters()]:
                         nn.utils.clip_grad_norm_(group, 1, error_if_nonfinite=True)
                     opt.step()
@@ -215,7 +231,7 @@ def restore(path, arm, variant, seed):
     saved = torch.load(path / f"{tag}.pt", weights_only=True)
     if saved["tag"] != tag:
         raise ValueError("unexpected policy")
-    m = Actor(arm, variant, saved["spec"])
+    m = actor_for(arm, variant, saved["spec"])
     m.load_state_dict(saved["weights"])
     return m.eval(), saved
 

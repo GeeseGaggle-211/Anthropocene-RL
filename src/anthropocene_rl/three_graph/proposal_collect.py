@@ -165,10 +165,11 @@ def emit(path):
     write(path / "actor-training.json", training)
 
 
-def evaluate(path, probe, shape):
+def evaluate(path, probe, shape, *, work=None):
     """Enforce identical worlds, owners, public inputs and native references."""
     original = data.read(path, 83, shape)
-    dest = path / f"direct-{shape}.gz"
+    work = path if work is None else work
+    dest = work / f"direct-{shape}.gz"
     args = [
         "dotnet",
         str(probe),
@@ -180,7 +181,7 @@ def evaluate(path, probe, shape):
     ]
     start = time.time()
     with (
-        gzip.open(path / f"drafts-{shape}.gz", "rt") as menus,
+        gzip.open(work / f"drafts-{shape}.gz", "rt") as menus,
         gzip.open(dest, "xt", compresslevel=2) as f,
         subprocess.Popen(args, text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE) as proc,
     ):
