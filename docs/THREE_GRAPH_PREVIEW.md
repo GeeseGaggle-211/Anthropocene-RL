@@ -185,3 +185,46 @@ The inputs to a scorer and its reference stay fixed across comparisons.
 The diagnostic holds scores on shared programs exactly fixed. It
 does not test the cost of encoding every order again or sensitivity
 to changes in a controller's internal numerical order.
+
+### What part of the choice does a learned forecast change?
+
+Before inspecting the full held menus, add a comparison on the
+same frozen adapters. A forecast might raise the rank of a better
+order. It could also shift probability toward the orders the actor
+already prefers. Measure both without resampling an action or
+updating weights. Use each of the four questions separately.
+
+Let $d$ be the logits of the trained policy with the forecast link
+muted and $f$ the logits with the link active. Both use the same
+public ledger, outlook and hidden representation. The difference
+$f-d$ measures the contribution of the learned linear map from
+detached predicted returns. It can mix predictions about different
+physical quantities. Define $V(r,m)$ by sorting programs on the
+scores $r$, assigning the sorted probability masses from
+$\operatorname{softmax}(m)$ in that order, and averaging within
+exact ties in $r$. Take the expectation of native outcomes under
+that distribution. $V(r,r)$ is the exact mean outcome of one
+categorical draw on that fixed menu. Use the fitted scale.
+
+The total effect of the link on the expected outcome is
+$V(f,f)-V(d,d)$. Its contribution from changes of rank is
+
+$$
+\tfrac12 [V(f,d)-V(d,d)+V(f,f)-V(d,f)].
+$$
+
+The remainder comes from changing the distribution of mass over
+ranks. Averaging both paths avoids having to choose one distribution
+as the reference. This is an accounting identity. Neither mixed
+term is an independently trained policy.
+
+Report the probability assigned to maximizing orders, outcomes
+from both sampling and always choosing a maximum logit, and how
+often enabling this link changes the top choice. Keep the separate
+comparison of choice-only supervision, joint supervision and
+simpler scorers in the main study. A tree's physical prediction
+has no fitted temperature for a categorical action. Keep it in
+the ranking comparison. Cover the inspection edits and every
+nested fresh menu. Only the focal decision varies within an
+opening. This does not estimate the long-run value of repeatedly
+sampling a program.
