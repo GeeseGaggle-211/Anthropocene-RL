@@ -13,7 +13,7 @@ internal static class CoastalProbe
         NeolithicTech.Sailing, NeolithicTech.FoodPreservation, SubsistenceTechnology.Netmaking
     };
 
-    private static WorldState Coast(int seed, Random rng)
+    internal static WorldState Coast(int seed, Random rng)
     {
         var w = FishingEconomyChecks.Fixture(rng.Next(42, 115));
         var c = w.Camps.Single();
@@ -124,6 +124,7 @@ internal static class CoastalProbe
 
     public static int Main(string[] args)
     {
+        if (args.Length > 0 && args[0] is "--market" or "--supplier") return CoastalMarkets.Emit(args);
         if (args.Length != 1) return 2;
         if (args[0] == "--checks")
         {
