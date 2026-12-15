@@ -1,13 +1,18 @@
 """Verify that only the intended training coefficients change."""
 
+import json
 import os
+from pathlib import Path
 
+import numpy as np
 import pytest
 import torch
 
 from anthropocene_rl.three_graph import likelihood_probe as l
+from anthropocene_rl.three_graph import likelihood_report as r
 
 PROBE = os.getenv("ANTHROPOCENE_CAPITAL_PROBE")
+OUT = Path(__file__).resolve().parents[1] / "evidence" / "three-graph-elder" / "opportunity"
 
 
 def test_gate_and_destination_gradient_coefficients():
@@ -71,3 +76,22 @@ def test_upper_probability_is_actual_factor_and_all_arms_restore(tmp_path):
         with torch.no_grad():
             results = list(l.m.play.draw(batch, "graph_joint_73", model, [b"held"] * n))
         assert len(results) == n and all(r["draws"] > 0 for _, r in results)
+
+
+def test_published_likelihood_and_matched_orders():
+    doc = json.loads((OUT / "likelihood.json").read_text())
+    raw, prior, gates = (
+        r.g.r.arrays(OUT / name) for name in ("likelihood.npz", "union.npz", "gate-weight.npz")
+    )
+    for name in ("union.npz", "gate-weight.npz"):
+        assert r.checksum(OUT / name) == doc["sha256"][name]
+    assert len(raw["time"]) == 384
+    assert set(doc["history"]) == set(l.METHODS)
+    for name, value in r.report(raw, prior, gates).items():
+        assert json.loads(json.dumps(value)) == doc[name]
+    with pytest.raises(ValueError, match="opening"):
+        r.report(dict(raw, time=raw["time"] + 1), prior, gates)
+    shifted = raw["upper"].copy()
+    shifted[0, 0, np.flatnonzero(gates["mask"][0])[0]] += 3
+    with pytest.raises(ValueError, match="unnormalized"):
+        r.report(dict(raw, upper=shifted), prior, gates)
