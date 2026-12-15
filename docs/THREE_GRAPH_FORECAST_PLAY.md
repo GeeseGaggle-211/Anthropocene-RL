@@ -141,6 +141,16 @@ owners. The [test of destinations and parties](THREE_GRAPH_MOVEMENT_RETURNS.md)
 addresses this coverage gap. An owner with a plan at one camp can
 still have others outside its scope.
 
+The [saved starts](../tools/CapitalProbe/WegoCases.cs#L103-L121)
+keep the reserved player slot. The access records show that
+player zero has no plan at any early opening and has one at each
+of the six later openings. Manual controllers submit orders for
+this player as for every other owner. Under automation, ordinary
+exchange can treat player zero differently. See the
+[controlled slot comparison](THREE_GRAPH_PARTICIPATION.md). All
+manual controllers start in the same slots. Interpret trade
+differences against the native path as including this rule.
+
 ### The same proposal names cover very different labor changes
 
 Both sources offered 4,497 distinct submissions across openings,

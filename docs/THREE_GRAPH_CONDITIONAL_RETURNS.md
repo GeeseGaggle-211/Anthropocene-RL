@@ -139,10 +139,21 @@ help most directly. It cannot establish the effect at later dates.
 
 The second population target used one common handback. In these
 branches the same policy continues choosing every turn. This is a
-test of transfer across continuations. Three correlated dates are
-not available in the early subset. There is just one date per
+test of transfer across continuations. There is just one date per
 shape, one world stream and one keyed sample per decision. The
 three starts cannot choose a controller or establish readiness.
+
+The 136 configurations include repeated use of the same fits and
+some deliberately identical controls. The
+[mean estimator](../src/anthropocene_rl/three_graph/landscape_controls.py#L78-L81)
+stratifies by occupation and intensity. More detail about a tile
+cannot change its prediction given the same practice examples.
+This supplies a check on the deployment. With a fixed practice
+set, all three views must yield the same scores and native paths
+for this method. Comparing a sampled neural choice with the highest
+simple score compares the two complete decision rules. Use the
+earlier tables on identical menus to compare predictors under
+the same selection rule.
 
 ### How the early trajectories are checked
 
