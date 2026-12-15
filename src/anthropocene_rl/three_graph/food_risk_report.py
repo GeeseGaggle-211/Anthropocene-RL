@@ -241,6 +241,8 @@ def ceilings(y):
 
 
 def performances(y, scores):
+    from .inventory_report import tied_pick
+
     mean = y.mean(-1)
     if scores.shape != mean.shape:
         raise ValueError("seller-dependent selection")
@@ -251,8 +253,14 @@ def performances(y, scores):
         return actual.max(1) - actual[np.arange(len(y)), b.reshape(len(y), -1).argmax(1)]
 
     j = MODE_ID["strong"]
+    all_prices = mean.reshape(len(mean), -1)
     return dict(
-        within=within, whole=pick(mean, scores), strong=pick(mean[:, :, j], scores[:, :, j])
+        within=within,
+        whole=pick(mean, scores),
+        strong=pick(mean[:, :, j], scores[:, :, j]),
+        tied_within=mean.max(-1) - tied_pick(mean, scores),
+        tied_whole=all_prices.max(1) - tied_pick(all_prices, scores.reshape(len(mean), -1)),
+        tied_strong=mean[:, :, j].max(1) - tied_pick(mean[:, :, j], scores[:, :, j]),
     )
 
 

@@ -171,6 +171,12 @@ def opening(raw):
     )
 
 
+def tied_pick(y, u):
+    """Uniform expectation on exact forecast ties along the final axis."""
+    keep = u == u.max(-1, keepdims=True)
+    return (y * keep).sum(-1) / keep.sum(-1)
+
+
 def choices(y, u):
     """Opportunity loss in each town. Exact ties favor the earliest proposal."""
     within = np.take_along_axis(y, u.argmax(-1)[..., None], axis=-1)[..., 0]
@@ -182,6 +188,9 @@ def choices(y, u):
         within=y.max(-1) - within,
         whole=full.max(1) - whole,
         literal=first.max(1) - literal,
+        tied_within=y.max(-1) - tied_pick(y, u),
+        tied_whole=full.max(1) - tied_pick(full, u.reshape(len(y), -1)),
+        tied_literal=first.max(1) - tied_pick(first, u[:, :, 0]),
         value=whole,
         extra=whole - literal,
     )
@@ -208,6 +217,9 @@ def charge(raw, cost):
             whole=r.summarize(z["whole"][mask]),
             whole_misses=r.summarize(z["whole"][mask][full[mask]] > EPS),
             literal=r.summarize(z["literal"][mask]),
+            tied_within=r.summarize(z["tied_within"][mask]),
+            tied_whole=r.summarize(z["tied_whole"][mask]),
+            tied_literal=r.summarize(z["tied_literal"][mask]),
             extra=r.summarize(z["extra"][mask]),
             value=r.summarize(z["value"][mask]),
         )

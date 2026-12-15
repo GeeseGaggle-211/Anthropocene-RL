@@ -67,3 +67,81 @@ They are arbitrary evaluation weights with no claim to welfare
 equivalence across goods. The forecasts do not train on the scalar
 scores. No production repricing, posttraining or selection on this
 small inspection stream.
+
+## What changed for the same workforce?
+
+Across 144 held towns and 12 exploration profiles each, the four
+interpretations gave 6,288 distinct native programs. The changes
+affected deliveries at 312 of 1,728 profile positions, consumption at
+103, population at five and mastery counts at three. The numerical
+cap on the marginal interpretation would bind on 277 of 12,525
+schedules. Both the wood schedule and the actually supplied good had
+an explicit price on 1,056 profiles.
+
+The following totals are for the 18 **food suppliers** only, hence 216
+profile positions. Every column changes only the buyer's interpretation
+of the same price draws. The branches share the same opening resources.
+They are alternative possibilities, so these are sums for comparisons,
+not one harvest.
+
+| Interpretation | Profiles trading | Deliveries | Imported food | Paid wood | Eaten over both turns |
+|---|---:|---:|---:|---:|---:|
+| Original | 4 | 5 | 40.81 | 45.99 | 134699.59 |
+| Wider curve | 40 | 49 | 624.12 | 874.61 | 134699.58 |
+| Current marginal value | 24 | 24 | 313.20 | 315.19 | 134699.59 |
+| Both changes | 55 | 69 | 785.17 | 1175.29 | 134699.57 |
+
+Opening stocks were substantial in these cases. Increasing the
+propensity to buy could consume a lot of wood with little immediate
+change in nutrition. The [food stress test](THREE_GRAPH_FOOD_RISK.md)
+examines scarce reserves explicitly. Across **all** goods, the two
+changes together added some trade to 66 profiles and removed it
+from 91. The main effect varied by commodity.
+
+## What did the price prediction learn?
+
+The [specialized head](../src/anthropocene_rl/three_graph/inventory_probe.py)
+is trained to predict centered physical quantities across a whole
+decision and within the four prices for one proposed program. The
+optional additional inputs are publication, log marginal bid at the
+current stock, log pressure $\log(1+Q/N)$ and whether the opening
+stock exceeds the floor. For the neural models these enter a small
+residual network on the dedicated path. They can influence the
+ordinary path indirectly during joint training. The buyer sees all
+its own schedules. The supplier's new offer stays hidden.
+
+For each program choose the price interpretation maximizing predicted
+units received less the listed charge per wood. The first three
+columns give mean loss to the best of four in the same program. The
+last gives loss when also selecting the program at .75. Average exact
+ties equally for this table. The [numerical comparison](../evidence/three-graph-elder/opportunity/inventory.json)
+also records the original deterministic first-tie rule, including
+its advantage or disadvantage for heavily tied controls. The mean
+with that rule gives .751 at .75 since it reuses the literal price.
+
+| Score used | .25 | .75 | 1.50 | Whole order at .75 |
+|---|---:|---:|---:|---:|
+| Uniform draw | .591 | .449 | 1.344 | 1.755 |
+| Always original | .485 | .751 | 2.258 | — |
+| Always wider | .415 | .447 | 1.602 | — |
+| Always current marginal | .836 | .234 | .439 | — |
+| Always both | .629 | .365 | 1.077 | — |
+| Neighbors with stock terms | .523 | .370 | 1.034 | 2.117 |
+| Ridge with stock terms | .201 | .279 | .572 | 1.498 |
+| Interaction with stock terms | .236 | .275 | .532 | 1.332 |
+| Trees with stock terms | .409 | .338 | .813 | 1.374 |
+| Graph | .384 | .237 | .439 | 1.605 |
+| Flat | .487 | .301 | .439 | 1.388 |
+| Combined | .485 | .273 | .458 | 1.385 |
+| Graph with stock terms | .190 | .290 | .430 | 1.322 |
+| Flat with stock terms | .248 | .279 | .452 | 1.295 |
+| Combined with stock terms | .218 | .267 | .436 | 1.386 |
+
+At the low wood charge, explicit stock terms improved the dedicated
+graph, flat and combined losses and the regression controls were
+competitive. At .75 a fixed interpretation was hard to beat. The
+attainable value across complete orders at .75 was 1.526. The losses
+in the final column use up much of this opportunity. Changing the
+evaluation weight can reverse the comparison. No wood charge is a
+measured exchange rate or a training target. The [supplier swap](THREE_GRAPH_GOODS.md)
+checks how these decisions respond to the original good distribution.
