@@ -399,7 +399,8 @@ The policies made 14,400 live choices in 2,880 trajectories, grouped into
 48 physical openings. At each decision the actual choice also generated
 a pair of price counterfactuals, except for the native planner. Crew
 comparisons cover six openings, sampled by the original index every
-eight rows. Those six are all food markets because import type alternates.
+eight rows. Those six are all food markets with high starting prices
+because both import type and starting price cycle with the index.
 The policy saw no underperformance flags, counterfactual prices or
 alternative deliveries.
 
@@ -421,7 +422,8 @@ alternative deliveries.
 | Combined joint | 504.5 | .450 | 20.4 | 169.0 | 36.6 | 61.6 | 17% |
 
 Food, slaughter, delivery and losses are per two-turn period. Bid loss
-uses the three actual prices at the chosen staff. Crew loss fixes the
+uses all periods on stable and switching paths. It compares the three
+bids at each policy's chosen staff in its own resulting world. Crew loss fixes the
 chosen bid and compares eight actual allocations. The native comparator
 preserves its own bids, trading exemption and herd liquidation strategy.
 It reached the largest mean final population. Higher output on the

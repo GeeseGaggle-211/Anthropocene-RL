@@ -171,7 +171,9 @@ class Controls:
             m, sd = x.mean(0), x.std(0).clamp_min(0.05)
             z = ((x - m) / sd).double()
             values = y.double()
-            # Equal weight per decision. Fixed L2 penalty after standardization.
+            # The slope fit gives each decision equal total weight, after
+            # centering and scaling over proposals. Refit the intercept
+            # separately. With ragged menus this differs from a joint solve.
             w = 1 / torch.bincount(o)[o, None].double()
             beta = torch.linalg.solve(
                 z.T @ (z * w) + torch.eye(x.size(1), dtype=torch.double) * 0.1,

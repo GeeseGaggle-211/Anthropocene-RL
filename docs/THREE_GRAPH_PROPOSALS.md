@@ -81,6 +81,14 @@ A template classifier chooses a family deterministically. Its log
 probability in this archive covers the sampled controls conditional
 on that family. These are supervised traces with no PPO ratios.
 
+The three direct models have 434,111, 190,289 and 544,284 parameters.
+The graph actor shares candidate representations and score channels
+with the forecast. The flat actor shares the state and applies a
+row-local network with public candidate features. The combined model
+adds the two sets of logits. See [decoder](../src/anthropocene_rl/three_graph/proposal_probe.py)
+and [forecast](../src/anthropocene_rl/three_graph/landscape_probe.py).
+Variation between models includes both capacity and information paths.
+
 Allowing the opportunity gradient changed food by +.0054, +.0055 and
 +.0020 for graph, flat and combined. With both draws averaged per root
 the graph improved 75 decisions and worsened 82. The change was +.0097

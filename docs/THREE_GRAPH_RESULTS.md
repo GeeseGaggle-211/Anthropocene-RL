@@ -22,17 +22,18 @@ opening. It can choose outside any proposed menu.
 
 | Test | Graph | Flat MLP | Combined | Simple comparator |
 |---|---:|---:|---:|---:|
-| [Unseen skill combination and irregular proposals](THREE_GRAPH_OPPORTUNITY.md#irregular-towns), local food missed, shared → joint | 113.70 → 56.48 | 77.73 → 33.23 | 93.72 → 30.52 | Interaction ridge 27.12 |
+| [Unseen skill combination and irregular proposals](THREE_GRAPH_OPPORTUNITY.md#irregular-towns), local food missed, shared → detached → joint | 113.70 → 76.49 → 56.48 | 77.73 → 56.12 → 33.23 | 93.72 → 61.47 → 30.52 | Interaction ridge 27.12 |
 | [Generated maps](THREE_GRAPH_LANDSCAPE.md#measured-results-on-the-direct-engine), receipts missed / opening need, shared → joint | .088 → .099 | .079 → .078 | .088 → .084 | Trees .075 |
 | [One fresh supervised order](THREE_GRAPH_PROPOSALS.md), receipts / opening need, joint | 1.237 | 1.245 | 1.241 | Trees 1.248, native 1.296 |
 | Same order, closing people / opening people | 1.249 | 1.263 | 1.245 | Trees 1.272, native 1.317 |
-| [Switching suppliers](THREE_GRAPH_OPPORTUNITY.md#repeated-supplier-switches-under-the-models-own-actions), value missed at fixed staff, shared → joint | .833 → .374 | .999 → .506 | .961 → .450 | Ridge .271 |
+| [Stable and switching suppliers](THREE_GRAPH_OPPORTUNITY.md#repeated-supplier-switches-under-the-models-own-actions), value missed at each actor's chosen staffing, shared → joint | .833 → .374 | .999 → .506 | .961 → .450 | Ridge .271 |
 | [All gathering sources](THREE_GRAPH_HARVEST.md), irregular food missed, dedicated with aggregate labels → also predict each source | 62.14 → 28.29 | 39.64 → 25.00 | 44.00 → 24.92 | Interaction ridge 24.98 |
 | [All domestic species](THREE_GRAPH_HERDS.md), local food missed, dedicated plain → with explicit links and species traits | 90.37 → 26.75 | 39.67 → 34.40 | 43.28 → 30.54 | Trees 21.77 |
 | [Coastal markets](THREE_GRAPH_COASTAL_MARKETS.md), food missed / resident, novel skill combinations, joint | .439 | .363 | .346 | Trees .260 |
 | [Service choices](THREE_GRAPH_SERVICES.md), first population / opening population, plain cost → service cost | .965 → .991 | .993 → .992 | .994 → .993 | Plain trees .996 |
 | [First discovery](THREE_GRAPH_PRACTICE.md), success on 128 exceptions to a fixed recipe | 37.5% | 38.3% | 33.2% | Linked ridge 56.2% |
-| [Competing project values](THREE_GRAPH_DISPLACEMENT.md), loss in percentage points over price changes, pooled → ordered cost | 15.95 → 1.86 | 14.12 → 3.31 | 15.19 → 3.49 | Count rivals 1.44 |
+| [Competing project values](THREE_GRAPH_DISPLACEMENT.md), loss in percentage points over price changes, pooled → ordered cost, all 1,539 comparisons | 4.97 → .92 | 4.42 → 1.27 | 4.86 → 1.37 | Count rivals .85 |
+| Same statistic, 390 conflicts identified by the realized results at 120 roots | 15.95 → 1.86 | 14.12 → 3.31 | 15.19 → 3.49 | Count rivals 1.44 |
 
 Higher is better for fresh orders, service choices and first discovery.
 Lower is better for the other rows. Different studies use different openings, forecasters and
@@ -43,13 +44,31 @@ food receipt. The supervised policy in the third row samples the actual
 conditional action decoder. The simple classifiers there choose a proposal
 family and draw an order.
 
+**Scoring and acting gave different answers.** The detached model
+learns the contrast on features from ordinary forecasting. Joint
+training also updates those features with the contrast gradient.
+Moving from shared to joint thus changes the readout, normalization
+and gradient path together. The [direct test](THREE_GRAPH_PROPOSALS.md)
+holds imitation and ordinary forecasting fixed and changes whether the
+extra gradient reaches the shared features. For one sampled order,
+the changes in food per need were only +.0054, +.0055 and +.0020.
+For each model the direction reversed on at least one map. The fits
+pair starts and updates. Their parameter counts and which features
+the actor shares with the forecast differ.
+
+The two-town fits already contain irregular plans. The Fusion panel
+changes skill combinations, market terms, water, menu size and work
+mix together within the same generator. The first row measures that
+specific distribution shift. Trials in generated worlds and repeated
+decisions examine additional forms of generalization.
+
 ## Why the results differ
 
 * **Missing choices.** Native beat every offered order in 89 of 240 map
   decisions. Adding thousands of new supervised and control draws reduced
   that to 71. A perfect scorer would still miss those decisions.
 * **Missing information.** In [paired waters](THREE_GRAPH_TRANSFER.md),
-  changing the stock while preserving the complete public view reversed
+  changing stock and seasonal capacity together while preserving the complete public view reversed
   the material marginal effects of Netmaking in 344 of 344 comparisons
   and installed weirs in 384 of 384. This is a constructed test of what
   an observer can know. A [large initial crew](THREE_GRAPH_GROUND_MEMORY.md)
