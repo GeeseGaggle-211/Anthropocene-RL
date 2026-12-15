@@ -67,7 +67,7 @@ def party_order(v, orders):
         yield who, j, order["Entity"]
 
 
-def sample(v, g, i, scores, key, label=None):
+def sample(v, g, i, scores, key, label=None, *, capture=None):
     # Exact initially drawn latents determine staffing and conditional support.
     # Never assign a rounded workforce the probability density of one preimage.
     q = decode(v, g, i, scores, key, None if label is None else label.raw)
@@ -82,6 +82,8 @@ def sample(v, g, i, scores, key, label=None):
         )
         hunts[party] = ("Abstain", "Opportunistic")[k]
     extra, _ = side.finish(scores)
+    if capture is not None:
+        capture(Target(-1, tuple(q.draws), tuple(side.draws)))
     n = len(q.draws) + len(side.draws)
     return dict(orders=q.orders, plans=q.plans, hunts=hunts), q.log_prob + extra, n
 
