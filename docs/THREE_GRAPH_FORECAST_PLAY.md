@@ -87,3 +87,28 @@ After a different order the same player can see a different
 economy. A difference in total population is a joint effect of all
 players over time. No intervention here selects a model, establishes
 readiness or resolves long-run social preferences.
+
+### A difference between training and repeated proposals
+
+While checking the collectors, we found two proposal generators
+with the same twelve names. The [earlier deployment](THREE_GRAPH_CONTINUITY.md)
+uses the original [exploration profiles](../src/anthropocene_rl/three_graph/landscape_collect.py).
+The [pretraining collector](../src/anthropocene_rl/three_graph/anchored_collect.py)
+instead centers staffing draws on public counts, narrows their
+spread and shifts work requests toward recent production and
+upkeep. Both can still propose new activities. The first rollout
+above uses the original deployment profiles, so it also tests
+transfer to a different set of proposals.
+
+Before running the second generator, specify a matched repeat
+for **all 84 controllers**, without additional fits or model
+selection. Keep the original deployment random keys for the
+twelve draws. Apply the [pretraining proposal parameters](THREE_GRAPH_WORKFORCE_PRIOR.md),
+including work and staffing together. Keep every additional edit
+and all forecast weights unchanged. This tests the combined change
+in how alternatives are generated. It does not isolate one
+profession, the value of an observed count or a learned memory.
+Verify that both generators use the same public continuation,
+horizon and native opening. A changed program can have a different
+categorical draw because the random key includes the public program.
+Separate maximum and sampled choices for this reason as well.
