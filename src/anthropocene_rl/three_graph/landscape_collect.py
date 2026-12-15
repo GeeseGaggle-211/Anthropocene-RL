@@ -96,8 +96,8 @@ def profile_logits(v, candidates, i):
     return scores
 
 
-def draw(v, g, seed, t, owner, i):
-    scores = profile_logits(v, v.candidates, i)
+def draw(v, g, seed, t, owner, i, *, prior=None):
+    scores = profile_logits(v, v.candidates, i) if prior is None else prior(v, profile=i)
     key = hashlib.sha256(f"landscape-v1/{seed}/{t}/{owner}/{i}".encode()).digest()
     request = decode(v, g, 0, scores, key)
     return body(v, request, i), request.draws
@@ -116,13 +116,13 @@ def body(v, request, i):
     return dict(orders=request.orders, plans=request.plans, hunts=hunts)
 
 
-def proposals(v, seed, t, owner):
+def proposals(v, seed, t, owner, *, prior=None):
     """Diverse fixed proposal priors. No fitted policy or oracle assistance."""
     g = pack([v], Registry.fit([v]))
     seen = set()
     requests = []
     for i in range(len(PROFILES)):
-        body, _ = draw(v, g, seed, t, owner, i)
+        body, _ = draw(v, g, seed, t, owner, i, prior=prior)
         canonical = json.dumps(body, sort_keys=True, allow_nan=False)
         if canonical not in seen:
             seen.add(canonical)

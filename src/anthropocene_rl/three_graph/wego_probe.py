@@ -253,7 +253,17 @@ def play(client, start, calc, policy, shape, age, name, steps=STEPS):
                 tr = client.step(root, nonce, native=root.players)
             else:
                 public = {i: client.observe(root, i) for i in root.players}
-                requests, traces = policy.decide(name, public, shape, root.turn - 1)
+                if hasattr(policy, "decide_with_outlook"):
+                    # Capture the current frame. A late query must fail as stale,
+                    # never silently switch to the next turn.
+                    def project(owner, plan, frame=root):
+                        return client.project(frame, owner, plan)
+
+                    requests, traces = policy.decide_with_outlook(
+                        name, public, shape, root.turn - 1, project
+                    )
+                else:
+                    requests, traces = policy.decide(name, public, shape, root.turn - 1)
                 item.update(requests=pc.signature(requests), metadata=traces)
                 tr = dispatch(client, root, nonce, requests)
                 item["audit"] = audit(requests, tr)
