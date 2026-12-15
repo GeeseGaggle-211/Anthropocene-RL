@@ -32,8 +32,8 @@ The [destination forecasts](THREE_GRAPH_MOVEMENT_RETURNS.md) and
 [comparisons within a single party](THREE_GRAPH_CONDITIONAL_RETURNS.md)
 test how an Elder could still learn from those openings.
 The [dispatch accounts](#when-the-action-changes-what-the-score-measures)
-show why using a shortfall as the sole objective can reduce
-the number of people fed.
+show why minimizing the shortfall alone can reduce the amount
+of demand met and leave fewer people after the next decision.
 
 ## What changed in the experiment
 
@@ -286,8 +286,9 @@ programs that change one subject at a time.
 * **Which demand was met.** In the same dispatch decisions,
   switching the greedy question from first population to smallest
   first unmet demand reduced the reported shortfall from 42.76 to
-  21.05 per 100 units of opening need. It also reduced the portion
-  of requirements covered from 107.86 to 101.96. The requirement
+  21.05 per 100 units of opening need. In the same units, required
+  food fell from 150.62 to 123.00 and the amount covered fell
+  from 107.86 to 101.96. The requirement
   includes a growth allowance that responds to current decisions.
   After the next decision the population was 103.55 versus 142.06
   per 100 starting people. Trees also lost population. Keep
@@ -502,11 +503,12 @@ that **98 of the 211** wide menus with different population
 outcomes defeated all six linked fits. None ranked a best order
 first, even in a tie. **Across all 384 openings**, the six
 fits averaged a deficit relative to native of 6.99 people per
-100 starting people, counting shortfalls
-before averaging. Of that, 3.11 came from missing offers, 1.67
+100 starting people, counting shortfalls before averaging.
+Of that, 3.11 came from missing offers, 1.67
 persisted across all six after allowing for the missing offers,
 and 2.21 depended on which fit acted. The average difference
-in loss across the 384 openings between architectures was 2.51 people per 100, close
+in loss between architectures across all 384 openings was 2.51
+people per 100, close
 to the 2.48 difference between initializations. Those last two
 numbers measure differences relative to the best offered order.
 

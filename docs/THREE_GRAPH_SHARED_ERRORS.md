@@ -158,7 +158,8 @@ Greater visibility and explicit practice address different
 decisions. Adding local conditions and projections to the
 original practice set recovered 14 shared misses and introduced
 seven others. Adding practice to *that* representation recovered
-another 12 and introduced seven. On this last comparison average
+12 and introduced seven. Some decisions changed back on the
+second comparison, so these counts do not add. On this last comparison average
 loss fell while common loss rose. The remaining mistakes became
 more alike or more costly. Over the complete change the net
 reduction of twelve shared misses came from 18 recoveries and
