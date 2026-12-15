@@ -15,7 +15,7 @@ internal static class HarvestCases
             throw new InvalidOperationException("Unreconciled food sources.");
     }
 
-    private static object Flows(TurnRecord r, int camp)
+    internal static object Flows(TurnRecord r, int camp)
     {
         var d = r.Demographics.Single(z => z.Camp == camp);
         double Of(string kind) => r.Transfers.Where(x => x.Entity == camp && x.Kind == kind).Sum(x => x.Food);

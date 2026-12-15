@@ -149,7 +149,7 @@ internal static class HerdCases
         }
     }
 
-    private static void Sample(int seed, int i, Random rng)
+    private static void Sample(int seed, int i, Random rng, bool withFood)
     {
         bool held = seed == 83;
         var world = Make(seed, i, "fusion", rng);
@@ -201,13 +201,22 @@ internal static class HerdCases
                         var checkpoint = SaveCodec.Save(w);
                         var view = ElderObservation.Build(SaveCodec.Load(checkpoint), 0);
                         var handles = Enumerable.Range(0, view.Candidates.Length).ToDictionary(j => Key(view.Candidates[j]));
-                        var native = Period(SaveCodec.Load(checkpoint), good, ask, native: true);
-                        var branches = proposals.Select(a =>
+                        // Re-run exactly the same worlds and orders. The extra
+                        // accounting is derived from resolved turn records only.
+                        var flows = withFood ? new object[proposals.Length + 1, 2] : null;
+                        void Record(int row, int step, TurnRecord r)
+                        {
+                            if (withFood) flows[row, step] = HarvestCases.Flows(r, h.Id);
+                        }
+                        var native = Period(SaveCodec.Load(checkpoint), good, ask, native: true,
+                            observeTurn: (step, r) => Record(0, step, r));
+                        var branches = proposals.Select((a, position) =>
                         {
                             var tokens = a.tokens.Select(t => new OpportunityToken(handles[Key(basis.Candidates[t.address])], t.x)).ToArray();
                             double newborn = 0, losses = 0, firstProducts = 0, firstLand = 0;
                             void Observe(int step, TurnRecord r)
                             {
+                                Record(position + 1, step, r);
                                 foreach (var z in r.ManagedHerds.Where(z => z.Camp == h.Id))
                                 {
                                     newborn += z.NewbornAnimals;
@@ -223,7 +232,7 @@ internal static class HerdCases
                             var y = Period(SaveCodec.Load(checkpoint), good, ask, a, observeTurn: Observe);
                             return new { tokens, y, first = y.firstLocal, firstProducts, firstLand, newborn, losses };
                         }).ToArray();
-                        Console.WriteLine(JsonSerializer.Serialize(new
+                        var source = new
                         {
                             index = i,
                             species,
@@ -240,7 +249,17 @@ internal static class HerdCases
                             change = false,
                             past = Array.Empty<History>(),
                             opposite = (object)null
-                        }, Json));
+                        };
+                        object row = source;
+                        if (withFood)
+                        {
+                            if (flows.Cast<object>().Any(f => f == null))
+                                throw new InvalidOperationException("Missing resolution.");
+                            var periods = Enumerable.Range(0, proposals.Length + 1)
+                                .Select(j => new[] { flows[j, 0], flows[j, 1] }).ToArray();
+                            row = new { source, periods };
+                        }
+                        Console.WriteLine(JsonSerializer.Serialize(row, Json));
                     }
     }
 
@@ -252,7 +271,7 @@ internal static class HerdCases
         if (seed is not (73 or 79 or 83) || n < 1 || n > (seed == 83 ? 32 : 64)) return 2;
         var rng = new Random(seed);
         for (int k = 0; k < 6000143; k++) rng.Next();
-        for (int i = 0; i < n; i++) Sample(seed, i, rng);
+        for (int i = 0; i < n; i++) Sample(seed, i, rng, args[0] == "--herd-food");
         return 0;
     }
 }

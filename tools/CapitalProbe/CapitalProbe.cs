@@ -11,7 +11,7 @@ internal static class CapitalProbe
     public static int Main(string[] args)
     {
         if (args.Length > 0 && args[0] == "--practice") return PracticeCases.Emit(args);
-        if (args.Length > 0 && args[0] == "--herds") return HerdCases.Emit(args);
+        if (args.Length > 0 && args[0] is "--herds" or "--herd-food") return HerdCases.Emit(args);
         if (args.Length > 0 && args[0] == "--harvest") return HarvestCases.Emit(args);
         if (args.Length > 0 && args[0] == "--rivals") return RivalCases.Emit(args);
         if (args.Length > 0 && args[0] == "--wego") return WegoCases.Emit(args);
