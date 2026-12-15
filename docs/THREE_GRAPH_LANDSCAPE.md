@@ -165,8 +165,9 @@ No world, save or weight crosses the engines. The adapter maps the smaller
 public coastal observation to roles, fishing sites, technology and a
 settlement. No recommendations, native forecasts or unobserved site
 resources are supplied. There is one settlement and no price counterparty
-in this isolated test. The trade-enabled map and two-town panels remain
-the exchange tests.
+in this isolated test. The later [coastal markets](THREE_GRAPH_COASTAL_MARKETS.md)
+study adds a second town, varying prices, ample or depleted inshore
+fisheries, a longer horizon and Dairying on the same separate engine.
 
 For each of 48 base coasts per seed toggle Sailing, Food Preservation and
 Netmaking. Withhold the combination of all three at fit. Cross five

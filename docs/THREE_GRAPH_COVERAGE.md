@@ -84,7 +84,18 @@ A copper equipment path exists for an already equipped society.
 The direct openings provide no evidence about learning those technologies.
 Sailing is registered on this branch. The [separate coastal experiment](THREE_GRAPH_LANDSCAPE.md#separate-coastal-study)
 uses the other simulator to exercise active Sailing and Food Preservation.
-It has no second town. Keep it separate from the price-enabled cases.
+That first trial had no second town. Subsequent [coastal markets](THREE_GRAPH_COASTAL_MARKETS.md)
+add a partner and exchange wood for food or pots on the same engine.
+There were 3,606 positive offshore harvests and 10,240 deliveries
+among the 15,360 ordinary held alternatives. Keep both studies
+separate from the direct-control engine.
+
+Counting a technology as present does not establish that using it
+helps. See the [herd interventions](THREE_GRAPH_HERDS.md) for all
+six starting species and two mixtures, the [practice study](THREE_GRAPH_PRACTICE.md)
+for first-turn acquisition and the [food reconciliation](THREE_GRAPH_HARVEST.md)
+for the three forms of gathering. Changing the crew can alter all
+three. The simulator resolves their split internally.
 
 ## Reproduce the ledger
 
