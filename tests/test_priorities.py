@@ -115,3 +115,61 @@ def test_prices_and_sources_share_the_same_first_results(tmp_path):
     assert 0 < len(result["requests"]) < len(play.METHODS)
     with pytest.raises(ValueError, match="public queries"):
         play.orders([raw], d.mix.u.TOWN, spec, baselines, policies)
+
+
+def test_graded_repeat_probability_and_catalog_ties():
+    from anthropocene_rl.three_graph import goal_report as report
+
+    y = np.array([[2.0, 3.0], [2.0, 7.0], [1.0, 4.0], [0.0, 5.0], [0.0, 5.0]])
+    z = np.array([[3.0, 8.0], [2.0, 7.0], [3.0, 0.0], [1.0, 1.0], [1.0, 2.0]])
+    sizes = np.array([3, 2])
+    m = report.menus(y, z, sizes)
+    np.testing.assert_allclose(m["uniform"], [[1 / 3, 7 / 3], [0, 0]])
+    np.testing.assert_allclose(m["regret"], [[0.5, 4], [0, 0]])
+    m2 = report.menus(y, z + 4, sizes)
+    np.testing.assert_allclose(m["centered_mae"], m2["centered_mae"])
+    np.testing.assert_allclose(report.menus(y, y, sizes)["regret"], 0)
+    different = report.menus(y[::-1], z[::-1], sizes[::-1])
+    for metric in m:
+        np.testing.assert_allclose(m[metric], different[metric][::-1])
+    with pytest.raises(ValueError, match="invalid menu"):
+        report.menus(y, z, np.array([3, 1]))
+
+
+def test_request_contrast_and_lottery_without_pairing_different_starts():
+    from anthropocene_rl.three_graph import goal_report as report
+
+    cols = len(report.J)
+    x = np.zeros((2, 2, cols))
+    x[0, :, report.J["fishing"]] = [2, 6]
+    x[1, :, report.J["products"]] = [1, 1]
+    baseline = np.zeros_like(x)
+    baseline[:, :, report.J["products"]] = 2
+    code = report.CODES[-1]
+    result = report.compare(x, baseline, code, np.array([False, True]))
+    assert result["individual"] == [1, -0.5] and result["gain"] == 0.25
+    assert result["where_variable"] == 0.75
+    assert result["positive"] == 1 and result["negative"] == 2
+    assert report.compare(x, x, code, np.zeros(2, bool))["where_variable"] is None
+    assert len(report.g.DIRECT) == 226 and len(set(report.g.RANKERS)) == 41
+    assert set(report.FRESH) <= {
+        k
+        for k, _ in report.g.redraw.menus(
+            dict(counts=np.array([1]), indices=np.zeros((20, 1, 4), dtype=int))
+        )
+    }
+
+
+def test_published_economic_priorities():
+    import json
+
+    from anthropocene_rl.three_graph import goal_report as report
+
+    out = report.g.OUTPUT
+    files = ("priorities-menu", "priorities-fresh", "priorities-direct", "union", "redraw")
+    tables = report.tables(*(report.r.arrays(out / (k + ".npz")) for k in files))
+    saved = json.loads((out / "priorities.json").read_text())
+    refs = saved.pop("sha256")
+    assert refs == {k + ".npz": report.g.lr.checksum(out / (k + ".npz")) for k in files}
+    assert saved.pop("inputs")
+    assert saved == json.loads(json.dumps(tables, allow_nan=False))
