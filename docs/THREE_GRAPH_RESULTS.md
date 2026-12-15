@@ -1,5 +1,9 @@
 # What the Elder learned about competing resources
 
+See [what public forecasts teach the Elder](THREE_GRAPH_FORECAST_RESULTS.md)
+for the action-level experiments, comparisons with simpler methods,
+and the size of the gap that persists even with perfect selection.
+
 **A perfect short-term food selector can still lose people.** Even
 with the best demographic tie break, maximizing first food in the
 [services menu](THREE_GRAPH_SERVICES.md) retained only .876 residents

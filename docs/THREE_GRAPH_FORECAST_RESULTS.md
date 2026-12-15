@@ -1,0 +1,143 @@
+# What public forecasts teach the Elder
+
+**A forecast helps most when it describes the consequence of the
+specific decision under consideration.** Changing the workforce,
+reordering two jobs and reducing a herd target each require a different
+calculation. Several of the largest gains came from making existing
+public quantities easier to combine. A good numerical estimate still
+has to reach the action distribution, and that distribution has to
+offer the relevant program.
+
+These are local supervised diagnostics. They provide evidence about
+where the earlier [economic tests](THREE_GRAPH_RESULTS.md) lost signal.
+The comparisons use the graph encoder, a flat MLP and their combination.
+Each neural comparison uses paired initializations 73 and 79. Stream
+83 is reused for inspection. There are no independent confirmation runs
+or policy updates from realized rewards here. No encoder has cleared a
+selection gate.
+
+## What changed in the experiment
+
+1. **Public state.** Expose the existing stocks, occupations, service
+   gaps, prior work, field conditions and candidate requirements in
+   physical units. Preserve missing values, unavailable actions and
+   periods with no receipts.
+2. **Optional action forecast.** Ask the existing native public
+   estimator about a proposed order on detached state, or calculate
+   a coarse public approximation in the harness. Label each source.
+   No settlement, realized production or private supplier valuation
+   is part of that query.
+3. **Training targets.** For identical openings resolve alternative
+   orders. Teach levels, changes against a reference, relative costs
+   between competing orders and, in some tests, an explicit correction
+   to a rough calculation. Fit statistics and learned estimates on
+   fitting streams only. Keep the shared decoder.
+4. **Separate tests.** Score a fixed set of alternatives. Inspect a
+   fresh sample with all active decisions including trade. Repeat
+   simultaneous orders over time. These are different tests of the Elder.
+
+The actor retains control over workforce allocation. A query does not
+reserve any labor or repair an order. A selected program uses a
+different distribution from that of the original sample. Crediting
+selection to the original likelihood would be invalid for PPO.
+
+## Which visibility changes helped?
+
+Each cell gives **loss before → loss after**, lower is better.
+The units differ by row. The comparisons in a row use the same
+inspection openings and interventions. The simple controls receive
+the same choices.
+
+| Physical question and change in inputs | Graph | Flat | Combined | Other evidence |
+|---|---:|---:|---:|---|
+| [Farm or herd](THREE_GRAPH_FIELD_FORECAST.md), complete two-turn harvest missed excluding slaughter, public summaries → field counts and staffing products | 6.40 → 1.77 | 6.84 → 2.77 | 6.03 → 2.64 | Trees 2.87 with field inputs |
+| [Which job goes first](THREE_GRAPH_JOB_OUTLOOK.md), value missed × 1,000, ledger → add projected output and gaps | 7.705 → 4.487 | 6.848 → 4.196 | 6.740 → 3.799 | Quantity rule 4.573, trees 5.659 |
+| [Stewardship and upkeep](THREE_GRAPH_RETURN_AUDIT.md#stewardship-and-upkeep), first population missed in percentage points per person, service accounts → also add outlook | .292 → 1.237 | .185 → .341 | .301 → 1.142 | Plain trees .240 |
+| [Herd target under scarcity](THREE_GRAPH_FRESH_HOUSEHOLDS.md), score missed at .25, conditional → correct a public calculation | .08050 → .00739 | .15643 → .00800 | .15654 → .00669 | Calculation .00877, trees .03284 |
+
+**What the comparisons isolate**
+
+* On the [cultivation grid](THREE_GRAPH_CROSSOVER.md), changes in
+  productive fields can change the better use of labor even when
+  land area and technology are fixed. The field representation also
+  supplies products of staffing and terrain. The [uneven fields
+  study](THREE_GRAPH_UNEVEN_FIELDS.md) tests what that distinction buys.
+* Across 2,052 priority comparisons, the detailed public forecast helped
+  all six paired fits in aggregate. On the unfamiliar map shape and
+  fishing or herding equipment, the [simple quantity ratio](THREE_GRAPH_ORDER_BOOK.md)
+  beat all three bands heads. On the [service grid](THREE_GRAPH_SERVICES.md)
+  the public food midpoint never changed. Staffing and upkeep still
+  changed first population by more than a percentage point in 76 of
+  240 openings. Providing a projection of the wrong quantity can hurt.
+* On 624 low-reserve orders from 24 new economic starts, the [rough
+  rule](THREE_GRAPH_RELIEF.md#forecast-available-before-decisions)
+  reduced first unmet food from 31.94% to 6.44% of opening need by changing only one
+  quantity. Most of the improvement was already in that calculation.
+  The learned corrections retained slightly more animals. All three
+  gave up score against the calculation at the smaller .05 charge.
+  These charges are sensitivity probes. They imply no choice of a
+  posttraining reward.
+
+## Can the actor actually use the information?
+
+At 384 matched openings, asking each actor to rank four of its
+own [fresh draws](THREE_GRAPH_SAMPLING.md) increased first population
+per opening resident. The [shortfall analysis](THREE_GRAPH_SHORTFALL.md)
+takes the deficit against the native answer at each opening before
+averaging. Its last column counts the fraction of **remaining
+deficit** that even knowing the exact outcomes of the four would
+leave. This differs from subtracting means because the latter lets
+gains elsewhere offset losses.
+
+| Actor and own ranking | First draw | Selected of four | Best of four in hindsight | Unrecoverable with these orders |
+|---|---:|---:|---:|---:|
+| Graph | 1.0201 | 1.0433 | 1.0637 | 73.9% |
+| Flat | 1.0190 | 1.0421 | 1.0638 | 71.1% |
+| Combined | 1.0181 | 1.0441 | 1.0633 | 74.4% |
+| Trees | 1.0369 | 1.0560 | 1.0693 | 79.8% |
+
+Native averaged 1.0925 on these same decisions. Each comparison
+lets the native planner use its own actions. It can exceed all
+four, tie them or do worse. The 144 towns and 240 map openings
+have very different sources of loss. Eleven map openings use the
+reserved player slot. See the [access audit](THREE_GRAPH_PARTICIPATION.md).
+
+An example of the upstream problem is the [ordinary choice to stay
+or move](THREE_GRAPH_GATE_WEIGHT.md). A mobile program may contain
+no editable herd target. Even hindsight missed 36.31% of meals on
+103 such low-stock orders. It missed .335% on the 521 editable
+ones when minimizing unmet need. In the [paired household
+test](THREE_GRAPH_FRESH_HOUSEHOLDS.md), rerunning the choice with the
+learned link and using the same public calculation for the herd target
+brought the three actors below 3% each. Staying can also mean giving
+up a valuable migration. These short-run results do not authorize
+blocking movement or forcing a change in the herd.
+
+In [4,416 short continuations](THREE_GRAPH_FRESH_HOUSEHOLDS.md#results-after-six-decisions)
+the initial intervention reduced cumulative unmet food at low stock
+from 127–134 to 74–78 units, compared with 79 for the native opening.
+Native ate more and ended with more people and animals. Averaging
+across reserves reversed the shortage comparison. All three variants
+missed 36–38 units, compared with 35 for native. Only the first
+decision used the learned intervention.
+
+## Architecture implications
+
+The evidence identifies several failures shared by all three models.
+Keep all three comparators for pretraining. The [routing test](THREE_GRAPH_ROUTING.md)
+and [message delivery test](THREE_GRAPH_MESSAGE_SCOPE.md) found that
+the recipient of a message can matter, especially on maps. Averaging
+also changes how much values vary. Neither comparison shows a general
+graph advantage. The flat network and simple arithmetic often benefit
+from the same economic information. Inspect switches, error size,
+conditional likelihood, resulting requests and realized consequences
+separately before interpreting a lower prediction error as better play.
+
+Use the [coverage ledger](THREE_GRAPH_COVERAGE.md) to distinguish
+technologies available from jobs actually executed. No procedure here
+enumerates all continuous orders. Physical results are tied to the
+[Direct Elder simulator](https://github.com/GeeseGaggle-211/Anthropocene/commit/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2).
+The [coastal comparison](THREE_GRAPH_COASTAL_MARKETS.md) uses a
+different engine and remains separate. The linked pages give
+reproduction steps and the [numeric archives](../evidence/three-graph-elder/opportunity)
+contain the inspection data.
