@@ -28220,6 +28220,8 @@
     "frozen_to_ledger": {
       "graph_absolute_73": {
         "change": -0.005636195,
+        "rounded_signal": -0.002256146,
+        "rounded_zero": -0.006150508,
         "by_opening": -0.005636195,
         "improved": 67,
         "worse": 46,
@@ -28401,6 +28403,8 @@
       },
       "graph_cost_73": {
         "change": -0.000256187,
+        "rounded_signal": -0.001511142,
+        "rounded_zero": -6.523e-05,
         "by_opening": -0.000256187,
         "improved": 59,
         "worse": 59,
@@ -28582,6 +28586,8 @@
       },
       "flat_absolute_73": {
         "change": -0.001917896,
+        "rounded_signal": 0.001829876,
+        "rounded_zero": -0.002488163,
         "by_opening": -0.001917896,
         "improved": 62,
         "worse": 53,
@@ -28763,6 +28769,8 @@
       },
       "flat_cost_73": {
         "change": -0.001756296,
+        "rounded_signal": -0.005917793,
+        "rounded_zero": -0.001123075,
         "by_opening": -0.001756296,
         "improved": 70,
         "worse": 45,
@@ -28944,6 +28952,8 @@
       },
       "combined_absolute_73": {
         "change": 0.000602451,
+        "rounded_signal": 0.004947338,
+        "rounded_zero": -5.8674e-05,
         "by_opening": 0.000602451,
         "improved": 51,
         "worse": 67,
@@ -29125,6 +29135,8 @@
       },
       "combined_cost_73": {
         "change": -0.001274151,
+        "rounded_signal": -0.000122037,
+        "rounded_zero": -0.001449458,
         "by_opening": -0.001274151,
         "improved": 71,
         "worse": 48,
@@ -29306,6 +29318,8 @@
       },
       "graph_absolute_79": {
         "change": -0.00365201,
+        "rounded_signal": -0.003382345,
+        "rounded_zero": -0.003693043,
         "by_opening": -0.00365201,
         "improved": 68,
         "worse": 48,
@@ -29487,6 +29501,8 @@
       },
       "graph_cost_79": {
         "change": 0.000541541,
+        "rounded_signal": -0.010404099,
+        "rounded_zero": 0.002207048,
         "by_opening": 0.000541541,
         "improved": 67,
         "worse": 52,
@@ -29668,6 +29684,8 @@
       },
       "flat_absolute_79": {
         "change": -0.002172879,
+        "rounded_signal": -0.000164898,
+        "rounded_zero": -0.002478417,
         "by_opening": -0.002172879,
         "improved": 67,
         "worse": 49,
@@ -29849,6 +29867,8 @@
       },
       "flat_cost_79": {
         "change": -0.003258756,
+        "rounded_signal": -0.003291454,
+        "rounded_zero": -0.00325378,
         "by_opening": -0.003258756,
         "improved": 76,
         "worse": 42,
@@ -30030,6 +30050,8 @@
       },
       "combined_absolute_79": {
         "change": -0.002079819,
+        "rounded_signal": 0.001000385,
+        "rounded_zero": -0.002548508,
         "by_opening": -0.002079819,
         "improved": 61,
         "worse": 55,
@@ -30211,6 +30233,8 @@
       },
       "combined_cost_79": {
         "change": -0.000487314,
+        "rounded_signal": 0.003118256,
+        "rounded_zero": -0.001035944,
         "by_opening": -0.000487314,
         "improved": 61,
         "worse": 56,
@@ -30394,6 +30418,8 @@
     "ledger_to_direction": {
       "graph_absolute_73": {
         "change": -4.6157e-05,
+        "rounded_signal": 0.002312105,
+        "rounded_zero": -0.000404994,
         "by_opening": -4.6157e-05,
         "improved": 44,
         "worse": 61,
@@ -30575,6 +30601,8 @@
       },
       "graph_cost_73": {
         "change": 0.001192187,
+        "rounded_signal": 0.0055865,
+        "rounded_zero": 0.000523541,
         "by_opening": 0.001192187,
         "improved": 50,
         "worse": 68,
@@ -30756,6 +30784,8 @@
       },
       "flat_absolute_73": {
         "change": 0.001268769,
+        "rounded_signal": 0.002655854,
+        "rounded_zero": 0.001057707,
         "by_opening": 0.001268769,
         "improved": 54,
         "worse": 63,
@@ -30937,6 +30967,8 @@
       },
       "flat_cost_73": {
         "change": 6.641e-06,
+        "rounded_signal": 0.003912094,
+        "rounded_zero": -0.000587619,
         "by_opening": 6.641e-06,
         "improved": 61,
         "worse": 52,
@@ -31118,6 +31150,8 @@
       },
       "combined_absolute_73": {
         "change": -0.000862794,
+        "rounded_signal": 0.005498334,
+        "rounded_zero": -0.001830714,
         "by_opening": -0.000862794,
         "improved": 52,
         "worse": 61,
@@ -31299,6 +31333,8 @@
       },
       "combined_cost_73": {
         "change": -0.000371979,
+        "rounded_signal": 0.002809432,
+        "rounded_zero": -0.000856068,
         "by_opening": -0.000371979,
         "improved": 59,
         "worse": 59,
@@ -31480,6 +31516,8 @@
       },
       "graph_absolute_79": {
         "change": 0.002680477,
+        "rounded_signal": 0.009111815,
+        "rounded_zero": 0.001701873,
         "by_opening": 0.002680477,
         "improved": 53,
         "worse": 61,
@@ -31661,6 +31699,8 @@
       },
       "graph_cost_79": {
         "change": -0.001418724,
+        "rounded_signal": 0.010198568,
+        "rounded_zero": -0.003186431,
         "by_opening": -0.001418724,
         "improved": 56,
         "worse": 60,
@@ -31842,6 +31882,8 @@
       },
       "flat_absolute_79": {
         "change": -0.001356155,
+        "rounded_signal": 0.00389458,
+        "rounded_zero": -0.002155115,
         "by_opening": -0.001356155,
         "improved": 61,
         "worse": 51,
@@ -32023,6 +32065,8 @@
       },
       "flat_cost_79": {
         "change": 3.8297e-05,
+        "rounded_signal": 0.002338677,
+        "rounded_zero": -0.000311732,
         "by_opening": 3.8297e-05,
         "improved": 61,
         "worse": 55,
@@ -32204,6 +32248,8 @@
       },
       "combined_absolute_79": {
         "change": 0.000877642,
+        "rounded_signal": 0.006906682,
+        "rounded_zero": -3.9747e-05,
         "by_opening": 0.000877642,
         "improved": 59,
         "worse": 58,
@@ -32385,6 +32431,8 @@
       },
       "combined_cost_79": {
         "change": 0.000660022,
+        "rounded_signal": 0.005995336,
+        "rounded_zero": -0.000151808,
         "by_opening": 0.000660022,
         "improved": 45,
         "worse": 69,
@@ -32568,6 +32616,8 @@
     "direction_to_rough": {
       "graph_absolute_73": {
         "change": -0.001313869,
+        "rounded_signal": 0.000910746,
+        "rounded_zero": -0.00165237,
         "by_opening": -0.001313869,
         "improved": 67,
         "worse": 40,
@@ -32749,6 +32799,8 @@
       },
       "graph_cost_73": {
         "change": -0.001936012,
+        "rounded_signal": -0.002807402,
+        "rounded_zero": -0.00180342,
         "by_opening": -0.001936012,
         "improved": 81,
         "worse": 38,
@@ -32930,6 +32982,8 @@
       },
       "flat_absolute_73": {
         "change": -0.001369384,
+        "rounded_signal": -0.001037515,
+        "rounded_zero": -0.001419881,
         "by_opening": -0.001369384,
         "improved": 70,
         "worse": 46,
@@ -33111,6 +33165,8 @@
       },
       "flat_cost_73": {
         "change": 0.000493007,
+        "rounded_signal": -9.6742e-05,
+        "rounded_zero": 0.000582745,
         "by_opening": 0.000493007,
         "improved": 51,
         "worse": 61,
@@ -33292,6 +33348,8 @@
       },
       "combined_absolute_73": {
         "change": -0.00051902,
+        "rounded_signal": -0.003862507,
+        "rounded_zero": -1.027e-05,
         "by_opening": -0.00051902,
         "improved": 63,
         "worse": 49,
@@ -33473,6 +33531,8 @@
       },
       "combined_cost_73": {
         "change": 0.000443261,
+        "rounded_signal": -5.0952e-05,
+        "rounded_zero": 0.000518461,
         "by_opening": 0.000443261,
         "improved": 62,
         "worse": 55,
@@ -33654,6 +33714,8 @@
       },
       "graph_absolute_79": {
         "change": -0.000139094,
+        "rounded_signal": 0.008278484,
+        "rounded_zero": -0.001419926,
         "by_opening": -0.000139094,
         "improved": 61,
         "worse": 53,
@@ -33835,6 +33897,8 @@
       },
       "graph_cost_79": {
         "change": 0.00240732,
+        "rounded_signal": 0.000306437,
+        "rounded_zero": 0.002726994,
         "by_opening": 0.00240732,
         "improved": 49,
         "worse": 65,
@@ -34016,6 +34080,8 @@
       },
       "flat_absolute_79": {
         "change": 0.0001704,
+        "rounded_signal": 0.001030021,
+        "rounded_zero": 3.9599e-05,
         "by_opening": 0.0001704,
         "improved": 62,
         "worse": 49,
@@ -34197,6 +34263,8 @@
       },
       "flat_cost_79": {
         "change": 0.00079208,
+        "rounded_signal": 0.003461859,
+        "rounded_zero": 0.000385842,
         "by_opening": 0.00079208,
         "improved": 45,
         "worse": 68,
@@ -34378,6 +34446,8 @@
       },
       "combined_absolute_79": {
         "change": 0.000647519,
+        "rounded_signal": 0.001492956,
+        "rounded_zero": 0.000518876,
         "by_opening": 0.000647519,
         "improved": 52,
         "worse": 64,
@@ -34559,6 +34629,8 @@
       },
       "combined_cost_79": {
         "change": 0.000648261,
+        "rounded_signal": 0.001620251,
+        "rounded_zero": 0.000500361,
         "by_opening": 0.000648261,
         "improved": 59,
         "worse": 56,
@@ -34742,6 +34814,8 @@
     "rough_to_continuous": {
       "graph_absolute_73": {
         "change": 0.000825977,
+        "rounded_signal": 0.001240522,
+        "rounded_zero": 0.000762899,
         "by_opening": 0.000825977,
         "improved": 45,
         "worse": 60,
@@ -34923,6 +34997,8 @@
       },
       "graph_cost_73": {
         "change": -0.000381733,
+        "rounded_signal": -0.000557075,
+        "rounded_zero": -0.000355053,
         "by_opening": -0.000381733,
         "improved": 67,
         "worse": 49,
@@ -35104,6 +35180,8 @@
       },
       "flat_absolute_73": {
         "change": 6.4986e-05,
+        "rounded_signal": 2.8005e-05,
+        "rounded_zero": 7.0614e-05,
         "by_opening": 6.4986e-05,
         "improved": 53,
         "worse": 59,
@@ -35285,6 +35363,8 @@
       },
       "flat_cost_73": {
         "change": 8.8941e-05,
+        "rounded_signal": 0.000145082,
+        "rounded_zero": 8.0399e-05,
         "by_opening": 8.8941e-05,
         "improved": 52,
         "worse": 57,
@@ -35466,6 +35546,8 @@
       },
       "combined_absolute_73": {
         "change": 3.9853e-05,
+        "rounded_signal": -9.0071e-05,
+        "rounded_zero": 5.9622e-05,
         "by_opening": 3.9853e-05,
         "improved": 57,
         "worse": 53,
@@ -35647,6 +35729,8 @@
       },
       "combined_cost_73": {
         "change": 4.7824e-05,
+        "rounded_signal": 4.6717e-05,
+        "rounded_zero": 4.7992e-05,
         "by_opening": 4.7824e-05,
         "improved": 52,
         "worse": 62,
@@ -35828,6 +35912,8 @@
       },
       "graph_absolute_79": {
         "change": 0.000160694,
+        "rounded_signal": -0.004055915,
+        "rounded_zero": 0.0008023,
         "by_opening": 0.000160694,
         "improved": 48,
         "worse": 63,
@@ -36009,6 +36095,8 @@
       },
       "graph_cost_79": {
         "change": 0.000426745,
+        "rounded_signal": 0.000242817,
+        "rounded_zero": 0.000454732,
         "by_opening": 0.000426745,
         "improved": 52,
         "worse": 62,
@@ -36190,6 +36278,8 @@
       },
       "flat_absolute_79": {
         "change": 2.4936e-05,
+        "rounded_signal": 0.000394723,
+        "rounded_zero": -3.1332e-05,
         "by_opening": 2.4936e-05,
         "improved": 58,
         "worse": 51,
@@ -36371,6 +36461,8 @@
       },
       "flat_cost_79": {
         "change": 8.66e-07,
+        "rounded_signal": -0.000250379,
+        "rounded_zero": 3.9096e-05,
         "by_opening": 8.66e-07,
         "improved": 46,
         "worse": 61,
@@ -36552,6 +36644,8 @@
       },
       "combined_absolute_79": {
         "change": 0.000190119,
+        "rounded_signal": 0.000412416,
+        "rounded_zero": 0.000156294,
         "by_opening": 0.000190119,
         "improved": 53,
         "worse": 62,
@@ -36733,6 +36827,8 @@
       },
       "combined_cost_79": {
         "change": 0.000225136,
+        "rounded_signal": 0.000463353,
+        "rounded_zero": 0.000188888,
         "by_opening": 0.000225136,
         "improved": 41,
         "worse": 73,
@@ -36916,6 +37012,8 @@
     "rough_to_mute_rough": {
       "graph_absolute_73": {
         "change": 0.000556036,
+        "rounded_signal": 0.004210279,
+        "rounded_zero": 0.0,
         "by_opening": 0.000556036,
         "improved": 11,
         "worse": 20,
@@ -37097,6 +37195,8 @@
       },
       "graph_cost_73": {
         "change": 0.000202744,
+        "rounded_signal": 0.001535172,
+        "rounded_zero": 0.0,
         "by_opening": 0.000202744,
         "improved": 19,
         "worse": 36,
@@ -37278,6 +37378,8 @@
       },
       "flat_absolute_73": {
         "change": -0.000307284,
+        "rounded_signal": -0.00232674,
+        "rounded_zero": 0.0,
         "by_opening": -0.000307284,
         "improved": 20,
         "worse": 18,
@@ -37459,6 +37561,8 @@
       },
       "flat_cost_73": {
         "change": 5.6677e-05,
+        "rounded_signal": 0.000429159,
+        "rounded_zero": 0.0,
         "by_opening": 5.6677e-05,
         "improved": 19,
         "worse": 21,
@@ -37640,6 +37744,8 @@
       },
       "combined_absolute_73": {
         "change": 0.000613719,
+        "rounded_signal": 0.004647051,
+        "rounded_zero": 0.0,
         "by_opening": 0.000613719,
         "improved": 22,
         "worse": 21,
@@ -37821,6 +37927,8 @@
       },
       "combined_cost_73": {
         "change": 0.000168288,
+        "rounded_signal": 0.00127427,
+        "rounded_zero": 0.0,
         "by_opening": 0.000168288,
         "improved": 29,
         "worse": 18,
@@ -38002,6 +38110,8 @@
       },
       "graph_absolute_79": {
         "change": -0.0006498,
+        "rounded_signal": -0.00492026,
+        "rounded_zero": 0.0,
         "by_opening": -0.0006498,
         "improved": 25,
         "worse": 22,
@@ -38183,6 +38293,8 @@
       },
       "graph_cost_79": {
         "change": -8.6115e-05,
+        "rounded_signal": -0.000652061,
+        "rounded_zero": 0.0,
         "by_opening": -8.6115e-05,
         "improved": 25,
         "worse": 28,
@@ -38364,6 +38476,8 @@
       },
       "flat_absolute_79": {
         "change": -0.000385564,
+        "rounded_signal": -0.002919476,
+        "rounded_zero": 0.0,
         "by_opening": -0.000385564,
         "improved": 28,
         "worse": 19,
@@ -38545,6 +38659,8 @@
       },
       "flat_cost_79": {
         "change": -0.000460138,
+        "rounded_signal": -0.003484148,
+        "rounded_zero": 0.0,
         "by_opening": -0.000460138,
         "improved": 27,
         "worse": 15,
@@ -38726,6 +38842,8 @@
       },
       "combined_absolute_79": {
         "change": -0.000358197,
+        "rounded_signal": -0.002712249,
+        "rounded_zero": 0.0,
         "by_opening": -0.000358197,
         "improved": 30,
         "worse": 20,
@@ -38907,6 +39025,8 @@
       },
       "combined_cost_79": {
         "change": -9.2178e-05,
+        "rounded_signal": -0.000697969,
+        "rounded_zero": 0.0,
         "by_opening": -9.2178e-05,
         "improved": 25,
         "worse": 22,
@@ -39090,6 +39210,8 @@
     "continuous_to_mute_continuous": {
       "graph_absolute_73": {
         "change": 0.000458643,
+        "rounded_signal": 0.003476367,
+        "rounded_zero": -5.39e-07,
         "by_opening": 0.000458643,
         "improved": 13,
         "worse": 19,
@@ -39271,6 +39393,8 @@
       },
       "graph_cost_73": {
         "change": 0.000149355,
+        "rounded_signal": 0.0011287,
+        "rounded_zero": 3.36e-07,
         "by_opening": 0.000149355,
         "improved": 16,
         "worse": 38,
@@ -39452,6 +39576,8 @@
       },
       "flat_absolute_73": {
         "change": -0.000282349,
+        "rounded_signal": -0.002137848,
+        "rounded_zero": -1.3e-08,
         "by_opening": -0.000282349,
         "improved": 21,
         "worse": 18,
@@ -39633,6 +39759,8 @@
       },
       "flat_cost_73": {
         "change": 6.4629e-05,
+        "rounded_signal": 0.000491265,
+        "rounded_zero": -2.89e-07,
         "by_opening": 6.4629e-05,
         "improved": 22,
         "worse": 20,
@@ -39814,6 +39942,8 @@
       },
       "combined_absolute_73": {
         "change": 0.000673752,
+        "rounded_signal": 0.00513428,
+        "rounded_zero": -4.97e-06,
         "by_opening": 0.000673752,
         "improved": 24,
         "worse": 21,
@@ -39995,6 +40125,8 @@
       },
       "combined_cost_73": {
         "change": 0.00023072,
+        "rounded_signal": 0.001763091,
+        "rounded_zero": -2.448e-06,
         "by_opening": 0.00023072,
         "improved": 32,
         "worse": 19,
@@ -40176,6 +40308,8 @@
       },
       "graph_absolute_79": {
         "change": -0.000530386,
+        "rounded_signal": -0.00402757,
+        "rounded_zero": 1.751e-06,
         "by_opening": -0.000530386,
         "improved": 26,
         "worse": 20,
@@ -40357,6 +40491,8 @@
       },
       "graph_cost_79": {
         "change": -0.000138812,
+        "rounded_signal": -0.001050788,
+        "rounded_zero": -4.4e-08,
         "by_opening": -0.000138812,
         "improved": 25,
         "worse": 27,
@@ -40538,6 +40674,8 @@
       },
       "flat_absolute_79": {
         "change": -0.000359402,
+        "rounded_signal": -0.002719969,
+        "rounded_zero": -2.14e-07,
         "by_opening": -0.000359402,
         "improved": 29,
         "worse": 22,
@@ -40719,6 +40857,8 @@
       },
       "flat_cost_79": {
         "change": -0.000433093,
+        "rounded_signal": -0.003292339,
+        "rounded_zero": 1.974e-06,
         "by_opening": -0.000433093,
         "improved": 29,
         "worse": 13,
@@ -40900,6 +41040,8 @@
       },
       "combined_absolute_79": {
         "change": -0.000293884,
+        "rounded_signal": -0.002212209,
+        "rounded_zero": -1.989e-06,
         "by_opening": -0.000293884,
         "improved": 31,
         "worse": 21,
@@ -41081,6 +41223,8 @@
       },
       "combined_cost_79": {
         "change": -4.2136e-05,
+        "rounded_signal": -0.000314135,
+        "rounded_zero": -7.48e-07,
         "by_opening": -4.2136e-05,
         "improved": 27,
         "worse": 23,

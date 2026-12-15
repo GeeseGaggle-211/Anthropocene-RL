@@ -93,6 +93,8 @@ def paired_changes(a):
     by_name = {name: j for j, name in enumerate(a["policies"])}
     owners = a["cases"]
     groups = np.unique(owners)
+    raw = a["public"][:, 1] - a["public"][:, 0]
+    rounded = (np.floor(4 * abs(raw) + 0.5) > 0).any(1)
     out = {}
     for i, j in COMPARISONS:
         comparisons = {}
@@ -105,6 +107,8 @@ def paired_changes(a):
                     a0, a1 = a["delta"][[left, right], :, :2]
                     comparisons[f"{arm}_{kind}_{seed}"] = dict(
                         change=round(float(delta.mean()), 9),
+                        rounded_signal=round(float(delta[rounded].mean()), 9),
+                        rounded_zero=round(float(delta[~rounded].mean()), 9),
                         by_opening=round(float(start.mean()), 9),
                         improved=int((start < -1e-6).sum()),
                         worse=int((start > 1e-6).sum()),

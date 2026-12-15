@@ -109,5 +109,9 @@ def test_saved_order_traces():
     assert len(a["policies"]) == 96
     assert len(a["truth"]) == 2052
     detailed = f.report(a, f.r.arrays(old))
+    n = detailed["coverage"]["magnitude_nonzero"]
+    for name, row in detailed["comparisons"]["rough_to_mute_rough"].items():
+        assert row["rounded_zero"] == 0, name
+        assert abs(row["rounded_signal"] * n / len(a["truth"]) - row["change"]) < 1e-9
     for name, value in detailed.items():
         assert doc[name] == value

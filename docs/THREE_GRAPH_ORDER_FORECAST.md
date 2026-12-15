@@ -101,6 +101,17 @@ advantage on all 271 pairs with at least one nonzero magnitude. Only
 9–22 equal-value decisions per readout changed, including transitions
 to or from ties. Input sensitivity and useful extra precision differ.
 
+Restrict the fixed-weight analysis to the 271 nonzero rounded signals.
+Restoring magnitude after muting changes cost by −1.535 / +.652 graph,
+−.429 / +3.484 flat and −1.274 / +.698 combined on the two starts.
+Every pair of starts disagrees on the sign. The other 1,781 pairs
+are unchanged at fixed weights. On those same 1,781, fitting from
+scratch with direction versus with quarters changes cost by
+−1.803 / +2.727, +.583 / +.386 and +.519 / +.500 respectively.
+Refitting can move decisions even when there is no extra test-time
+signal. The saved `rough_to_mute_rough` comparison runs in the
+opposite direction to restoring the magnitude.
+
 The best tested-in-hindsight **fixed rule by this measure** was the
 quantity ratio at 4.573. Labor ratio scored 13.980, always first
 19.534 and uniform 53.459. The literal joint forecast scored 46.289,
