@@ -1,0 +1,96 @@
+# Can an Elder act on projected returns?
+
+## Plan before collecting the new interventions
+
+A single imitated program can omit the settlement's economy altogether.
+The [first repeated deployment](THREE_GRAPH_WEGO.md) also produced
+very little capital. A model can fail at finding a good alternative,
+forecasting what will happen, or getting a forecast into an actual
+decision. Test these three stages separately.
+
+Use the 640 fitting and 384 inspection openings of the
+[mixed study](THREE_GRAPH_UNION.md). Retain the graph, flat and combined
+models and the simple regressors. Match 73 and 79, inspect 83 and
+separate the unfamiliar Archipelagos shape. This reuses histories
+we have already inspected. It tests mechanisms and stability. It
+cannot select a treatment, demonstrate readiness or establish
+generalization to an independent population.
+
+### The decision
+
+Keep all twelve exploratory draws from the direct actor, including
+its full price schedules, alongside an explicit public continuation.
+Include a separate experiment with new drafts. Also let an actor
+consider concrete edits of that continuation.
+
+* Continue or cancel discretionary work and upkeep. Change the
+  stewardship share in exchange for farming. Keep the policies,
+  prices, parties and the remaining assignments paired.
+* Exchange a group of the largest available crew for farmers,
+  gatherers, herders, fishers or artisans. Bind an explicit fishing
+  ground for added fishers if possible. Mark those joint changes.
+  Use a tenth of the population in fitting and smaller or larger
+  groups at inspection. Respect obligations and current eligibility.
+* Add a named investment request, including a canal or weir when
+  offered, with the incumbent staff. Keep its prerequisites in
+  the work order. Observe failure as well as success.
+* Change only the price schedules on the same production plan.
+  Make room for trade on the scale of the visible inventory. Keep
+  every supplier's actual offer private. Report exchanges and
+  first-turn outcomes separately since quotes clear with delay.
+
+Offer each distinct submission once. An edit is voluntary. Make every
+order explicit and resolve it using unchanged native validation.
+Unchanged requests and absence of a feasible edit count in coverage.
+The choice experiment cannot generate orders outside its finite set.
+Keep the unconstrained sampled decoder as a separate comparison.
+
+### What can be seen
+
+1. Start with the usual public representation and the proposed order.
+2. Make current and previous staffing, actual preceding work, stocks,
+   prices, material needs, civic services and shortfalls easy to read
+   numerically, including differences from the reference program.
+   Keep no-recent-history and no-economic-order cases identifiable.
+3. Call the ordinary [ElderOutlook](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/ElderOutlook.cs#L70-L337)
+   on the proposed plan for each resident camp. Include the coarse
+   production, demand, shortfall and closing bands and differences.
+   Separate absence from zero. A price, expedition, service or
+   investment may change the outcome without changing the public
+   estimate. The outlook has no knowledge of future orders, depletion
+   or counterparty acceptance. Do not replace its errors with actual
+   outcomes. Measure its agreement with first gross production by
+   source where applicable. Retain the three passive gathering
+   methods as separate outcome labels.
+
+Construct all previews before any intervention resolves. Keep receipts,
+future decisions, native policy, recipe completion, hidden scarcity,
+counterparty intent, stream, panel, opening address and template
+indices out of model inputs. Fit scaling and dictionaries on fitting
+views only. Report the separate effect of putting reliable quantities
+within easy reach and that of the fallible projection. A forecast of
+a physical consequence is distinct from a reward or a binding direction.
+
+### What gets trained
+
+Use forecasts of levels and signed within-opening differences alongside
+a shared categorical decision over the submitted programs. Compare
+direct supervision, the more legible state, added projections, and
+letting a choice read predicted physical returns explicitly. Include
+a same-weight intervention on the link. Keep separate scores for
+predicted returns and the choice actually made. Record the frontier
+available in each menu, including the maximum attainable in hindsight.
+
+Ask about residents, food, capital work and exchange separately.
+These questions can disagree. Use native and continuation policies,
+mean, nearest, ridge, interaction and tree controls. Include a public
+projection rule where its assumptions apply. Use identical menus,
+ties and physical accounting. Inspect how often one head changes
+the best submission and whether the actor identifies the direction,
+including when choices differ in their price schedules alone.
+Compare realized population per opening and per resident, food and
+trade with the earlier direct policies. Measure sensitivity to
+moving the same decision into a wider menu. Evaluate repeated
+simultaneous decisions where practical. An improvement on an
+imitation or regression loss alone cannot answer the strategy question.
+No posttraining, reward choice or changes to gameplay.
