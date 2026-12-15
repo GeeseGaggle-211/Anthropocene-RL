@@ -1,0 +1,1189 @@
+{
+  "roots": 24,
+  "queries": 216,
+  "scripted": 432,
+  "traded": 360,
+  "both": 108,
+  "nonunit": 144,
+  "displaced": 153,
+  "displaced_total": 1190.6127,
+  "competitor_traded": 396,
+  "competitor_changed_imports": 180,
+  "competitor_changed_housing": 99,
+  "common_lower": {
+    "imports": 2.00234,
+    "exports": 2.18076,
+    "housing": 0.94774,
+    "left": 1.23302,
+    "cloth": 1.60388,
+    "food": 0.0,
+    "stratification": 7e-05
+  },
+  "graph": {
+    "lower": {
+      "imports": 2.43022,
+      "exports": 2.61135,
+      "housing": 1.33922,
+      "left": 1.27213,
+      "cloth": 2.16987,
+      "food": 0.0,
+      "stratification": 0.00011
+    },
+    "published": 432,
+    "traded": 180,
+    "initial": {
+      "common": {
+        "imports": 3.12666,
+        "exports": 4.50681,
+        "housing": 2.30116,
+        "left": 3.83434,
+        "cloth": 2.19303,
+        "food": 217.55057,
+        "stratification": 0.00828
+      },
+      "own": {
+        "imports": 4.162,
+        "exports": 6.83668,
+        "housing": 2.71306,
+        "left": 3.27904,
+        "cloth": 3.20759,
+        "food": 192.15045,
+        "stratification": 0.00977
+      },
+      "others": {
+        "imports": 4.10041,
+        "exports": 7.12789,
+        "housing": 2.57504,
+        "left": 2.89333,
+        "cloth": 3.45155,
+        "food": 200.82932,
+        "stratification": 0.00896
+      },
+      "price": {
+        "mae": {
+          "imports": 2.64163,
+          "exports": 4.12665,
+          "housing": 1.29471,
+          "left": 2.58924,
+          "cloth": 1.43554,
+          "food": 25.1313,
+          "stratification": 0.0022
+        },
+        "constant": {
+          "imports": 0.2078,
+          "exports": 0.61631,
+          "housing": 0.26307,
+          "left": 0.35325,
+          "cloth": 0.19723,
+          "food": 0.0,
+          "stratification": 3e-05
+        },
+        "imports": {
+          "changed": 30,
+          "direction": 30
+        },
+        "housing": {
+          "changed": 20,
+          "direction": 20
+        }
+      },
+      "floor": {
+        "mae": {
+          "imports": 2.5033,
+          "exports": 4.90229,
+          "housing": 1.81043,
+          "left": 3.76684,
+          "cloth": 1.61902,
+          "food": 10.40551,
+          "stratification": 0.00059
+        },
+        "constant": {
+          "imports": 2.63408,
+          "exports": 5.14333,
+          "housing": 1.77655,
+          "left": 3.36677,
+          "cloth": 1.73419,
+          "food": 0.0,
+          "stratification": 0.00015
+        },
+        "imports": {
+          "changed": 131,
+          "direction": 126
+        },
+        "housing": {
+          "changed": 64,
+          "direction": 60
+        }
+      },
+      "hits": {
+        "raw": 47,
+        "reserve": 117,
+        "chosen": 65,
+        "fixed": 92,
+        "adaptive": 90,
+        "available": 120,
+        "public_ceiling": 117
+      }
+    },
+    "repeat": {
+      "common": {
+        "imports": 2.98468,
+        "exports": 4.53222,
+        "housing": 2.02283,
+        "left": 3.38061,
+        "cloth": 2.16453,
+        "food": 241.00813,
+        "stratification": 0.00594
+      },
+      "own": {
+        "imports": 4.65548,
+        "exports": 7.59102,
+        "housing": 2.51591,
+        "left": 4.16767,
+        "cloth": 3.41752,
+        "food": 210.54521,
+        "stratification": 0.00665
+      },
+      "others": {
+        "imports": 4.40846,
+        "exports": 7.56201,
+        "housing": 2.19293,
+        "left": 3.73723,
+        "cloth": 3.60368,
+        "food": 220.67438,
+        "stratification": 0.00634
+      },
+      "price": {
+        "mae": {
+          "imports": 2.08482,
+          "exports": 3.58822,
+          "housing": 1.24515,
+          "left": 2.4461,
+          "cloth": 1.17497,
+          "food": 53.85764,
+          "stratification": 0.0018
+        },
+        "constant": {
+          "imports": 0.2078,
+          "exports": 0.61631,
+          "housing": 0.26307,
+          "left": 0.35325,
+          "cloth": 0.19723,
+          "food": 0.0,
+          "stratification": 3e-05
+        },
+        "imports": {
+          "changed": 30,
+          "direction": 30
+        },
+        "housing": {
+          "changed": 20,
+          "direction": 20
+        }
+      },
+      "floor": {
+        "mae": {
+          "imports": 2.50665,
+          "exports": 4.9333,
+          "housing": 1.85928,
+          "left": 4.72004,
+          "cloth": 1.61377,
+          "food": 24.57848,
+          "stratification": 0.0008
+        },
+        "constant": {
+          "imports": 2.63408,
+          "exports": 5.14333,
+          "housing": 1.77655,
+          "left": 3.36677,
+          "cloth": 1.73419,
+          "food": 0.0,
+          "stratification": 0.00015
+        },
+        "imports": {
+          "changed": 131,
+          "direction": 126
+        },
+        "housing": {
+          "changed": 64,
+          "direction": 57
+        }
+      },
+      "hits": {
+        "raw": 47,
+        "reserve": 117,
+        "chosen": 77,
+        "fixed": 93,
+        "adaptive": 110,
+        "available": 120,
+        "public_ceiling": 117
+      }
+    },
+    "independent": {
+      "common": {
+        "imports": 3.07674,
+        "exports": 4.44289,
+        "housing": 2.2567,
+        "left": 3.25419,
+        "cloth": 2.19642,
+        "food": 234.12561,
+        "stratification": 0.00629
+      },
+      "own": {
+        "imports": 3.85105,
+        "exports": 6.47412,
+        "housing": 2.32112,
+        "left": 3.17644,
+        "cloth": 3.00014,
+        "food": 217.70145,
+        "stratification": 0.00643
+      },
+      "others": {
+        "imports": 3.90151,
+        "exports": 6.86135,
+        "housing": 2.30049,
+        "left": 2.97015,
+        "cloth": 3.35015,
+        "food": 223.04131,
+        "stratification": 0.00645
+      },
+      "price": {
+        "mae": {
+          "imports": 0.78418,
+          "exports": 1.93456,
+          "housing": 1.27024,
+          "left": 1.42736,
+          "cloth": 0.70361,
+          "food": 22.18072,
+          "stratification": 0.00052
+        },
+        "constant": {
+          "imports": 0.2078,
+          "exports": 0.61631,
+          "housing": 0.26307,
+          "left": 0.35325,
+          "cloth": 0.19723,
+          "food": 0.0,
+          "stratification": 3e-05
+        },
+        "imports": {
+          "changed": 30,
+          "direction": 30
+        },
+        "housing": {
+          "changed": 20,
+          "direction": 20
+        }
+      },
+      "floor": {
+        "mae": {
+          "imports": 2.3645,
+          "exports": 4.42608,
+          "housing": 2.32697,
+          "left": 4.24456,
+          "cloth": 1.60577,
+          "food": 18.34531,
+          "stratification": 0.00066
+        },
+        "constant": {
+          "imports": 2.63408,
+          "exports": 5.14333,
+          "housing": 1.77655,
+          "left": 3.36677,
+          "cloth": 1.73419,
+          "food": 0.0,
+          "stratification": 0.00015
+        },
+        "imports": {
+          "changed": 131,
+          "direction": 126
+        },
+        "housing": {
+          "changed": 64,
+          "direction": 46
+        }
+      },
+      "hits": {
+        "raw": 47,
+        "reserve": 117,
+        "chosen": 53,
+        "fixed": 66,
+        "adaptive": 95,
+        "available": 120,
+        "public_ceiling": 117
+      }
+    },
+    "own": {
+      "common": {
+        "imports": 3.07782,
+        "exports": 4.49395,
+        "housing": 2.19578,
+        "left": 3.30015,
+        "cloth": 2.20677,
+        "food": 252.05017,
+        "stratification": 0.0061
+      },
+      "own": {
+        "imports": 3.7082,
+        "exports": 6.08579,
+        "housing": 2.14766,
+        "left": 2.66472,
+        "cloth": 2.67728,
+        "food": 237.34865,
+        "stratification": 0.00621
+      },
+      "others": {
+        "imports": 3.78094,
+        "exports": 6.59804,
+        "housing": 2.28884,
+        "left": 2.3863,
+        "cloth": 3.16402,
+        "food": 249.71648,
+        "stratification": 0.00606
+      },
+      "price": {
+        "mae": {
+          "imports": 1.11025,
+          "exports": 2.29473,
+          "housing": 1.15471,
+          "left": 1.44518,
+          "cloth": 0.47647,
+          "food": 27.19364,
+          "stratification": 0.0005
+        },
+        "constant": {
+          "imports": 0.2078,
+          "exports": 0.61631,
+          "housing": 0.26307,
+          "left": 0.35325,
+          "cloth": 0.19723,
+          "food": 0.0,
+          "stratification": 3e-05
+        },
+        "imports": {
+          "changed": 30,
+          "direction": 29
+        },
+        "housing": {
+          "changed": 20,
+          "direction": 20
+        }
+      },
+      "floor": {
+        "mae": {
+          "imports": 2.36905,
+          "exports": 4.46499,
+          "housing": 1.93396,
+          "left": 3.70824,
+          "cloth": 1.60276,
+          "food": 16.12279,
+          "stratification": 0.00041
+        },
+        "constant": {
+          "imports": 2.63408,
+          "exports": 5.14333,
+          "housing": 1.77655,
+          "left": 3.36677,
+          "cloth": 1.73419,
+          "food": 0.0,
+          "stratification": 0.00015
+        },
+        "imports": {
+          "changed": 131,
+          "direction": 126
+        },
+        "housing": {
+          "changed": 64,
+          "direction": 58
+        }
+      },
+      "hits": {
+        "raw": 47,
+        "reserve": 117,
+        "chosen": 51,
+        "fixed": 76,
+        "adaptive": 92,
+        "available": 120,
+        "public_ceiling": 117
+      }
+    }
+  },
+  "flat": {
+    "lower": {
+      "imports": 2.53421,
+      "exports": 2.70378,
+      "housing": 1.39397,
+      "left": 1.30981,
+      "cloth": 2.2675,
+      "food": 0.0,
+      "stratification": 0.00011
+    },
+    "published": 432,
+    "traded": 198,
+    "initial": {
+      "common": {
+        "imports": 3.4975,
+        "exports": 4.71457,
+        "housing": 2.27279,
+        "left": 5.79495,
+        "cloth": 2.45329,
+        "food": 147.40273,
+        "stratification": 0.00834
+      },
+      "own": {
+        "imports": 4.73289,
+        "exports": 7.44638,
+        "housing": 2.85652,
+        "left": 5.52967,
+        "cloth": 3.24693,
+        "food": 150.17589,
+        "stratification": 0.00755
+      },
+      "others": {
+        "imports": 4.45886,
+        "exports": 7.17917,
+        "housing": 2.88821,
+        "left": 6.25201,
+        "cloth": 3.30622,
+        "food": 154.01988,
+        "stratification": 0.00693
+      },
+      "price": {
+        "mae": {
+          "imports": 2.00889,
+          "exports": 3.7809,
+          "housing": 2.17926,
+          "left": 2.55815,
+          "cloth": 1.46278,
+          "food": 25.00235,
+          "stratification": 0.00171
+        },
+        "constant": {
+          "imports": 0.11258,
+          "exports": 0.35192,
+          "housing": 0.17965,
+          "left": 0.17227,
+          "cloth": 0.11285,
+          "food": 0.0,
+          "stratification": 2e-05
+        },
+        "imports": {
+          "changed": 27,
+          "direction": 27
+        },
+        "housing": {
+          "changed": 18,
+          "direction": 18
+        }
+      },
+      "floor": {
+        "mae": {
+          "imports": 2.60403,
+          "exports": 5.2923,
+          "housing": 2.00889,
+          "left": 3.68006,
+          "cloth": 1.82367,
+          "food": 9.28558,
+          "stratification": 0.00095
+        },
+        "constant": {
+          "imports": 2.81912,
+          "exports": 5.51041,
+          "housing": 1.97176,
+          "left": 3.53865,
+          "cloth": 1.86893,
+          "food": 0.0,
+          "stratification": 0.00016
+        },
+        "imports": {
+          "changed": 147,
+          "direction": 147
+        },
+        "housing": {
+          "changed": 81,
+          "direction": 77
+        }
+      },
+      "hits": {
+        "raw": 59,
+        "reserve": 117,
+        "chosen": 43,
+        "fixed": 93,
+        "adaptive": 89,
+        "available": 120,
+        "public_ceiling": 117
+      }
+    },
+    "repeat": {
+      "common": {
+        "imports": 2.833,
+        "exports": 4.12882,
+        "housing": 2.08557,
+        "left": 3.272,
+        "cloth": 2.19047,
+        "food": 118.15977,
+        "stratification": 0.01073
+      },
+      "own": {
+        "imports": 4.8275,
+        "exports": 7.64358,
+        "housing": 2.48915,
+        "left": 3.20224,
+        "cloth": 3.24168,
+        "food": 130.58235,
+        "stratification": 0.01049
+      },
+      "others": {
+        "imports": 4.48394,
+        "exports": 7.41512,
+        "housing": 2.41271,
+        "left": 3.50801,
+        "cloth": 3.26454,
+        "food": 144.10559,
+        "stratification": 0.01003
+      },
+      "price": {
+        "mae": {
+          "imports": 1.73277,
+          "exports": 3.32611,
+          "housing": 1.93025,
+          "left": 2.13002,
+          "cloth": 1.32341,
+          "food": 61.78276,
+          "stratification": 0.00185
+        },
+        "constant": {
+          "imports": 0.11258,
+          "exports": 0.35192,
+          "housing": 0.17965,
+          "left": 0.17227,
+          "cloth": 0.11285,
+          "food": 0.0,
+          "stratification": 2e-05
+        },
+        "imports": {
+          "changed": 27,
+          "direction": 27
+        },
+        "housing": {
+          "changed": 18,
+          "direction": 18
+        }
+      },
+      "floor": {
+        "mae": {
+          "imports": 2.69695,
+          "exports": 5.23545,
+          "housing": 1.93585,
+          "left": 4.04401,
+          "cloth": 1.75097,
+          "food": 19.97871,
+          "stratification": 0.00065
+        },
+        "constant": {
+          "imports": 2.81912,
+          "exports": 5.51041,
+          "housing": 1.97176,
+          "left": 3.53865,
+          "cloth": 1.86893,
+          "food": 0.0,
+          "stratification": 0.00016
+        },
+        "imports": {
+          "changed": 147,
+          "direction": 121
+        },
+        "housing": {
+          "changed": 81,
+          "direction": 75
+        }
+      },
+      "hits": {
+        "raw": 59,
+        "reserve": 117,
+        "chosen": 69,
+        "fixed": 102,
+        "adaptive": 105,
+        "available": 120,
+        "public_ceiling": 117
+      }
+    },
+    "independent": {
+      "common": {
+        "imports": 3.15838,
+        "exports": 4.33038,
+        "housing": 2.35435,
+        "left": 3.05349,
+        "cloth": 2.29262,
+        "food": 123.63177,
+        "stratification": 0.00952
+      },
+      "own": {
+        "imports": 3.96859,
+        "exports": 6.57705,
+        "housing": 2.47417,
+        "left": 2.16896,
+        "cloth": 2.86787,
+        "food": 127.39079,
+        "stratification": 0.0095
+      },
+      "others": {
+        "imports": 3.88755,
+        "exports": 6.6709,
+        "housing": 2.46469,
+        "left": 2.66312,
+        "cloth": 3.0341,
+        "food": 130.02625,
+        "stratification": 0.00923
+      },
+      "price": {
+        "mae": {
+          "imports": 0.78873,
+          "exports": 1.54171,
+          "housing": 1.14879,
+          "left": 1.13293,
+          "cloth": 0.55632,
+          "food": 16.71746,
+          "stratification": 0.00091
+        },
+        "constant": {
+          "imports": 0.11258,
+          "exports": 0.35192,
+          "housing": 0.17965,
+          "left": 0.17227,
+          "cloth": 0.11285,
+          "food": 0.0,
+          "stratification": 2e-05
+        },
+        "imports": {
+          "changed": 27,
+          "direction": 27
+        },
+        "housing": {
+          "changed": 18,
+          "direction": 18
+        }
+      },
+      "floor": {
+        "mae": {
+          "imports": 2.45764,
+          "exports": 4.6036,
+          "housing": 1.80272,
+          "left": 3.64587,
+          "cloth": 1.71333,
+          "food": 8.75148,
+          "stratification": 0.00045
+        },
+        "constant": {
+          "imports": 2.81912,
+          "exports": 5.51041,
+          "housing": 1.97176,
+          "left": 3.53865,
+          "cloth": 1.86893,
+          "food": 0.0,
+          "stratification": 0.00016
+        },
+        "imports": {
+          "changed": 147,
+          "direction": 147
+        },
+        "housing": {
+          "changed": 81,
+          "direction": 81
+        }
+      },
+      "hits": {
+        "raw": 59,
+        "reserve": 117,
+        "chosen": 57,
+        "fixed": 93,
+        "adaptive": 88,
+        "available": 120,
+        "public_ceiling": 117
+      }
+    },
+    "own": {
+      "common": {
+        "imports": 3.08045,
+        "exports": 4.23593,
+        "housing": 2.2684,
+        "left": 3.05682,
+        "cloth": 2.22473,
+        "food": 121.51137,
+        "stratification": 0.01009
+      },
+      "own": {
+        "imports": 3.71522,
+        "exports": 6.15853,
+        "housing": 2.34527,
+        "left": 2.11914,
+        "cloth": 2.83857,
+        "food": 128.42685,
+        "stratification": 0.01008
+      },
+      "others": {
+        "imports": 3.7258,
+        "exports": 6.22758,
+        "housing": 2.42421,
+        "left": 2.36676,
+        "cloth": 2.93197,
+        "food": 141.11179,
+        "stratification": 0.00969
+      },
+      "price": {
+        "mae": {
+          "imports": 0.62829,
+          "exports": 1.55298,
+          "housing": 1.53601,
+          "left": 0.92376,
+          "cloth": 0.40279,
+          "food": 29.81612,
+          "stratification": 0.00111
+        },
+        "constant": {
+          "imports": 0.11258,
+          "exports": 0.35192,
+          "housing": 0.17965,
+          "left": 0.17227,
+          "cloth": 0.11285,
+          "food": 0.0,
+          "stratification": 2e-05
+        },
+        "imports": {
+          "changed": 27,
+          "direction": 27
+        },
+        "housing": {
+          "changed": 18,
+          "direction": 18
+        }
+      },
+      "floor": {
+        "mae": {
+          "imports": 2.45957,
+          "exports": 4.59763,
+          "housing": 1.87049,
+          "left": 3.5565,
+          "cloth": 1.69784,
+          "food": 8.75379,
+          "stratification": 0.00038
+        },
+        "constant": {
+          "imports": 2.81912,
+          "exports": 5.51041,
+          "housing": 1.97176,
+          "left": 3.53865,
+          "cloth": 1.86893,
+          "food": 0.0,
+          "stratification": 0.00016
+        },
+        "imports": {
+          "changed": 147,
+          "direction": 147
+        },
+        "housing": {
+          "changed": 81,
+          "direction": 81
+        }
+      },
+      "hits": {
+        "raw": 59,
+        "reserve": 117,
+        "chosen": 50,
+        "fixed": 93,
+        "adaptive": 79,
+        "available": 120,
+        "public_ceiling": 117
+      }
+    }
+  },
+  "combined": {
+    "lower": {
+      "imports": 3.11752,
+      "exports": 3.12615,
+      "housing": 1.5361,
+      "left": 1.59005,
+      "cloth": 2.76857,
+      "food": 0.0,
+      "stratification": 0.00011
+    },
+    "published": 432,
+    "traded": 216,
+    "initial": {
+      "common": {
+        "imports": 3.05157,
+        "exports": 4.65922,
+        "housing": 2.99962,
+        "left": 3.78953,
+        "cloth": 2.18444,
+        "food": 157.78529,
+        "stratification": 0.0087
+      },
+      "own": {
+        "imports": 3.80876,
+        "exports": 7.11182,
+        "housing": 2.8831,
+        "left": 2.98787,
+        "cloth": 3.22625,
+        "food": 160.81725,
+        "stratification": 0.00756
+      },
+      "others": {
+        "imports": 4.03263,
+        "exports": 7.21726,
+        "housing": 3.15027,
+        "left": 3.01528,
+        "cloth": 3.00628,
+        "food": 163.70633,
+        "stratification": 0.00781
+      },
+      "price": {
+        "mae": {
+          "imports": 1.84265,
+          "exports": 2.67164,
+          "housing": 2.27479,
+          "left": 1.97455,
+          "cloth": 1.13113,
+          "food": 21.19135,
+          "stratification": 0.00304
+        },
+        "constant": {
+          "imports": 0.01752,
+          "exports": 0.04824,
+          "housing": 0.0203,
+          "left": 0.02793,
+          "cloth": 0.01755,
+          "food": 0.0,
+          "stratification": 0.0
+        },
+        "imports": {
+          "changed": 5,
+          "direction": 5
+        },
+        "housing": {
+          "changed": 2,
+          "direction": 2
+        }
+      },
+      "floor": {
+        "mae": {
+          "imports": 2.41862,
+          "exports": 5.45063,
+          "housing": 2.22262,
+          "left": 4.02675,
+          "cloth": 1.92518,
+          "food": 11.59248,
+          "stratification": 0.00079
+        },
+        "constant": {
+          "imports": 2.86324,
+          "exports": 5.88069,
+          "housing": 2.3637,
+          "left": 3.51699,
+          "cloth": 2.11941,
+          "food": 0.0,
+          "stratification": 0.00018
+        },
+        "imports": {
+          "changed": 162,
+          "direction": 162
+        },
+        "housing": {
+          "changed": 90,
+          "direction": 90
+        }
+      },
+      "hits": {
+        "raw": 48,
+        "reserve": 117,
+        "chosen": 61,
+        "fixed": 89,
+        "adaptive": 103,
+        "available": 120,
+        "public_ceiling": 117
+      }
+    },
+    "repeat": {
+      "common": {
+        "imports": 2.91744,
+        "exports": 4.22468,
+        "housing": 2.01604,
+        "left": 3.35424,
+        "cloth": 2.06544,
+        "food": 177.35742,
+        "stratification": 0.00736
+      },
+      "own": {
+        "imports": 4.22928,
+        "exports": 7.21124,
+        "housing": 2.17784,
+        "left": 3.0551,
+        "cloth": 3.18706,
+        "food": 173.9447,
+        "stratification": 0.00796
+      },
+      "others": {
+        "imports": 4.55143,
+        "exports": 7.40831,
+        "housing": 2.45427,
+        "left": 3.21739,
+        "cloth": 3.0207,
+        "food": 171.79138,
+        "stratification": 0.00808
+      },
+      "price": {
+        "mae": {
+          "imports": 1.24121,
+          "exports": 2.78515,
+          "housing": 2.47005,
+          "left": 1.17389,
+          "cloth": 0.97547,
+          "food": 21.70579,
+          "stratification": 0.00208
+        },
+        "constant": {
+          "imports": 0.01752,
+          "exports": 0.04824,
+          "housing": 0.0203,
+          "left": 0.02793,
+          "cloth": 0.01755,
+          "food": 0.0,
+          "stratification": 0.0
+        },
+        "imports": {
+          "changed": 5,
+          "direction": 5
+        },
+        "housing": {
+          "changed": 2,
+          "direction": 2
+        }
+      },
+      "floor": {
+        "mae": {
+          "imports": 2.48597,
+          "exports": 5.18406,
+          "housing": 2.14382,
+          "left": 3.61358,
+          "cloth": 1.78461,
+          "food": 16.37354,
+          "stratification": 0.00102
+        },
+        "constant": {
+          "imports": 2.86324,
+          "exports": 5.88069,
+          "housing": 2.3637,
+          "left": 3.51699,
+          "cloth": 2.11941,
+          "food": 0.0,
+          "stratification": 0.00018
+        },
+        "imports": {
+          "changed": 162,
+          "direction": 162
+        },
+        "housing": {
+          "changed": 90,
+          "direction": 90
+        }
+      },
+      "hits": {
+        "raw": 48,
+        "reserve": 117,
+        "chosen": 63,
+        "fixed": 93,
+        "adaptive": 107,
+        "available": 120,
+        "public_ceiling": 117
+      }
+    },
+    "independent": {
+      "common": {
+        "imports": 3.00298,
+        "exports": 4.26916,
+        "housing": 2.19181,
+        "left": 3.12461,
+        "cloth": 2.16085,
+        "food": 169.66504,
+        "stratification": 0.00751
+      },
+      "own": {
+        "imports": 3.89196,
+        "exports": 7.04102,
+        "housing": 2.37154,
+        "left": 2.6436,
+        "cloth": 3.17958,
+        "food": 173.30119,
+        "stratification": 0.00796
+      },
+      "others": {
+        "imports": 3.91514,
+        "exports": 6.64655,
+        "housing": 2.28299,
+        "left": 2.67597,
+        "cloth": 2.74731,
+        "food": 170.3916,
+        "stratification": 0.00797
+      },
+      "price": {
+        "mae": {
+          "imports": 0.91024,
+          "exports": 2.18521,
+          "housing": 2.60864,
+          "left": 0.89716,
+          "cloth": 0.70057,
+          "food": 12.79006,
+          "stratification": 0.00111
+        },
+        "constant": {
+          "imports": 0.01752,
+          "exports": 0.04824,
+          "housing": 0.0203,
+          "left": 0.02793,
+          "cloth": 0.01755,
+          "food": 0.0,
+          "stratification": 0.0
+        },
+        "imports": {
+          "changed": 5,
+          "direction": 2
+        },
+        "housing": {
+          "changed": 2,
+          "direction": 2
+        }
+      },
+      "floor": {
+        "mae": {
+          "imports": 2.26458,
+          "exports": 4.42017,
+          "housing": 2.06032,
+          "left": 3.83521,
+          "cloth": 1.71267,
+          "food": 7.26951,
+          "stratification": 0.00063
+        },
+        "constant": {
+          "imports": 2.86324,
+          "exports": 5.88069,
+          "housing": 2.3637,
+          "left": 3.51699,
+          "cloth": 2.11941,
+          "food": 0.0,
+          "stratification": 0.00018
+        },
+        "imports": {
+          "changed": 162,
+          "direction": 162
+        },
+        "housing": {
+          "changed": 90,
+          "direction": 88
+        }
+      },
+      "hits": {
+        "raw": 48,
+        "reserve": 117,
+        "chosen": 59,
+        "fixed": 98,
+        "adaptive": 102,
+        "available": 120,
+        "public_ceiling": 117
+      }
+    },
+    "own": {
+      "common": {
+        "imports": 2.92249,
+        "exports": 4.25954,
+        "housing": 2.12286,
+        "left": 3.18388,
+        "cloth": 2.1114,
+        "food": 173.04449,
+        "stratification": 0.00743
+      },
+      "own": {
+        "imports": 3.7068,
+        "exports": 6.56444,
+        "housing": 2.2401,
+        "left": 2.48393,
+        "cloth": 3.14733,
+        "food": 171.23206,
+        "stratification": 0.00774
+      },
+      "others": {
+        "imports": 3.99044,
+        "exports": 6.69467,
+        "housing": 2.44639,
+        "left": 2.67428,
+        "cloth": 2.91078,
+        "food": 169.10999,
+        "stratification": 0.00793
+      },
+      "price": {
+        "mae": {
+          "imports": 0.77347,
+          "exports": 1.57917,
+          "housing": 1.43,
+          "left": 0.88124,
+          "cloth": 0.62482,
+          "food": 11.95744,
+          "stratification": 0.00085
+        },
+        "constant": {
+          "imports": 0.01752,
+          "exports": 0.04824,
+          "housing": 0.0203,
+          "left": 0.02793,
+          "cloth": 0.01755,
+          "food": 0.0,
+          "stratification": 0.0
+        },
+        "imports": {
+          "changed": 5,
+          "direction": 5
+        },
+        "housing": {
+          "changed": 2,
+          "direction": 2
+        }
+      },
+      "floor": {
+        "mae": {
+          "imports": 2.3336,
+          "exports": 4.68035,
+          "housing": 2.115,
+          "left": 3.27769,
+          "cloth": 1.69828,
+          "food": 10.35587,
+          "stratification": 0.00071
+        },
+        "constant": {
+          "imports": 2.86324,
+          "exports": 5.88069,
+          "housing": 2.3637,
+          "left": 3.51699,
+          "cloth": 2.11941,
+          "food": 0.0,
+          "stratification": 0.00018
+        },
+        "imports": {
+          "changed": 162,
+          "direction": 162
+        },
+        "housing": {
+          "changed": 90,
+          "direction": 90
+        }
+      },
+      "hits": {
+        "raw": 48,
+        "reserve": 117,
+        "chosen": 74,
+        "fixed": 95,
+        "adaptive": 100,
+        "available": 120,
+        "public_ceiling": 117
+      }
+    }
+  }
+}

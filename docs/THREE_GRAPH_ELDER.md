@@ -114,3 +114,6 @@ production actor. Each link includes native receipts or held outcomes and replay
   two attempts at a target under withheld institutional and labor combinations.
 * [Trade heads](THREE_GRAPH_TRADE.md) crosses civic strategies with actual bilateral exchange,
   including hidden partner inventory, learned reserve floors and fresh native execution.
+* [Competing markets](THREE_GRAPH_MARKET.md) tests domestic production against
+  exports, retrains forecasts on model-generated offers, and measures what paired
+  action supervision adds to a single observed settlement.

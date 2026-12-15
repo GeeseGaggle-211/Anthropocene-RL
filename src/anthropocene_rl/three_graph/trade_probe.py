@@ -149,8 +149,9 @@ class Trader(nn.Module):
             nn.Linear(36, 64), nn.GELU(), nn.Linear(64, 32 if self.graph else 10)
         )
 
-    def forward(self, b, rules, terms, desired):
-        public, idx, ids, flat = b
+    def represent(self, b):
+        public, _, ids, flat = b
+        ctx = None
         parts = [flat] if self.flat else []
         if self.graph:
             g = public.graph
@@ -159,10 +160,19 @@ class Trader(nn.Module):
             parts.extend(
                 [local[:, 0], local[:, 1], local[:, 2:].mean(1), ctx.nodes[ids].flatten(1)]
             )
-        z = self.state(torch.cat(parts, -1))
-        common = torch.cat(
+        return self.state(torch.cat(parts, -1)), ctx
+
+    @staticmethod
+    def condition(z, rules):
+        return torch.cat(
             (z[:, None].expand(-1, rules.size(1), -1), F.one_hot(rules, 3).float()), -1
         )
+
+    def forward(self, b, rules, terms, desired):
+        public, idx, _, flat = b
+        g = public.graph
+        z, ctx = self.represent(b)
+        common = self.condition(z, rules)
         forecast = self.transition(torch.cat((common, terms.flatten(2)), -1))
         query = self.goal(torch.cat((common, desired.unsqueeze(-1)), -1))
         if self.graph:
