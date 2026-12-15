@@ -10,6 +10,8 @@ internal static class CapitalProbe
 {
     public static int Main(string[] args)
     {
+        if (args.Length == 2 && (args[0] == "--history" || args[0] == "--history-delay" || args[0] == "--history-reverse"))
+            return HistoryCases.Emit(int.Parse(args[1], CultureInfo.InvariantCulture), args[0]);
         if (args.Length == 2 && args[0].StartsWith("--market-", StringComparison.Ordinal))
             return MarketCases.Emit(int.Parse(args[1], CultureInfo.InvariantCulture), args[0]);
         if (args.Length == 2 && (args[0] == "--trade-data" || args[0] == "--trade-execute"))

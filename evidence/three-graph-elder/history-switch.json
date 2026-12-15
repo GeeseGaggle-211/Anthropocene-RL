@@ -1,0 +1,1007 @@
+{
+  "persistent": {
+    "count": 32,
+    "models": {
+      "mean": {
+        "current": {
+          "regret": 0.29388,
+          "import_mae": 4.54207
+        },
+        "last": {
+          "regret": 0.29388,
+          "import_mae": 4.54207
+        },
+        "history": {
+          "regret": 0.29388,
+          "import_mae": 4.54207
+        },
+        "trial": {
+          "regret": 0.29388,
+          "import_mae": 4.54207
+        },
+        "stale": {
+          "regret": 0.29388,
+          "import_mae": 4.54207
+        }
+      },
+      "nearest": {
+        "current": {
+          "regret": 1.28025,
+          "import_mae": 6.09139
+        },
+        "last": {
+          "regret": 0.17396,
+          "import_mae": 2.40727
+        },
+        "history": {
+          "regret": 0.17396,
+          "import_mae": 2.40727
+        },
+        "trial": {
+          "regret": 0.17396,
+          "import_mae": 2.40727
+        },
+        "stale": {
+          "regret": 0.08434,
+          "import_mae": 4.30413
+        }
+      },
+      "ridge": {
+        "current": {
+          "regret": 0.15657,
+          "import_mae": 3.83881
+        },
+        "last": {
+          "regret": 0.15488,
+          "import_mae": 2.07223
+        },
+        "history": {
+          "regret": 0.13658,
+          "import_mae": 2.33825
+        },
+        "trial": {
+          "regret": 0.12248,
+          "import_mae": 2.56363
+        },
+        "stale": {
+          "regret": 0.24798,
+          "import_mae": 4.28821
+        }
+      },
+      "graph_73": {
+        "current": {
+          "regret": 0.18597,
+          "import_mae": 4.63657
+        },
+        "last": {
+          "regret": 0.49966,
+          "import_mae": 3.43561
+        },
+        "history": {
+          "regret": 0.22349,
+          "import_mae": 2.48121
+        },
+        "trial": {
+          "regret": 0.18597,
+          "import_mae": 2.66146
+        },
+        "stale": {
+          "regret": 0.26568,
+          "import_mae": 6.52282
+        }
+      },
+      "flat_73": {
+        "current": {
+          "regret": 0.20572,
+          "import_mae": 4.63631
+        },
+        "last": {
+          "regret": 0.15443,
+          "import_mae": 3.98896
+        },
+        "history": {
+          "regret": 0.17027,
+          "import_mae": 2.65059
+        },
+        "trial": {
+          "regret": 0.14921,
+          "import_mae": 3.00969
+        },
+        "stale": {
+          "regret": 0.17279,
+          "import_mae": 6.57305
+        }
+      },
+      "combined_73": {
+        "current": {
+          "regret": 0.27,
+          "import_mae": 4.74244
+        },
+        "last": {
+          "regret": 0.17988,
+          "import_mae": 4.01058
+        },
+        "history": {
+          "regret": 0.15243,
+          "import_mae": 2.7923
+        },
+        "trial": {
+          "regret": 0.11226,
+          "import_mae": 2.96157
+        },
+        "stale": {
+          "regret": 0.22824,
+          "import_mae": 6.77698
+        }
+      },
+      "graph_79": {
+        "current": {
+          "regret": 0.4353,
+          "import_mae": 4.80991
+        },
+        "last": {
+          "regret": 0.4353,
+          "import_mae": 3.58855
+        },
+        "history": {
+          "regret": 0.30116,
+          "import_mae": 2.54025
+        },
+        "trial": {
+          "regret": 0.22606,
+          "import_mae": 2.66135
+        },
+        "stale": {
+          "regret": 0.19508,
+          "import_mae": 6.26931
+        }
+      },
+      "flat_79": {
+        "current": {
+          "regret": 0.12978,
+          "import_mae": 4.74075
+        },
+        "last": {
+          "regret": 0.15788,
+          "import_mae": 3.76151
+        },
+        "history": {
+          "regret": 0.15302,
+          "import_mae": 2.54284
+        },
+        "trial": {
+          "regret": 0.12373,
+          "import_mae": 2.90555
+        },
+        "stale": {
+          "regret": 0.25952,
+          "import_mae": 6.70097
+        }
+      },
+      "combined_79": {
+        "current": {
+          "regret": 0.62992,
+          "import_mae": 5.08639
+        },
+        "last": {
+          "regret": 0.43531,
+          "import_mae": 4.12115
+        },
+        "history": {
+          "regret": 0.27528,
+          "import_mae": 2.85114
+        },
+        "trial": {
+          "regret": 0.32048,
+          "import_mae": 2.96512
+        },
+        "stale": {
+          "regret": 0.254,
+          "import_mae": 6.80654
+        }
+      },
+      "graph_food_73": {
+        "current": {
+          "regret": 0.10389,
+          "import_mae": 4.60011
+        },
+        "last": {
+          "regret": 0.10389,
+          "import_mae": 3.61493
+        },
+        "history": {
+          "regret": 0.11363,
+          "import_mae": 2.26844
+        },
+        "trial": {
+          "regret": 0.11934,
+          "import_mae": 2.74538
+        },
+        "stale": {
+          "regret": 0.19765,
+          "import_mae": 6.53073
+        }
+      },
+      "flat_food_73": {
+        "current": {
+          "regret": 0.1662,
+          "import_mae": 4.5565
+        },
+        "last": {
+          "regret": 0.21046,
+          "import_mae": 4.0306
+        },
+        "history": {
+          "regret": 0.13665,
+          "import_mae": 2.62924
+        },
+        "trial": {
+          "regret": 0.14357,
+          "import_mae": 2.9686
+        },
+        "stale": {
+          "regret": 0.1564,
+          "import_mae": 6.54316
+        }
+      },
+      "combined_food_73": {
+        "current": {
+          "regret": 0.40732,
+          "import_mae": 4.89054
+        },
+        "last": {
+          "regret": 0.20889,
+          "import_mae": 4.38747
+        },
+        "history": {
+          "regret": 0.17962,
+          "import_mae": 2.7381
+        },
+        "trial": {
+          "regret": 0.13291,
+          "import_mae": 3.21959
+        },
+        "stale": {
+          "regret": 0.20671,
+          "import_mae": 6.92021
+        }
+      },
+      "graph_food_79": {
+        "current": {
+          "regret": 0.4353,
+          "import_mae": 4.82866
+        },
+        "last": {
+          "regret": 0.23804,
+          "import_mae": 3.73558
+        },
+        "history": {
+          "regret": 0.20253,
+          "import_mae": 2.55441
+        },
+        "trial": {
+          "regret": 0.10349,
+          "import_mae": 2.84892
+        },
+        "stale": {
+          "regret": 0.17411,
+          "import_mae": 6.32722
+        }
+      },
+      "flat_food_79": {
+        "current": {
+          "regret": 0.11379,
+          "import_mae": 4.57004
+        },
+        "last": {
+          "regret": 0.09764,
+          "import_mae": 3.6004
+        },
+        "history": {
+          "regret": 0.09626,
+          "import_mae": 2.46877
+        },
+        "trial": {
+          "regret": 0.08889,
+          "import_mae": 2.69211
+        },
+        "stale": {
+          "regret": 0.13665,
+          "import_mae": 6.60057
+        }
+      },
+      "combined_food_79": {
+        "current": {
+          "regret": 0.31828,
+          "import_mae": 5.05745
+        },
+        "last": {
+          "regret": 0.25682,
+          "import_mae": 4.15806
+        },
+        "history": {
+          "regret": 0.186,
+          "import_mae": 2.81118
+        },
+        "trial": {
+          "regret": 0.11048,
+          "import_mae": 3.0247
+        },
+        "stale": {
+          "regret": 0.12472,
+          "import_mae": 6.85901
+        }
+      }
+    }
+  },
+  "delay": {
+    "count": 32,
+    "models": {
+      "mean": {
+        "current": {
+          "regret": 0.29787,
+          "import_mae": 4.7082
+        },
+        "last": {
+          "regret": 0.29787,
+          "import_mae": 4.7082
+        },
+        "history": {
+          "regret": 0.29787,
+          "import_mae": 4.7082
+        },
+        "trial": {
+          "regret": 0.29787,
+          "import_mae": 4.7082
+        },
+        "stale": {
+          "regret": 0.29787,
+          "import_mae": 4.7082
+        }
+      },
+      "nearest": {
+        "current": {
+          "regret": 0.18807,
+          "import_mae": 7.52005
+        },
+        "last": {
+          "regret": 0.17664,
+          "import_mae": 4.36616
+        },
+        "history": {
+          "regret": 1.34921,
+          "import_mae": 8.39781
+        },
+        "trial": {
+          "regret": 0.25342,
+          "import_mae": 2.30849
+        },
+        "stale": {
+          "regret": 0.08592,
+          "import_mae": 4.29987
+        }
+      },
+      "ridge": {
+        "current": {
+          "regret": 0.18832,
+          "import_mae": 4.63637
+        },
+        "last": {
+          "regret": 0.19609,
+          "import_mae": 2.14005
+        },
+        "history": {
+          "regret": 0.09553,
+          "import_mae": 2.10588
+        },
+        "trial": {
+          "regret": 0.0945,
+          "import_mae": 2.88358
+        },
+        "stale": {
+          "regret": 0.12634,
+          "import_mae": 4.21563
+        }
+      },
+      "graph_73": {
+        "current": {
+          "regret": 0.16411,
+          "import_mae": 4.50409
+        },
+        "last": {
+          "regret": 0.47792,
+          "import_mae": 3.39884
+        },
+        "history": {
+          "regret": 0.23689,
+          "import_mae": 2.8025
+        },
+        "trial": {
+          "regret": 0.16411,
+          "import_mae": 2.61572
+        },
+        "stale": {
+          "regret": 0.27887,
+          "import_mae": 6.42327
+        }
+      },
+      "flat_73": {
+        "current": {
+          "regret": 0.17863,
+          "import_mae": 4.56282
+        },
+        "last": {
+          "regret": 0.17254,
+          "import_mae": 3.9011
+        },
+        "history": {
+          "regret": 0.30038,
+          "import_mae": 2.92562
+        },
+        "trial": {
+          "regret": 0.16411,
+          "import_mae": 2.94787
+        },
+        "stale": {
+          "regret": 0.19577,
+          "import_mae": 6.46715
+        }
+      },
+      "combined_73": {
+        "current": {
+          "regret": 0.1897,
+          "import_mae": 4.65414
+        },
+        "last": {
+          "regret": 0.18386,
+          "import_mae": 4.0423
+        },
+        "history": {
+          "regret": 0.15958,
+          "import_mae": 2.97983
+        },
+        "trial": {
+          "regret": 0.16411,
+          "import_mae": 2.96087
+        },
+        "stale": {
+          "regret": 0.16857,
+          "import_mae": 6.67739
+        }
+      },
+      "graph_79": {
+        "current": {
+          "regret": 0.4648,
+          "import_mae": 4.97214
+        },
+        "last": {
+          "regret": 0.4648,
+          "import_mae": 3.61352
+        },
+        "history": {
+          "regret": 0.4167,
+          "import_mae": 2.51931
+        },
+        "trial": {
+          "regret": 0.22652,
+          "import_mae": 2.62669
+        },
+        "stale": {
+          "regret": 0.16922,
+          "import_mae": 6.43186
+        }
+      },
+      "flat_79": {
+        "current": {
+          "regret": 0.17026,
+          "import_mae": 4.65532
+        },
+        "last": {
+          "regret": 0.17485,
+          "import_mae": 3.66934
+        },
+        "history": {
+          "regret": 0.19191,
+          "import_mae": 2.65105
+        },
+        "trial": {
+          "regret": 0.17061,
+          "import_mae": 2.81214
+        },
+        "stale": {
+          "regret": 0.21598,
+          "import_mae": 6.62278
+        }
+      },
+      "combined_79": {
+        "current": {
+          "regret": 0.70811,
+          "import_mae": 5.23012
+        },
+        "last": {
+          "regret": 0.47316,
+          "import_mae": 4.11874
+        },
+        "history": {
+          "regret": 0.3189,
+          "import_mae": 2.98
+        },
+        "trial": {
+          "regret": 0.32801,
+          "import_mae": 2.95037
+        },
+        "stale": {
+          "regret": 0.24656,
+          "import_mae": 6.95009
+        }
+      },
+      "graph_food_73": {
+        "current": {
+          "regret": 0.15016,
+          "import_mae": 4.56288
+        },
+        "last": {
+          "regret": 0.15016,
+          "import_mae": 3.55219
+        },
+        "history": {
+          "regret": 0.06367,
+          "import_mae": 2.63521
+        },
+        "trial": {
+          "regret": 0.08817,
+          "import_mae": 2.67609
+        },
+        "stale": {
+          "regret": 0.18235,
+          "import_mae": 6.52664
+        }
+      },
+      "flat_food_73": {
+        "current": {
+          "regret": 0.16728,
+          "import_mae": 4.4976
+        },
+        "last": {
+          "regret": 0.20983,
+          "import_mae": 3.94211
+        },
+        "history": {
+          "regret": 0.22671,
+          "import_mae": 2.89658
+        },
+        "trial": {
+          "regret": 0.16411,
+          "import_mae": 2.9072
+        },
+        "stale": {
+          "regret": 0.21269,
+          "import_mae": 6.44028
+        }
+      },
+      "combined_food_73": {
+        "current": {
+          "regret": 0.46173,
+          "import_mae": 5.00418
+        },
+        "last": {
+          "regret": 0.22082,
+          "import_mae": 4.30484
+        },
+        "history": {
+          "regret": 0.15412,
+          "import_mae": 3.06374
+        },
+        "trial": {
+          "regret": 0.10415,
+          "import_mae": 3.12636
+        },
+        "stale": {
+          "regret": 0.22898,
+          "import_mae": 7.02952
+        }
+      },
+      "graph_food_79": {
+        "current": {
+          "regret": 0.4648,
+          "import_mae": 4.99232
+        },
+        "last": {
+          "regret": 0.24478,
+          "import_mae": 3.73691
+        },
+        "history": {
+          "regret": 0.19668,
+          "import_mae": 2.62582
+        },
+        "trial": {
+          "regret": 0.08,
+          "import_mae": 2.80388
+        },
+        "stale": {
+          "regret": 0.14865,
+          "import_mae": 6.49091
+        }
+      },
+      "flat_food_79": {
+        "current": {
+          "regret": 0.14532,
+          "import_mae": 4.4787
+        },
+        "last": {
+          "regret": 0.14251,
+          "import_mae": 3.49364
+        },
+        "history": {
+          "regret": 0.14199,
+          "import_mae": 2.57259
+        },
+        "trial": {
+          "regret": 0.13132,
+          "import_mae": 2.6308
+        },
+        "stale": {
+          "regret": 0.14764,
+          "import_mae": 6.51122
+        }
+      },
+      "combined_food_79": {
+        "current": {
+          "regret": 0.30853,
+          "import_mae": 5.20103
+        },
+        "last": {
+          "regret": 0.25487,
+          "import_mae": 4.11654
+        },
+        "history": {
+          "regret": 0.12881,
+          "import_mae": 2.93635
+        },
+        "trial": {
+          "regret": 0.04778,
+          "import_mae": 2.97184
+        },
+        "stale": {
+          "regret": 0.0788,
+          "import_mae": 7.00343
+        }
+      }
+    }
+  },
+  "reverse": {
+    "count": 32,
+    "models": {
+      "mean": {
+        "current": {
+          "regret": 0.28407,
+          "import_mae": 4.21875
+        },
+        "last": {
+          "regret": 0.28407,
+          "import_mae": 4.21875
+        },
+        "history": {
+          "regret": 0.28407,
+          "import_mae": 4.21875
+        },
+        "trial": {
+          "regret": 0.28407,
+          "import_mae": 4.21875
+        },
+        "stale": {
+          "regret": 0.28407,
+          "import_mae": 4.21875
+        }
+      },
+      "nearest": {
+        "current": {
+          "regret": 0.23801,
+          "import_mae": 5.55006
+        },
+        "last": {
+          "regret": 0.22763,
+          "import_mae": 1.91325
+        },
+        "history": {
+          "regret": 1.95868,
+          "import_mae": 10.04103
+        },
+        "trial": {
+          "regret": 0.22763,
+          "import_mae": 1.91325
+        },
+        "stale": {
+          "regret": 0.12633,
+          "import_mae": 4.68351
+        }
+      },
+      "ridge": {
+        "current": {
+          "regret": 0.18743,
+          "import_mae": 3.90534
+        },
+        "last": {
+          "regret": 0.1886,
+          "import_mae": 1.97584
+        },
+        "history": {
+          "regret": 0.15553,
+          "import_mae": 1.97064
+        },
+        "trial": {
+          "regret": 0.17793,
+          "import_mae": 2.66248
+        },
+        "stale": {
+          "regret": 0.26827,
+          "import_mae": 3.96882
+        }
+      },
+      "graph_73": {
+        "current": {
+          "regret": 0.35258,
+          "import_mae": 4.72407
+        },
+        "last": {
+          "regret": 0.44625,
+          "import_mae": 3.31346
+        },
+        "history": {
+          "regret": 0.6398,
+          "import_mae": 3.67616
+        },
+        "trial": {
+          "regret": 0.13249,
+          "import_mae": 2.53083
+        },
+        "stale": {
+          "regret": 0.36957,
+          "import_mae": 3.15248
+        }
+      },
+      "flat_73": {
+        "current": {
+          "regret": 0.17685,
+          "import_mae": 4.65801
+        },
+        "last": {
+          "regret": 0.172,
+          "import_mae": 3.89839
+        },
+        "history": {
+          "regret": 0.3603,
+          "import_mae": 3.82657
+        },
+        "trial": {
+          "regret": 0.172,
+          "import_mae": 2.97935
+        },
+        "stale": {
+          "regret": 0.19447,
+          "import_mae": 3.32024
+        }
+      },
+      "combined_73": {
+        "current": {
+          "regret": 0.23574,
+          "import_mae": 4.71882
+        },
+        "last": {
+          "regret": 0.16611,
+          "import_mae": 3.87162
+        },
+        "history": {
+          "regret": 0.28465,
+          "import_mae": 4.27319
+        },
+        "trial": {
+          "regret": 0.12659,
+          "import_mae": 2.87846
+        },
+        "stale": {
+          "regret": 0.15815,
+          "import_mae": 3.43842
+        }
+      },
+      "graph_79": {
+        "current": {
+          "regret": 0.46214,
+          "import_mae": 4.49207
+        },
+        "last": {
+          "regret": 0.46214,
+          "import_mae": 3.57782
+        },
+        "history": {
+          "regret": 0.73676,
+          "import_mae": 3.65612
+        },
+        "trial": {
+          "regret": 0.27027,
+          "import_mae": 2.76522
+        },
+        "stale": {
+          "regret": 0.47183,
+          "import_mae": 3.41918
+        }
+      },
+      "flat_79": {
+        "current": {
+          "regret": 0.21854,
+          "import_mae": 4.69487
+        },
+        "last": {
+          "regret": 0.13249,
+          "import_mae": 3.75944
+        },
+        "history": {
+          "regret": 0.17322,
+          "import_mae": 3.60899
+        },
+        "trial": {
+          "regret": 0.13398,
+          "import_mae": 2.95858
+        },
+        "stale": {
+          "regret": 0.23229,
+          "import_mae": 3.19469
+        }
+      },
+      "combined_79": {
+        "current": {
+          "regret": 0.67502,
+          "import_mae": 4.77187
+        },
+        "last": {
+          "regret": 0.4536,
+          "import_mae": 4.18274
+        },
+        "history": {
+          "regret": 0.5702,
+          "import_mae": 3.77183
+        },
+        "trial": {
+          "regret": 0.36639,
+          "import_mae": 3.07746
+        },
+        "stale": {
+          "regret": 0.42554,
+          "import_mae": 3.88778
+        }
+      },
+      "graph_food_73": {
+        "current": {
+          "regret": 0.13249,
+          "import_mae": 4.52539
+        },
+        "last": {
+          "regret": 0.12453,
+          "import_mae": 3.59894
+        },
+        "history": {
+          "regret": 0.10862,
+          "import_mae": 3.34225
+        },
+        "trial": {
+          "regret": 0.1146,
+          "import_mae": 2.79083
+        },
+        "stale": {
+          "regret": 0.10862,
+          "import_mae": 3.03484
+        }
+      },
+      "flat_food_73": {
+        "current": {
+          "regret": 0.18954,
+          "import_mae": 4.58247
+        },
+        "last": {
+          "regret": 0.21502,
+          "import_mae": 3.95956
+        },
+        "history": {
+          "regret": 0.34453,
+          "import_mae": 3.84112
+        },
+        "trial": {
+          "regret": 0.13249,
+          "import_mae": 2.94049
+        },
+        "stale": {
+          "regret": 0.20187,
+          "import_mae": 3.41404
+        }
+      },
+      "combined_food_73": {
+        "current": {
+          "regret": 0.4323,
+          "import_mae": 4.57962
+        },
+        "last": {
+          "regret": 0.23799,
+          "import_mae": 4.47181
+        },
+        "history": {
+          "regret": 0.48421,
+          "import_mae": 4.29649
+        },
+        "trial": {
+          "regret": 0.1592,
+          "import_mae": 3.32823
+        },
+        "stale": {
+          "regret": 0.24178,
+          "import_mae": 3.93484
+        }
+      },
+      "graph_food_79": {
+        "current": {
+          "regret": 0.46214,
+          "import_mae": 4.51105
+        },
+        "last": {
+          "regret": 0.28985,
+          "import_mae": 3.7751
+        },
+        "history": {
+          "regret": 0.63052,
+          "import_mae": 3.68507
+        },
+        "trial": {
+          "regret": 0.14496,
+          "import_mae": 2.95732
+        },
+        "stale": {
+          "regret": 0.4034,
+          "import_mae": 3.53359
+        }
+      },
+      "flat_food_79": {
+        "current": {
+          "regret": 0.11784,
+          "import_mae": 4.54001
+        },
+        "last": {
+          "regret": 0.12156,
+          "import_mae": 3.5755
+        },
+        "history": {
+          "regret": 0.13444,
+          "import_mae": 3.53776
+        },
+        "trial": {
+          "regret": 0.11623,
+          "import_mae": 2.7188
+        },
+        "stale": {
+          "regret": 0.14247,
+          "import_mae": 3.05157
+        }
+      },
+      "combined_food_79": {
+        "current": {
+          "regret": 0.38723,
+          "import_mae": 4.7559
+        },
+        "last": {
+          "regret": 0.29853,
+          "import_mae": 4.26238
+        },
+        "history": {
+          "regret": 0.47263,
+          "import_mae": 3.75633
+        },
+        "trial": {
+          "regret": 0.14466,
+          "import_mae": 3.15612
+        },
+        "stale": {
+          "regret": 0.30608,
+          "import_mae": 3.92528
+        }
+      }
+    }
+  }
+}

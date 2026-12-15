@@ -117,3 +117,6 @@ production actor. Each link includes native receipts or held outcomes and replay
 * [Competing markets](THREE_GRAPH_MARKET.md) tests domestic production against
   exports, retrains forecasts on model-generated offers, and measures what paired
   action supervision adds to a single observed settlement.
+* [Trading history](THREE_GRAPH_HISTORY.md) measures adaptation to supplier
+  switches, timber for food and cloth, and the opportunity cost of assigning
+  workers to cultivation, herding or fishing.
