@@ -54,3 +54,47 @@ reuses an inspected grid, so it is exploratory.
 The supervised target is two turns of gross harvest less slaughter.
 The deployed control remains direct labor allocation. This objective
 is a diagnostic, with no change to the game, actor or reward.
+
+## Information and response in the frozen models
+
+The [equivalence classes](../evidence/three-graph-elder/opportunity/field-visibility.npz)
+and [paired response table](../evidence/three-graph-elder/opportunity/field-visibility.json)
+use all 2,048 cases. The minimum loss is an empirical lower bound for
+one answer per equivalence class with this sampling distribution. It
+assumes an oracle knows the mean outcome of each choice in that class.
+
+| Visible cultivated-tile measurements removed | Distinct complete queries | Minimum pair loss | Minimum menu loss |
+|---|---:|---:|---:|
+| None | 872 | 0.005 | 0.083 |
+| Edible stock band | 872 | 0.005 | 0.083 |
+| Productivity band | 384 | 2.543 | 2.723 |
+| Both | 128 | 9.716 | 10.704 |
+
+Productivity alone distinguished 976 adjacent pairs. Of these, 124
+switched and 750 kept their preferred job by margins above one unit.
+The other visible switches involved both measurements (54). Six were
+indistinguishable. No change in any other field or offer was needed.
+This is specific to a fixture that sets edible food to 5% of potential.
+
+On the 124 productivity-only switches the mean absolute change in
+distant-herd advantage was **55.13**. On the same pairs we measured
+the absolute change in each frozen forecast. Correct means both signs
+are right. The last column counts reversals on the 750 stable pairs.
+
+| Frozen predictor | Predicted magnitude | Correct | False switch |
+|---|---:|---:|---:|
+| Herd graph, traits and relative head | 30.29 | 4.0% | 15.6% |
+| Herd flat, same condition | 19.49 | 13.7% | 12.8% |
+| Herd combined, same condition | 20.13 | 12.1% | 14.9% |
+| Herd trees | 6.33 | 4.8% | 5.6% |
+| Market trees | 13.11 | 17.7% | 6.9% |
+| Market graph, sum of relative sources | 11.27 | 11.3% | 6.4% |
+| Market flat, same condition | 7.80 | 13.7% | 5.6% |
+| Market combined, same condition | 22.24 | 18.5% | 11.1% |
+| Market flat, aggregate shared | 12.22 | 29.0% | 8.9% |
+
+The original herd graph changed its prediction by over one unit for
+every productivity-only pair. It frequently changed its estimate by
+the wrong amount or crossed at the wrong place. The herd target also
+omitted some food sources. Changing the target, the forecast inputs
+and the contrast supervision are separate interventions below.

@@ -152,3 +152,49 @@ python -m "$tg.participation_probe" "$p" wego --probe "$probe"
 python -m "$tg.participation_report" "$p" --out "$out"
 python -m pytest -q tests/test_union_prices.py -k published_participation
 ```
+
+## Husbandry and field checks
+
+For the [extreme](THREE_GRAPH_HERD_FOOD.md) and
+[intermediate](THREE_GRAPH_CROSSOVER.md) field panels we reassigned
+the owner of the same economy to an ordinary player. Replay native
+automation on every opening. Cycle one direct order at a time across
+the 48 job and price combinations in each panel. The direct check
+samples 2,048 of 98,304 direct branches **per panel**. Compare every
+measured harvest, receipt, meal, stock and trade component at tolerance
+$10^{-6}$.
+
+| Panel and control | Trading at player zero | Trading at ordinary slot | Any outcome changed | Change in harvest excluding slaughter | Change in unmet meals |
+|---|---:|---:|---:|---:|---:|
+| Extreme, automatic | 0 | 420 | 420 | +0.05721 | 0 |
+| Extreme, direct | 605 | 605 | 0 | 0 | 0 |
+| Intermediate, automatic | 0 | 330 | 330 | +0.10025 | −0.00008 |
+| Intermediate, direct | 564 | 564 | 0 | 0 | 0 |
+
+Price comparisons between direct submissions remain useful. The
+original planner had less access to the market. Use the ordinary
+reference for claims about unrestricted play. On the intermediate
+grid ordinary automation added 2.03 imports and paid 3.35 more units
+on average. Its unmet food barely moved.
+
+We also repeated the [longer comparison](THREE_GRAPH_HORIZONS.md)
+on 32 starts. One rotating direct order per start and the matched
+continuations agreed on both paths through day 2,184. Unrestricted
+automation traded in three additional starts. It still beat the best
+bid-averaged offered job for ending people and consumption in all 64
+start and continuation comparisons. Its average people advantage was
+0.0892 per initial resident at either slot. Market eligibility alone
+cannot explain this gap.
+
+[Tables](../evidence/three-graph-elder/opportunity/access.json) and
+[paired measurements](../evidence/three-graph-elder/opportunity/access.npz)
+are linked by digest to the three source archives.
+
+```bash
+mkdir -p "$lab/access"
+for k in herd gradient horizon
+do
+  dotnet "$probe" --"$k"-ordinary 83 32 | gzip -2 > "$lab/access/$k.gz"
+done
+python -m anthropocene_rl.three_graph.trade_access "$lab/access" --out "$out"
+```
