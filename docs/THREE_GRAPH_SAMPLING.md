@@ -166,6 +166,13 @@ work across four was .00495, .00482 and .00529 vs native .00646.
 These results motivate measuring missed opportunities before fitting
 a stronger ranker.
 
+The difference in the food comparison was concentrated in the
+towns. Changing from people then food to food alone gave 1.158 →
+4.947 graph, 2.593 → 4.588 flat and 2.719 → 5.702 combined there.
+On maps it gave 1.263 → 1.266, 1.292 → 1.282 and 1.301 → 1.304.
+The map sample includes 11 focal owners in the human player slot.
+For trade access see the [slot audit](THREE_GRAPH_PARTICIPATION.md).
+
 ### Replay
 
 Use the frozen `common` archives and run from the learner root with

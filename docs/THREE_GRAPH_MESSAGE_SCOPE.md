@@ -20,7 +20,7 @@ employment, consumption, continuation or action legality.
 
 Start with each original graph and combined encoder. Preserve the
 training vocabulary, public numeric features and actions, typed
-relation records, attention weights, number of incoming messages and
+relation records, attention mechanism, number of incoming messages and
 all network shapes. In each local and cross-domain attention block,
 after relation-specific reduction, change where the combined message
 and degree vector is delivered. Apply the same operation during fitting
@@ -35,7 +35,10 @@ and inspection. For recipient $i$ let $m_i$ denote that vector.
 For cross-domain blocks use the receiving domain. Every node keeps its
 own state in the residual connection. Compute means over the recipient
 population, including nodes with no incoming edges. Preserve the
-ordinary readout, optimizer, gradients, latent draws and likelihoods.
+ordinary readout, optimizer, differentiation, sampling keys and likelihood
+calculation. The change smooths the degree signal as well as message
+content. Later attention weights, gradients and sampled actions can all
+change as a result.
 Repeat the two interventions on frozen target weights when scoring
 the original proposals. This isolates immediate reliance on each
 delivery path from the ability to relearn without it.
@@ -124,12 +127,21 @@ graph issued a movement order in .525 on the recorded movement
 measure vs .482 and .480 for the two grouped fits. The full set
 of physical and behavior fields is retained in the results.
 
+This first-population effect is concentrated on generated maps.
+Graph kind minus target there was −1.86 and −2.43 percentage points.
+Graph domain gave −1.33 and −3.50. The combined changes were
+−1.12 / −.26 for kind and −1.02 / −1.23 for domain. Every town
+change was within .015 percentage points. Collapsing messages within
+each kind also removes variability. These comparisons cannot separate
+the role of degree, recipient identity and message variation.
+
 ### Selection from the same alternatives
 
 Numbers are first population missed, multiplied by 1,000. Rows
 marked frozen change message delivery only at inference. Other
 changes refit the actor and its forecasts. Profiles are the twelve
-exploratory programs. The next two columns split those same programs.
+exploratory programs, giving ten to twelve distinct submissions per
+opening. The next two columns split those same programs.
 Diverse draws one from each of the three original neural actors and
 one from trees. Rotate covers all four disjoint key assignments.
 Graph draws four times from the original graph actor.
