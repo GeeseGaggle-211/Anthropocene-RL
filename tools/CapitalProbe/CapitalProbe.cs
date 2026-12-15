@@ -10,6 +10,15 @@ internal static class CapitalProbe
 {
     public static int Main(string[] args)
     {
+        if (args.Length > 0 && args[0] == "--rivals") return RivalCases.Emit(args);
+        if (args.Length > 0 && args[0] == "--wego") return WegoCases.Emit(args);
+        if (args.Length > 0 && args[0] == "--cue") return SkillTransfer.Capacity(args);
+        if (args.Length > 0 && args[0] == "--grounds") return GroundTrials.Emit(args);
+        if (args.Length > 0 && args[0] == "--transfer") return SkillTransfer.Emit(args);
+        if (args.Length > 0 && args[0] == "--rolling") return RollingMarket.Emit(args);
+        if (args.Length > 0 && args[0] == "--skill-pairs") return SkillPairs.Emit(args);
+        if (args.Length > 0 && args[0] is "--landscape" or "--landscape-audit" or "--landscape-supplies" or "--landscape-routes") return LandscapeCases.Emit(args);
+        if (args.Length > 0 && args[0] == "--opportunity") return OpportunityCases.Emit(args);
         if (args.Length == 2 && (args[0] == "--history" || args[0] == "--history-delay" || args[0] == "--history-reverse"))
             return HistoryCases.Emit(int.Parse(args[1], CultureInfo.InvariantCulture), args[0]);
         if (args.Length == 2 && args[0].StartsWith("--market-", StringComparison.Ordinal))

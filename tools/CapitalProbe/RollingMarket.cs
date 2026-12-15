@@ -1,0 +1,113 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Text.Json;
+using Anthropocene.Simulation;
+using static OpportunityWorld;
+using static OpportunityCases;
+
+internal static class RollingMarket
+{
+    private static readonly JsonSerializerOptions Json = new() { IncludeFields = true };
+    private const int Steps = 5;
+    private sealed record Trial(byte[] start, TradeGood good, double initial, double other, int[] draw);
+    private sealed record Input(ElderObservation view, OpportunityAction[] options, object payload);
+    private sealed class Live
+    {
+        private readonly Trial trial;
+        internal readonly int index;
+        private readonly bool change;
+        private readonly List<History> past = new();
+        private byte[] state;
+
+        internal Live(Trial t, int i, bool switched)
+        {
+            trial = t;
+            index = i;
+            state = t.start;
+            change = switched;
+        }
+
+        internal Input Request(int step)
+        {
+            var w = SaveCodec.Load(state);
+            var view = ElderObservation.Build(w, 0);
+            var menu = new OpportunityMenu(view, trial.good, new Random(trial.draw[step])).Rolling(Home(w));
+            return new(view, menu, new { trial.good, view, past, branches = menu.Select(x => new { x.tokens }).ToArray() });
+        }
+
+        internal object Select(int step, Input q, int choice)
+        {
+            var good = trial.good;
+            double price = change && step >= 2 ? trial.other : trial.initial;
+            bool ai = choice == -1;
+            var w = SaveCodec.Load(state);
+            var action = ai ? null : q.options[choice];
+            var actual = Period(w, good, price, action, native: ai);
+            // These alternatives are computed only after choice. They never
+            // enter the continuing state, the public trace or the next query.
+            Result Outcome(int j) => j == choice ? actual : Period(SaveCodec.Load(state), good, price, q.options[j]);
+            double[] values = ai ? Array.Empty<double>() : Enumerable.Range(0, 3)
+                .Select(i => Outcome(choice / 3 * 3 + i).exchange).ToArray();
+            double[] food = ai || index % 8 != 0 ? Array.Empty<double>() : Enumerable.Range(0, 8)
+                .Select(i => Outcome(3 * i + choice % 3)).Select(y => y.land + y.products + y.fish).ToArray();
+            state = SaveCodec.Save(w);
+            double bid = ai ? 0 : OpportunityMenu.Bid(q.view, action);
+            if (!ai)
+            {
+                var close = ElderObservation.Build(SaveCodec.Load(state), 0);
+                var received = Observed(close, good) + (good == TradeGood.Cloth ? Observed(close, TradeGood.AnimalFabric) : 0);
+                var paid = Observed(close, TradeGood.Wood);
+                if (Math.Abs(received - actual.received) > 1e-5 || Math.Abs(paid - actual.paid) > 1e-5)
+                    throw new InvalidOperationException("Missing market receipt");
+                past.Add(new History(bid, received, paid));
+            }
+            return new { y = actual, bid, values, food };
+        }
+    }
+
+    private static Trial[] Starts(int count)
+    {
+        var rng = Stream(83, "rolling");
+        var result = new List<Trial>();
+        for (int i = 0; i < count; i++)
+        {
+            string panel = i % 3 == 0 ? "fusion" : i % 3 == 1 ? "mix" : "frontier";
+            var w = Make(83, i, panel, rng);
+            double low = .4 + .48 * rng.NextDouble(), high = 1.55 + 1.1 * rng.NextDouble();
+            bool expensive = (i / 2) % 2 == 0;
+            result.Add(new Trial(SaveCodec.Save(w), i % 2 == 0 ? TradeGood.Food : TradeGood.Cloth,
+                expensive ? high : low, expensive ? low : high, Enumerable.Range(0, Steps).Select(_ => rng.Next()).ToArray()));
+        }
+        return result.ToArray();
+    }
+
+    internal static int Emit(string[] args)
+    {
+        if (args.Length != 3) return 2;
+        int count = int.Parse(args[1], CultureInfo.InvariantCulture);
+        int runs = int.Parse(args[2], CultureInfo.InvariantCulture);
+        var starts = Starts(count);
+        for (int run = 0; run < runs; run++)
+        {
+            var live = starts.SelectMany((s, i) => new[] { new Live(s, i, false), new Live(s, i, true) }).ToArray();
+            for (int t = 0; t < Steps; t++)
+                foreach (var group in live.Chunk(16))
+                {
+                    var inputs = group.Select(x => x.Request(t)).ToArray();
+                    Console.WriteLine(JsonSerializer.Serialize(inputs.Select(x => x.payload), Json));
+                    int[] picks = JsonSerializer.Deserialize<int[]>(Console.ReadLine());
+                    if (picks.Length != inputs.Length || picks.Any(j => j < -1 || j >= 24))
+                        throw new InvalidOperationException("Unexpected plan selection");
+                    object Settle(int j)
+                    {
+                        try { return group[j].Select(t, inputs[j], picks[j]); }
+                        catch (Exception ex) { throw new InvalidOperationException($"run {run}, step {t}, opening {group[j].index}, option {picks[j]}", ex); }
+                    }
+                    Console.WriteLine(JsonSerializer.Serialize(Enumerable.Range(0, group.Length).Select(Settle), Json));
+                }
+        }
+        return 0;
+    }
+}

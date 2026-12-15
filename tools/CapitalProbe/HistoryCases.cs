@@ -13,7 +13,7 @@ internal static class HistoryCases
     private static readonly TradeGood[] Goods = { TradeGood.Wood, TradeGood.Food, TradeGood.Cloth };
     private static int Water(WorldState w, Camp c) => w.Map.Neighbor(c.Tile, 2);
 
-    private static WorldState Root(int seed, bool poor, bool timber, bool coastal)
+    internal static WorldState Root(int seed, bool poor, bool timber, bool coastal)
     {
         var rng = new Random(seed);
         var w = FarmHerdCases.Village(seed, .34, 100, seed == 83 ? 44 : seed == 73 ? 36 : 52, rng, out _, out _);
