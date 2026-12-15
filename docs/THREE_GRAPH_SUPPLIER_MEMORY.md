@@ -104,7 +104,7 @@ imports minus .75 times wood spent plus .25 times FarmTools made.
 | Combined carry | .236 | .086 | .117 | .004 | .760 | .687 | 58.29 |
 | Combined carry reset | .212 | .083 | .114 | .002 | .752 | .673 | 59.16 |
 | Combined internal | .208 | .107 | .155 | .021 | .797 | .753 | 54.83 |
-| Mean, full history | .189 | .077 | .104 | .001 | .787 | .703 | 108.83 |
+| Mean by market, job and bid band | .189 | .077 | .104 | .001 | .787 | .703 | 108.83 |
 | Neighbor, full history | .384 | .188 | .211 | .007 | .750 | .795 | 69.19 |
 | Ridge, full history | .189 | .075 | .101 | .001 | .795 | .711 | 82.30 |
 | Interaction, full history | .219 | .078 | .108 | .008 | .834 | .771 | 27.61 |
@@ -138,7 +138,10 @@ also checks every public observation and offer from the opening, plus
 all executed exploration choices. Of the 88 conflicting jobs, **85**
 had identical histories. Giving one oracle bid to both paths at every
 date costs .02693 on average. Restricting that requirement to pairs
-with identical full histories already costs .02477. These bounds
+with identical full histories already costs .02477. In all three
+other conflicting cases the current query already differed. None
+required distinguishing two equal current queries from the past.
+These bounds
 grant perfect forecasts elsewhere. The three observable conflicts
 cannot support a conclusion about the quality of institutional
 memory. Test [more informative transactions](THREE_GRAPH_TRADE_EVIDENCE.md)

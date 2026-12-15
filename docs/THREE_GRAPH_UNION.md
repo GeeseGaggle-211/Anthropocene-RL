@@ -94,3 +94,96 @@ technologies and water access. A difference between Fusion and
 Frontier cannot be attributed to those three advanced skills alone.
 Use the [factorial intervention](THREE_GRAPH_TRANSFER.md)
 for causal effects of the individual skill and facility changes.
+
+## Cross-domain results
+
+The [archive](../evidence/three-graph-elder/opportunity/union.npz)
+contains 384 inspection decisions from 240 generated map openings
+and 144 trading towns. There were 248,502 opening residents and
+11,744 distinct requests resolved across exploration and direct
+proposals, after local deduplication. The [tables](../evidence/three-graph-elder/opportunity/union.json)
+average each decision equally and pair initializations by opening.
+Towns include 36 openings with mixed herds. The map split includes
+80 Archipelagos decisions, a shape absent from fitting.
+
+These are **ending linked residents divided by opening residents**
+after one order and the common continuation. They do not measure an
+actor sustaining an economy over time.
+
+| Training set | Graph | Flat | Combined | Trees |
+|---|---:|---:|---:|---:|
+| Maps only | 1.1558 | 1.1569 | 1.1534 | 1.1804 |
+| Towns only | 1.1428 | 1.1289 | 1.1429 | 1.1353 |
+| Half of each | 1.1607 | 1.1515 | 1.1514 | 1.1807 |
+| All of both | 1.1589 | 1.1662 | 1.1622 | 1.1837 |
+| Maps only, evaluated on Archipelagos | 1.2061 | 1.2304 | 1.1903 | 1.2800 |
+| Towns only, evaluated on Archipelagos | 1.2220 | 1.2046 | 1.2256 | 1.2123 |
+| Half of each, evaluated on Archipelagos | 1.2247 | 1.2025 | 1.2118 | 1.2753 |
+| All of both, evaluated on Archipelagos | 1.2237 | 1.2548 | 1.2340 | 1.2786 |
+
+Unrestricted automation achieved 1.2078 overall and 1.3098 on
+Archipelagos. At fixed budget, mixing the two sources improved
+the graph slightly and reduced the other two neural results.
+Adding the complete new domain helped all three relative to
+maps-only fitting but doubled the number of updates. The
+structured towns by themselves weakly discriminate policies for
+this metric. Pooled graph, flat and combined averaged 1.0224,
+1.0220 and 1.0222 there, against 1.0254 for native. Generalization
+to generated economies accounts for most of the aggregate gap.
+
+### Where a broader menu helps
+
+The second budget below gives every scorer the same set of
+exploration orders and selects by predicted first population with
+the first food tie-break, before measuring both decisions. Neural
+rows use the within-opening head for this choice. Simple methods
+predict the proposal family for the direct comparison and score
+the offered actions separately for the selection comparison.
+Shortfall is unmet consumption over actual required food. Deliveries
+are observed exchanges per opening.
+
+| Pooled method | Direct first population | Direct ending population | Direct shortfall | Direct deliveries | Selected first population | Selected ending population |
+|---|---:|---:|---:|---:|---:|---:|
+| Graph | 1.0201 | 1.1589 | .1496 | .0964 | 1.0395 | 1.1827 |
+| Flat | 1.0190 | 1.1662 | .1578 | .1055 | 1.0467 | 1.1895 |
+| Combined | 1.0181 | 1.1622 | .1568 | .1120 | 1.0443 | 1.1851 |
+| Mean | 1.0129 | 1.1623 | .1537 | .2031 | 1.0183 | 1.1583 |
+| Nearest | 1.0237 | 1.1708 | .1485 | .1875 | 1.0384 | 1.1822 |
+| Ridge | 1.0175 | 1.1747 | .1509 | .1732 | 1.0351 | 1.1817 |
+| Interaction | 1.0084 | 1.1574 | .1537 | .1810 | 1.0457 | 1.1838 |
+| Trees | 1.0369 | 1.1837 | .1468 | .1680 | 1.0464 | 1.1858 |
+| Native | 1.0925 | 1.2078 | .1200 | .0703 | — | — |
+
+The best available first population averaged 1.0786, lower than
+native. In 111 openings native exceeded every teacher option.
+Within the menu 213 openings discriminated first population,
+255 discriminated ending population, 147 deliveries, 126 mastery
+and 238 infrastructure work. Selecting on true first population
+and then food yielded 1.2053 ending population. An oracle choosing
+for ending population directly averaged 1.2584. This separates
+proposal coverage from the choice of teacher. Neither oracle is
+a deployable controller.
+
+### Reproduction
+
+Use the map fit and inspection files from the [workforce study](THREE_GRAPH_WORKFORCE_PRIOR.md).
+The probe must include the ordinary-slot town generator. The same
+commands take a separate working directory for each follow-up.
+
+```bash
+p="$lab/common"
+mkdir -p "$p"
+python -m anthropocene_rl.three_graph.union_collect "$p" --probe "$probe"
+for seed in 73 79
+do
+  python -m anthropocene_rl.three_graph.union_probe "$p" fit --seed "$seed"
+done
+python -m anthropocene_rl.three_graph.union_probe "$p" draft
+python -m anthropocene_rl.three_graph.union_collect "$p" --direct --probe "$probe" \
+  --seeds 83 --shapes Towns Continents Pangaea Archipelagos
+python -m anthropocene_rl.three_graph.union_report "$p" --out "$out"
+```
+
+See the [ordering checks](THREE_GRAPH_STABILITY.md), [mode ablations](THREE_GRAPH_GATE_WEIGHT.md)
+and [independent samples](THREE_GRAPH_SAMPLING.md) for separate
+tests of batching, choice weighting and variability.

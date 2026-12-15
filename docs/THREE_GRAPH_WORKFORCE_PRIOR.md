@@ -157,6 +157,10 @@ simulated years and differs slightly with play. Compute final people
 relative to unrestricted native in each of nine shared starts, then
 average starts and initializations. Coverage is the fraction of food
 demand served across the trajectory.
+The capital column counts positive infrastructure production rows,
+including maintenance and excluding housing, as defined by
+[the native recorder](../tools/CapitalProbe/WegoCases.cs#L69-L71).
+An event need not complete a project.
 
 | Frozen actor | Ending people / native | Coverage | Mean trades | Mean capital events |
 |---|---:|---:|---:|---:|
