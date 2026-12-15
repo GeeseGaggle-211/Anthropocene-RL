@@ -249,7 +249,9 @@ def blocks(path, seed, count, *, sample=False):
             raise ValueError("extra observation")
 
 
-def run(path, seed, out, *, sample=False):
+def run(path, seed, out, *, sample=False, extra_inspection=None):
+    if extra_inspection is not None and (seed != 83 or sample):
+        raise ValueError("extra openings are for inspection only")
     models, spec = encoders(path)
     held = seed == 83
     size = 1 if sample else (g.STARTS if held else h.TRAIN)
@@ -265,7 +267,8 @@ def run(path, seed, out, *, sample=False):
         buffer.clear()
         index += 1
 
-    for q, bands, y in blocks(path, seed, size, sample=sample):
+    rows = blocks(path, seed, size, sample=sample) if extra_inspection is None else extra_inspection
+    for q, bands, y in rows:
         query = g.public_key(q)
         digest = hashlib.sha256(bands.tobytes()).hexdigest()
         if query not in keys:
@@ -281,7 +284,10 @@ def run(path, seed, out, *, sample=False):
     if buffer:
         flush()
     truth, native, first = map(np.stack, zip(*labels, strict=True))
-    if held:
+    if extra_inspection is not None:
+        if not len(panel):
+            raise ValueError("no inspection data")
+    elif held:
         earlier = r.arrays(out / "crossover.npz")
         expected = earlier["group"][:size].ravel()
         np.testing.assert_array_equal(panel, expected)

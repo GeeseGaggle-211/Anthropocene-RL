@@ -99,7 +99,7 @@ internal static class OpportunityCases
     internal static Result Period(WorldState w, TradeGood good, double ask,
         OpportunityAction action = null, bool native = false, double history = 0,
         Action<ElderForaging.FishingReceipt> observeGround = null, Action<int, TurnRecord> observeTurn = null,
-        int owner = 0)
+        int owner = 0, bool nativeOpeningOnly = false)
     {
         var h = w.Camps.Single(c => c.Player == owner);
         var s = Peer(w);
@@ -112,11 +112,12 @@ internal static class OpportunityCases
         {
             var orders = new Dictionary<int, List<Order>> { [owner] = step == 0 && action != null ? action.orders : new List<Order>() };
             var plans = new Dictionary<int, ElderPlan[]> { [1] = new[] { Standing(w, s, good, ask, true, step == 1) } };
-            if (native) h.EconomyAutomationTurns = -1;
+            bool automatic = native && (step == 0 || !nativeOpeningOnly);
+            if (automatic) h.EconomyAutomationTurns = -1;
             else plans[owner] = new[] { step == 0 && action != null ? action.plan : Standing(w, h, good, history, false, step == 1) };
             var prep = ElderDecision.Prepare(w, orders, plans);
             if (prep.Rejections.Count != 0) throw new InvalidOperationException("Rejected order");
-            if (prep.AutomatedCamps.Contains(h.Id) != native || prep.AutomatedCamps.Contains(s.Id))
+            if (prep.AutomatedCamps.Contains(h.Id) != automatic || prep.AutomatedCamps.Contains(s.Id))
                 throw new InvalidOperationException("Unexpected staffing authority");
             var resolver = new TurnResolver();
             var record = resolver.Resolve(w, prep);

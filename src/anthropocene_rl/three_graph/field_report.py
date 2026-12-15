@@ -39,9 +39,9 @@ def collapse(prediction):
 
 
 @torch.inference_mode()
-def forecasts(path, fit, test):
+def forecasts(path, fit, test, *, controls=None, components=None):
     matched_labor(p.read(test, ["action"])["action"].numpy())
-    raw = r.arrays(path / "controls.npz")
+    raw = r.arrays((controls or path) / "controls.npz")
     if str(raw.pop("fit")) != fit["digest"] or str(raw.pop("held")) != test["digest"]:
         raise ValueError("mismatched agricultural controls")
     results = {k: collapse(x) for k, x in raw.items()}
@@ -52,11 +52,14 @@ def forecasts(path, fit, test):
         for seed in d.SEEDS:
             name = d.key(arm, seed)
             embedding = p.read(test, [name])[name]
-            for mode in p.MODES:
+            for mode in (*p.MODES, *(p.COMPONENTS if components is not None else ())):
                 x = p.join(embedding, extra, mode)
-                for source in p.SOURCES:
+                extra_mode = mode in p.COMPONENTS
+                for source in ("paired",) if extra_mode else p.SOURCES:
                     key = p.name(arm, mode, source, seed)
-                    net, history[key] = p.restore(path, key, fit["digest"])
+                    net, history[key] = p.restore(
+                        components if extra_mode else path, key, fit["digest"]
+                    )
                     preds = [net.predict(chunk) for chunk in x.split(32)]
                     for head, z in zip(("absolute", "cost"), zip(*preds, strict=True), strict=True):
                         label = f"{arm}_{mode}_{source}_{head}_{seed}"

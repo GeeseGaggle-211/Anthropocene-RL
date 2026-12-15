@@ -230,9 +230,12 @@ The literal projection had no price signal and took the first bid.
 With paired Fields, selections across the wider menu averaged
 641.9, 652.9 and 656.4 harvest and 40.7, 55.4 and 71.1 slaughter.
 The respective consumption shortfalls were 3.99, 3.22 and 3.84,
-with 33.8, 33.6 and 33.4 animals retained. The unrestricted engine
-policy harvested 519.6, slaughtered 614.5, had shortfall 1.30
-and retained 28.1 animals. The harvest criterion excludes slaughter.
+with 33.8, 33.6 and 33.4 animals retained. The original slot-zero
+automatic control harvested 519.65 and could not trade. In the
+[ordinary player replay](THREE_GRAPH_PARTICIPATION.md#husbandry-and-field-checks)
+it harvested 519.75, slaughtered 614.45, had shortfall 1.30
+and retained 28.1 animals. Automation acted twice while direct orders
+were followed by a common script. The harvest criterion excludes slaughter.
 This different tradeoff prevents a welfare conclusion. The result
 does not establish a general advantage for any model.
 

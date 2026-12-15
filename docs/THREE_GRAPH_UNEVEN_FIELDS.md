@@ -49,3 +49,130 @@ and economic starts, including pairs indistinguishable on the public
 record. Compare constant actions and the public edible-band rule too.
 These tests reuse a generator and two initializations. This protocol
 cannot support readiness, tuning, or an encoder selection.
+
+On review before collection, assign all actions to the same ordinary
+player slot with normal trade access. Compare full automation with
+an automated first action followed by the same second-turn script
+as for the direct orders. Retain the ordinary supplier throughout.
+
+## What changed on the original grid
+
+Report harvest foregone using the paired relative head. Average
+the two initializations of each architecture. The first three
+columns refer to additions to the same summary. The last column
+counts correct choices on both sides of a switch among 184 clear
+reversals when using products alone.
+
+| Encoder | Counts | Products | Both | Products, correct switch |
+|---|---:|---:|---:|---:|
+| Graph | 4.26 | 2.00 | 1.77 | 35.3% |
+| Flat | 4.57 | 3.02 | 2.77 | 32.6% |
+| Combined | 5.25 | 2.69 | 2.64 | 35.3% |
+
+In all six paired fits explicit multiplication beat counts alone.
+A product is also informative about its factors. This isolates
+a useful way of presenting information to a small head, without
+identifying whether the encoder can learn the same relation.
+
+## New starts near the change of occupation
+
+There are 576 states, including 572 distinct public queries. Each
+of 16 starts contributes two species panels, two dairy conditions,
+three land layouts and three potentials. Of 384 adjacent comparisons
+of potential within a layout, 84 on ten starts changed the better
+job by margins of more than one unit on both sides. Another 273
+retained the better job at those margins. The others were close.
+Loss uses all 576 states. Correct and false switches use those
+two decisive subsets. Fields includes both groups of features.
+
+| Model | Summary loss | Counts | Products | Fields | Fields, correct switch | Fields, false switch |
+|---|---:|---:|---:|---:|---:|---:|
+| Graph | 4.71 | 6.09 | 4.73 | 4.68 | 5.95% | 3.3% |
+| Flat | 10.84 | 12.78 | 11.15 | 11.01 | 4.17% | 4.4% |
+| Combined | 10.82 | 12.84 | 10.34 | 11.24 | 4.17% | 7.7% |
+
+Plain trees lost 4.57 and caught 9.52% of the switches. Trees with
+Fields lost 4.13 and caught 7.14%. The edible-band rule and always
+moving to distant pasture each missed 14.20. Always farming missed
+39.55. Adding the native outlook to Fields yielded 6.41, 9.80 and
+7.47 lost units. Even on the uniform subset, the Fields models
+caught only 2.5, 2.5 and zero of 23 switches on average. These
+starts, spacing between potentials, trade access and pasture mix
+also differ from the earlier grid. The whole drop cannot be
+attributed to varying terrain.
+
+### Moving productivity between fields
+
+Each comparison holds total initial potential and stock fixed over
+192 pairs. Uniform to concentrated changed the preferred job in
+14 clear cases on six starts. Uniform to reversed changed it in
+eight on three. Reversing a concentration changed it in 13 on four.
+The last comparison always preserved the edible histogram and
+always changed the productivity histogram. Productivity also depends
+on local conditions. All clear switches in these comparisons could
+be distinguished by the two public means.
+
+In 44 concentrated versus reversed pairs those means and all inputs
+to the flat summary for the two jobs at three prices were identical.
+In 28 they matched across the whole menu too. The true job advantage
+moved by 4.83 units on average in absolute value. It moved by over
+one in 32 pairs. **None of the 44 switched by clear margins.** They
+test how much a return changes. They cannot demonstrate successful
+reversal of a decision hidden by the summary.
+
+| Fields | Mean absolute predicted change | Error in change | Direction correct on 32 |
+|---|---:|---:|---:|
+| Graph | 9.08 | 9.51 | 68.8% |
+| Flat | 7.31 | 8.13 | 68.8% |
+| Combined | 8.80 | 7.96 | 76.6% |
+
+Predicting zero change gives 4.83 error. The learned response
+frequently went in the right direction and was too large.
+
+### Choosing among all 16 programs
+
+The following table uses the two-turn harvest excluding slaughter.
+The best program averaged over prices produced 1,084.09. Price
+loss is measured separately as in the [original comparison](THREE_GRAPH_CROSSOVER.md).
+The last four columns average the chosen program over its prices.
+
+| Selector | Harvest | Foregone | Bid loss | Eaten | Missing | Slaughter | Animals |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Graph Fields | 1,002.79 | 81.30 | .85 | 549.68 | 2.52 | 0 | 40.10 |
+| Flat Fields | 1,031.88 | 52.21 | .80 | 549.68 | 2.52 | 15.63 | 39.74 |
+| Combined Fields | 1,032.38 | 51.71 | .52 | 549.68 | 2.52 | 0 | 39.73 |
+| Plain trees | 1,051.93 | 32.16 | 1.57 | 549.68 | 2.52 | 7.67 | 40.55 |
+| Native, common second action | 933.45 | — | — | 550.54 | 2.16 | 3.42 | 39.60 |
+| Native both decisions | 783.36 | — | — | 550.80 | 1.91 | 13.11 | 39.51 |
+
+Automation can choose orders outside the menu. A larger harvest
+and fewer missed meals can favor different orders. No posttraining
+value or inference about survival follows from this criterion.
+
+## Reproduction
+
+Start with the [original field runs](THREE_GRAPH_FIELD_FORECAST.md#replay).
+Use a fresh folder and a CapitalProbe with the uneven field fixture.
+
+```bash
+m=anthropocene_rl.three_graph
+p=artifacts/three_graph/opportunity
+mkdir -p "$p/uneven"
+for s in 73 79; do
+    python -m "$m.field_probe" "$p/field" --components "$p/uneven" --seed "$s"
+done
+python -m "$m.uneven_fields" "$p/uneven" grid
+dotnet "$PROBE" --uneven-fields 83 16 | gzip -1 > "$p/uneven/83.gz"
+python -m "$m.uneven_fields" "$p/uneven" load
+python -m "$m.uneven_fields" "$p/uneven" controls
+python -m "$m.uneven_report" "$p/uneven"
+python -m pytest -q tests/test_uneven_fields.py
+```
+
+The [component report](../evidence/three-graph-elder/opportunity/field-components.json)
+and [scores](../evidence/three-graph-elder/opportunity/field-components.npz)
+extend the original grid. The [new report](../evidence/three-graph-elder/opportunity/uneven-fields.json)
+and [arrays](../evidence/three-graph-elder/opportunity/uneven-fields.npz)
+retain the native results, forecasts, layout assignments and
+matched comparison inputs. Switch counts are related observations
+within these 16 starts.

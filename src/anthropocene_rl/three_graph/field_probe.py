@@ -15,6 +15,7 @@ from . import field_data as d
 from . import opportunity_report as r
 
 MODES = ("plain", "summary", "ledger", "outlook", "both")
+COMPONENTS = ("counts", "products")
 SOURCES = ("within", "paired")
 SIZES = (*d.g.f.h.GROUPS, len(d.FIRST))
 FIELDS = (*d.g.f.h.FIELDS, *("first_" + k for k in d.FIRST))
@@ -108,12 +109,16 @@ def common(data):
 
 
 def join(embedding, extra, mode):
-    if mode not in MODES:
+    if mode not in (*MODES, *COMPONENTS):
         raise ValueError("unknown visibility")
     local, estimate = extra
     x = local if mode in ("ledger", "both") else torch.zeros_like(local)
-    if mode == "summary":
+    if mode in ("summary", *COMPONENTS):
         x = summary(local)
+        if mode == "counts":
+            x[:, :, :35] = local[:, :, :35]
+        elif mode == "products":
+            x[:, :, -50:] = local[:, :, -50:]
     y = estimate if mode in ("outlook", "both") else torch.zeros_like(estimate)
     return torch.cat([embedding, x, y], -1)
 
@@ -185,7 +190,7 @@ def name(arm, mode, contrast, seed):
     return f"{arm}_{mode}_{contrast}_{seed}"
 
 
-def fit(path, data, seed, *, epochs=EPOCHS, arms=d.ARMS, destination=None):
+def fit(path, data, seed, *, epochs=EPOCHS, arms=d.ARMS, destination=None, components=False):
     if seed not in d.SEEDS:
         raise ValueError("fit stream")
     root = destination or path
@@ -202,10 +207,10 @@ def fit(path, data, seed, *, epochs=EPOCHS, arms=d.ARMS, destination=None):
     for arm in arms:
         k = d.key(arm, seed)
         embedding = read(data, [k])[k]
-        for mode in MODES:
+        for mode in COMPONENTS if components else MODES:
             x = join(embedding, extra, mode)
             spec = norms(x, owner, y)
-            for contrast in SOURCES:
+            for contrast in ("paired",) if components else SOURCES:
                 key = name(arm, mode, contrast, seed)
                 torch.manual_seed(seed)
                 net = Readout(spec)
@@ -215,12 +220,12 @@ def fit(path, data, seed, *, epochs=EPOCHS, arms=d.ARMS, destination=None):
                     losses = []
                     for ix in indices.split(BATCH):
                         optimizer.zero_grad(set_to_none=True)
-                        components = net.losses(x[owner[ix]], y[ix])
+                        values = net.losses(x[owner[ix]], y[ix])
                         terms = 3 if contrast == "paired" else 2
-                        components[:terms].mean().backward()
+                        values[:terms].mean().backward()
                         nn.utils.clip_grad_norm_(net.parameters(), 1, error_if_nonfinite=True)
                         optimizer.step()
-                        losses.append(components.detach())
+                        losses.append(values.detach())
                     history.append(torch.stack(losses).mean(0).tolist())
                 if not np.isfinite(history).all():
                     raise ValueError("unstable field fit")
@@ -253,7 +258,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("path", type=Path)
     parser.add_argument("--seed", type=int, choices=d.SEEDS, required=True)
+    parser.add_argument(
+        "--components", type=Path, help="Fit paired count/product controls in this directory."
+    )
     args = parser.parse_args()
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
-    fit(args.path, load(args.path, d.SEEDS), args.seed)
+    fit(
+        args.path,
+        load(args.path, d.SEEDS),
+        args.seed,
+        destination=args.components,
+        components=args.components is not None,
+    )

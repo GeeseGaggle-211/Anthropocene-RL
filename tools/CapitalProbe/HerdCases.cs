@@ -149,7 +149,29 @@ internal static class HerdCases
         }
     }
 
-    private static void Sample(int seed, int i, Random rng, bool withFood, bool gradient, bool audit, bool forecast)
+    private static float[] Redistribute(WorldState w, float field, int layout)
+    {
+        int[] ids = CultivationEconomy.Footprint(w, Home(w));
+        float[] factors = { .125f, .25f, .5f, 1f, 1.625f, 2.5f };
+        if (ids.Length != factors.Length || factors.Sum() != ids.Length)
+            throw new InvalidOperationException("Different farm footprint");
+        if (layout == 2) Array.Reverse(factors);
+        if (layout == 0) Array.Fill(factors, 1f);
+        for (int j = 0; j < ids.Length; j++)
+        {
+            var tile = w.Tiles[ids[j]];
+            tile.PotentialFood = field * factors[j];
+            tile.Food = .05f * (float)tile.PotentialFood;
+            for (int season = 0; season < 4; season++)
+            {
+                tile.Seasons[season].MaxFood = (float)tile.Food;
+                tile.Seasons[season].MaxPotentialFood = (float)tile.PotentialFood;
+            }
+        }
+        return ids.Select(id => (float)w.Tiles[id].PotentialFood).ToArray();
+    }
+
+    private static void Sample(int seed, int i, Random rng, bool withFood, bool gradient, bool audit, bool forecast, bool uneven)
     {
         bool held = seed == 83;
         var world = Make(seed, i, "fusion", rng);
@@ -187,6 +209,11 @@ internal static class HerdCases
             // Every species panel occurs in eight starts, four per import good.
             int j = i / 2 % Kinds.Length;
             speciesPanel = new[] { Kinds[j], Kinds[(j + 3) % Kinds.Length] };
+            if (uneven)
+            {
+                fields = new[] { 208f, 256f, 320f };
+                forage = new[] { i / 2 % 2 == 0 ? 20f : 620f };
+            }
         }
         TradeGood good = i % 2 == 0 ? TradeGood.Food : TradeGood.Cloth;
         double ask = .4 + 2 * rng.NextDouble();
@@ -208,6 +235,7 @@ internal static class HerdCases
             growth = s.GrowthRate
         }).ToArray();
         int cell = 0;
+        for (int layout = 0; layout < (uneven ? 3 : 1); layout++)
         foreach (float field in fields)
             foreach (float grass in forage)
                 foreach (string species in speciesPanel)
@@ -216,10 +244,12 @@ internal static class HerdCases
                         var w = SaveCodec.Load(saved);
                         Bind(w, species, animals);
                         SetLand(w, q, field, grass);
+                        var potential = uneven ? Redistribute(w, field, layout) : null;
                         if (!dairy && !Home(w).People.NeolithicTechnologies.Remove(SubsistenceTechnology.Dairying))
                             throw new InvalidOperationException("Missing opening dairying");
+                        int slot = uneven ? TradeParticipation.OrdinarySlot(w) : 0;
                         var checkpoint = SaveCodec.Save(w);
-                        var view = ElderObservation.Build(SaveCodec.Load(checkpoint), 0);
+                        var view = ElderObservation.Build(SaveCodec.Load(checkpoint), slot);
                         if (audit)
                         {
                             var copy = SaveCodec.Load(checkpoint);
@@ -255,10 +285,10 @@ internal static class HerdCases
                             var offers = proposals.Select(a => new
                             {
                                 tokens = Rebind(a),
-                                estimate = ServiceCases.Estimate(detached, 0, a.plan, index)
+                                estimate = ServiceCases.Estimate(detached, slot, a.plan, index)
                             }).ToArray();
                             Console.WriteLine(JsonSerializer.Serialize(new { view, good, offers }, Json));
-                            if (held) continue;
+                            if (held && !uneven) continue;
                         }
                         // Re-run exactly the same worlds and orders. The extra
                         // accounting is derived from resolved turn records only.
@@ -268,7 +298,16 @@ internal static class HerdCases
                             if (withFood) flows[row, step] = HarvestCases.Flows(r, h.Id);
                         }
                         var native = Period(SaveCodec.Load(checkpoint), good, ask, native: true,
-                            observeTurn: (step, r) => Record(0, step, r));
+                            observeTurn: (step, r) => Record(0, step, r), owner: slot);
+                        object opening = null;
+                        if (uneven)
+                        {
+                            var baseline = new List<object>();
+                            var y = Period(SaveCodec.Load(checkpoint), good, ask, native: true,
+                                observeTurn: (_, r) => baseline.Add(HarvestCases.Flows(r, h.Id)),
+                                owner: slot, nativeOpeningOnly: true);
+                            opening = new { y, periods = baseline };
+                        }
                         var branches = proposals.Select((a, position) =>
                         {
                             var tokens = Rebind(a);
@@ -288,7 +327,7 @@ internal static class HerdCases
                                     firstLand = d.TerrestrialFood;
                                 }
                             }
-                            var y = Period(SaveCodec.Load(checkpoint), good, ask, a, observeTurn: Observe);
+                            var y = Period(SaveCodec.Load(checkpoint), good, ask, a, observeTurn: Observe, owner: slot);
                             return new { tokens, y, first = y.firstLocal, firstProducts, firstLand, newborn, losses };
                         }).ToArray();
                         var source = new
@@ -317,6 +356,7 @@ internal static class HerdCases
                             var periods = Enumerable.Range(0, proposals.Length + 1)
                                 .Select(j => new[] { flows[j, 0], flows[j, 1] }).ToArray();
                             row = new { source, periods };
+                            if (uneven) row = new { source, periods, layout, potential, opening, slot };
                         }
                         Console.WriteLine(JsonSerializer.Serialize(row, Json));
                     }
@@ -328,15 +368,17 @@ internal static class HerdCases
         int seed = int.Parse(args[1], CultureInfo.InvariantCulture);
         int n = int.Parse(args[2], CultureInfo.InvariantCulture);
         if (seed is not (73 or 79 or 83) || n < 1 || n > (seed == 83 ? 32 : 64)) return 2;
-        bool gradient = args[0] is "--herd-gradient" or "--gradient-ordinary" or "--gradient-forecast";
-        bool forecast = args[0] is "--herd-forecast" or "--gradient-forecast";
+        bool uneven = args[0] == "--uneven-fields";
+        if (uneven && n > 16) return 2;
+        bool gradient = uneven || args[0] is "--herd-gradient" or "--gradient-ordinary" or "--gradient-forecast";
+        bool forecast = uneven || args[0] is "--herd-forecast" or "--gradient-forecast";
         bool audit = args[0] is "--herd-ordinary" or "--gradient-ordinary";
         if (((gradient || audit) && seed != 83) || (forecast && !gradient && seed == 83)) return 2;
         var rng = new Random(seed);
-        int skip = gradient ? 8034253 : 6000143;
+        int skip = uneven ? 19315213 : gradient ? 8034253 : 6000143;
         for (int k = 0; k < skip; k++) rng.Next();
         for (int i = 0; i < n; i++)
-            Sample(seed, i, rng, gradient || forecast || args[0] == "--herd-food", gradient, audit, forecast);
+            Sample(seed, i, rng, gradient || forecast || args[0] == "--herd-food", gradient, audit, forecast, uneven);
         return 0;
     }
 }
