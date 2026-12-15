@@ -298,3 +298,33 @@ on residents. Also compare the population and food instructions.
 Verify the accounting and report the distribution by domain.
 Do not reinterpret a receipt as consumption or a sustainable flow.
 Do not train on any of these observations or infer a reward.
+
+### Reading an existing forecast for a different food question
+
+In the last check, most of the food in the largest returns came
+from slaughter. The networks already predict separate outcomes
+for harvest excluding slaughter and the gap between need and
+consumption. We can read these frozen outputs directly. This is a
+test of the information in the original representations and
+physical predictions. It does not update the neural policy.
+
+At each opening rank the identical orders by four separate goals.
+Maximize received food, gross production excluding slaughter, or
+residents. For the fourth question minimize the unmet amount.
+Use first-turn quantities. Read both the absolute prediction and
+the relative cost output for the six adapters trained with the
+link and six trained with the same public information without it.
+Use exactly the same questions, labels and fitting data to compute
+the five simple regression controls with their existing settings.
+The joint outputs for the simple controls change, which can affect
+tree splits even on the two recurring questions. Preserve the
+earlier comparisons. Restrict estimation to 73 and 79. No new
+data, neural fitting, policy optimization or target selection.
+
+On edits and the complete fresh menus, measure lost opportunity
+for each question separately. Also report actual missing food,
+slaughter, other harvest, population and trade for the choices.
+The goal given to the scorer is explicit. Excluding slaughter
+from the score does not forbid it as an action. An order can
+produce meat even when the forecast being maximized excludes it.
+Reducing first unmet demand need not improve the second decision.
