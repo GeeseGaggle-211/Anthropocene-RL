@@ -144,7 +144,7 @@ rows use dedicated cost heads.
 | Graph both | .347 | 1.237 | .957 | .088 | .441 |
 | Flat services | .126 | .185 | .042 | .039 | .168 |
 | Flat both | .159 | .341 | .099 | .143 | .309 |
-| Combined services | .206 | .301 | .142 | .041 | .182 |
+| Combined services | .206 | .300 | .142 | .041 | .182 |
 | Combined both | .452 | 1.142 | .473 | .032 | .626 |
 
 The graph gained from exposing current and previous staffing,

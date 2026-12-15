@@ -52,7 +52,7 @@ the same choices.
 |---|---:|---:|---:|---|
 | [Farm or herd](THREE_GRAPH_FIELD_FORECAST.md), complete two-turn harvest missed excluding slaughter, public summaries → field counts and staffing products | 6.40 → 1.77 | 6.84 → 2.77 | 6.03 → 2.64 | Trees 2.87 with field inputs |
 | [Which job goes first](THREE_GRAPH_JOB_OUTLOOK.md), value missed × 1,000, ledger → add projected output and gaps | 7.705 → 4.487 | 6.848 → 4.196 | 6.740 → 3.799 | Quantity rule 4.573, trees 5.659 |
-| [Stewardship and upkeep](THREE_GRAPH_RETURN_AUDIT.md#stewardship-and-upkeep), first population missed in percentage points per person, service accounts → also add outlook | .292 → 1.237 | .185 → .341 | .301 → 1.142 | Plain trees .240 |
+| [Stewardship and upkeep](THREE_GRAPH_RETURN_AUDIT.md#stewardship-and-upkeep), first population missed in percentage points per person, service accounts → also add outlook | .292 → 1.237 | .185 → .341 | .300 → 1.142 | Plain trees .240 |
 | [Herd target under scarcity](THREE_GRAPH_FRESH_HOUSEHOLDS.md), score missed at .25, conditional → correct a public calculation | .08050 → .00739 | .15643 → .00800 | .15654 → .00669 | Calculation .00877, trees .03284 |
 
 **What the comparisons isolate**
@@ -71,8 +71,9 @@ the same choices.
   240 openings. Providing a projection of the wrong quantity can hurt.
 * On 624 low-reserve orders from 24 new economic starts, the [rough
   rule](THREE_GRAPH_RELIEF.md#forecast-available-before-decisions)
-  reduced first unmet food from 31.94% to 6.44% of opening need by changing only one
-  quantity. Most of the improvement was already in that calculation.
+  reduced first unmet food from 31.94% to 6.44% of opening need
+  by changing only the herd target. Most of the improvement was
+  already in that calculation.
   The learned corrections retained slightly more animals. All three
   gave up score against the calculation at the smaller .05 charge.
   These charges are sensitivity probes. They imply no choice of a
@@ -140,4 +141,6 @@ enumerates all continuous orders. Physical results are tied to the
 The [coastal comparison](THREE_GRAPH_COASTAL_MARKETS.md) uses a
 different engine and remains separate. The linked pages give
 reproduction steps and the [numeric archives](../evidence/three-graph-elder/opportunity)
-contain the inspection data.
+contain the inspection data. Run `python -m pytest tests/test_forecast_index.py`
+to check the two tables against the published reports without
+installing the simulator or running a training job.
