@@ -34,6 +34,8 @@ METRICS = (
     "saturation",
     "subtract_self",
     "reverse_average",
+    "keep_on_tie",
+    "cut_on_tie",
 )
 RANKING = ("intact", "removed", "quarter")
 
@@ -174,6 +176,8 @@ def column(difference, actual, quantity, band_moved, w, slot):
         (abs(difference[..., slot]) > 1) @ w,
         abs((difference[..., slot] - difference[..., 2]).clip(-1, 1) - y) @ w,
         abs(((difference[..., slot] - difference[..., slot + 3]) * 0.5).clip(-1, 1) - y) @ w,
+        (regret + 0.5 * tied * y) @ w,
+        (regret - 0.5 * tied * y) @ w,
     ]
     measures = np.stack(cells, axis=1)
     np.testing.assert_allclose(
@@ -190,6 +194,8 @@ def column(difference, actual, quantity, band_moved, w, slot):
         gain_weight=float(w @ gain),
         loss_weight=float(w @ loss),
         band_static_changed=int((~band_moved & active).sum()),
+        tied_gains=(tied & gain).sum(1).tolist(),
+        tied_losses=(tied & loss).sum(1).tolist(),
         band_moved=int(band_moved.sum()),
         maximum=float(np.maximum(y, 0) @ w),
         average=float(y @ w),

@@ -239,3 +239,70 @@ def test_fitted_comparisons_never_read_an_inspection_outcome(monkeypatch):
         for k in old.SIMPLE
         for v in ("intact", "exposed", "direct_zero", "direct_midpoint")
     }
+
+
+def test_published_pair_practice_replays_the_intact_estimates_and_opening_weights():
+    import json
+
+    from anthropocene_rl.three_graph import tool_cut_report as r
+
+    out = r.r.OUTPUT
+    prior = out / "textile.npz"
+    base = r.r.arrays(prior)
+    data = r.r.arrays(out / (r.TAG + ".npz"))
+    doc = json.loads((out / (r.TAG + ".json")).read_text())
+    assert doc.pop("source") == x.d.d.core.checksum(prior)
+    assert set(doc.pop("inputs")) == {"fit", "held"}
+    fit = doc.pop("fit")
+    assert (fit["openings"], fit["staff"]) == (491, 1680)
+    assert 0 < fit["gain"] + fit["loss"] < fit["staff"]
+    assert doc == r.summary(data, base)
+    assert len(doc["effects"]) == 273 and len(doc["occupations"]) == 140
+    panel = doc["panels"]["all"]
+    assert (panel["openings"], panel["rows"]) == (275, 986)
+    assert (panel["removed"]["loss"], panel["removed"]["gain"]) == (180, 26)
+    old_doc = json.loads((out / "textile.json").read_text())
+    checks = old_doc["panels"]["all"]["calibration"]
+    effects = doc["effects"]
+    found = np.array(panel["removed"]["values"])
+    assert found[effects.index("zero"), 0] == pytest.approx(checks["zero_fraction_error"])
+    for name, row in zip(old_doc["absolute"], checks["effect_fraction_error"], strict=True):
+        if name in ("midpoint", "optimistic"):
+            key = name
+        elif name == "mean":
+            key = "mean_request_intact_fraction"
+        else:
+            label = (
+                name.replace("_absolute_", "_intact_absolute_")
+                if "_absolute_" in name
+                else name + "_intact"
+            )
+            key = label + "_fraction"
+        assert found[effects.index(key), 0] == pytest.approx(row[0], abs=1e-6)
+    levels = np.array(["_direct_" not in k for k in effects])
+    for cut in ("removed", "quarter"):
+        table = dict(zip(doc["metrics"], np.array(panel[cut]["values"]).T, strict=True))
+        np.testing.assert_allclose(table["mae"], table["unchanged"] + table["changed"], atol=2e-9)
+        np.testing.assert_allclose(
+            table["mae"], table["band_static"] + table["band_moves"], atol=2e-9
+        )
+        for column in ("subtract_self", "reverse_average"):
+            np.testing.assert_allclose(table["mae"][levels], table[column][levels])
+        np.testing.assert_array_equal(table["self"][levels], 0)
+        np.testing.assert_array_equal(table["antisymmetric"][levels], 0)
+        assert np.all(table["choice"] >= -1e-9)
+        np.testing.assert_allclose(
+            table["keep_on_tie"] + table["cut_on_tie"], 2 * table["choice"], atol=2e-9
+        )
+        assert np.all(np.minimum(table["keep_on_tie"], table["cut_on_tie"]) >= -1e-9)
+        by_edit = doc["panels"]["all"][cut]
+        assert by_edit["tied_gains"][0] == by_edit["gain"]
+        assert by_edit["tied_losses"][0] == by_edit["loss"]
+    with pytest.raises(ValueError, match="traces"):
+        r.audit(dict(data, history=data["history"][:-1]), base)
+    with pytest.raises(ValueError, match="comparison"):
+        r.audit(dict(data, changes_names=data["changes_names"][::-1]), base)
+    request = data["request"].copy()
+    request[0, 2, x.HAND] *= 0.8
+    with pytest.raises(AssertionError):
+        source.validate(dict(data, request=request), True)
