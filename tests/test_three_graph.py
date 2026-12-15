@@ -283,3 +283,43 @@ def test_canal_policy_changes_paid_ledger(host):
         )
     assert results[0] == 0 and results[1] > 0
     host.drop(anchor)
+
+
+def test_ground_limit_precedes_sampling_and_keeps_full_support(view):
+    from anthropocene_rl.three_graph.model import CONTROLS
+
+    home = "settlement:1"
+    nodes = {**view.entities, "fisher": Entity(K.PROFESSION, "Fisher", "owned", ())}
+    edges = list(view.edges)
+    choices = [*view.candidates, Candidate(home, "assign", "fisher", (), ())]
+    for k in range(5, 11):
+        ground, tile = f"ground:{k}", f"tile:{k}"
+        nodes[ground] = Entity(K.GROUND, "Lake", "visible", ())
+        nodes[tile] = Entity(K.TILE, "Lake", "visible", ())
+        edges.append(Edge(R.AT, ground, tile, ()))
+        choices.append(Candidate(home, "fish", ground, (), ()))
+    view = replace(view, entities=nodes, edges=tuple(edges), candidates=tuple(choices))
+    g = pack([view], Registry.fit([view]))
+    scores = torch.zeros((len(choices), 3 * (1 + len(CONTROLS))))
+    scores[:, 2] = -5
+    for i, c in enumerate(choices):
+        if c.family == "Economy":
+            scores[i, 3 * (1 + CONTROLS.index("keep-staff"))] = -100
+            scores[i, 3 * (1 + CONTROLS.index("fish"))] = 100
+        if c.target == "fisher":
+            scores[i, 1] = 6
+        if c.target == "ground:10":
+            scores[i, 0] = 100
+    request = decode(view, g, 0, scores, b"full")
+    grounds = request.plans[0]["Grounds"]
+    assert len(grounds) == len({a["Tile"] for a in grounds}) == 3
+    assert grounds[0]["Tile"] == 10
+    assert 0 < sum(a["Effort"] for a in grounds) <= 1
+    targets = [
+        len(d.support) for d in request.draws if "/fish/" in d.slot and d.slot.endswith("/target")
+    ]
+    assert targets == [6, 5, 4]
+    assert not any("/fish/3/" in d.slot for d in request.draws)
+    replay = decode(view, g, 0, scores, b"different", request.draws)
+    assert replay.plans == request.plans
+    torch.testing.assert_close(replay.log_prob, request.log_prob)

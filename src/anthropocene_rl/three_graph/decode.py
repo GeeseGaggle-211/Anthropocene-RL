@@ -131,12 +131,14 @@ class Decoder:
     def good(self, c):
         return self.view.entities[c.target].concept if c.family == "craft" else c.family
 
-    def ranked(self, slot, options, stop, unique):
+    def ranked(self, slot, options, stop, unique, *, limit=None):
         remaining = list(options)
         rank = 0
         mode = slot.split("/")[1]
-        while remaining and self.path.gate(
-            f"{slot}/{rank}/continue", control(self.rows[stop], mode)
+        while (
+            remaining
+            and (limit is None or rank < limit)
+            and self.path.gate(f"{slot}/{rank}/continue", control(self.rows[stop], mode))
         ):
             chosen = self.pick(f"{slot}/{rank}/target", remaining)
             yield rank, chosen
@@ -207,7 +209,12 @@ class Decoder:
                 )
         if staff.get("Fisher", 0):
             remaining = 1.0
-            for rank, c in self.ranked(home + "/fish", family("fish"), economy, lambda c: c.target):
+            # ElderForaging.PreparePlan permits three distinct grounds. The
+            # entire known support competes for each free slot. At capacity
+            # stopping is forced, so there is no extra gate in the likelihood.
+            for rank, c in self.ranked(
+                home + "/fish", family("fish"), economy, lambda c: c.target, limit=3
+            ):
                 effort = remaining * path.fraction(f"{home}/fish/{rank}/effort", rows[c])
                 remaining -= effort
                 plan["Grounds"].append(
