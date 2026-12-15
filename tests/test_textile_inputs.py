@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import copy
+import json
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
 import torch
 
 from anthropocene_rl.three_graph import textile_probe as p
+from anthropocene_rl.three_graph import textile_report as report
 
 x = p.x
 f, t = x.f, x.t
@@ -70,7 +73,7 @@ def test_drop_one_input_only():
 
 def test_public_capacity_can_be_limited_by_each_input():
     opening = dict(zip(f.SCHEMA, [0.0] * len(f.SCHEMA), strict=True))
-    opening.update({"workers/Weaver": 4, "established_weaving": 1, "stock/Tools": 1, "days": 91.25})
+    opening.update({"workers/Weaver": 4, "weaver_enabled": 1, "stock/Tools": 1, "days": 91.25})
     terms = {"PlantFood": [2.0, 4.0], "ToolService": [0.0, 0.0]}
     answer = f.upper_limit(opening, {"Cloth": 5.0}, terms)
     assert answer == [5, 4, 4, 3, 3]
@@ -82,6 +85,25 @@ def test_public_capacity_can_be_limited_by_each_input():
     assert f.upper_limit(opening, {"Cloth": 5.0}, terms)[-1] == 2
     assert f.upper_limit(opening, {"Cloth": 1.0}, terms)[-1] == 1
     assert f.upper_limit(opening, {}, terms)[-1] == 0
+
+
+@pytest.mark.parametrize("enabled", [0, 1])
+def test_registry_presence_is_not_role_eligibility(enabled):
+    def record(**fields):
+        return SimpleNamespace(fields=[SimpleNamespace(name=k, value=v) for k, v in fields.items()])
+
+    camp = "settlement:7"
+    entities = {camp: record(population=7), camp + "/role/Weaver": record(enabled=enabled)}
+    entities.update({camp + "/account/" + k: record(balance=32.0) for k in f.STOCK})
+    v = SimpleNamespace(entities=entities, scheduled_days=91.25)
+    preview = [dict(Camp=7, items={k: [0.0] * 8 for k in f.BANDS})]
+    data = f.summarize(v, request("Weaver"), 0, preview)
+    assert data["opening"][f.SCHEMA.index("weaver_enabled")] == enabled
+    assert data["capacity"][-1] == 7 * enabled
+    y = torch.tensor([[0.1, 1.0], [0.9, 7.0]])
+    unit, mu, dev = p.standardized(y)
+    torch.testing.assert_close(unit.std(0, correction=0), torch.ones(2))
+    torch.testing.assert_close(unit * dev + mu, y)
 
 
 def test_feature_masks_and_objective_are_outcome_independent():
@@ -125,3 +147,67 @@ def test_public_linear_interactions_are_per_proposal():
     by_variant = p.crossed(torch.stack([a, a], 1), flags[:, None, :])
     assert torch.equal(both, by_variant[:, 0]) and torch.equal(both, by_variant[:, 1])
     assert torch.allclose(p.weights(torch.tensor([1, 2])), torch.tensor([1.0, 0.5, 0.5]))
+
+
+def test_ranking_and_holding_labor_fixed_answer_different_questions():
+    y = np.array([[2.0, 8.0], [4.0, 2.0], [6.0, 6.0]])
+    qty = np.full_like(y, 10.0)
+    z = y[None, :, :, None]
+    pred = np.concatenate((z, 0 * z), axis=0)
+    rank = report.ranking(y, pred, qty, np.array([2, 1]))
+    assert rank["switches"] == 1
+    np.testing.assert_array_equal(rank["different"], [1, 1])
+    np.testing.assert_allclose(rank["uniform"], [0.05, 0.15])
+    np.testing.assert_allclose(np.array(rank["loss"])[:, :, 0], [[0, 0], [0.05, 0.15]])
+    gap = report.paired(y, pred, qty, np.array([2, 1]))
+    assert (gap["response"], gap["gain"], gap["loss"]) == (2, 1, 1)
+    np.testing.assert_allclose(gap["effect_error"], [[0], [2]])
+    np.testing.assert_allclose(gap["sign"], [[1], [0.5]])
+    assert gap["zero_fraction_error"] == pytest.approx(0.2)
+
+
+def test_substitution_trial_exact_replay():
+    out = x.r.OUTPUT
+    z = x.r.arrays(out / (report.TAG + ".npz"))
+    doc = json.loads((out / (report.TAG + ".json")).read_text())
+    fit = doc.pop("fit")
+    assert (fit["seen"], fit["transferable"], fit["openings"]) == (640, 552, 491)
+    assert doc == report.summary(z)
+    assert len(doc["methods"]) == 51 and len(doc["absolute"]) == 33
+    assert len(z["roles"]) == 986
+    cloth = z["details"][:, :, x.TEXTILE, x.OUTPUT]
+    change = cloth[:, 1] - cloth[:, 0]
+    midpoint = z["bands"][:, :, f.BANDS.index("Cloth"), :2].mean(-1)
+    changed = np.abs(change) > report.TOL
+    assert (np.sum(change < -report.TOL), np.sum(change > report.TOL)) == (180, 26)
+    assert np.sum(changed & (midpoint[:, 0] == midpoint[:, 1])) == 127
+    np.testing.assert_array_equal((z["capacity"][..., -1] + report.TOL < cloth).sum(0), [65, 36])
+    enabled = z["opening"][:, 0, f.SCHEMA.index("weaver_enabled")]
+    assert set(enabled) == {0, 1}
+    assert np.all(enabled[z["roles"] == "Weaver"] == 1)
+    assert (doc["seen"], doc["transferable"], doc["panels"]["all"]["physical"]["openings"]) == (
+        384,
+        315,
+        275,
+    )
+    ix = np.flatnonzero((z["panel"] == "Continents") & (z["time"] == 18) & (z["owner"] == 10))
+    assert len(ix) == 1
+    first = (z["sizes"].cumsum() - z["sizes"])[ix[0]]
+    slice_ = slice(first, first + 4)
+    assert list(z["roles"][slice_]) == ["Gatherer", "Weaver", "Toolmaker", "Craftsperson"]
+    q = z["details"][slice_, :, x.TEXTILE, x.OUTPUT]
+    np.testing.assert_allclose(q[:, 0], [33.838, 33.838, 56.228, 56.228], atol=0.0005)
+    # Deleting the order preserves the tiny opening balance of ordinary tools.
+    remaining = z["opening"][slice_, 1, f.SCHEMA.index("stock/Tools")]
+    assert np.all((remaining > 0) & (remaining < 1e-9))
+    np.testing.assert_allclose(q[:, 1], 4 * remaining, rtol=1e-7, atol=1e-16)
+    np.testing.assert_array_equal(z["bands"][slice_, :, f.BANDS.index("Cloth"), :2], 0)
+    np.testing.assert_allclose(
+        266 * z["outcomes"][slice_, :, 2], [[330, 321], [330, 321], [336, 321], [336, 321]]
+    )
+    with pytest.raises(ValueError, match="forecasts"):
+        report.summary(dict(z, methods=z["methods"][::-1]))
+    modified = z["request"].copy()
+    modified[first, 1, x.TEXTILE] += 1
+    with pytest.raises(AssertionError):
+        x.validate(dict(z, request=modified), True)

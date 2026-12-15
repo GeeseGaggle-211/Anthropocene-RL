@@ -18,7 +18,7 @@ BANDS = ("HandTools", "Tools", "ToolService", "PlantFood", "Food", "Cloth", "Clo
 SCHEMA = (
     "population",
     "days",
-    "established_weaving",
+    "weaver_enabled",
     *["stock/" + x for x in STOCK],
     *["workers/" + x for x in STAFF],
 )
@@ -33,7 +33,7 @@ def upper_limit(opening, work, bands):
 
     demand = work.get(t.GOOD, 0)
     textile_labor = (
-        opening["workers/Weaver"] * opening["established_weaving"]
+        opening["workers/Weaver"] * opening["weaver_enabled"]
         + 0.25 * opening["workers/Craftsperson"]
     )
     labor = opening["days"] / 91.25 * textile_labor
@@ -58,7 +58,7 @@ def summarize(v, body, index, outlook):
     history = dict(
         population=facts("")["population"],
         days=v.scheduled_days,
-        established_weaving=int(home + "/role/Weaver" in v.entities),
+        weaver_enabled=int(facts("/role/Weaver")["enabled"]),
     )
     history.update({"stock/" + k: v for k, v in stocks.items()})
     history.update({"workers/" + k: labor.get(k, 0) for k in STAFF})

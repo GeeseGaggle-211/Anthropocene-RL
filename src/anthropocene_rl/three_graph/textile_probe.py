@@ -67,6 +67,12 @@ def weights(sizes):
     return torch.repeat_interleave(1.0 / sizes.float(), sizes)
 
 
+def standardized(y):
+    """Use the same training scales for the two outputs in every joint loss."""
+    mu, dev = y.mean(0), y.std(0, correction=0).clamp_min(0.01)
+    return (y - mu) / dev, mu, dev
+
+
 def ridge(fit, y, held, w):
     a, b = fit.double(), held.double()
     mu = (y.double() * w[:, None]).sum(0) / w.sum()
@@ -113,10 +119,12 @@ def controls(train, held, view):
     model = ExtraTreesRegressor(
         n_estimators=48, min_samples_leaf=5, max_features=0.35, n_jobs=1, random_state=73
     )
-    model.fit(a.numpy(), y.numpy(), sample_weight=w.numpy())
-    result["trees"] = torch.tensor(
-        model.predict(b.flatten(0, 1).numpy()), dtype=torch.float32
-    ).reshape(shape)
+    unit, mu, dev = standardized(y)
+    model.fit(a.numpy(), unit.numpy(), sample_weight=w.numpy())
+    estimate = torch.tensor(model.predict(b.flatten(0, 1).numpy()), dtype=torch.float32).reshape(
+        shape
+    )
+    result["trees"] = estimate * dev + mu
     return result
 
 
@@ -151,9 +159,7 @@ def fit(train, held, seed, arm, view):
         raise ValueError("unregistered training run")
     tag = f"{arm}_joint_{seed}"
     a, b = scale(inputs(train, view, tag), inputs(held, view, tag))
-    y = targets(train)[:, 0]
-    mu, dev = y.mean(0), y.std(0, correction=0).clamp_min(0.01)
-    y = (y - mu) / dev
+    y, mu, dev = standardized(targets(train)[:, 0])
     torch.manual_seed(seed)
     net = Predictor(a.size(-1))
     opt = torch.optim.AdamW(net.parameters(), lr=0.003)
