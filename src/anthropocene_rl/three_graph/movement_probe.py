@@ -64,6 +64,20 @@ def reference(scores):
     return out
 
 
+def partitions(features, sizes):
+    """Opening-local equivalence classes. No outcomes or action identities."""
+    if features.ndim != 2 or len(features) != sum(sizes) or not torch.isfinite(features).all():
+        raise ValueError("incomplete public vectors")
+    labels = []
+    for block in features.split(list(map(int, sizes))):
+        groups = {}
+        values = block.contiguous().numpy()
+        for row in values:
+            bits = (row + np.float32(0)).tobytes()
+            labels.append(groups.setdefault(bits, len(groups)))
+    return np.array(labels, dtype=np.int32)
+
+
 @torch.no_grad()
 def predict(path, practice, view, fit, test, spec):
     dest = folder(path, practice, view)
@@ -76,6 +90,7 @@ def predict(path, practice, view, fit, test, spec):
         for k, raw in public.items()
     }
     details = {}
+    classes = {k: [] for k in public}
     for seed in p.SEEDS:
         for arm in p.ARMS:
             tag = f"{arm}_linked_{seed}"
@@ -91,6 +106,9 @@ def predict(path, practice, view, fit, test, spec):
                 if not np.array_equal(fit["source"], raw["source"]):
                     raise ValueError("different actor base")
                 x = p.representations(raw, p.key(arm, seed), "linked")[0]
+                classes[k].append(
+                    partitions(((x - model.avg) / model.sd).clamp(-8, 8), raw["sizes"])
+                )
                 _, cost, logits = model.predict(x)
                 # Policy columns 4 and 5 do not exist. Keep both as uniform
                 # ties and omit from all architecture comparisons.
@@ -110,6 +128,7 @@ def predict(path, practice, view, fit, test, spec):
                 names=np.array(names()),
                 fields=np.array(FIELDS),
                 digest=test[key]["digest"],
+                classes=np.stack(classes[key]),
             ),
         )
     r.r.write(
@@ -126,11 +145,21 @@ def predict(path, practice, view, fit, test, spec):
     )
 
 
-def evaluate(path, practice, views):
+def evaluate(path, practice, views, *, opening=False):
     fit = training(path, practice)
     tests = {k: data.read(path, k) for k in SPLITS}
     for raw in tests.values():
         data.verify(raw, True)
+    if opening:
+        test = data.read(path, "opening")
+        if (
+            set(test["stream"]) != {83}
+            or len(test["sizes"]) != 386
+            or test["sizes"].sum() != len(test["digest"])
+            or {"native", "truth"}.intersection(test)
+        ):
+            raise ValueError("different transfer openings")
+        tests["opening"] = test
     _, spec = d.controllers(path)
     for view in views:
         print("score", practice, view, flush=True)
@@ -145,12 +174,17 @@ def run():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--seed", type=int, choices=p.SEEDS)
     mode.add_argument("--evaluate", action="store_true")
+    parser.add_argument(
+        "--opening", action="store_true", help="also score repeated openings at evaluation"
+    )
     args = parser.parse_args()
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     if args.evaluate:
-        evaluate(args.path, args.practice, args.views)
+        evaluate(args.path, args.practice, args.views, opening=args.opening)
     else:
+        if args.opening:
+            parser.error("opening transfer is evaluation only")
         train(args.path, args.practice, args.seed, args.views)
 
 
