@@ -1,5 +1,12 @@
 # What does the Elder miss at a real joint decision?
 
+At the middle start, 43 of 70 owners had no offered program that
+matched native first population, even against the original native
+opponents. At the latest start that count was nine or ten of 75.
+See [what the offers allowed](#what-was-available-against-native-opponents),
+[selection on the same offers](#choosing-a-program-against-native-opponents)
+and [transfer from single-party practice](#transfer-after-practice-on-individual-orders).
+
 ## Protocol before collecting the unilateral responses
 
 The [repeated test](THREE_GRAPH_FORECAST_PLAY.md) changes every
@@ -206,3 +213,283 @@ to the repeated trial. The [tests](../tests/test_one_order.py)
 cover a missing successor, a changed receipt, early extinction,
 misaligned first outcomes, the sign of a recovery and the party
 identifier round trip.
+
+## What was available against native opponents?
+
+Both generators offered 4,497 distinct programs after deduplicating
+within each owner and opening. They had 2,937 in common and
+6,057 in their union. We resolved that union and the 193 matched
+automatic references. Adding the opening populations, first
+closing populations and first receipts of the native owners
+reproduced the nine corresponding native world totals.
+
+Each of the following percentages divides a sum of outcomes by
+the native result for the same owners at the same start. Then
+average the start ratios equally. Separately optimize each
+physical quantity over each owner's menu with hindsight.
+Original uses the deployment profiles. Pretraining centers
+workforce and production proposals on visible prior quantities.
+With and without refer to the availability of at least one
+economic plan at the first three starts.
+
+* Varies counts owner decisions that change first population
+  across programs. Below counts those whose best first
+  population is below native.
+* Loss and surplus are the positive shortfall and excess in first
+  population, each summed separately across owners, as percentages
+  of native. The best ratio is 100 minus loss plus surplus.
+* Food is first receipts. Later is population after one more
+  native decision with explicit economic handback. Their best
+  programs can differ from the best for first population.
+  Adding outcomes in separate worlds does not construct a
+  feasible joint order.
+
+| Generator and prior decisions | Owners | Offers | Varies | Below | Loss | Surplus | Best first | Best food | Best later |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Original · all | 193 | 4497 | 168 | 59 | 3.16 | 2.61 | 99.45 | 113.24 | 106.87 |
+| Original · 6 | 48 | 729 | 26 | 6 | 3.68 | 1.54 | 97.86 | 134.21 | 108.31 |
+| Original · 21 | 70 | 1746 | 68 | 43 | 5.49 | 1.89 | 96.40 | 102.84 | 105.27 |
+| Original · 51 | 75 | 2022 | 74 | 10 | 0.32 | 4.39 | 104.08 | 102.67 | 107.02 |
+| Original · 6 without | 33 | 428 | 13 | 0 | 0.00 | 1.35 | 101.35 | 128.68 | 110.89 |
+| Original · 6 with | 15 | 301 | 13 | 6 | 10.21 | 2.46 | 92.25 | 150.23 | 105.18 |
+| Pretraining · all | 193 | 4497 | 168 | 58 | 3.00 | 2.64 | 99.65 | 113.55 | 106.96 |
+| Pretraining · 6 | 48 | 729 | 26 | 6 | 3.68 | 1.54 | 97.86 | 135.16 | 108.45 |
+| Pretraining · 21 | 70 | 1746 | 68 | 43 | 5.03 | 1.98 | 96.95 | 102.71 | 103.71 |
+| Pretraining · 51 | 75 | 2022 | 74 | 9 | 0.28 | 4.41 | 104.13 | 102.76 | 108.71 |
+| Pretraining · 6 without | 33 | 428 | 13 | 0 | 0.00 | 1.35 | 101.35 | 128.68 | 110.89 |
+| Pretraining · 6 with | 15 | 301 | 13 | 6 | 10.21 | 2.46 | 92.25 | 153.98 | 105.49 |
+
+**The missing workforce menu is only part of the early problem.**
+All 33 owners without the option could at least match native
+first population. Only 13 saw any difference in that quantity
+across their orders. First food varied for all 33 and later
+population for 25. All six early owners unable to reach native
+first population already had an economic option. With those
+15 owners as the denominator, missing offers cost 10.21% of
+their native first population before offsetting surplus.
+
+For example, in Continents after 21 decisions, 20,006 people
+grew to 21,761 under native control. The best original orders
+in separate trials added to 20,783. Unattainable first population
+totaled 1,313 across 15 owners. Another set of owners supplied
+335 in surplus. The pretraining generator reduced the deficit
+before surplus to 1,205. Subtracting a single pair of world
+totals would hide the distribution of opportunity.
+
+### Which continuation is being compared?
+
+For the second decision of each solo trial, the [probe](../tools/CapitalProbe/RivalCases.cs#L93-L97)
+asked all eligible camps to [enter economic management](../tools/CapitalProbe/LandscapeCases.cs#L27-L45).
+That handback,
+applied on **both** sides, can differ from leaving the original
+native planner in charge. It differed on six starts. This table
+is in people, without normalization.
+
+| Map | Prior decisions | Uninterrupted native | Explicit handback |
+|---|---:|---:|---:|
+| Continents | 6 | 1,858 | 1,858 |
+| Continents | 21 | 23,606 | 23,621 |
+| Continents | 51 | 63,690 | 63,691 |
+| Pangaea | 6 | 1,957 | 1,957 |
+| Pangaea | 21 | 26,090 | 26,092 |
+| Pangaea | 51 | 47,318 | 47,316 |
+| Archipelagos | 6 | 1,832 | 1,845 |
+| Archipelagos | 21 | 26,161 | 26,162 |
+| Archipelagos | 51 | 53,031 | 53,031 |
+
+## Choosing a program against native opponents
+
+Each policy selects for **first population**. The first three
+columns for each generator are expectations of first population,
+first food and later population under its choice probabilities.
+Draw uses the actual first program from the repeated experiment
+but still resolves each owner separately. Every number is a
+percentage of the corresponding native reference. Sample takes
+the full categorical expectation, top averages the highest
+policy scores and advantage uses the highest predicted advantage.
+The five simple predictors use their top sets, including ties.
+Neural rows average all six fits.
+
+| Selection | First | Food | Later | Draw first | Pretraining first | Food | Later | Draw first |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Uniform | 84.55 | 75.70 | 86.94 | 83.64 | 88.79 | 89.81 | 90.58 | 88.55 |
+| Mean | 91.63 | 85.20 | 89.76 | 91.50 | 90.25 | 88.24 | 90.73 | 90.49 |
+| Nearest | 97.03 | 97.98 | 95.66 | 96.36 | 97.46 | 100.90 | 95.76 | 96.82 |
+| Ridge | 85.09 | 71.58 | 90.10 | 85.09 | 97.09 | 105.57 | 95.99 | 97.09 |
+| Interaction ridge | 78.24 | 59.77 | 87.06 | 78.24 | 96.41 | 104.74 | 96.39 | 96.41 |
+| Trees | 97.65 | 104.28 | 96.59 | 97.65 | 97.71 | 105.27 | 96.69 | 97.71 |
+| Sample · plain | 93.13 | 92.46 | 93.38 | 94.32 | 93.71 | 97.25 | 94.21 | 93.74 |
+| Sample · ledger | 94.10 | 89.81 | 93.26 | 95.14 | 96.06 | 97.66 | 94.57 | 96.23 |
+| Sample · outlook | 92.61 | 87.21 | 92.72 | 93.03 | 95.13 | 96.80 | 94.28 | 94.84 |
+| Sample · preview | 94.79 | 90.85 | 93.51 | 95.01 | 96.51 | 96.93 | 94.57 | 96.13 |
+| Sample · linked | 95.43 | 92.80 | 94.17 | 95.94 | 96.79 | 97.65 | 95.01 | 96.83 |
+| Sample · muted | 89.11 | 81.52 | 89.48 | 89.97 | 93.65 | 93.39 | 92.54 | 93.06 |
+| Top · plain | 94.38 | 98.82 | 95.95 | 94.38 | 94.54 | 102.18 | 96.23 | 94.54 |
+| Top · ledger | 95.08 | 93.38 | 94.63 | 95.08 | 97.61 | 101.09 | 95.89 | 97.61 |
+| Top · outlook | 93.22 | 88.51 | 94.52 | 93.22 | 96.30 | 99.94 | 96.54 | 96.30 |
+| Top · preview | 96.06 | 94.77 | 95.33 | 96.06 | 98.05 | 100.39 | 96.46 | 98.05 |
+| Top · linked | 96.58 | 96.77 | 95.75 | 96.58 | 98.14 | 101.46 | 96.57 | 98.14 |
+| Top · muted | 91.46 | 88.09 | 91.30 | 91.46 | 96.06 | 97.91 | 94.17 | 96.06 |
+| Advantage · linked | 97.71 | 99.10 | 96.86 | 97.71 | 98.06 | 104.96 | 97.15 | 98.06 |
+
+* On the pretraining profiles the linked sample gained 3.14
+  percentage points over silencing its predictions. Compared with
+  training independently on the same inputs the gain was 0.27
+  points, favorable in six of six paired fits. With original
+  profiles the gains were 6.32 and 0.64 points, favorable in six
+  and five fits respectively. The small latter differences are
+  calculated before rounding.
+* Changing the generator increased interaction ridge from 78.24%
+  to 96.41% for first population. The corresponding tree results
+  differed by only .06 points. The degree of workforce change
+  in the [submitted programs](THREE_GRAPH_FORECAST_PLAY.md#the-same-proposal-names-cover-very-different-labor-changes)
+  also differs. This intervention changes how several parts
+  of the program are drawn together.
+* The mean best first population on pretraining profiles was
+  99.65%. Selecting the largest linked score gave 98.14%, versus
+  97.71% for trees. Selecting the highest dedicated advantage
+  gave 98.06%. The mean differences are small relative to
+  changes between dates. No new policy was trained from this test.
+
+<details>
+<summary>Linked decisions by architecture and initialization</summary>
+
+The last two columns separate the two fits on first population.
+Each row averages the matched ratios over nine starts.
+
+| Generator, choice and encoder | First | Food | Later | First 73 | First 79 |
+|---|---:|---:|---:|---:|---:|
+| Original · sample · graph | 94.83 | 90.45 | 93.76 | 94.09 | 95.57 |
+| Original · sample · flat | 95.76 | 94.55 | 94.49 | 95.40 | 96.12 |
+| Original · sample · combined | 95.70 | 93.40 | 94.25 | 95.32 | 96.07 |
+| Original · top · graph | 96.38 | 95.41 | 96.06 | 95.80 | 96.96 |
+| Original · top · flat | 96.56 | 97.33 | 95.54 | 95.48 | 97.64 |
+| Original · top · combined | 96.80 | 97.56 | 95.65 | 95.90 | 97.70 |
+| Original · advantage · graph | 97.41 | 94.96 | 96.51 | 97.20 | 97.63 |
+| Original · advantage · flat | 97.86 | 100.77 | 96.84 | 97.76 | 97.96 |
+| Original · advantage · combined | 97.84 | 101.58 | 97.23 | 97.88 | 97.80 |
+| Pretraining · sample · graph | 96.62 | 97.66 | 94.93 | 96.30 | 96.95 |
+| Pretraining · sample · flat | 96.75 | 97.91 | 95.02 | 96.67 | 96.83 |
+| Pretraining · sample · combined | 96.98 | 97.39 | 95.08 | 96.95 | 97.01 |
+| Pretraining · top · graph | 98.17 | 101.74 | 96.95 | 97.96 | 98.38 |
+| Pretraining · top · flat | 97.97 | 100.91 | 96.12 | 97.72 | 98.21 |
+| Pretraining · top · combined | 98.28 | 101.74 | 96.65 | 98.46 | 98.09 |
+| Pretraining · advantage · graph | 98.18 | 103.19 | 96.78 | 98.23 | 98.13 |
+| Pretraining · advantage · flat | 98.06 | 105.73 | 97.22 | 98.14 | 97.97 |
+| Pretraining · advantage · combined | 97.94 | 105.96 | 97.43 | 97.97 | 97.91 |
+
+</details>
+
+[All 84 scoring rules and native comparisons](../evidence/three-graph-elder/opportunity/forecast-unilateral.json)
+can be reconstructed from the [per-owner responses](../evidence/three-graph-elder/opportunity/forecast-unilateral.json.gz)
+and [frozen opening evidence](THREE_GRAPH_FORECAST_PLAY.md#what-can-change-at-the-first-decision).
+
+## Transfer after practice on individual orders
+
+We recomputed the choices of the [movement fits](THREE_GRAPH_MOVEMENT_RETURNS.md)
+on these same 193 owner decisions, without changing a single offer.
+A comparison against the initial linked fits also includes a
+correction to the timing of returning labor. Use **same/prior
+versus extra/projected** to compare the whole movement intervention
+with timing held fixed. Same and extra denote the practice sets.
+Prior includes the existing economic outlook, local adds destination
+information and projected adds the public calculations.
+
+On each generator, ask for first population and first food **in
+separate decisions on the same menus**. For each question, the first
+column gives the target outcome as a percentage of its corresponding
+native total. The second column gives later population after selecting
+for that question, again on a scale where native is 100. Uniform
+breaks ties over all options. Other controls use top selection on
+the extra practice set with projected inputs. Rule lacks a public
+population forecast. The [archive](../evidence/three-graph-elder/opportunity/movement-transfer.json)
+includes controls for the five other treatments and the
+[public scores](../evidence/three-graph-elder/opportunity/movement-transfer.npz)
+retain the order hashes.
+
+| Choice | First people | Later | Food | Later | Pretraining first people | Later | Food | Later |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| same/prior · sample | 95.61 | 94.29 | 93.39 | 89.56 | 96.76 | 95.10 | 104.68 | 95.02 |
+| same/prior · top | 96.91 | 96.55 | 94.76 | 89.81 | 98.08 | 97.41 | 107.13 | 95.61 |
+| same/prior · advantage | 97.43 | 96.66 | 82.33 | 87.15 | 98.13 | 97.27 | 99.94 | 92.39 |
+| same/local · sample | 95.81 | 94.30 | 96.16 | 90.67 | 96.86 | 95.00 | 106.15 | 95.48 |
+| same/local · top | 96.96 | 96.23 | 97.19 | 90.80 | 97.97 | 96.74 | 108.61 | 95.91 |
+| same/local · advantage | 97.66 | 97.00 | 90.79 | 90.00 | 98.37 | 97.16 | 102.01 | 94.24 |
+| same/projected · sample | 95.83 | 94.18 | 96.16 | 90.79 | 96.90 | 94.97 | 106.24 | 95.37 |
+| same/projected · top | 96.86 | 95.88 | 97.08 | 90.65 | 98.10 | 96.86 | 107.70 | 95.62 |
+| same/projected · advantage | 97.77 | 96.70 | 87.10 | 89.83 | 98.24 | 97.14 | 102.07 | 94.18 |
+| extra/prior · sample | 96.11 | 94.75 | 97.92 | 90.79 | 96.80 | 95.45 | 105.44 | 94.60 |
+| extra/prior · top | 97.02 | 96.31 | 98.42 | 90.78 | 97.67 | 96.95 | 106.51 | 94.89 |
+| extra/prior · advantage | 97.12 | 96.21 | 89.72 | 89.34 | 97.95 | 96.94 | 101.75 | 93.01 |
+| extra/local · sample | 96.08 | 94.72 | 97.89 | 90.96 | 96.82 | 95.34 | 106.38 | 95.14 |
+| extra/local · top | 97.32 | 96.63 | 98.59 | 91.52 | 97.79 | 96.82 | 106.92 | 95.36 |
+| extra/local · advantage | 97.18 | 97.20 | 90.22 | 88.63 | 98.14 | 97.86 | 102.46 | 93.40 |
+| extra/projected · sample | 96.22 | 94.37 | 99.28 | 91.93 | 96.87 | 94.97 | 106.90 | 95.36 |
+| extra/projected · top | 97.43 | 96.33 | 100.33 | 92.70 | 97.80 | 96.61 | 107.72 | 95.75 |
+| extra/projected · advantage | 97.34 | 97.27 | 86.73 | 89.46 | 98.22 | 97.90 | 102.52 | 94.13 |
+| Uniform | 84.55 | 86.94 | 75.70 | 86.94 | 88.79 | 90.58 | 89.81 | 90.58 |
+| Mean | 90.83 | 89.10 | 81.29 | 88.83 | 89.17 | 90.23 | 97.29 | 93.97 |
+| Nearest | 97.51 | 96.61 | 106.51 | 95.87 | 97.82 | 96.62 | 106.74 | 96.11 |
+| Ridge | 82.86 | 90.37 | 59.75 | 84.45 | 96.85 | 96.75 | 103.93 | 95.14 |
+| Interaction | 78.58 | 86.73 | 65.30 | 87.71 | 96.63 | 96.38 | 101.75 | 94.71 |
+| Trees | 98.32 | 96.51 | 103.09 | 93.23 | 98.41 | 96.58 | 107.61 | 94.67 |
+| Rule | — | — | 88.91 | 91.71 | — | — | 101.29 | 94.72 |
+
+The new practice and inputs had more consistent benefits for
+food than population. With the pretraining generator the sampled
+food question gained 2.22 points in first food and .35 in later
+population on average. Both improved in all six. On the population
+question first population rose just .12 points and later population
+fell .13. Choosing the top population score lowered first population
+by .28 points and later population by .80. The advantage estimate
+moved both in the other direction, by .09 and .63.
+
+These results also differ among owners at the earliest starts.
+
+* For the 33 without a plan, sampled first population rose from
+  99.82 to 100.38 in the six-fit mean, with all six improving.
+  Later population changed from 98.52 to 98.57. Two fits improved
+  there. Maximizing the first population score instead reduced
+  the later mean from 102.13 to 100.98. Using the advantage
+  estimate moved it from 101.92 to 104.24.
+* For the 15 with an economic option, the corresponding sampled
+  first population on the pretraining profiles changed from 87.39
+  to 87.10. Later population fell from 87.31 to 86.21. On the
+  same menus, maximizing the policy score moved later population
+  from 98.81 to 94.14 and the advantage selection from 98.96 to
+  98.53. The offered orders and the selection rule both matter.
+
+<details>
+<summary>Transfer by encoder, generator and selection rule</summary>
+
+First and later population here follow a first population request.
+Food follows a separate first food request. Before and after
+use the two movement treatments just described.
+
+| Generator, rule and encoder | First before | First after | Later before | Later after | Food before | Food after |
+|---|---:|---:|---:|---:|---:|---:|
+| Original · sample · graph | 94.83 | 95.60 | 93.65 | 94.04 | 91.34 | 99.85 |
+| Original · sample · flat | 96.22 | 96.41 | 94.65 | 94.25 | 94.24 | 98.57 |
+| Original · sample · combined | 95.78 | 96.65 | 94.56 | 94.82 | 94.58 | 99.43 |
+| Original · top · graph | 95.96 | 97.04 | 94.50 | 95.94 | 92.43 | 101.78 |
+| Original · top · flat | 97.73 | 97.50 | 97.81 | 95.84 | 95.58 | 99.56 |
+| Original · top · combined | 97.03 | 97.75 | 97.35 | 97.21 | 96.27 | 99.65 |
+| Original · advantage · graph | 97.06 | 97.36 | 97.09 | 96.82 | 84.21 | 87.54 |
+| Original · advantage · flat | 97.58 | 96.86 | 96.58 | 97.35 | 84.64 | 87.51 |
+| Original · advantage · combined | 97.66 | 97.81 | 96.31 | 97.64 | 78.14 | 85.15 |
+| Pretraining · sample · graph | 96.69 | 96.76 | 94.93 | 94.93 | 103.73 | 106.17 |
+| Pretraining · sample · flat | 96.84 | 96.93 | 95.09 | 94.73 | 105.20 | 107.38 |
+| Pretraining · sample · combined | 96.74 | 96.93 | 95.28 | 95.25 | 105.11 | 107.16 |
+| Pretraining · top · graph | 98.22 | 97.98 | 95.86 | 96.64 | 106.74 | 107.80 |
+| Pretraining · top · flat | 98.12 | 97.88 | 97.98 | 95.94 | 107.28 | 107.96 |
+| Pretraining · top · combined | 97.91 | 97.55 | 98.38 | 97.26 | 107.37 | 107.40 |
+| Pretraining · advantage · graph | 98.25 | 98.38 | 97.72 | 97.56 | 98.78 | 104.54 |
+| Pretraining · advantage · flat | 97.99 | 98.09 | 96.80 | 98.10 | 101.21 | 100.94 |
+| Pretraining · advantage · combined | 98.15 | 98.18 | 97.29 | 98.05 | 99.84 | 102.08 |
+
+</details>
+
+The first and later population ratios use different native
+denominators. The later result includes the intervening automatic
+orders of every owner. It is not an estimate of repeatedly choosing
+that objective.

@@ -376,3 +376,62 @@ def test_population_errors_shared_at_the_same_opening():
     printed("2.21", 100 * (native["mean"][0] - native["common"][0]))
     paired = a["movement"]["wide/all"]["changes"]["same/prior to extra/projected"]
     assert [paired[k][0] for k in ("both", "recovered", "introduced")] == [81, 18, 6]
+
+
+def test_nine_start_forecasts_match_native_opponents_and_orders():
+    single = read("forecast-unilateral")
+    transfer = read("movement-transfer")
+    assert len(single["continuation"]) == 9
+    assert sum(k["handback"] != k["native"] for k in single["continuation"]) == 6
+    one, both = "forecast-play", "forecast-anchored"
+    union = sum(single["panels"][name]["all"]["count"] for name in (one, both)) - single["count"]
+    assert union == 2937
+    for s, late in zip((one, both), (10, 9), strict=True):
+        p = single["panels"][s]
+        assert [(p[k]["below"][0], p[k]["owners"]) for k in ("6", "21", "51")] == [
+            (6, 48),
+            (43, 70),
+            (late, 75),
+        ]
+        assert p["unserved"]["changing"] == [13, 33, 25]
+        assert p["unserved"]["below"][0] == 0 and p["early_enabled"]["below"][0] == 6
+        for tag, z in p.items():
+            alt = transfer["panels"][s][tag]
+            for j, q in enumerate(z["best"]):
+                assert q == alt["best"][j]
+                assert q == pytest.approx(
+                    1 - z["unavailable"][j] + z["surplus"][j], abs=2e-9, rel=0
+                )
+    cohort = single["panels"][both]["all"]
+
+    def choice(mode):
+        return [
+            cohort["expected"][single["methods"].index(f"sample_{arm}_{mode}-{seed}")][0]
+            for arm in ARMS
+            for seed in (73, 79)
+        ]
+
+    for name, level in (("linked", "96.79"), ("preview", "96.51"), ("muted", "93.65")):
+        printed(level, 100 * mean(choice(name)))
+    assert all(x > y for x, y in zip(choice("linked"), choice("preview"), strict=True))
+
+    def shifts(task, policy, effect):
+        for arm in ARMS:
+            for seed in (73, 79):
+
+                def ask(v, arm=arm, seed=seed):
+                    query = transfer["policies"].index(f"{v}/{arm}_policy_{seed}")
+                    return transfer["panels"][both][task]["expected"][query][policy][effect]
+
+                yield ask("extra/projected") - ask("same/prior")
+
+    for args, expected, improved in [
+        (("all", 1, 1), "2.22", 6),
+        (("all", 1, 2), "0.35", 6),
+        (("all", 0, 2), "-0.13", 2),
+        (("unserved", 0, 0), "0.56", 6),
+        (("early_enabled", 0, 2), "-1.10", 1),
+    ]:
+        values = list(shifts(*args))
+        printed(expected, 100 * mean(values))
+        assert sum(v > 1e-7 for v in values) == improved
