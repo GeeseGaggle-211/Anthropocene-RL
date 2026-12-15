@@ -240,3 +240,20 @@ def test_job_connection_reaches_the_sampled_distribution_and_matched_outcomes():
         for k, field in enumerate(("first_food", "people")):
             printed(shown[2 + k], 100 * mean(v["delta"][field] for v in rows))
         printed(shown[4], data["direct"][arm + "_linked"]["people"])
+
+
+def test_transfer_over_the_same_field_scores():
+    raw = read("field-neighbors")
+    values = raw["coverage"]["near"]
+    assert (values["identical"], values["pairs"]) == (828, 1536)
+    assert (values["hidden"][0], values["switches"][0]) == (18, 62)
+    page = raw["nearby"]
+    assert (page["field"]["reversals"], page["menu"]["states"]) == (114, 576)
+    for j, k in enumerate((*ARMS, "trees")):
+        name = k + "_ledger" + ("_far" if k in ARMS else "")
+        for key, panel in (("Two jobs", "field"), ("Sixteen programs", "menu")):
+            printed(columns(key)[j], page[panel]["mean"][name]["gap"])
+        if k in ARMS:
+            for src, improves in (("uneven", False), ("nearby", True)):
+                menu = raw[src]["menu"]["mean"]
+                assert (menu[k + "_both_far"]["gap"] < menu[name]["gap"]) == improves

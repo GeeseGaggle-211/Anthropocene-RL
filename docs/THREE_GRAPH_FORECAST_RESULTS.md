@@ -79,6 +79,31 @@ the same choices.
   These charges are sensitivity probes. They imply no choice of a
   posttraining reward.
 
+### The same Elder on a narrow and a broad choice
+
+[Redistribute the same productive potential among fields](THREE_GRAPH_LOCAL_CHANGES.md)
+and vary its overall level. Match the underlying economy and
+trade conditions. The first row offers only farming at home
+and herding away. The second uses **the same fitted scores at the
+same openings** to choose among all 16 programs. Average over the
+three prices for each program. Both rows measure two-turn harvest
+missed, excluding slaughter. The comparison uses the second set
+of 16 starts, with 576 states and 114 reversals in the narrow test.
+
+| Options, field and staffing inputs | Graph | Flat | Combined | Trees |
+|---|---:|---:|---:|---:|
+| Two jobs | 5.77 | 11.22 | 11.93 | 6.49 |
+| Sixteen programs | 51.71 | 41.45 | 35.70 | 7.44 |
+
+The graph's strength on the narrow choice did not carry to the
+broader one. Here the models learned changes across large differences
+in productive potential for all outcomes. Adding the public projection
+to the full menu improved all three neural averages on this panel
+and worsened all three on the first redistribution. Also, 828 of
+1,536 small terrain changes in the fitting pairs had identical public
+inputs, concealing 18 of the 62 reversals. Some missed switches
+are impossible to resolve from the supplied observations.
+
 ### Estimating the price of lost services
 
 The [service study](THREE_GRAPH_SERVICE_RETURNS.md) computes a
