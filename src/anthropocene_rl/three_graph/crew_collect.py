@@ -247,6 +247,8 @@ def collect(
                 if skip:
                     with gzip.open(location, "rt") as f:
                         prev = json.load(f)
+                    if preview and "closed" in prev["slots"] and "provisional" not in prev["slots"]:
+                        prev["slots"]["provisional"] = prev["slots"].pop("closed")
                     if any(prev[k] != v for k, v in {**check, **menu}.items()):
                         raise ValueError("different prices or assignments")
                     if (towns or preview) and any(prev[k] != v for k, v in result.items()):

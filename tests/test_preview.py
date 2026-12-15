@@ -9,7 +9,9 @@ import numpy as np
 import pytest
 import torch
 
+from anthropocene_rl.three_graph import preview_components as c
 from anthropocene_rl.three_graph import preview_probe as p
+from anthropocene_rl.three_graph import preview_report as report
 
 d = p.d
 q = d.q
@@ -125,3 +127,66 @@ def test_crew_by_work_and_lagged_trade_coverage(tmp_path):
             print(json.dumps(record), file=f)
     with pytest.raises(ValueError, match="alternatives differ"):
         list(d.panel(path, 73, "Towns", limit=2))
+
+
+def test_recover_conditional_project_with_no_offer_on_another_opening():
+    n = len(d.SLOTS)
+    total = n + 1
+    just = "CanalConstruction"
+    i = d.SLOTS.index("Builder/" + just)
+    j = d.SLOTS.index("supplies/" + just)
+    k = d.PROJECT.index(just)
+    x = dict(
+        panel=np.array(["mix", "frontier"]),
+        time=np.array([3, 4]),
+        owner=np.array([2, 2]),
+        stream=np.array([83] * 2),
+        old=np.array([1, 1]),
+        slots=np.vstack([np.arange(n), np.zeros(n, int)]),
+        population=np.full(2, 10),
+        rate=np.ones(2),
+        sizes=np.array([n, 1]),
+        truth=np.zeros((total, len(d.FIELDS))),
+        native=np.zeros((2, len(d.FIELDS))),
+        actual=np.zeros((total, len(d.PREVIEW))),
+        work=np.zeros((total, len(d.PROJECT))),
+        coverage=np.tile([1, 1, 10, 10], (total, 1)),
+        trading=np.zeros((total, 6)),
+        staff=np.zeros((total, len(d.ROLES))),
+        bounds=np.zeros((total, len(d.PREVIEW), 2)),
+        source=np.array([]),
+        raw=np.array([]),
+        fields=np.array(d.FIELDS),
+        menu=np.array(d.SLOTS),
+    )
+    x["actual"][i, 4 + k] = 5
+    x["work"][i, k] = 1
+    x["bounds"][[i, j], 4 + k] = [4, 6]
+    x["truth"][i, d.FIELDS.index("work_" + just)] = 0.5
+    x["truth"][i, d.FIELDS.index("first_capital")] = 1
+    x["staff"][[i, j], d.ROLES.index("Builder")] = 2
+    x["coverage"][-1] = [1, 0, 10, 0]
+    x = report.pack(x, {"fake_policy_73": x["truth"][:, d.TARGET]})
+    result = report.report(x)
+    assert result["calibration"]["all"]["absent"] == 1
+    assert result["panels"]["towns"]["informative"] == [0, 0, 1, 0]
+    z = result["investment"]["towns"][just]
+    assert z["Builder"]["produced"] == 1 and z["supplies"]["zero_realized"] == 1
+    assert z["supplies"]["difference_in_differences"]["units"] == -5
+    assert result["edits"]["Builder->Builder/" + just]["sign"][-1][2] == 0
+    raw = dict(
+        targets=np.array(c.NAMES),
+        selected=np.arange(total),
+        forecasters=np.array(["perfect"]),
+        forecast=x["truth"][None, :, :][:, :, c.FOCUS],
+    )
+    component = c.report(raw, x)
+    assert component["methods"] == ["uniform", "specific_band", "perfect", "fake_policy_73"]
+    stat = component["items"][just]["groups"]["all"]
+    assert stat["achieved"] == [pytest.approx(0.5 / 12), 0.125, 0.25, 0.25]
+    assert stat["error"][-2:] == [0, None]
+    assert stat["informative"] == 1
+    assert json.loads(json.dumps(component, allow_nan=False)) == component
+    x["bounds"][d.SLOTS.index("low"), 0] = [5, 6]
+    with pytest.raises(ValueError, match="price changed"):
+        report.market(x, np.ones(2, bool))

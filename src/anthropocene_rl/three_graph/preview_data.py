@@ -383,6 +383,11 @@ def panel(path, seed, shape, *, limit=None):
             ):
                 raise ValueError("misaligned public view")
             v = q.c.Observation.decode(body["view"])
+            # The initial collector called an empty price list "closed".
+            # It leaves room for provisional bids. Check that the actual
+            # schedules match the regenerated requests before accepting it.
+            if "closed" in record["slots"] and "provisional" not in record["slots"]:
+                record["slots"]["provisional"] = record["slots"].pop("closed")
             menu = q.propose(v, body, raw, seed, shape)
             if any(record[k] != value for k, value in menu.items()):
                 raise ValueError("public alternatives differ from the stored menu")

@@ -125,3 +125,29 @@ the number of programs. Keep ties over all maximizing submissions.
 A separate learned map from detached predictions to the choice
 logits starts at zero. Compare its trained and muted outputs
 without re-fitting.
+
+### Follow-up after checking the 144 town replays
+
+Across towns, a canal request changed the order in 92 openings and
+produced positive work in none on the continuing workforce. Adding
+builders produced output in 88. Adding requests for tools and housing
+material ahead of the project reduced that to 42. This is a test of
+the chosen bundle. It cannot identify which input occupied a crew,
+which constraint bound, or what is optimal in the long run.
+
+Before fitting the new adapters, add a second analysis using the same
+fitted physical output columns. For each named project, consider all
+distinct combinations of the continuing orders, a builder transfer
+and that transfer with the two supply requests, each with or without
+the project. Compare realized first-turn production of the named
+item per opening resident. Also compare the decisions of the broader
+capital policy on this menu. Its target is the number of different
+projects making progress and can disagree with this narrower question.
+Give the simple predictors a separate fit on the same twelve output
+columns (six projects and six food sources), retaining their original
+four-question fit. In the labor menu, keep crop, terrestrial, lake,
+marine, managed fishing and herd products separate. Report the
+accuracy of contrasts and which fraction of the opportunity remains
+when selecting the best of the options. Treat the outlook midpoint
+for that specific project as another predictor. These measurements
+are exploratory and share the original towns.

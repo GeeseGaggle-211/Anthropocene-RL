@@ -26,7 +26,7 @@ PROJECTS = (
     "CanalConstruction",
     "Housing",
 )
-MARKETS = ("closed", "low", "high")
+MARKETS = ("provisional", "low", "high")
 REFERENCE = SCRIPTS[0]
 PREFIX = ("Builder", "supplies")
 JOINT = ("supplies", *(f"{basis}/{k}" for basis in PREFIX for k in PROJECTS))
@@ -103,7 +103,7 @@ def prices_at(reference, stock, rule):
         visible = stock.get("settlement:" + str(plan["Camp"]), {})
         bids = []
         for key, size in sorted(visible.items()):
-            if rule == "closed":
+            if rule == "provisional":
                 continue
             price = 1.0 if key == "Wood" else (0.5 if rule == "low" else 3.0)
             n = 1.0 + size
