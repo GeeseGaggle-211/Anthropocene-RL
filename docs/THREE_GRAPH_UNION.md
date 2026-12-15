@@ -73,3 +73,24 @@ Visible economic quantities can nevertheless predict the supplier
 by correlation. Inspect counts jointly and keep the three held
 regimes separate. The [supplier intervention](THREE_GRAPH_GOODS.md)
 uses the identical opening with several hidden supplier orders.
+
+| Original stream | Towns | All five first-tier skills | Dairying, Netmaking and Fish Weirs together | Distinct herd × supply groups |
+|---|---:|---:|---:|---:|
+| Fit 73 | 160 | 57 | 0 | 54 |
+| Fit 79 | 160 | 57 | 0 | 54 |
+| Inspection Mix | 48 | 48 | 0 | 48 |
+| Inspection Fusion | 48 | 48 | 48 | 48 |
+| Inspection Frontier | 48 | 0 | 0 | 48 |
+
+These counts come from the **decoded opening**, before any production.
+The five first-tier skills are Toolmaking, Pottery, Weaving,
+Carpentry and Construction. The two fit streams have six initial herd
+types and nine import groups. Each inspection panel uses eight herd
+types including two mixed herds. Every herd type faces six of the
+nine groups in each panel. Even though each fit stream covers all
+54 initial herd and good pairs, their frequencies conditional on
+other features need not match inspection. Fusion also changes other
+technologies and water access. A difference between Fusion and
+Frontier cannot be attributed to those three advanced skills alone.
+Use the [factorial intervention](THREE_GRAPH_TRANSFER.md)
+for causal effects of the individual skill and facility changes.

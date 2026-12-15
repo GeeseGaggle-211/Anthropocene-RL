@@ -12,7 +12,7 @@ internal static class CapitalProbe
     {
         if (args.Length > 0 && args[0] == "--food-risk") return FoodRiskCases.Emit(args);
         if (args.Length > 0 && args[0] == "--participation") return TradeParticipation.Emit(args);
-        if (args.Length > 0 && args[0] is "--union" or "--union-zero" or "--union-supplies") return UnionCases.Emit(args);
+        if (args.Length > 0 && args[0] is "--union" or "--union-zero" or "--union-supplies" or "--union-offers") return UnionCases.Emit(args);
         if (args.Length > 0 && args[0] is "--horizon" or "--horizon-ordinary") return HorizonCases.Emit(args);
         if (args.Length > 0 && args[0] == "--practice") return PracticeCases.Emit(args);
         if (args.Length > 0 && args[0] is "--herds" or "--herd-food" or "--herd-gradient" or

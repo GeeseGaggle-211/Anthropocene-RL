@@ -51,7 +51,7 @@ internal static class UnionCases
         if (left != 0) throw new InvalidOperationException("Bad workforce endowment.");
     }
 
-    private static void Sample(int seed, int index, Random rng, bool zero)
+    private static void Sample(int seed, int index, Random rng, bool zero, bool cross)
     {
         bool held = seed == 83;
         string panel = !held || index % 3 == 0 ? "mix" : index % 3 == 1 ? "fusion" : "frontier";
@@ -61,11 +61,11 @@ internal static class UnionCases
         var good = Goods[(index / 3 + index % 3 + (seed == 79 ? 4 : 0)) % Goods.Length];
         double ask = .4 + 2 * rng.NextDouble();
         int owner = zero ? 0 : TradeParticipation.OrdinarySlot(source);
-        Query(source, owner, index, panel, species, good, new[] { ask });
+        Query(source, owner, index, panel, species, good, new[] { ask }, cross: cross);
     }
 
     internal static void Query(WorldState world, int owner, int index, string panel, string species, TradeGood good,
-        double[] asks, bool viewsOnly = false)
+        double[] asks, bool viewsOnly = false, bool cross = false)
     {
         var raw = SaveCodec.Save(world);
         var view = ElderObservation.Build(SaveCodec.Load(raw), owner);
@@ -73,7 +73,8 @@ internal static class UnionCases
         if (viewsOnly) return;
         var proposals = JsonSerializer.Deserialize<LandscapeCases.Proposal[]>(Console.ReadLine(), Request);
         if (proposals == null || proposals.Length == 0) throw new InvalidOperationException("Missing catalog");
-        foreach (var ask in asks) Settle(raw, owner, index, panel, species, good, ask, proposals);
+        foreach (var g in cross ? Goods : new[] { good })
+            foreach (var ask in asks) Settle(raw, owner, index, panel, species, g, ask, proposals);
     }
 
     private static void Settle(byte[] raw, int owner, int index, string panel, string species, TradeGood good,
@@ -154,7 +155,9 @@ internal static class UnionCases
         if (seed is not (73 or 79 or 83) || count < 1 || count > (seed == 83 ? 144 : 160)) return 2;
         var rng = new Random(seed);
         for (int k = 0; k < 13003447; k++) rng.Next();
-        for (int i = 0; i < count; i++) Sample(seed, i, rng, args[0] == "--union-zero");
+        bool cross = args[0] == "--union-offers";
+        if (cross && seed != 83) return 2;
+        for (int i = 0; i < count; i++) Sample(seed, i, rng, args[0] == "--union-zero", cross);
         return 0;
     }
 }
