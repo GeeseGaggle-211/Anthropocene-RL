@@ -179,11 +179,14 @@ def collect(
     validator=verify,
     supplies=False,
     preview=False,
+    ages=c.lc.AGES,
 ):
     if supplies and preview:
         raise ValueError("incompatible receipt extensions")
     towns = shape == u.TOWN
-    count = u.COUNT[seed] if towns else len(c.lc.AGES) * 10
+    if not ages or tuple(ages) != c.lc.AGES[: len(ages)] or (towns and ages != c.lc.AGES):
+        raise ValueError("use a contiguous opening prefix of the map sample")
+    count = u.COUNT[seed] if towns else len(ages) * 10
     if (seed, shape) not in (*FIT, *HELD) or (limit is not None and not 0 < limit <= count):
         raise ValueError("unknown panel")
     if limit and not towns:
@@ -197,7 +200,7 @@ def collect(
             "--landscape-supplies" if supplies else "--landscape-audit",
             str(seed),
             shape,
-            ",".join(map(str, c.lc.AGES)),
+            ",".join(map(str, ages)),
             "10",
         ]
     )
@@ -211,7 +214,7 @@ def collect(
         try:
             for i, raw in enumerate(original(path, seed, shape)):
                 if i >= count:
-                    if not limit:
+                    if not limit and len(ages) == len(c.lc.AGES):
                         raise ValueError("excess orders")
                     break
                 v = json.loads(proc.stdout.readline())

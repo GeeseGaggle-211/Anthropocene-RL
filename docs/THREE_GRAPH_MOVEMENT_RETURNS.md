@@ -95,3 +95,87 @@ Test whether a numerical change in predicted output reaches a
 different choice. The physical questions disagree. None is a new
 posttraining reward. Estimates from this reused inspection stream
 cannot select a model or establish readiness.
+
+### A reproducible rough estimate
+
+The [estimator](../src/anthropocene_rl/three_graph/movement_features.py)
+receives only the public view, the submitted orders and their public
+plan outlooks. For each home or party it records origin, destination,
+fishing target, known routes to the home, party provisions, selected
+task, intended headcount, nearby settlement counts and visible one-hop
+land, lake and marine resources. The numerical vector pools homes
+and parties separately, weighted by their opening populations.
+It costs 192 features per program. It can lose distinctions between
+two small parties. Neither subject IDs nor catalog positions become
+numerical inputs. Unknown tiles have a presence indicator of zero.
+Summed indicators count visible neighbors.
+
+To make the estimate explicit, take midpoints $m$ of the five
+[visible bands](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Resources/AnnualLandFoodOpeningConfig.json#L272-L287)
+bounded by 0, .03, .25, .5, .8 and 1. Over $I$ scheduled base
+intervals, estimate tile supply as
+
+$$S=70m(\text{food})+30I m(\text{productivity}).$$
+
+The units follow the [public tile observations](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/Agents.cs#L85-L92).
+For a camp without a submitted economic plan, sum these quantities
+over each visible resource type at and beside the proposed site.
+Exclude ocean and elevation levels at least 10 from this
+approximation. With $n$ residents, after subtracting a dispatch and
+counting explicit returns to a stationary home, apply a fraction
+$\min(1,(1-.78^I)n/24)$, then cap the total at $1.8nI$ and prorate
+by resource type. These are based on the [configured rates](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Resources/AnnualLandFoodOpeningConfig.json#L201-L215)
+and [gathering requests](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/GenerationalEconomy.cs#L633-L674).
+For a submitted plan take its public midpoint for food once.
+
+For a party of size $p$, estimate a [fishing claim](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/GenerationalEconomy.cs#L356-L370)
+of $\min(S,2.6pI)$ at its target. Treat a known hunter path of cost
+at most three to its home as supplied. Else limit the estimated
+catch to the unused portion of 2.5 times scheduled party consumption.
+Include rough [local foraging](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/GenerationalEconomy.cs#L421-L433)
+by a disconnected party up to the lowest of tile supply, $pI$ and
+uncovered consumption after carried provisions. Count exposure to
+a hunt without assuming the kill succeeds. Sum income and compute
+a nonnegative gap after public food stocks and remaining parties'
+opening provisions. Expose 15 log-scaled amounts divided by opening
+need before applying $\log(1+x)$.
+
+This estimate ignores simultaneous depletion, failed moves, hidden
+competition, animal movement, actual regeneration, disconnected
+delivery and new parties' economic behavior. It can double count
+a contested site. It can treat provisions far from camp as
+available locally. It predicts no births, deaths, slaughter, trades
+or capital. Score its own food, food excluding slaughter and gap
+as simple controls. No order is masked by it.
+
+### Matched fitting and measurement
+
+* Keep [the prior forecaster](THREE_GRAPH_PREVIEW.md) at eight
+  epochs and eight openings per update. Append the same 207 input
+  columns plus their contrasts to the explicit continuation in all
+  arms. Zero both groups in the prior view, then reveal the local
+  features, then the 15 projections too. The matching applies to
+  these new fits. The earlier study used a narrower layer.
+* Fit 43 physical outcomes, their differences and four policy
+  questions using the same 640 openings in every cell. The five
+  simple estimators learn six physical contrasts together, adding
+  food excluding slaughter and unmet demand to those four.
+  Lower unmet demand is preferable. No policy logit is trained for
+  the last two questions. The policy and the margin readout can
+  disagree even on the first four.
+* Score the highest-ranked order, averaging the realized outcomes
+  of exact top ties. Also measure the exact expectation under each
+  learned categorical distribution. For a maximizing question
+  regret is the best actual answer on the menu less the answer
+  obtained. Reverse this difference for a minimum. Use the current
+  menu mean to center both predictions and outcomes when measuring
+  error on differences. Do not turn the population and food
+  quantities into one score.
+* For the two full-program transfer comparisons, restore the
+  earlier 384 original menus and the alternatives from 116
+  proposal sources with the same public continuation. Exclude
+  a continuation added only for computing differences from the
+  set that can win. In the individual-party comparisons, average
+  parties within the same opening first. Native can change the
+  whole order and is a reference for that reason. It is not a
+  feasible optimum over a single subject.
