@@ -77,3 +77,42 @@ def test_additional_opportunity_can_coexist_with_worse_decisions():
     raw["ids"][0, 0] = 3
     with pytest.raises(ValueError, match="non-nested"):
         f.report(raw)
+
+
+def test_choices_report_all_flows_of_same_order_under_ties_or_sampling():
+    from anthropocene_rl.three_graph import forecast_food as study
+
+    y = np.array([[3.0, 0.0], [6.0, 8.0], [1.0, 1.0]])
+    z = np.array([[0.0, np.log(3), -50.0], [5.0, 5.0, 2.0]])
+    widths = np.array([2, 1])
+    top = study.choose(y, z, widths, "top")
+    draw = study.choose(y, z, widths, "draw")
+    np.testing.assert_allclose(top, [[[6.0, 8.0], [1.0, 1.0]], [[4.5, 4.0], [1.0, 1.0]]])
+    np.testing.assert_allclose(draw, [[[5.25, 6.0], [1.0, 1.0]], [[4.5, 4.0], [1.0, 1.0]]])
+    with pytest.raises(ValueError):
+        study.choose(y, z, widths[::-1] + 1, "draw")
+    prior = study.choose(y[:, :1], z, widths, "draw")
+    np.testing.assert_allclose(prior[:, :, 0], draw[:, :, 0])
+
+
+def test_replayed_food_accounts_have_the_same_order_scores_and_native_receipts():
+    from anthropocene_rl.three_graph import forecast_food as study
+
+    inputs = [OUT / item for item in study.SOURCES]
+    primary, fresh = [study.r.arrays(name) for name in inputs[:2]]
+    prior = json.loads(inputs[-1].read_text())
+    extra = study.r.arrays(OUT / (study.KEY + ".npz"))
+    result = json.loads((OUT / (study.KEY + ".json")).read_text())
+    assert result.pop("sha256") == {name.name: f.checksum(name) for name in inputs}
+    assert result == study.report(primary, fresh, extra, prior)
+    for menu in ("edits", "wide"):
+        for panel in result[menu]["panels"].values():
+            for key in ("first_people", "first_food"):
+                food, other, meat, overflow, *_ = np.array(panel[key]).T
+                np.testing.assert_allclose(food, other + meat - overflow, atol=2.1e-9)
+    altered = extra["truth"].copy()
+    altered[0, study.d.FIELDS.index("first_gross")] = -10
+    with pytest.raises(ValueError, match="flow"):
+        study.accounts(altered)
+    with pytest.raises(AssertionError):
+        study.report(primary, fresh, dict(extra, t=extra["t"] + 1), prior)

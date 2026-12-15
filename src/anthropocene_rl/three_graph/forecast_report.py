@@ -25,7 +25,7 @@ def reference_match(actual, expected):
     return c.c.pc.signature(actual) == c.c.pc.signature(expected)
 
 
-def delivered(v, panel, pair, index, orders, settled):
+def delivered(v, panel, pair, index, orders, settled, *, all_fields=False):
     x = d.targets(v, panel)
     ref = panel["slots"][q.REFERENCE]
     n = index["limits"][-1]
@@ -39,7 +39,8 @@ def delivered(v, panel, pair, index, orders, settled):
     ):
         raise ValueError("changed reference program, projection or settlement")
     # Count all owned output, including camps retaining previous assignments.
-    measured = d.targets(v, dict(**settled, requests=orders))[:, list(d.TARGET)]
+    ledger = d.targets(v, dict(**settled, requests=orders))
+    measured = ledger[:, list(d.TARGET)]
     old = {
         c.c.pc.signature(z): result
         for z, result in zip(panel["requests"], x[1:, list(d.TARGET)], strict=True)
@@ -71,10 +72,12 @@ def delivered(v, panel, pair, index, orders, settled):
         )
         for audit, facts in zip(settled["execution"][:n], settled["observations"][:n], strict=True)
     )
+    if all_fields:
+        return ledger[1 : n + 1], ledger[0], mismatch
     return measured[1 : n + 1], measured[0], mismatch
 
 
-def cases(path, shape):
+def cases(path, shape, *, all_fields=False):
     with (
         gzip.open(c.filename(path, shape), "rt") as f,
         gzip.open(c.receipts(path, shape), "rt") as receipts,
@@ -97,7 +100,9 @@ def cases(path, shape):
                 raise ValueError("wrong forecast query")
             if any(settled[k] != z for k, z in audit.items()):
                 raise ValueError("wrong settlement index")
-            y, baseline, mismatch = delivered(v, panel, pair, index, orders, settled)
+            y, baseline, mismatch = delivered(
+                v, panel, pair, index, orders, settled, all_fields=all_fields
+            )
             index["receipt_disagreements"] = mismatch
             yield (
                 (v, orders, index["outlook"]),
