@@ -91,6 +91,29 @@ def name(arm, seed, mode):
     return f"{arm}_{mode}_{seed}"
 
 
+def fit_model(x, y, seed, order):
+    if seed not in d.SEEDS:
+        raise ValueError("not a fitting stream")
+    norms = scale(x, y)
+    torch.manual_seed(seed)
+    model = Returns(norms)
+    opt = torch.optim.AdamW(model.parameters(), lr=0.003)
+    history = []
+    for indices in order:
+        epoch = []
+        for ids in indices:
+            opt.zero_grad(set_to_none=True)
+            values = model.loss(x[ids], y[ids])
+            values.mean().backward()
+            nn.utils.clip_grad_norm_(model.parameters(), 1, error_if_nonfinite=True)
+            opt.step()
+            epoch.append(values.detach())
+        history.append(torch.stack(epoch).mean(0).tolist())
+    if not np.isfinite(history).all():
+        raise ValueError("training diverged")
+    return model, history, norms
+
+
 def train(folder, declared, seed, *, epochs=EPOCHS, arms=d.ARMS):
     if seed not in d.SEEDS or str(declared["split"]) != "fit":
         raise ValueError("not a fitting stream")
@@ -103,23 +126,7 @@ def train(folder, declared, seed, *, epochs=EPOCHS, arms=d.ARMS):
         for mode in d.VIEWS:
             tag = name(arm, seed, mode)
             x = features(mode, declared, d.identifier(arm, seed))
-            norms = scale(x, y)
-            torch.manual_seed(seed)
-            model = Returns(norms)
-            opt = torch.optim.AdamW(model.parameters(), lr=0.003)
-            history = []
-            for indices in order:
-                epoch = []
-                for ids in indices:
-                    opt.zero_grad(set_to_none=True)
-                    values = model.loss(x[ids], y[ids])
-                    values.mean().backward()
-                    nn.utils.clip_grad_norm_(model.parameters(), 1, error_if_nonfinite=True)
-                    opt.step()
-                    epoch.append(values.detach())
-                history.append(torch.stack(epoch).mean(0).tolist())
-            if not np.isfinite(history).all():
-                raise ValueError("training diverged")
+            model, history, norms = fit_model(x, y, seed, order)
             with (folder / (tag + ".pt")).open("xb") as f:
                 torch.save(
                     dict(
@@ -149,33 +156,38 @@ def read(folder, tag, digest):
     return net.eval(), record["history"]
 
 
-def controls(fit, held):
+def fit_controls(mu, z, y):
     from sklearn.ensemble import ExtraTreesRegressor
     from sklearn.linear_model import Ridge
     from sklearn.neighbors import KNeighborsRegressor
 
+    center = mu.mean(0)
+    stdev = mu.std(0, ddof=1).clip(min=0.01)
+    # Same public numerical columns. No learned state representation.
+    cols = mu.std(0) > 1e-10
+    x = ((mu - center) / stdev).clip(-10, 10)[:, cols]
+    obs = ((z - center) / stdev).clip(-10, 10)[:, cols]
+    for key, est in (
+        ("nearest", KNeighborsRegressor(n_neighbors=1, n_jobs=1)),
+        ("ridge", Ridge(alpha=1.0, solver="cholesky")),
+        (
+            "trees",
+            ExtraTreesRegressor(n_estimators=48, random_state=73, min_samples_leaf=2, n_jobs=1),
+        ),
+    ):
+        prediction = est.fit(x, y).predict(obs)
+        yield key, prediction.reshape(-1, 2, len(d.COLUMNS))
+
+
+def controls(fit, held):
     y = fit["truth"].reshape(-1, len(d.COLUMNS)).astype(float)
     for mode in d.VIEWS[1:]:
         mu, z = [
             features(mode, q, None).reshape(len(q["truth"]) * 2, -1).astype(float)
             for q in (fit, held)
         ]
-        center = mu.mean(0)
-        stdev = mu.std(0, ddof=1).clip(min=0.01)
-        # Same public numerical columns. No learned state representation.
-        cols = mu.std(0) > 1e-10
-        x = ((mu - center) / stdev).clip(-10, 10)[:, cols]
-        obs = ((z - center) / stdev).clip(-10, 10)[:, cols]
-        for key, est in (
-            ("nearest", KNeighborsRegressor(n_neighbors=1, n_jobs=1)),
-            ("ridge", Ridge(alpha=1.0, solver="cholesky")),
-            (
-                "trees",
-                ExtraTreesRegressor(n_estimators=48, random_state=73, min_samples_leaf=2, n_jobs=1),
-            ),
-        ):
-            prediction = est.fit(x, y).predict(obs)
-            yield key + "_" + mode, prediction.reshape(-1, 2, len(d.COLUMNS))
+        for key, prediction in fit_controls(mu, z, y):
+            yield key + "_" + mode, prediction
 
 
 if __name__ == "__main__":
