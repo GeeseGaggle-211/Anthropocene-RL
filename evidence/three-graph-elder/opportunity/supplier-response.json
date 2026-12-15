@@ -1,0 +1,4859 @@
+{
+  "reference": "214d0ab1ce7ec1486ff9dd80045b31709439bd9e5843cf5250b5bb7b1133563d",
+  "tables": {
+    "all": {
+      "paired_dates": 174,
+      "comparisons": 1392,
+      "must_change": 88,
+      "required_share": 0.0632184,
+      "low_optimal": 0.9396552,
+      "low_loss": 0.0753722,
+      "common_floor": 0.0269332,
+      "policies": {
+        "closed": {
+          "loss": 0.2959316,
+          "both": 0.7399425,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.9731604,
+          "common_response": 0.0,
+          "common_loss": 0.250229
+        },
+        "low": {
+          "loss": 0.0753722,
+          "both": 0.8793103,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4327115,
+          "common_response": 0.0,
+          "common_loss": 0.0512572
+        },
+        "high": {
+          "loss": 0.5150289,
+          "both": 0.7054598,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 2.2514583,
+          "common_response": 0.0,
+          "common_loss": 0.3978466
+        },
+        "repeat": {
+          "loss": 0.3321618,
+          "both": 0.7413793,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.9292525,
+          "common_response": 0.0,
+          "common_loss": 0.2918674
+        },
+        "successful": {
+          "loss": 0.4394664,
+          "both": 0.7083333,
+          "responded": 0.1436782,
+          "required_both": 0.0,
+          "required_response": 0.0340909,
+          "required_loss": 1.5914051,
+          "common_response": 0.1510736,
+          "common_loss": 0.3617282
+        },
+        "graph_current_73_levels": {
+          "loss": 0.1378653,
+          "both": 0.75,
+          "responded": 0.0545977,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.441254,
+          "common_response": 0.0582822,
+          "common_loss": 0.1173913
+        },
+        "graph_current_73_cost": {
+          "loss": 0.2353645,
+          "both": 0.7313218,
+          "responded": 0.0337644,
+          "required_both": 0.0,
+          "required_response": 0.0113636,
+          "required_loss": 0.7724941,
+          "common_response": 0.0352761,
+          "common_loss": 0.1991164
+        },
+        "graph_current_79_levels": {
+          "loss": 0.1089506,
+          "both": 0.8469828,
+          "responded": 0.0057471,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4604876,
+          "common_response": 0.006135,
+          "common_loss": 0.0852272
+        },
+        "graph_current_79_cost": {
+          "loss": 0.0843421,
+          "both": 0.8642241,
+          "responded": 0.0071839,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4348938,
+          "common_response": 0.0076687,
+          "common_loss": 0.0606852
+        },
+        "graph_recent_73_levels": {
+          "loss": 0.1480938,
+          "both": 0.799569,
+          "responded": 0.0869253,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4372972,
+          "common_response": 0.0927914,
+          "common_loss": 0.128577
+        },
+        "graph_recent_73_cost": {
+          "loss": 0.4019417,
+          "both": 0.746408,
+          "responded": 0.0179598,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.5364662,
+          "common_response": 0.0191718,
+          "common_loss": 0.3253787
+        },
+        "graph_recent_79_levels": {
+          "loss": 0.1046213,
+          "both": 0.8232759,
+          "responded": 0.049569,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4583421,
+          "common_response": 0.0529141,
+          "common_loss": 0.0807506
+        },
+        "graph_recent_79_cost": {
+          "loss": 0.1215254,
+          "both": 0.7801724,
+          "responded": 0.0538793,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4585602,
+          "common_response": 0.0575153,
+          "common_loss": 0.0987808
+        },
+        "graph_carry_73_levels": {
+          "loss": 0.1658204,
+          "both": 0.8002874,
+          "responded": 0.1336207,
+          "required_both": 0.0113636,
+          "required_response": 0.0113636,
+          "required_loss": 0.9430234,
+          "common_response": 0.1418712,
+          "common_loss": 0.1133712
+        },
+        "graph_carry_73_cost": {
+          "loss": 0.2880501,
+          "both": 0.753592,
+          "responded": 0.029454,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.9580943,
+          "common_response": 0.0314417,
+          "common_loss": 0.2428324
+        },
+        "graph_carry_73_reset_levels": {
+          "loss": 0.1746757,
+          "both": 0.7837644,
+          "responded": 0.1099138,
+          "required_both": 0.0,
+          "required_response": 0.0113636,
+          "required_loss": 0.862627,
+          "common_response": 0.1165644,
+          "common_loss": 0.1282495
+        },
+        "graph_carry_73_reset_cost": {
+          "loss": 0.1735084,
+          "both": 0.779454,
+          "responded": 0.0682471,
+          "required_both": 0.0,
+          "required_response": 0.0113636,
+          "required_loss": 0.434278,
+          "common_response": 0.0720859,
+          "common_loss": 0.1559105
+        },
+        "graph_carry_79_levels": {
+          "loss": 0.1006804,
+          "both": 0.8304598,
+          "responded": 0.029454,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4340466,
+          "common_response": 0.0314417,
+          "common_loss": 0.0781833
+        },
+        "graph_carry_79_cost": {
+          "loss": 0.0846535,
+          "both": 0.871408,
+          "responded": 0.0272989,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4348938,
+          "common_response": 0.0291411,
+          "common_loss": 0.0610176
+        },
+        "graph_carry_79_reset_levels": {
+          "loss": 0.1037955,
+          "both": 0.829023,
+          "responded": 0.0380747,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4340466,
+          "common_response": 0.0406442,
+          "common_loss": 0.0815086
+        },
+        "graph_carry_79_reset_cost": {
+          "loss": 0.0804061,
+          "both": 0.8699713,
+          "responded": 0.016523,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4329429,
+          "common_response": 0.017638,
+          "common_loss": 0.0566153
+        },
+        "graph_internal_73_levels": {
+          "loss": 0.1778151,
+          "both": 0.8297414,
+          "responded": 0.0301724,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4385968,
+          "common_response": 0.0322086,
+          "common_loss": 0.1602163
+        },
+        "graph_internal_73_cost": {
+          "loss": 0.398519,
+          "both": 0.7607759,
+          "responded": 0.012931,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.5497967,
+          "common_response": 0.0138037,
+          "common_loss": 0.3208255
+        },
+        "graph_internal_73_reset_levels": {
+          "loss": 0.0951038,
+          "both": 0.8477011,
+          "responded": 0.0222701,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4385968,
+          "common_response": 0.023773,
+          "common_loss": 0.0719233
+        },
+        "graph_internal_73_reset_cost": {
+          "loss": 0.3003953,
+          "both": 0.7643678,
+          "responded": 0.033046,
+          "required_both": 0.0,
+          "required_response": 0.0113636,
+          "required_loss": 0.8883762,
+          "common_response": 0.0345092,
+          "common_loss": 0.2607156
+        },
+        "graph_internal_79_levels": {
+          "loss": 0.1254423,
+          "both": 0.7938218,
+          "responded": 0.0481322,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4394781,
+          "common_response": 0.0513804,
+          "common_loss": 0.1042497
+        },
+        "graph_internal_79_cost": {
+          "loss": 0.082214,
+          "both": 0.8663793,
+          "responded": 0.0107759,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4374931,
+          "common_response": 0.0115031,
+          "common_loss": 0.0582381
+        },
+        "graph_internal_79_reset_levels": {
+          "loss": 0.1254423,
+          "both": 0.7938218,
+          "responded": 0.0466954,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4394781,
+          "common_response": 0.0498466,
+          "common_loss": 0.1042497
+        },
+        "graph_internal_79_reset_cost": {
+          "loss": 0.0817369,
+          "both": 0.8670977,
+          "responded": 0.0122126,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4374931,
+          "common_response": 0.0130368,
+          "common_loss": 0.0577288
+        },
+        "flat_current_73_levels": {
+          "loss": 0.1220944,
+          "both": 0.8505747,
+          "responded": 0.0208333,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.7637778,
+          "common_response": 0.0222393,
+          "common_loss": 0.0787906
+        },
+        "flat_current_73_cost": {
+          "loss": 0.1257068,
+          "both": 0.8491379,
+          "responded": 0.0395115,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.6054457,
+          "common_response": 0.0421779,
+          "common_loss": 0.0933318
+        },
+        "flat_current_79_levels": {
+          "loss": 0.2402817,
+          "both": 0.8074713,
+          "responded": 0.0122126,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.7515671,
+          "common_response": 0.0130368,
+          "common_loss": 0.2057777
+        },
+        "flat_current_79_cost": {
+          "loss": 0.1739192,
+          "both": 0.8333333,
+          "responded": 0.0287356,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.7193172,
+          "common_response": 0.0306748,
+          "common_loss": 0.1371132
+        },
+        "flat_recent_73_levels": {
+          "loss": 0.1413602,
+          "both": 0.8376437,
+          "responded": 0.0438218,
+          "required_both": 0.0,
+          "required_response": 0.0113636,
+          "required_loss": 0.7335716,
+          "common_response": 0.0460123,
+          "common_loss": 0.101395
+        },
+        "flat_recent_73_cost": {
+          "loss": 0.0994387,
+          "both": 0.8448276,
+          "responded": 0.0208333,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5130532,
+          "common_response": 0.0222393,
+          "common_loss": 0.071526
+        },
+        "flat_recent_79_levels": {
+          "loss": 0.2063538,
+          "both": 0.8153736,
+          "responded": 0.0251437,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5877205,
+          "common_response": 0.0268405,
+          "common_loss": 0.1806174
+        },
+        "flat_recent_79_cost": {
+          "loss": 0.1804114,
+          "both": 0.8247126,
+          "responded": 0.0359195,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.6795816,
+          "common_response": 0.0383436,
+          "common_loss": 0.1467251
+        },
+        "flat_carry_73_levels": {
+          "loss": 0.1170531,
+          "both": 0.8477011,
+          "responded": 0.0316092,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5475501,
+          "common_response": 0.0337423,
+          "common_loss": 0.0880011
+        },
+        "flat_carry_73_cost": {
+          "loss": 0.0895354,
+          "both": 0.8563218,
+          "responded": 0.0150862,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5509352,
+          "common_response": 0.0161043,
+          "common_loss": 0.058398
+        },
+        "flat_carry_73_reset_levels": {
+          "loss": 0.1016522,
+          "both": 0.8606322,
+          "responded": 0.0186782,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.6083553,
+          "common_response": 0.0199387,
+          "common_loss": 0.0674575
+        },
+        "flat_carry_73_reset_cost": {
+          "loss": 0.0910029,
+          "both": 0.8541667,
+          "responded": 0.0122126,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5029592,
+          "common_response": 0.0130368,
+          "common_loss": 0.0632022
+        },
+        "flat_carry_79_levels": {
+          "loss": 0.1586968,
+          "both": 0.8369253,
+          "responded": 0.0301724,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5237928,
+          "common_response": 0.0322086,
+          "common_loss": 0.1340584
+        },
+        "flat_carry_79_cost": {
+          "loss": 0.2109102,
+          "both": 0.829023,
+          "responded": 0.0373563,
+          "required_both": 0.0113636,
+          "required_response": 0.0113636,
+          "required_loss": 0.8662463,
+          "common_response": 0.0391104,
+          "common_loss": 0.166685
+        },
+        "flat_carry_79_reset_levels": {
+          "loss": 0.1236282,
+          "both": 0.8397989,
+          "responded": 0.0265805,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5103477,
+          "common_response": 0.0283742,
+          "common_loss": 0.0975306
+        },
+        "flat_carry_79_reset_cost": {
+          "loss": 0.1625144,
+          "both": 0.8340517,
+          "responded": 0.0438218,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.8355945,
+          "common_response": 0.0467791,
+          "common_loss": 0.1170919
+        },
+        "combined_current_73_levels": {
+          "loss": 0.2390846,
+          "both": 0.7780172,
+          "responded": 0.0352011,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.9447882,
+          "common_response": 0.0375767,
+          "common_loss": 0.1914605
+        },
+        "combined_current_73_cost": {
+          "loss": 0.1695961,
+          "both": 0.7895115,
+          "responded": 0.0431034,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4636794,
+          "common_response": 0.0460123,
+          "common_loss": 0.1497499
+        },
+        "combined_current_79_levels": {
+          "loss": 0.2017535,
+          "both": 0.8074713,
+          "responded": 0.0186782,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.9211604,
+          "common_response": 0.0199387,
+          "common_loss": 0.1532046
+        },
+        "combined_current_79_cost": {
+          "loss": 0.1006124,
+          "both": 0.8484195,
+          "responded": 0.0280172,
+          "required_both": 0.0,
+          "required_response": 0.0113636,
+          "required_loss": 0.4505434,
+          "common_response": 0.0291411,
+          "common_loss": 0.0769974
+        },
+        "combined_recent_73_levels": {
+          "loss": 0.1208796,
+          "both": 0.8477011,
+          "responded": 0.0344828,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.7511501,
+          "common_response": 0.0368098,
+          "common_loss": 0.078346
+        },
+        "combined_recent_73_cost": {
+          "loss": 0.133041,
+          "both": 0.7974138,
+          "responded": 0.0452586,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4559575,
+          "common_response": 0.0483129,
+          "common_loss": 0.1112491
+        },
+        "combined_recent_79_levels": {
+          "loss": 0.1730718,
+          "both": 0.8247126,
+          "responded": 0.0201149,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.9208043,
+          "common_response": 0.0214724,
+          "common_loss": 0.1226113
+        },
+        "combined_recent_79_cost": {
+          "loss": 0.1109798,
+          "both": 0.8232759,
+          "responded": 0.0423851,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4346624,
+          "common_response": 0.0452454,
+          "common_loss": 0.0891362
+        },
+        "combined_carry_73_levels": {
+          "loss": 0.2592239,
+          "both": 0.7737069,
+          "responded": 0.0280172,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.9624655,
+          "common_response": 0.029908,
+          "common_loss": 0.2117659
+        },
+        "combined_carry_73_cost": {
+          "loss": 0.0867846,
+          "both": 0.8354885,
+          "responded": 0.0423851,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4576889,
+          "common_response": 0.0452454,
+          "common_loss": 0.0617542
+        },
+        "combined_carry_73_reset_levels": {
+          "loss": 0.2624777,
+          "both": 0.7708333,
+          "responded": 0.0193966,
+          "required_both": 0.0,
+          "required_response": 0.0113636,
+          "required_loss": 0.9713997,
+          "common_response": 0.0199387,
+          "common_loss": 0.2146364
+        },
+        "combined_carry_73_reset_cost": {
+          "loss": 0.082151,
+          "both": 0.8534483,
+          "responded": 0.0280172,
+          "required_both": 0.0,
+          "required_response": 0.0113636,
+          "required_loss": 0.4329429,
+          "common_response": 0.0291411,
+          "common_loss": 0.0584779
+        },
+        "combined_carry_79_levels": {
+          "loss": 0.2822789,
+          "both": 0.7880747,
+          "responded": 0.0560345,
+          "required_both": 0.0113636,
+          "required_response": 0.0113636,
+          "required_loss": 0.9376645,
+          "common_response": 0.0590491,
+          "common_loss": 0.2380504
+        },
+        "combined_carry_79_cost": {
+          "loss": 0.0847723,
+          "both": 0.8469828,
+          "responded": 0.0380747,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4361935,
+          "common_response": 0.0406442,
+          "common_loss": 0.0610567
+        },
+        "combined_carry_79_reset_levels": {
+          "loss": 0.2575423,
+          "both": 0.7844828,
+          "responded": 0.0581897,
+          "required_both": 0.0113636,
+          "required_response": 0.0113636,
+          "required_loss": 0.9194932,
+          "common_response": 0.0613497,
+          "common_loss": 0.2128708
+        },
+        "combined_carry_79_reset_cost": {
+          "loss": 0.08349,
+          "both": 0.8498563,
+          "responded": 0.0352011,
+          "required_both": 0.0,
+          "required_response": 0.0113636,
+          "required_loss": 0.4355437,
+          "common_response": 0.0368098,
+          "common_loss": 0.0597318
+        },
+        "combined_internal_73_levels": {
+          "loss": 0.2006438,
+          "both": 0.808908,
+          "responded": 0.0093391,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.9515652,
+          "common_response": 0.0099693,
+          "common_loss": 0.1499682
+        },
+        "combined_internal_73_cost": {
+          "loss": 0.1141131,
+          "both": 0.8362069,
+          "responded": 0.0366379,
+          "required_both": 0.0,
+          "required_response": 0.0113636,
+          "required_loss": 0.443952,
+          "common_response": 0.0383436,
+          "common_loss": 0.091854
+        },
+        "combined_internal_73_reset_levels": {
+          "loss": 0.1986041,
+          "both": 0.8132184,
+          "responded": 0.0114943,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.9515652,
+          "common_response": 0.0122699,
+          "common_loss": 0.1477908
+        },
+        "combined_internal_73_reset_cost": {
+          "loss": 0.1152969,
+          "both": 0.8369253,
+          "responded": 0.0352011,
+          "required_both": 0.0,
+          "required_response": 0.0113636,
+          "required_loss": 0.443952,
+          "common_response": 0.0368098,
+          "common_loss": 0.0931177
+        },
+        "combined_internal_79_levels": {
+          "loss": 0.1320925,
+          "both": 0.8505747,
+          "responded": 0.0100575,
+          "required_both": 0.0,
+          "required_response": 0.0113636,
+          "required_loss": 0.7191482,
+          "common_response": 0.0099693,
+          "common_loss": 0.0924753
+        },
+        "combined_internal_79_cost": {
+          "loss": 0.0989286,
+          "both": 0.8376437,
+          "responded": 0.033046,
+          "required_both": 0.0,
+          "required_response": 0.0113636,
+          "required_loss": 0.4327115,
+          "common_response": 0.0345092,
+          "common_loss": 0.0764034
+        },
+        "combined_internal_79_reset_levels": {
+          "loss": 0.1251894,
+          "both": 0.8505747,
+          "responded": 0.0086207,
+          "required_both": 0.0,
+          "required_response": 0.0113636,
+          "required_loss": 0.7230661,
+          "common_response": 0.0084356,
+          "common_loss": 0.0848419
+        },
+        "combined_internal_79_reset_cost": {
+          "loss": 0.0944425,
+          "both": 0.8426724,
+          "responded": 0.0337644,
+          "required_both": 0.0,
+          "required_response": 0.0113636,
+          "required_loss": 0.4327115,
+          "common_response": 0.0352761,
+          "common_loss": 0.0716145
+        },
+        "mean_current": {
+          "loss": 0.0769024,
+          "both": 0.8771552,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4466739,
+          "common_response": 0.0,
+          "common_loss": 0.0519485
+        },
+        "nearest_current": {
+          "loss": 0.1878694,
+          "both": 0.7801724,
+          "responded": 0.0682471,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5526207,
+          "common_response": 0.0728528,
+          "common_loss": 0.1632543
+        },
+        "ridge_current": {
+          "loss": 0.0753722,
+          "both": 0.8793103,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4327115,
+          "common_response": 0.0,
+          "common_loss": 0.0512572
+        },
+        "interaction_current": {
+          "loss": 0.0978038,
+          "both": 0.8541667,
+          "responded": 0.0057471,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5167412,
+          "common_response": 0.006135,
+          "common_loss": 0.069532
+        },
+        "trees_current": {
+          "loss": 0.0960391,
+          "both": 0.8627874,
+          "responded": 0.0251437,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4585774,
+          "common_response": 0.0268405,
+          "common_loss": 0.0715733
+        },
+        "mean_recent": {
+          "loss": 0.0769024,
+          "both": 0.8771552,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4466739,
+          "common_response": 0.0,
+          "common_loss": 0.0519485
+        },
+        "nearest_recent": {
+          "loss": 0.1756082,
+          "both": 0.7823276,
+          "responded": 0.0632184,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5311339,
+          "common_response": 0.0674847,
+          "common_loss": 0.1516157
+        },
+        "ridge_recent": {
+          "loss": 0.0753722,
+          "both": 0.8793103,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4327115,
+          "common_response": 0.0,
+          "common_loss": 0.0512572
+        },
+        "interaction_recent": {
+          "loss": 0.07769,
+          "both": 0.8606322,
+          "responded": 0.0804598,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4327115,
+          "common_response": 0.0858896,
+          "common_loss": 0.0537315
+        },
+        "trees_recent": {
+          "loss": 0.0876662,
+          "both": 0.8670977,
+          "responded": 0.0301724,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5129904,
+          "common_response": 0.0322086,
+          "common_loss": 0.0589633
+        },
+        "mean_full": {
+          "loss": 0.0769024,
+          "both": 0.8771552,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4466739,
+          "common_response": 0.0,
+          "common_loss": 0.0519485
+        },
+        "nearest_full": {
+          "loss": 0.1879923,
+          "both": 0.8125,
+          "responded": 0.0560345,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.6068802,
+          "common_response": 0.059816,
+          "common_loss": 0.1597238
+        },
+        "ridge_full": {
+          "loss": 0.0753722,
+          "both": 0.8793103,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4327115,
+          "common_response": 0.0,
+          "common_loss": 0.0512572
+        },
+        "interaction_full": {
+          "loss": 0.0776927,
+          "both": 0.8599138,
+          "responded": 0.0804598,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4327115,
+          "common_response": 0.0858896,
+          "common_loss": 0.0537344
+        },
+        "trees_full": {
+          "loss": 0.083366,
+          "both": 0.8757184,
+          "responded": 0.0352011,
+          "required_both": 0.0113636,
+          "required_response": 0.0113636,
+          "required_loss": 0.4298989,
+          "common_response": 0.0368098,
+          "common_loss": 0.0599804
+        }
+      }
+    },
+    "no_receipt_difference": {
+      "paired_dates": 115,
+      "comparisons": 920,
+      "must_change": 85,
+      "required_share": 0.0923913,
+      "low_optimal": 0.9336957,
+      "low_loss": 0.0746431,
+      "common_floor": 0.0374815,
+      "policies": {
+        "closed": {
+          "loss": 0.2759709,
+          "both": 0.726087,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.9617318,
+          "common_response": 0.0,
+          "common_loss": 0.2061629
+        },
+        "low": {
+          "loss": 0.0746431,
+          "both": 0.8673913,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.412595,
+          "common_response": 0.0,
+          "common_loss": 0.0402408
+        },
+        "high": {
+          "loss": 0.3905347,
+          "both": 0.75,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 2.2873069,
+          "common_response": 0.0,
+          "common_loss": 0.1974501
+        },
+        "repeat": {
+          "loss": 0.2452394,
+          "both": 0.75,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.926661,
+          "common_response": 0.0,
+          "common_loss": 0.1758731
+        },
+        "successful": {
+          "loss": 0.2989097,
+          "both": 0.7673913,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.6010458,
+          "common_response": 0.0,
+          "common_loss": 0.166357
+        },
+        "graph_current_73_levels": {
+          "loss": 0.1417549,
+          "both": 0.7630435,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.413213,
+          "common_response": 0.0,
+          "common_loss": 0.1141215
+        },
+        "graph_current_73_cost": {
+          "loss": 0.1946709,
+          "both": 0.7619565,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.7634871,
+          "common_response": 0.0,
+          "common_loss": 0.1367674
+        },
+        "graph_current_79_levels": {
+          "loss": 0.1133616,
+          "both": 0.826087,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4413514,
+          "common_response": 0.0,
+          "common_loss": 0.0799734
+        },
+        "graph_current_79_cost": {
+          "loss": 0.0880601,
+          "both": 0.8521739,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4148544,
+          "common_response": 0.0,
+          "common_loss": 0.0547936
+        },
+        "graph_recent_73_levels": {
+          "loss": 0.115449,
+          "both": 0.8173913,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4164597,
+          "common_response": 0.0,
+          "common_loss": 0.0848072
+        },
+        "graph_recent_73_cost": {
+          "loss": 0.2798296,
+          "both": 0.7782609,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.5544229,
+          "common_response": 0.0,
+          "common_loss": 0.1500806
+        },
+        "graph_recent_79_levels": {
+          "loss": 0.1166647,
+          "both": 0.826087,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4382475,
+          "common_response": 0.0,
+          "common_loss": 0.0839287
+        },
+        "graph_recent_79_cost": {
+          "loss": 0.1319493,
+          "both": 0.7880435,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4384732,
+          "common_response": 0.0,
+          "common_loss": 0.1007462
+        },
+        "graph_carry_73_levels": {
+          "loss": 0.196831,
+          "both": 0.7945652,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.9438298,
+          "common_response": 0.0,
+          "common_loss": 0.1207892
+        },
+        "graph_carry_73_cost": {
+          "loss": 0.2045888,
+          "both": 0.7880435,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.9556379,
+          "common_response": 0.0,
+          "common_loss": 0.1281347
+        },
+        "graph_carry_73_reset_levels": {
+          "loss": 0.2017627,
+          "both": 0.7771739,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.857684,
+          "common_response": 0.0,
+          "common_loss": 0.1349922
+        },
+        "graph_carry_73_reset_cost": {
+          "loss": 0.1362452,
+          "both": 0.8021739,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.413334,
+          "common_response": 0.0,
+          "common_loss": 0.1080385
+        },
+        "graph_carry_79_levels": {
+          "loss": 0.1038799,
+          "both": 0.826087,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4130944,
+          "common_response": 0.0,
+          "common_loss": 0.072403
+        },
+        "graph_carry_79_cost": {
+          "loss": 0.0814687,
+          "both": 0.8586957,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4148544,
+          "common_response": 0.0,
+          "common_loss": 0.0475312
+        },
+        "graph_carry_79_reset_levels": {
+          "loss": 0.1047443,
+          "both": 0.8271739,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4130944,
+          "common_response": 0.0,
+          "common_loss": 0.0733553
+        },
+        "graph_carry_79_reset_cost": {
+          "loss": 0.0816538,
+          "both": 0.8608696,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4128346,
+          "common_response": 0.0,
+          "common_loss": 0.0479407
+        },
+        "graph_internal_73_levels": {
+          "loss": 0.105691,
+          "both": 0.8369565,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4178053,
+          "common_response": 0.0,
+          "common_loss": 0.0739189
+        },
+        "graph_internal_73_cost": {
+          "loss": 0.2565563,
+          "both": 0.7956522,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.568224,
+          "common_response": 0.0,
+          "common_loss": 0.1230332
+        },
+        "graph_internal_73_reset_levels": {
+          "loss": 0.0937288,
+          "both": 0.8402174,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4178053,
+          "common_response": 0.0,
+          "common_loss": 0.060739
+        },
+        "graph_internal_73_reset_cost": {
+          "loss": 0.1921959,
+          "both": 0.7902174,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.8834592,
+          "common_response": 0.0,
+          "common_loss": 0.1218278
+        },
+        "graph_internal_79_levels": {
+          "loss": 0.126544,
+          "both": 0.7913043,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4187176,
+          "common_response": 0.0,
+          "common_loss": 0.0968017
+        },
+        "graph_internal_79_cost": {
+          "loss": 0.0833964,
+          "both": 0.8532609,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4175454,
+          "common_response": 0.0,
+          "common_loss": 0.0493812
+        },
+        "graph_internal_79_reset_levels": {
+          "loss": 0.126544,
+          "both": 0.7913043,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4187176,
+          "common_response": 0.0,
+          "common_loss": 0.0968017
+        },
+        "graph_internal_79_reset_cost": {
+          "loss": 0.0829903,
+          "both": 0.8543478,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4175454,
+          "common_response": 0.0,
+          "common_loss": 0.0489338
+        },
+        "flat_current_73_levels": {
+          "loss": 0.1202841,
+          "both": 0.8445652,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.7553461,
+          "common_response": 0.0,
+          "common_loss": 0.055637
+        },
+        "flat_current_73_cost": {
+          "loss": 0.1043343,
+          "both": 0.8467391,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5914257,
+          "common_response": 0.0,
+          "common_loss": 0.0547501
+        },
+        "flat_current_79_levels": {
+          "loss": 0.1602074,
+          "both": 0.8054348,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.7353612,
+          "common_response": 0.0,
+          "common_loss": 0.1016588
+        },
+        "flat_current_79_cost": {
+          "loss": 0.1194193,
+          "both": 0.8423913,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.6996755,
+          "common_response": 0.0,
+          "common_loss": 0.0603513
+        },
+        "flat_recent_73_levels": {
+          "loss": 0.1508212,
+          "both": 0.8282609,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.7240737,
+          "common_response": 0.0,
+          "common_loss": 0.0924661
+        },
+        "flat_recent_73_cost": {
+          "loss": 0.1063813,
+          "both": 0.8293478,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4957724,
+          "common_response": 0.0,
+          "common_loss": 0.0667427
+        },
+        "flat_recent_79_levels": {
+          "loss": 0.1357103,
+          "both": 0.8141304,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5634342,
+          "common_response": 0.0,
+          "common_loss": 0.0921695
+        },
+        "flat_recent_79_cost": {
+          "loss": 0.1250598,
+          "both": 0.8336957,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.6585375,
+          "common_response": 0.0,
+          "common_loss": 0.0707537
+        },
+        "flat_carry_73_levels": {
+          "loss": 0.1075441,
+          "both": 0.8391304,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5314867,
+          "common_response": 0.0,
+          "common_loss": 0.0643883
+        },
+        "flat_carry_73_cost": {
+          "loss": 0.0949728,
+          "both": 0.8456522,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5349914,
+          "common_response": 0.0,
+          "common_loss": 0.0501804
+        },
+        "flat_carry_73_reset_levels": {
+          "loss": 0.1087005,
+          "both": 0.8467391,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.594438,
+          "common_response": 0.0,
+          "common_loss": 0.0592542
+        },
+        "flat_carry_73_reset_cost": {
+          "loss": 0.0922951,
+          "both": 0.8456522,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.485322,
+          "common_response": 0.0,
+          "common_loss": 0.0522864
+        },
+        "flat_carry_79_levels": {
+          "loss": 0.1109957,
+          "both": 0.8282609,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4972502,
+          "common_response": 0.0,
+          "common_loss": 0.0716764
+        },
+        "flat_carry_79_cost": {
+          "loss": 0.1479556,
+          "both": 0.8369565,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.8643429,
+          "common_response": 0.0,
+          "common_loss": 0.0750299
+        },
+        "flat_carry_79_reset_levels": {
+          "loss": 0.1086028,
+          "both": 0.8271739,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4833306,
+          "common_response": 0.0,
+          "common_loss": 0.0704568
+        },
+        "flat_carry_79_reset_cost": {
+          "loss": 0.1371549,
+          "both": 0.8413043,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.8200567,
+          "common_response": 0.0,
+          "common_loss": 0.067638
+        },
+        "combined_current_73_levels": {
+          "loss": 0.2212025,
+          "both": 0.7695652,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.9314753,
+          "common_response": 0.0,
+          "common_loss": 0.1488993
+        },
+        "combined_current_73_cost": {
+          "loss": 0.150742,
+          "both": 0.7880435,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4364299,
+          "common_response": 0.0,
+          "common_loss": 0.12166
+        },
+        "combined_current_79_levels": {
+          "loss": 0.1792524,
+          "both": 0.8076087,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.9182833,
+          "common_response": 0.0,
+          "common_loss": 0.1040217
+        },
+        "combined_current_79_cost": {
+          "loss": 0.1110722,
+          "both": 0.8358696,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4310564,
+          "common_response": 0.0,
+          "common_loss": 0.078499
+        },
+        "combined_recent_73_levels": {
+          "loss": 0.1387513,
+          "both": 0.8326087,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.7422727,
+          "common_response": 0.0,
+          "common_loss": 0.077315
+        },
+        "combined_recent_73_cost": {
+          "loss": 0.1288928,
+          "both": 0.7967391,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4366615,
+          "common_response": 0.0,
+          "common_loss": 0.097563
+        },
+        "combined_recent_79_levels": {
+          "loss": 0.1726899,
+          "both": 0.8293478,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.9179147,
+          "common_response": 0.0,
+          "common_loss": 0.0968287
+        },
+        "combined_recent_79_cost": {
+          "loss": 0.1202439,
+          "both": 0.8086957,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4146148,
+          "common_response": 0.0,
+          "common_loss": 0.090278
+        },
+        "combined_carry_73_levels": {
+          "loss": 0.2303898,
+          "both": 0.7619565,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.9506594,
+          "common_response": 0.0,
+          "common_loss": 0.1570689
+        },
+        "combined_carry_73_cost": {
+          "loss": 0.0892375,
+          "both": 0.8347826,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.438454,
+          "common_response": 0.0,
+          "common_loss": 0.0536885
+        },
+        "combined_carry_73_reset_levels": {
+          "loss": 0.2331193,
+          "both": 0.7630435,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.9599089,
+          "common_response": 0.0,
+          "common_loss": 0.1591347
+        },
+        "combined_carry_73_reset_cost": {
+          "loss": 0.0817991,
+          "both": 0.8423913,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4128346,
+          "common_response": 0.0,
+          "common_loss": 0.0481009
+        },
+        "combined_carry_79_levels": {
+          "loss": 0.212831,
+          "both": 0.7804348,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.928641,
+          "common_response": 0.0,
+          "common_loss": 0.1399641
+        },
+        "combined_carry_79_cost": {
+          "loss": 0.0859603,
+          "both": 0.8336957,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4161999,
+          "common_response": 0.0,
+          "common_loss": 0.052343
+        },
+        "combined_carry_79_reset_levels": {
+          "loss": 0.2188978,
+          "both": 0.7695652,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.9358822,
+          "common_response": 0.0,
+          "common_loss": 0.1459113
+        },
+        "combined_carry_79_reset_cost": {
+          "loss": 0.084922,
+          "both": 0.8369565,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4155272,
+          "common_response": 0.0,
+          "common_loss": 0.0512675
+        },
+        "combined_internal_73_levels": {
+          "loss": 0.1766474,
+          "both": 0.8065217,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.942418,
+          "common_response": 0.0,
+          "common_loss": 0.0986947
+        },
+        "combined_internal_73_cost": {
+          "loss": 0.1097857,
+          "both": 0.8358696,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4130944,
+          "common_response": 0.0,
+          "common_loss": 0.0789099
+        },
+        "combined_internal_73_reset_levels": {
+          "loss": 0.1736258,
+          "both": 0.8119565,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.942418,
+          "common_response": 0.0,
+          "common_loss": 0.0953655
+        },
+        "combined_internal_73_reset_cost": {
+          "loss": 0.1083374,
+          "both": 0.8380435,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4130944,
+          "common_response": 0.0,
+          "common_loss": 0.0773142
+        },
+        "combined_internal_79_levels": {
+          "loss": 0.1316681,
+          "both": 0.8391304,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.7091413,
+          "common_response": 0.0,
+          "common_loss": 0.0728834
+        },
+        "combined_internal_79_cost": {
+          "loss": 0.1012764,
+          "both": 0.826087,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.412595,
+          "common_response": 0.0,
+          "common_loss": 0.0695853
+        },
+        "combined_internal_79_reset_levels": {
+          "loss": 0.1315946,
+          "both": 0.8391304,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.7131974,
+          "common_response": 0.0,
+          "common_loss": 0.0723895
+        },
+        "combined_internal_79_reset_cost": {
+          "loss": 0.0958196,
+          "both": 0.8326087,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.412595,
+          "common_response": 0.0,
+          "common_loss": 0.063573
+        },
+        "mean_current": {
+          "loss": 0.0766863,
+          "both": 0.8663043,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4270502,
+          "common_response": 0.0,
+          "common_loss": 0.0410205
+        },
+        "nearest_current": {
+          "loss": 0.1984162,
+          "both": 0.7576087,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5263495,
+          "common_response": 0.0,
+          "common_loss": 0.1650337
+        },
+        "ridge_current": {
+          "loss": 0.0746431,
+          "both": 0.8673913,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.412595,
+          "common_response": 0.0,
+          "common_loss": 0.0402408
+        },
+        "interaction_current": {
+          "loss": 0.1013346,
+          "both": 0.8413043,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4995905,
+          "common_response": 0.0,
+          "common_loss": 0.0607936
+        },
+        "trees_current": {
+          "loss": 0.0989386,
+          "both": 0.8532609,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4393739,
+          "common_response": 0.0,
+          "common_loss": 0.0642836
+        },
+        "mean_recent": {
+          "loss": 0.0766863,
+          "both": 0.8663043,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4270502,
+          "common_response": 0.0,
+          "common_loss": 0.0410205
+        },
+        "nearest_recent": {
+          "loss": 0.2106223,
+          "both": 0.7445652,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5041044,
+          "common_response": 0.0,
+          "common_loss": 0.1807469
+        },
+        "ridge_recent": {
+          "loss": 0.0746431,
+          "both": 0.8673913,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.412595,
+          "common_response": 0.0,
+          "common_loss": 0.0402408
+        },
+        "interaction_recent": {
+          "loss": 0.0826119,
+          "both": 0.8532609,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.412595,
+          "common_response": 0.0,
+          "common_loss": 0.0490208
+        },
+        "trees_recent": {
+          "loss": 0.0840011,
+          "both": 0.8619565,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4957073,
+          "common_response": 0.0,
+          "common_loss": 0.0420908
+        },
+        "mean_full": {
+          "loss": 0.0766863,
+          "both": 0.8663043,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4270502,
+          "common_response": 0.0,
+          "common_loss": 0.0410205
+        },
+        "nearest_full": {
+          "loss": 0.182626,
+          "both": 0.7978261,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5832702,
+          "common_response": 0.0,
+          "common_loss": 0.1418419
+        },
+        "ridge_full": {
+          "loss": 0.0746431,
+          "both": 0.8673913,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.412595,
+          "common_response": 0.0,
+          "common_loss": 0.0402408
+        },
+        "interaction_full": {
+          "loss": 0.0829488,
+          "both": 0.8521739,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.412595,
+          "common_response": 0.0,
+          "common_loss": 0.049392
+        },
+        "trees_full": {
+          "loss": 0.0816221,
+          "both": 0.8586957,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.412595,
+          "common_response": 0.0,
+          "common_loss": 0.0479302
+        }
+      }
+    },
+    "recent": {
+      "paired_dates": 47,
+      "comparisons": 376,
+      "must_change": 3,
+      "required_share": 0.0079787,
+      "low_optimal": 0.9388298,
+      "low_loss": 0.0963999,
+      "common_floor": 0.0080001,
+      "policies": {
+        "closed": {
+          "loss": 0.4153119,
+          "both": 0.7260638,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.2969715,
+          "common_response": 0.0,
+          "common_loss": 0.4082208
+        },
+        "low": {
+          "loss": 0.0963999,
+          "both": 0.8776596,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.0,
+          "common_loss": 0.0891108
+        },
+        "high": {
+          "loss": 0.9446912,
+          "both": 0.5452128,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.2357478,
+          "common_response": 0.0,
+          "common_loss": 0.9423503
+        },
+        "repeat": {
+          "loss": 0.6286446,
+          "both": 0.662234,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.0,
+          "common_loss": 0.6256363
+        },
+        "successful": {
+          "loss": 0.890407,
+          "both": 0.5053191,
+          "responded": 0.4042553,
+          "required_both": 0.0,
+          "required_response": 1.0,
+          "required_loss": 1.3182504,
+          "common_response": 0.3994638,
+          "common_loss": 0.8869659
+        },
+        "graph_current_73_levels": {
+          "loss": 0.1571,
+          "both": 0.6781915,
+          "responded": 0.2021277,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.2357478,
+          "common_response": 0.2037534,
+          "common_loss": 0.1484246
+        },
+        "graph_current_73_cost": {
+          "loss": 0.3885791,
+          "both": 0.6117021,
+          "responded": 0.125,
+          "required_both": 0.0,
+          "required_response": 0.3333333,
+          "required_loss": 1.0276908,
+          "common_response": 0.1233244,
+          "common_loss": 0.3834388
+        },
+        "graph_current_79_levels": {
+          "loss": 0.1225456,
+          "both": 0.8670213,
+          "responded": 0.0212766,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.0214477,
+          "common_loss": 0.1154668
+        },
+        "graph_current_79_cost": {
+          "loss": 0.0960406,
+          "both": 0.8617021,
+          "responded": 0.0265957,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.0268097,
+          "common_loss": 0.0887487
+        },
+        "graph_recent_73_levels": {
+          "loss": 0.2605674,
+          "both": 0.7207447,
+          "responded": 0.3218085,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0276908,
+          "common_response": 0.3243968,
+          "common_loss": 0.2543975
+        },
+        "graph_recent_73_cost": {
+          "loss": 0.7969019,
+          "both": 0.6276596,
+          "responded": 0.0664894,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0276908,
+          "common_response": 0.0670241,
+          "common_loss": 0.7950457
+        },
+        "graph_recent_79_levels": {
+          "loss": 0.0979915,
+          "both": 0.7792553,
+          "responded": 0.1835106,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0276908,
+          "common_response": 0.1849866,
+          "common_loss": 0.090514
+        },
+        "graph_recent_79_cost": {
+          "loss": 0.1209618,
+          "both": 0.7260638,
+          "responded": 0.1994681,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0276908,
+          "common_response": 0.2010724,
+          "common_loss": 0.1136691
+        },
+        "graph_carry_73_levels": {
+          "loss": 0.1277442,
+          "both": 0.7765957,
+          "responded": 0.4787234,
+          "required_both": 0.3333333,
+          "required_response": 0.3333333,
+          "required_loss": 0.9201752,
+          "common_response": 0.4798928,
+          "common_loss": 0.1213707
+        },
+        "graph_carry_73_cost": {
+          "loss": 0.5593607,
+          "both": 0.6303191,
+          "responded": 0.1090426,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0276908,
+          "common_response": 0.1099196,
+          "common_loss": 0.555594
+        },
+        "graph_carry_73_reset_levels": {
+          "loss": 0.1487528,
+          "both": 0.7579787,
+          "responded": 0.4069149,
+          "required_both": 0.0,
+          "required_response": 0.3333333,
+          "required_loss": 1.0026777,
+          "common_response": 0.4075067,
+          "common_loss": 0.1418848
+        },
+        "graph_carry_73_reset_cost": {
+          "loss": 0.303275,
+          "both": 0.6888298,
+          "responded": 0.2526596,
+          "required_both": 0.0,
+          "required_response": 0.3333333,
+          "required_loss": 1.0276908,
+          "common_response": 0.2520107,
+          "common_loss": 0.2974486
+        },
+        "graph_carry_79_levels": {
+          "loss": 0.1134147,
+          "both": 0.8138298,
+          "responded": 0.1037234,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0276908,
+          "common_response": 0.1045576,
+          "common_loss": 0.1060612
+        },
+        "graph_carry_79_cost": {
+          "loss": 0.1138382,
+          "both": 0.8723404,
+          "responded": 0.1010638,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.1018767,
+          "common_loss": 0.1066893
+        },
+        "graph_carry_79_reset_levels": {
+          "loss": 0.1228319,
+          "both": 0.8058511,
+          "responded": 0.1409574,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0276908,
+          "common_response": 0.1420912,
+          "common_loss": 0.1155542
+        },
+        "graph_carry_79_reset_cost": {
+          "loss": 0.0978826,
+          "both": 0.8590426,
+          "responded": 0.0611702,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.0616622,
+          "common_loss": 0.0906055
+        },
+        "graph_internal_73_levels": {
+          "loss": 0.396491,
+          "both": 0.7739362,
+          "responded": 0.1117021,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0276908,
+          "common_response": 0.1126005,
+          "common_loss": 0.3914143
+        },
+        "graph_internal_73_cost": {
+          "loss": 0.8419148,
+          "both": 0.6356383,
+          "responded": 0.0478723,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0276908,
+          "common_response": 0.0482574,
+          "common_loss": 0.8404206
+        },
+        "graph_internal_73_reset_levels": {
+          "loss": 0.1195525,
+          "both": 0.8324468,
+          "responded": 0.0824468,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0276908,
+          "common_response": 0.0831099,
+          "common_loss": 0.1122485
+        },
+        "graph_internal_73_reset_cost": {
+          "loss": 0.6361256,
+          "both": 0.662234,
+          "responded": 0.1223404,
+          "required_both": 0.0,
+          "required_response": 0.3333333,
+          "required_loss": 1.0276908,
+          "common_response": 0.1206434,
+          "common_loss": 0.6329763
+        },
+        "graph_internal_79_levels": {
+          "loss": 0.1494099,
+          "both": 0.7659574,
+          "responded": 0.1781915,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0276908,
+          "common_response": 0.1796247,
+          "common_loss": 0.142346
+        },
+        "graph_internal_79_cost": {
+          "loss": 0.1000902,
+          "both": 0.8670213,
+          "responded": 0.0398936,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.0402145,
+          "common_loss": 0.0928308
+        },
+        "graph_internal_79_reset_levels": {
+          "loss": 0.1494099,
+          "both": 0.7659574,
+          "responded": 0.1728723,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0276908,
+          "common_response": 0.1742627,
+          "common_loss": 0.142346
+        },
+        "graph_internal_79_reset_cost": {
+          "loss": 0.0993174,
+          "both": 0.8670213,
+          "responded": 0.0452128,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.0455764,
+          "common_loss": 0.0920518
+        },
+        "flat_current_73_levels": {
+          "loss": 0.1533997,
+          "both": 0.837766,
+          "responded": 0.0718085,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.0723861,
+          "common_loss": 0.1465691
+        },
+        "flat_current_73_cost": {
+          "loss": 0.2086458,
+          "both": 0.8271277,
+          "responded": 0.1356383,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.1367292,
+          "common_loss": 0.2022595
+        },
+        "flat_current_79_levels": {
+          "loss": 0.4939578,
+          "both": 0.7712766,
+          "responded": 0.037234,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.2107347,
+          "common_response": 0.0375335,
+          "common_loss": 0.4881929
+        },
+        "flat_current_79_cost": {
+          "loss": 0.3471117,
+          "both": 0.7819149,
+          "responded": 0.0851064,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.2758319,
+          "common_response": 0.0857909,
+          "common_loss": 0.3396421
+        },
+        "flat_recent_73_levels": {
+          "loss": 0.1496046,
+          "both": 0.8351064,
+          "responded": 0.162234,
+          "required_both": 0.0,
+          "required_response": 0.3333333,
+          "required_loss": 1.0026777,
+          "common_response": 0.1608579,
+          "common_loss": 0.1427434
+        },
+        "flat_recent_73_cost": {
+          "loss": 0.1052743,
+          "both": 0.8537234,
+          "responded": 0.0718085,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.0723861,
+          "common_loss": 0.0980566
+        },
+        "flat_recent_79_levels": {
+          "loss": 0.4286538,
+          "both": 0.7765957,
+          "responded": 0.087766,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.2758319,
+          "common_response": 0.0884718,
+          "common_loss": 0.4218401
+        },
+        "flat_recent_79_cost": {
+          "loss": 0.3565586,
+          "both": 0.7739362,
+          "responded": 0.1276596,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.2758319,
+          "common_response": 0.1286863,
+          "common_loss": 0.3491649
+        },
+        "flat_carry_73_levels": {
+          "loss": 0.1687547,
+          "both": 0.8404255,
+          "responded": 0.1117021,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.1126005,
+          "common_loss": 0.1620475
+        },
+        "flat_carry_73_cost": {
+          "loss": 0.0975903,
+          "both": 0.856383,
+          "responded": 0.0531915,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.0536193,
+          "common_loss": 0.0903108
+        },
+        "flat_carry_73_reset_levels": {
+          "loss": 0.1090909,
+          "both": 0.8670213,
+          "responded": 0.0691489,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.0697051,
+          "common_loss": 0.1019039
+        },
+        "flat_carry_73_reset_cost": {
+          "loss": 0.1098069,
+          "both": 0.8457447,
+          "responded": 0.0425532,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.0428954,
+          "common_loss": 0.1026256
+        },
+        "flat_carry_79_levels": {
+          "loss": 0.3140908,
+          "both": 0.8244681,
+          "responded": 0.0984043,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.2758319,
+          "common_response": 0.0991957,
+          "common_loss": 0.3063556
+        },
+        "flat_carry_79_cost": {
+          "loss": 0.4164725,
+          "both": 0.7819149,
+          "responded": 0.1329787,
+          "required_both": 0.3333333,
+          "required_response": 0.3333333,
+          "required_loss": 0.9201752,
+          "common_response": 0.1313673,
+          "common_loss": 0.4124212
+        },
+        "flat_carry_79_reset_levels": {
+          "loss": 0.191414,
+          "both": 0.8351064,
+          "responded": 0.0957447,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.2758319,
+          "common_response": 0.0965147,
+          "common_loss": 0.1826921
+        },
+        "flat_carry_79_reset_cost": {
+          "loss": 0.2637324,
+          "both": 0.7898936,
+          "responded": 0.1569149,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.2758319,
+          "common_response": 0.1581769,
+          "common_loss": 0.2555922
+        },
+        "combined_current_73_levels": {
+          "loss": 0.3405842,
+          "both": 0.7606383,
+          "responded": 0.1223404,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.3219846,
+          "common_response": 0.1233244,
+          "common_loss": 0.3326909
+        },
+        "combined_current_73_cost": {
+          "loss": 0.2525816,
+          "both": 0.7632979,
+          "responded": 0.1569149,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.2357478,
+          "common_response": 0.1581769,
+          "common_loss": 0.2446741
+        },
+        "combined_current_79_levels": {
+          "loss": 0.3058817,
+          "both": 0.7712766,
+          "responded": 0.0691489,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.0697051,
+          "common_loss": 0.3002775
+        },
+        "combined_current_79_cost": {
+          "loss": 0.1004386,
+          "both": 0.8457447,
+          "responded": 0.1037234,
+          "required_both": 0.0,
+          "required_response": 0.3333333,
+          "required_loss": 1.0026777,
+          "common_response": 0.1018767,
+          "common_loss": 0.093182
+        },
+        "combined_recent_73_levels": {
+          "loss": 0.1035473,
+          "both": 0.8590426,
+          "responded": 0.1276596,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.1286863,
+          "common_loss": 0.0963157
+        },
+        "combined_recent_73_cost": {
+          "loss": 0.1707111,
+          "both": 0.7712766,
+          "responded": 0.1675532,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.1689008,
+          "common_loss": 0.1640196
+        },
+        "combined_recent_79_levels": {
+          "loss": 0.2167041,
+          "both": 0.7792553,
+          "responded": 0.0744681,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.075067,
+          "common_loss": 0.2103826
+        },
+        "combined_recent_79_cost": {
+          "loss": 0.1152789,
+          "both": 0.8244681,
+          "responded": 0.1542553,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.155496,
+          "common_loss": 0.1081416
+        },
+        "combined_carry_73_levels": {
+          "loss": 0.3946912,
+          "both": 0.7526596,
+          "responded": 0.1010638,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.2969715,
+          "common_response": 0.1018767,
+          "common_loss": 0.3874343
+        },
+        "combined_carry_73_cost": {
+          "loss": 0.1020823,
+          "both": 0.8005319,
+          "responded": 0.1515957,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.152815,
+          "common_loss": 0.0948389
+        },
+        "combined_carry_73_reset_levels": {
+          "loss": 0.4007971,
+          "both": 0.7367021,
+          "responded": 0.0718085,
+          "required_both": 0.0,
+          "required_response": 0.3333333,
+          "required_loss": 1.2969715,
+          "common_response": 0.0697051,
+          "common_loss": 0.3935892
+        },
+        "combined_carry_73_reset_cost": {
+          "loss": 0.1031284,
+          "both": 0.8484043,
+          "responded": 0.1037234,
+          "required_both": 0.0,
+          "required_response": 0.3333333,
+          "required_loss": 1.0026777,
+          "common_response": 0.1018767,
+          "common_loss": 0.0958934
+        },
+        "combined_carry_79_levels": {
+          "loss": 0.5226033,
+          "both": 0.7659574,
+          "responded": 0.1914894,
+          "required_both": 0.3333333,
+          "required_response": 0.3333333,
+          "required_loss": 1.1933293,
+          "common_response": 0.1903485,
+          "common_loss": 0.5172087
+        },
+        "combined_carry_79_cost": {
+          "loss": 0.1032407,
+          "both": 0.8457447,
+          "responded": 0.1409574,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.1420912,
+          "common_loss": 0.0960066
+        },
+        "combined_carry_79_reset_levels": {
+          "loss": 0.4160941,
+          "both": 0.7819149,
+          "responded": 0.1888298,
+          "required_both": 0.3333333,
+          "required_response": 0.3333333,
+          "required_loss": 0.4551398,
+          "common_response": 0.1876676,
+          "common_loss": 0.4157801
+        },
+        "combined_carry_79_reset_cost": {
+          "loss": 0.1010341,
+          "both": 0.8484043,
+          "responded": 0.1303191,
+          "required_both": 0.0,
+          "required_response": 0.3333333,
+          "required_loss": 1.0026777,
+          "common_response": 0.1286863,
+          "common_loss": 0.0937823
+        },
+        "combined_internal_73_levels": {
+          "loss": 0.3105867,
+          "both": 0.7659574,
+          "responded": 0.0319149,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.2107347,
+          "common_response": 0.0321716,
+          "common_loss": 0.3033469
+        },
+        "combined_internal_73_cost": {
+          "loss": 0.1497936,
+          "both": 0.8058511,
+          "responded": 0.125,
+          "required_both": 0.0,
+          "required_response": 0.3333333,
+          "required_loss": 1.3182504,
+          "common_response": 0.1233244,
+          "common_loss": 0.1403958
+        },
+        "combined_internal_73_reset_levels": {
+          "loss": 0.3104286,
+          "both": 0.768617,
+          "responded": 0.0398936,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.2107347,
+          "common_response": 0.0402145,
+          "common_loss": 0.3031875
+        },
+        "combined_internal_73_reset_cost": {
+          "loss": 0.15772,
+          "both": 0.8031915,
+          "responded": 0.1303191,
+          "required_both": 0.0,
+          "required_response": 0.3333333,
+          "required_loss": 1.3182504,
+          "common_response": 0.1286863,
+          "common_loss": 0.148386
+        },
+        "combined_internal_79_levels": {
+          "loss": 0.1664952,
+          "both": 0.8430851,
+          "responded": 0.037234,
+          "required_both": 0.0,
+          "required_response": 0.3333333,
+          "required_loss": 1.0026777,
+          "common_response": 0.0348525,
+          "common_loss": 0.1597698
+        },
+        "combined_internal_79_cost": {
+          "loss": 0.1181737,
+          "both": 0.8297872,
+          "responded": 0.1196809,
+          "required_both": 0.0,
+          "required_response": 0.3333333,
+          "required_loss": 1.0026777,
+          "common_response": 0.1179625,
+          "common_loss": 0.1110597
+        },
+        "combined_internal_79_reset_levels": {
+          "loss": 0.1411189,
+          "both": 0.8430851,
+          "responded": 0.0319149,
+          "required_both": 0.0,
+          "required_response": 0.3333333,
+          "required_loss": 1.0026777,
+          "common_response": 0.0294906,
+          "common_loss": 0.1341895
+        },
+        "combined_internal_79_reset_cost": {
+          "loss": 0.114917,
+          "both": 0.8324468,
+          "responded": 0.1223404,
+          "required_both": 0.0,
+          "required_response": 0.3333333,
+          "required_loss": 1.0026777,
+          "common_response": 0.1206434,
+          "common_loss": 0.1077768
+        },
+        "mean_current": {
+          "loss": 0.0970661,
+          "both": 0.8723404,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.0,
+          "common_loss": 0.0897823
+        },
+        "nearest_current": {
+          "loss": 0.2087651,
+          "both": 0.787234,
+          "responded": 0.2047872,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.2969715,
+          "common_response": 0.2064343,
+          "common_loss": 0.2000128
+        },
+        "ridge_current": {
+          "loss": 0.0963999,
+          "both": 0.8776596,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.0,
+          "common_loss": 0.0891108
+        },
+        "interaction_current": {
+          "loss": 0.1108787,
+          "both": 0.8510638,
+          "responded": 0.0212766,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.0214477,
+          "common_loss": 0.103706
+        },
+        "trees_current": {
+          "loss": 0.1131034,
+          "both": 0.8537234,
+          "responded": 0.0744681,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.075067,
+          "common_loss": 0.1059486
+        },
+        "mean_recent": {
+          "loss": 0.0970661,
+          "both": 0.8723404,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.0,
+          "common_loss": 0.0897823
+        },
+        "nearest_recent": {
+          "loss": 0.1335191,
+          "both": 0.8271277,
+          "responded": 0.2340426,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.2969715,
+          "common_response": 0.2359249,
+          "common_loss": 0.1241616
+        },
+        "ridge_recent": {
+          "loss": 0.0963999,
+          "both": 0.8776596,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.0,
+          "common_loss": 0.0891108
+        },
+        "interaction_recent": {
+          "loss": 0.0806456,
+          "both": 0.8537234,
+          "responded": 0.2978723,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.3002681,
+          "common_loss": 0.0732298
+        },
+        "trees_recent": {
+          "loss": 0.1176958,
+          "both": 0.856383,
+          "responded": 0.1010638,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.1018767,
+          "common_loss": 0.110578
+        },
+        "mean_full": {
+          "loss": 0.0970661,
+          "both": 0.8723404,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.0,
+          "common_loss": 0.0897823
+        },
+        "nearest_full": {
+          "loss": 0.246908,
+          "both": 0.8138298,
+          "responded": 0.1409574,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.2758319,
+          "common_response": 0.1420912,
+          "common_loss": 0.2386324
+        },
+        "ridge_full": {
+          "loss": 0.0963999,
+          "both": 0.8776596,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.0,
+          "common_loss": 0.0891108
+        },
+        "interaction_full": {
+          "loss": 0.0806456,
+          "both": 0.8537234,
+          "responded": 0.2978723,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0026777,
+          "common_response": 0.3002681,
+          "common_loss": 0.0732298
+        },
+        "trees_full": {
+          "loss": 0.1045611,
+          "both": 0.893617,
+          "responded": 0.1170213,
+          "required_both": 0.3333333,
+          "required_response": 0.3333333,
+          "required_loss": 0.9201752,
+          "common_response": 0.1152815,
+          "common_loss": 0.0980012
+        }
+      }
+    },
+    "older_only": {
+      "paired_dates": 12,
+      "comparisons": 96,
+      "must_change": 0,
+      "required_share": 0.0,
+      "low_optimal": 1.0,
+      "low_loss": 0.0,
+      "common_floor": 0.0,
+      "policies": {
+        "closed": {
+          "loss": 0.0196485,
+          "both": 0.9270833,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0196485
+        },
+        "low": {
+          "loss": 0.0,
+          "both": 1.0,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0
+        },
+        "high": {
+          "loss": 0.0252543,
+          "both": 0.90625,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0252543
+        },
+        "repeat": {
+          "loss": 0.0039449,
+          "both": 0.96875,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0039449
+        },
+        "successful": {
+          "loss": 0.0202834,
+          "both": 0.9375,
+          "responded": 0.5,
+          "common_response": 0.5,
+          "common_loss": 0.0202834
+        },
+        "graph_current_73_levels": {
+          "loss": 0.0252543,
+          "both": 0.90625,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0252543
+        },
+        "graph_current_73_cost": {
+          "loss": 0.0252543,
+          "both": 0.90625,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0252543
+        },
+        "graph_current_79_levels": {
+          "loss": 0.0134308,
+          "both": 0.96875,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0134308
+        },
+        "graph_current_79_cost": {
+          "loss": 0.002892,
+          "both": 0.9895833,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.002892
+        },
+        "graph_recent_73_levels": {
+          "loss": 0.0204177,
+          "both": 0.9375,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0204177
+        },
+        "graph_recent_73_cost": {
+          "loss": 0.0252543,
+          "both": 0.90625,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0252543
+        },
+        "graph_recent_79_levels": {
+          "loss": 0.0151726,
+          "both": 0.96875,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0151726
+        },
+        "graph_recent_79_cost": {
+          "loss": 0.0238381,
+          "both": 0.9166667,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0238381
+        },
+        "graph_carry_73_levels": {
+          "loss": 0.0177679,
+          "both": 0.9479167,
+          "responded": 0.0625,
+          "common_response": 0.0625,
+          "common_loss": 0.0177679
+        },
+        "graph_carry_73_cost": {
+          "loss": 0.0252543,
+          "both": 0.90625,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0252543
+        },
+        "graph_carry_73_reset_levels": {
+          "loss": 0.0166236,
+          "both": 0.9479167,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0166236
+        },
+        "graph_carry_73_reset_cost": {
+          "loss": 0.0223622,
+          "both": 0.9166667,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0223622
+        },
+        "graph_carry_79_levels": {
+          "loss": 0.0201435,
+          "both": 0.9375,
+          "responded": 0.0208333,
+          "common_response": 0.0208333,
+          "common_loss": 0.0201435
+        },
+        "graph_carry_79_cost": {
+          "loss": 0.0008677,
+          "both": 0.9895833,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0008677
+        },
+        "graph_carry_79_reset_levels": {
+          "loss": 0.0201435,
+          "both": 0.9375,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0201435
+        },
+        "graph_carry_79_reset_cost": {
+          "loss": 0.0,
+          "both": 1.0,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0
+        },
+        "graph_internal_73_levels": {
+          "loss": 0.0125228,
+          "both": 0.9791667,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0125228
+        },
+        "graph_internal_73_cost": {
+          "loss": 0.0223622,
+          "both": 0.9166667,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0223622
+        },
+        "graph_internal_73_reset_levels": {
+          "loss": 0.0125228,
+          "both": 0.9791667,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0125228
+        },
+        "graph_internal_73_reset_cost": {
+          "loss": 0.0223622,
+          "both": 0.9166667,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0223622
+        },
+        "graph_internal_79_levels": {
+          "loss": 0.0210111,
+          "both": 0.9270833,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0210111
+        },
+        "graph_internal_79_cost": {
+          "loss": 0.0008677,
+          "both": 0.9895833,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0008677
+        },
+        "graph_internal_79_reset_levels": {
+          "loss": 0.0210111,
+          "both": 0.9270833,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0210111
+        },
+        "graph_internal_79_reset_cost": {
+          "loss": 0.0008677,
+          "both": 0.9895833,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0008677
+        },
+        "flat_current_73_levels": {
+          "loss": 0.016831,
+          "both": 0.9583333,
+          "responded": 0.0208333,
+          "common_response": 0.0208333,
+          "common_loss": 0.016831
+        },
+        "flat_current_73_cost": {
+          "loss": 0.0056826,
+          "both": 0.9583333,
+          "responded": 0.0416667,
+          "common_response": 0.0416667,
+          "common_loss": 0.0056826
+        },
+        "flat_current_79_levels": {
+          "loss": 0.0140948,
+          "both": 0.96875,
+          "responded": 0.03125,
+          "common_response": 0.03125,
+          "common_loss": 0.0140948
+        },
+        "flat_current_79_cost": {
+          "loss": 0.0178728,
+          "both": 0.9479167,
+          "responded": 0.0833333,
+          "common_response": 0.0833333,
+          "common_loss": 0.0178728
+        },
+        "flat_recent_73_levels": {
+          "loss": 0.0184017,
+          "both": 0.9375,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0184017
+        },
+        "flat_recent_73_cost": {
+          "loss": 0.0100488,
+          "both": 0.9583333,
+          "responded": 0.0208333,
+          "common_response": 0.0208333,
+          "common_loss": 0.0100488
+        },
+        "flat_recent_79_levels": {
+          "loss": 0.0126787,
+          "both": 0.9791667,
+          "responded": 0.0208333,
+          "common_response": 0.0208333,
+          "common_loss": 0.0126787
+        },
+        "flat_recent_79_cost": {
+          "loss": 0.0209553,
+          "both": 0.9375,
+          "responded": 0.0208333,
+          "common_response": 0.0208333,
+          "common_loss": 0.0209553
+        },
+        "flat_carry_73_levels": {
+          "loss": 0.0056826,
+          "both": 0.9583333,
+          "responded": 0.0208333,
+          "common_response": 0.0208333,
+          "common_loss": 0.0056826
+        },
+        "flat_carry_73_cost": {
+          "loss": 0.0058789,
+          "both": 0.9583333,
+          "responded": 0.0104167,
+          "common_response": 0.0104167,
+          "common_loss": 0.0058789
+        },
+        "flat_carry_73_reset_levels": {
+          "loss": 0.0049708,
+          "both": 0.96875,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0049708
+        },
+        "flat_carry_73_reset_cost": {
+          "loss": 0.0049708,
+          "both": 0.96875,
+          "responded": 0.0104167,
+          "common_response": 0.0104167,
+          "common_loss": 0.0049708
+        },
+        "flat_carry_79_levels": {
+          "loss": 0.007206,
+          "both": 0.96875,
+          "responded": 0.0520833,
+          "common_response": 0.0520833,
+          "common_loss": 0.007206
+        },
+        "flat_carry_79_cost": {
+          "loss": 0.0091062,
+          "both": 0.9375,
+          "responded": 0.0208333,
+          "common_response": 0.0208333,
+          "common_loss": 0.0091062
+        },
+        "flat_carry_79_reset_levels": {
+          "loss": 0.002128,
+          "both": 0.9791667,
+          "responded": 0.0104167,
+          "common_response": 0.0104167,
+          "common_loss": 0.002128
+        },
+        "flat_carry_79_reset_cost": {
+          "loss": 0.0091062,
+          "both": 0.9375,
+          "responded": 0.0208333,
+          "common_response": 0.0208333,
+          "common_loss": 0.0091062
+        },
+        "combined_current_73_levels": {
+          "loss": 0.0129149,
+          "both": 0.9270833,
+          "responded": 0.03125,
+          "common_response": 0.03125,
+          "common_loss": 0.0129149
+        },
+        "combined_current_73_cost": {
+          "loss": 0.0252543,
+          "both": 0.90625,
+          "responded": 0.0104167,
+          "common_response": 0.0104167,
+          "common_loss": 0.0252543
+        },
+        "combined_current_79_levels": {
+          "loss": 0.0095533,
+          "both": 0.9479167,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0095533
+        },
+        "combined_current_79_cost": {
+          "loss": 0.0010529,
+          "both": 0.9791667,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0010529
+        },
+        "combined_recent_73_levels": {
+          "loss": 0.0174936,
+          "both": 0.9479167,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0174936
+        },
+        "combined_recent_73_cost": {
+          "loss": 0.0252543,
+          "both": 0.90625,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0252543
+        },
+        "combined_recent_79_levels": {
+          "loss": 0.0058385,
+          "both": 0.9583333,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0058385
+        },
+        "combined_recent_79_cost": {
+          "loss": 0.0053611,
+          "both": 0.9583333,
+          "responded": 0.0104167,
+          "common_response": 0.0104167,
+          "common_loss": 0.0053611
+        },
+        "combined_carry_73_levels": {
+          "loss": 0.0049708,
+          "both": 0.96875,
+          "responded": 0.0104167,
+          "common_response": 0.0104167,
+          "common_loss": 0.0049708
+        },
+        "combined_carry_73_cost": {
+          "loss": 0.0033616,
+          "both": 0.9791667,
+          "responded": 0.0208333,
+          "common_response": 0.0208333,
+          "common_loss": 0.0033616
+        },
+        "combined_carry_73_reset_levels": {
+          "loss": 0.0020788,
+          "both": 0.9791667,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0020788
+        },
+        "combined_carry_73_reset_cost": {
+          "loss": 0.0033616,
+          "both": 0.9791667,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0033616
+        },
+        "combined_carry_79_levels": {
+          "loss": 0.0065503,
+          "both": 0.9479167,
+          "responded": 0.0625,
+          "common_response": 0.0625,
+          "common_loss": 0.0065503
+        },
+        "combined_carry_79_cost": {
+          "loss": 0.0010529,
+          "both": 0.9791667,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0010529
+        },
+        "combined_carry_79_reset_levels": {
+          "loss": 0.0068914,
+          "both": 0.9375,
+          "responded": 0.1041667,
+          "common_response": 0.1041667,
+          "common_loss": 0.0068914
+        },
+        "combined_carry_79_reset_cost": {
+          "loss": 0.0010529,
+          "both": 0.9791667,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0010529
+        },
+        "combined_internal_73_levels": {
+          "loss": 0.0,
+          "both": 1.0,
+          "responded": 0.0104167,
+          "common_response": 0.0104167,
+          "common_loss": 0.0
+        },
+        "combined_internal_73_cost": {
+          "loss": 0.0158352,
+          "both": 0.9583333,
+          "responded": 0.0416667,
+          "common_response": 0.0416667,
+          "common_loss": 0.0158352
+        },
+        "combined_internal_73_reset_levels": {
+          "loss": 0.0,
+          "both": 1.0,
+          "responded": 0.0104167,
+          "common_response": 0.0104167,
+          "common_loss": 0.0
+        },
+        "combined_internal_73_reset_cost": {
+          "loss": 0.0158352,
+          "both": 0.9583333,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0158352
+        },
+        "combined_internal_79_levels": {
+          "loss": 0.0014162,
+          "both": 0.9895833,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0014162
+        },
+        "combined_internal_79_cost": {
+          "loss": 0.0010529,
+          "both": 0.9791667,
+          "responded": 0.0104167,
+          "common_response": 0.0104167,
+          "common_loss": 0.0010529
+        },
+        "combined_internal_79_reset_levels": {
+          "loss": 0.0014162,
+          "both": 0.9895833,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0014162
+        },
+        "combined_internal_79_reset_cost": {
+          "loss": 0.0010529,
+          "both": 0.9791667,
+          "responded": 0.0104167,
+          "common_response": 0.0104167,
+          "common_loss": 0.0010529
+        },
+        "mean_current": {
+          "loss": 0.0,
+          "both": 1.0,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0
+        },
+        "nearest_current": {
+          "loss": 0.0049549,
+          "both": 0.96875,
+          "responded": 0.1875,
+          "common_response": 0.1875,
+          "common_loss": 0.0049549
+        },
+        "ridge_current": {
+          "loss": 0.0,
+          "both": 1.0,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0
+        },
+        "interaction_current": {
+          "loss": 0.0127571,
+          "both": 0.9895833,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0127571
+        },
+        "trees_current": {
+          "loss": 0.0014162,
+          "both": 0.9895833,
+          "responded": 0.0729167,
+          "common_response": 0.0729167,
+          "common_loss": 0.0014162
+        },
+        "mean_recent": {
+          "loss": 0.0,
+          "both": 1.0,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0
+        },
+        "nearest_recent": {
+          "loss": 0.0049058,
+          "both": 0.96875,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0049058
+        },
+        "ridge_recent": {
+          "loss": 0.0,
+          "both": 1.0,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0
+        },
+        "interaction_recent": {
+          "loss": 0.0189462,
+          "both": 0.9583333,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0189462
+        },
+        "trees_recent": {
+          "loss": 0.0051745,
+          "both": 0.9583333,
+          "responded": 0.0416667,
+          "common_response": 0.0416667,
+          "common_loss": 0.0051745
+        },
+        "mean_full": {
+          "loss": 0.0,
+          "both": 1.0,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0
+        },
+        "nearest_full": {
+          "loss": 0.0086655,
+          "both": 0.9479167,
+          "responded": 0.2604167,
+          "common_response": 0.2604167,
+          "common_loss": 0.0086655
+        },
+        "ridge_full": {
+          "loss": 0.0,
+          "both": 1.0,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0
+        },
+        "interaction_full": {
+          "loss": 0.0157559,
+          "both": 0.9583333,
+          "responded": 0.0,
+          "common_response": 0.0,
+          "common_loss": 0.0157559
+        },
+        "trees_full": {
+          "loss": 0.0170653,
+          "both": 0.96875,
+          "responded": 0.0520833,
+          "common_response": 0.0520833,
+          "common_loss": 0.0170653
+        }
+      }
+    },
+    "changed_cheaper": {
+      "paired_dates": 81,
+      "comparisons": 648,
+      "must_change": 45,
+      "required_share": 0.0694444,
+      "low_optimal": 0.9521605,
+      "low_loss": 0.0549256,
+      "common_floor": 0.0353513,
+      "policies": {
+        "closed": {
+          "loss": 0.3721795,
+          "both": 0.7438272,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.3933034,
+          "common_response": 0.0,
+          "common_loss": 0.2959763
+        },
+        "low": {
+          "loss": 0.0549256,
+          "both": 0.904321,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5135442,
+          "common_response": 0.0,
+          "common_loss": 0.0207004
+        },
+        "high": {
+          "loss": 0.7592721,
+          "both": 0.6450617,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 2.7682236,
+          "common_response": 0.0,
+          "common_loss": 0.6093503
+        },
+        "repeat": {
+          "loss": 0.415688,
+          "both": 0.7561728,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.3142454,
+          "common_response": 0.0,
+          "common_loss": 0.3486315
+        },
+        "successful": {
+          "loss": 0.7042363,
+          "both": 0.6527778,
+          "responded": 0.2345679,
+          "required_both": 0.0,
+          "required_response": 0.0666667,
+          "required_loss": 2.7737238,
+          "common_response": 0.2470978,
+          "common_loss": 0.5497969
+        },
+        "graph_current_73_levels": {
+          "loss": 0.1392507,
+          "both": 0.7469136,
+          "responded": 0.0478395,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5290822,
+          "common_response": 0.0514096,
+          "common_loss": 0.1101587
+        },
+        "graph_current_73_cost": {
+          "loss": 0.3349881,
+          "both": 0.7083333,
+          "responded": 0.0262346,
+          "required_both": 0.0,
+          "required_response": 0.0222222,
+          "required_loss": 0.965876,
+          "common_response": 0.026534,
+          "common_loss": 0.287907
+        },
+        "graph_current_79_levels": {
+          "loss": 0.0709549,
+          "both": 0.8842593,
+          "responded": 0.007716,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5135442,
+          "common_response": 0.0082919,
+          "common_loss": 0.0379259
+        },
+        "graph_current_79_cost": {
+          "loss": 0.0661698,
+          "both": 0.8873457,
+          "responded": 0.0092593,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5135442,
+          "common_response": 0.0099502,
+          "common_loss": 0.0327836
+        },
+        "graph_recent_73_levels": {
+          "loss": 0.1872037,
+          "both": 0.7978395,
+          "responded": 0.1219136,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5152117,
+          "common_response": 0.1310116,
+          "common_loss": 0.1627255
+        },
+        "graph_recent_73_cost": {
+          "loss": 0.5902266,
+          "both": 0.6805556,
+          "responded": 0.0246914,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.3697675,
+          "common_response": 0.026534,
+          "common_loss": 0.5320519
+        },
+        "graph_recent_79_levels": {
+          "loss": 0.0881724,
+          "both": 0.8271605,
+          "responded": 0.0709877,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5152117,
+          "common_response": 0.0762852,
+          "common_loss": 0.0563038
+        },
+        "graph_recent_79_cost": {
+          "loss": 0.1172283,
+          "both": 0.7762346,
+          "responded": 0.0617284,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5152117,
+          "common_response": 0.066335,
+          "common_loss": 0.0875281
+        },
+        "graph_carry_73_levels": {
+          "loss": 0.1654443,
+          "both": 0.816358,
+          "responded": 0.183642,
+          "required_both": 0.0222222,
+          "required_response": 0.0222222,
+          "required_loss": 1.3470775,
+          "common_response": 0.1956882,
+          "common_loss": 0.0772628
+        },
+        "graph_carry_73_cost": {
+          "loss": 0.4007895,
+          "both": 0.7160494,
+          "responded": 0.0231481,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.6034998,
+          "common_response": 0.0248756,
+          "common_loss": 0.3856619
+        },
+        "graph_carry_73_reset_levels": {
+          "loss": 0.1789431,
+          "both": 0.7993827,
+          "responded": 0.1574074,
+          "required_both": 0.0,
+          "required_response": 0.0222222,
+          "required_loss": 1.1771491,
+          "common_response": 0.1674959,
+          "common_loss": 0.1044501
+        },
+        "graph_carry_73_reset_cost": {
+          "loss": 0.2424383,
+          "both": 0.7654321,
+          "responded": 0.0756173,
+          "required_both": 0.0,
+          "required_response": 0.0222222,
+          "required_loss": 0.5152117,
+          "common_response": 0.079602,
+          "common_loss": 0.2220821
+        },
+        "graph_carry_79_levels": {
+          "loss": 0.0804319,
+          "both": 0.8564815,
+          "responded": 0.0447531,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5152117,
+          "common_response": 0.0480929,
+          "common_loss": 0.0479857
+        },
+        "graph_carry_79_cost": {
+          "loss": 0.0895849,
+          "both": 0.882716,
+          "responded": 0.0138889,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5135442,
+          "common_response": 0.0149254,
+          "common_loss": 0.0579461
+        },
+        "graph_carry_79_reset_levels": {
+          "loss": 0.082692,
+          "both": 0.8564815,
+          "responded": 0.0601852,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5152117,
+          "common_response": 0.0646766,
+          "common_loss": 0.0504144
+        },
+        "graph_carry_79_reset_cost": {
+          "loss": 0.0623785,
+          "both": 0.8935185,
+          "responded": 0.0092593,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5135442,
+          "common_response": 0.0099502,
+          "common_loss": 0.0287094
+        },
+        "graph_internal_73_levels": {
+          "loss": 0.2298304,
+          "both": 0.8364198,
+          "responded": 0.0354938,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5152117,
+          "common_response": 0.0381426,
+          "common_loss": 0.2085333
+        },
+        "graph_internal_73_cost": {
+          "loss": 0.5802781,
+          "both": 0.7052469,
+          "responded": 0.0246914,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.7105078,
+          "common_response": 0.026534,
+          "common_loss": 0.4959326
+        },
+        "graph_internal_73_reset_levels": {
+          "loss": 0.0672634,
+          "both": 0.8734568,
+          "responded": 0.0339506,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5152117,
+          "common_response": 0.0364842,
+          "common_loss": 0.0338344
+        },
+        "graph_internal_73_reset_cost": {
+          "loss": 0.4117227,
+          "both": 0.7345679,
+          "responded": 0.0462963,
+          "required_both": 0.0,
+          "required_response": 0.0222222,
+          "required_loss": 0.8929949,
+          "common_response": 0.0480929,
+          "common_loss": 0.3758068
+        },
+        "graph_internal_79_levels": {
+          "loss": 0.1009231,
+          "both": 0.8117284,
+          "responded": 0.066358,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5152117,
+          "common_response": 0.0713101,
+          "common_loss": 0.0700061
+        },
+        "graph_internal_79_cost": {
+          "loss": 0.0619243,
+          "both": 0.8950617,
+          "responded": 0.0046296,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5135442,
+          "common_response": 0.0049751,
+          "common_loss": 0.0282213
+        },
+        "graph_internal_79_reset_levels": {
+          "loss": 0.1009231,
+          "both": 0.8117284,
+          "responded": 0.0632716,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5152117,
+          "common_response": 0.0679934,
+          "common_loss": 0.0700061
+        },
+        "graph_internal_79_reset_cost": {
+          "loss": 0.0614759,
+          "both": 0.8950617,
+          "responded": 0.0061728,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5135442,
+          "common_response": 0.0066335,
+          "common_loss": 0.0277395
+        },
+        "flat_current_73_levels": {
+          "loss": 0.123877,
+          "both": 0.8796296,
+          "responded": 0.0277778,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0011839,
+          "common_response": 0.0298507,
+          "common_loss": 0.0584063
+        },
+        "flat_current_73_cost": {
+          "loss": 0.1092852,
+          "both": 0.8703704,
+          "responded": 0.0478395,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.7144148,
+          "common_response": 0.0514096,
+          "common_loss": 0.0641263
+        },
+        "flat_current_79_levels": {
+          "loss": 0.3578997,
+          "both": 0.7993827,
+          "responded": 0.0169753,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.9787359,
+          "common_response": 0.0182421,
+          "common_loss": 0.3115686
+        },
+        "flat_current_79_cost": {
+          "loss": 0.260237,
+          "both": 0.8271605,
+          "responded": 0.0555556,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.0496441,
+          "common_response": 0.0597015,
+          "common_loss": 0.201326
+        },
+        "flat_recent_73_levels": {
+          "loss": 0.1320128,
+          "both": 0.8657407,
+          "responded": 0.0709877,
+          "required_both": 0.0,
+          "required_response": 0.0222222,
+          "required_loss": 0.9353957,
+          "common_response": 0.0746269,
+          "common_loss": 0.0720589
+        },
+        "flat_recent_73_cost": {
+          "loss": 0.0695885,
+          "both": 0.8719136,
+          "responded": 0.0262346,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5135442,
+          "common_response": 0.0281924,
+          "common_loss": 0.0364574
+        },
+        "flat_recent_79_levels": {
+          "loss": 0.2791948,
+          "both": 0.8209877,
+          "responded": 0.0339506,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.6732243,
+          "common_response": 0.0364842,
+          "common_loss": 0.2497896
+        },
+        "flat_recent_79_cost": {
+          "loss": 0.2495039,
+          "both": 0.8271605,
+          "responded": 0.0632716,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.9847476,
+          "common_response": 0.0679934,
+          "common_loss": 0.194635
+        },
+        "flat_carry_73_levels": {
+          "loss": 0.0879486,
+          "both": 0.875,
+          "responded": 0.0524691,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5716202,
+          "common_response": 0.0563847,
+          "common_loss": 0.0518537
+        },
+        "flat_carry_73_cost": {
+          "loss": 0.0709262,
+          "both": 0.8765432,
+          "responded": 0.0216049,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.6051917,
+          "common_response": 0.0232172,
+          "common_loss": 0.0310556
+        },
+        "flat_carry_73_reset_levels": {
+          "loss": 0.0813899,
+          "both": 0.8888889,
+          "responded": 0.0339506,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.6905283,
+          "common_response": 0.0364842,
+          "common_loss": 0.0359318
+        },
+        "flat_carry_73_reset_cost": {
+          "loss": 0.0672295,
+          "both": 0.8734568,
+          "responded": 0.0123457,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5135442,
+          "common_response": 0.013267,
+          "common_loss": 0.0339225
+        },
+        "flat_carry_79_levels": {
+          "loss": 0.2012267,
+          "both": 0.8441358,
+          "responded": 0.0416667,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.571799,
+          "common_response": 0.0447761,
+          "common_loss": 0.173572
+        },
+        "flat_carry_79_cost": {
+          "loss": 0.329407,
+          "both": 0.8256173,
+          "responded": 0.0493827,
+          "required_both": 0.0222222,
+          "required_response": 0.0222222,
+          "required_loss": 1.3173076,
+          "common_response": 0.0514096,
+          "common_loss": 0.2556831
+        },
+        "flat_carry_79_reset_levels": {
+          "loss": 0.1202195,
+          "both": 0.8549383,
+          "responded": 0.0447531,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5317545,
+          "common_response": 0.0480929,
+          "common_loss": 0.0895079
+        },
+        "flat_carry_79_reset_cost": {
+          "loss": 0.2230571,
+          "both": 0.8410494,
+          "responded": 0.0725309,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.2958659,
+          "common_response": 0.0779436,
+          "common_loss": 0.1429967
+        },
+        "combined_current_73_levels": {
+          "loss": 0.2982525,
+          "both": 0.7623457,
+          "responded": 0.058642,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.3148597,
+          "common_response": 0.0630182,
+          "common_loss": 0.2223863
+        },
+        "combined_current_73_cost": {
+          "loss": 0.2391881,
+          "both": 0.7731481,
+          "responded": 0.0524691,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5731603,
+          "common_response": 0.0563847,
+          "common_loss": 0.2142648
+        },
+        "combined_current_79_levels": {
+          "loss": 0.2691414,
+          "both": 0.8132716,
+          "responded": 0.0231481,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.3142454,
+          "common_response": 0.0248756,
+          "common_loss": 0.1911485
+        },
+        "combined_current_79_cost": {
+          "loss": 0.1106249,
+          "both": 0.8595679,
+          "responded": 0.0462963,
+          "required_both": 0.0,
+          "required_response": 0.0222222,
+          "required_loss": 0.5484156,
+          "common_response": 0.0480929,
+          "common_loss": 0.0779539
+        },
+        "combined_recent_73_levels": {
+          "loss": 0.1168349,
+          "both": 0.8564815,
+          "responded": 0.0354938,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.9984046,
+          "common_response": 0.0381426,
+          "common_loss": 0.0510461
+        },
+        "combined_recent_73_cost": {
+          "loss": 0.152596,
+          "both": 0.7978395,
+          "responded": 0.0524691,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5576223,
+          "common_response": 0.0563847,
+          "common_loss": 0.1223702
+        },
+        "combined_recent_79_levels": {
+          "loss": 0.2150143,
+          "both": 0.8364198,
+          "responded": 0.0324074,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.3142454,
+          "common_response": 0.0348259,
+          "common_loss": 0.1329821
+        },
+        "combined_recent_79_cost": {
+          "loss": 0.0946933,
+          "both": 0.8487654,
+          "responded": 0.058642,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5135442,
+          "common_response": 0.0630182,
+          "common_loss": 0.0634357
+        },
+        "combined_carry_73_levels": {
+          "loss": 0.3176075,
+          "both": 0.7808642,
+          "responded": 0.0385802,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.3783763,
+          "common_response": 0.0414594,
+          "common_loss": 0.2384457
+        },
+        "combined_carry_73_cost": {
+          "loss": 0.0696873,
+          "both": 0.8549383,
+          "responded": 0.0694444,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5576223,
+          "common_response": 0.0746269,
+          "common_loss": 0.0332742
+        },
+        "combined_carry_73_reset_levels": {
+          "loss": 0.3195281,
+          "both": 0.779321,
+          "responded": 0.0324074,
+          "required_both": 0.0,
+          "required_response": 0.0222222,
+          "required_loss": 1.3933034,
+          "common_response": 0.0331675,
+          "common_loss": 0.2393956
+        },
+        "combined_carry_73_reset_cost": {
+          "loss": 0.0629429,
+          "both": 0.875,
+          "responded": 0.0509259,
+          "required_both": 0.0,
+          "required_response": 0.0222222,
+          "required_loss": 0.5135442,
+          "common_response": 0.053068,
+          "common_loss": 0.0293159
+        },
+        "combined_carry_79_levels": {
+          "loss": 0.3931055,
+          "both": 0.7885802,
+          "responded": 0.0910494,
+          "required_both": 0.0222222,
+          "required_response": 0.0222222,
+          "required_loss": 1.3357397,
+          "common_response": 0.0961857,
+          "common_loss": 0.3227597
+        },
+        "combined_carry_79_cost": {
+          "loss": 0.0652782,
+          "both": 0.8719136,
+          "responded": 0.0679012,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5135442,
+          "common_response": 0.0729685,
+          "common_loss": 0.0318255
+        },
+        "combined_carry_79_reset_levels": {
+          "loss": 0.3327873,
+          "both": 0.7916667,
+          "responded": 0.1080247,
+          "required_both": 0.0222222,
+          "required_response": 0.0222222,
+          "required_loss": 1.3011481,
+          "common_response": 0.1144279,
+          "common_loss": 0.2605216
+        },
+        "combined_carry_79_reset_cost": {
+          "loss": 0.0638092,
+          "both": 0.875,
+          "responded": 0.0601852,
+          "required_both": 0.0,
+          "required_response": 0.0222222,
+          "required_loss": 0.5135442,
+          "common_response": 0.0630182,
+          "common_loss": 0.0302469
+        },
+        "combined_internal_73_levels": {
+          "loss": 0.2475887,
+          "both": 0.8132716,
+          "responded": 0.0108025,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.3664482,
+          "common_response": 0.0116086,
+          "common_loss": 0.1640917
+        },
+        "combined_internal_73_cost": {
+          "loss": 0.1342712,
+          "both": 0.837963,
+          "responded": 0.0601852,
+          "required_both": 0.0,
+          "required_response": 0.0222222,
+          "required_loss": 0.5345824,
+          "common_response": 0.0630182,
+          "common_loss": 0.1043972
+        },
+        "combined_internal_73_reset_levels": {
+          "loss": 0.2474642,
+          "both": 0.8148148,
+          "responded": 0.0138889,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.3664482,
+          "common_response": 0.0149254,
+          "common_loss": 0.1639579
+        },
+        "combined_internal_73_reset_cost": {
+          "loss": 0.1366517,
+          "both": 0.8395062,
+          "responded": 0.058642,
+          "required_both": 0.0,
+          "required_response": 0.0222222,
+          "required_loss": 0.5345824,
+          "common_response": 0.0613599,
+          "common_loss": 0.1069554
+        },
+        "combined_internal_79_levels": {
+          "loss": 0.1213329,
+          "both": 0.882716,
+          "responded": 0.0154321,
+          "required_both": 0.0,
+          "required_response": 0.0222222,
+          "required_loss": 0.9443281,
+          "common_response": 0.0149254,
+          "common_loss": 0.0599154
+        },
+        "combined_internal_79_cost": {
+          "loss": 0.0862155,
+          "both": 0.8611111,
+          "responded": 0.0447531,
+          "required_both": 0.0,
+          "required_response": 0.0222222,
+          "required_loss": 0.5135442,
+          "common_response": 0.0464345,
+          "common_loss": 0.0543253
+        },
+        "combined_internal_79_reset_levels": {
+          "loss": 0.1081947,
+          "both": 0.8842593,
+          "responded": 0.0123457,
+          "required_both": 0.0,
+          "required_response": 0.0222222,
+          "required_loss": 0.9443281,
+          "common_response": 0.0116086,
+          "common_loss": 0.0457967
+        },
+        "combined_internal_79_reset_cost": {
+          "loss": 0.0797624,
+          "both": 0.8688272,
+          "responded": 0.0432099,
+          "required_both": 0.0,
+          "required_response": 0.0222222,
+          "required_loss": 0.5135442,
+          "common_response": 0.0447761,
+          "common_loss": 0.0473907
+        },
+        "mean_current": {
+          "loss": 0.0563168,
+          "both": 0.8996914,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5135442,
+          "common_response": 0.0,
+          "common_loss": 0.0221953
+        },
+        "nearest_current": {
+          "loss": 0.1708476,
+          "both": 0.7947531,
+          "responded": 0.1203704,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5751824,
+          "common_response": 0.1293532,
+          "common_loss": 0.1406733
+        },
+        "ridge_current": {
+          "loss": 0.0549256,
+          "both": 0.904321,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5135442,
+          "common_response": 0.0,
+          "common_loss": 0.0207004
+        },
+        "interaction_current": {
+          "loss": 0.0604398,
+          "both": 0.8765432,
+          "responded": 0.0123457,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5135442,
+          "common_response": 0.013267,
+          "common_loss": 0.0266261
+        },
+        "trees_current": {
+          "loss": 0.0913419,
+          "both": 0.8858025,
+          "responded": 0.0339506,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5593679,
+          "common_response": 0.0364842,
+          "common_loss": 0.0564146
+        },
+        "mean_recent": {
+          "loss": 0.0563168,
+          "both": 0.8996914,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5135442,
+          "common_response": 0.0,
+          "common_loss": 0.0221953
+        },
+        "nearest_recent": {
+          "loss": 0.1653709,
+          "both": 0.8009259,
+          "responded": 0.087963,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5331638,
+          "common_response": 0.0945274,
+          "common_loss": 0.1379237
+        },
+        "ridge_recent": {
+          "loss": 0.0549256,
+          "both": 0.904321,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5135442,
+          "common_response": 0.0,
+          "common_loss": 0.0207004
+        },
+        "interaction_recent": {
+          "loss": 0.0589815,
+          "both": 0.882716,
+          "responded": 0.1111111,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5135442,
+          "common_response": 0.119403,
+          "common_loss": 0.0250589
+        },
+        "trees_recent": {
+          "loss": 0.0716882,
+          "both": 0.8888889,
+          "responded": 0.0509259,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.670534,
+          "common_response": 0.0547264,
+          "common_loss": 0.0269982
+        },
+        "mean_full": {
+          "loss": 0.0563168,
+          "both": 0.8996914,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5135442,
+          "common_response": 0.0,
+          "common_loss": 0.0221953
+        },
+        "nearest_full": {
+          "loss": 0.2312191,
+          "both": 0.8287037,
+          "responded": 0.0833333,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.7774984,
+          "common_response": 0.0895522,
+          "common_loss": 0.190452
+        },
+        "ridge_full": {
+          "loss": 0.0549256,
+          "both": 0.904321,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5135442,
+          "common_response": 0.0,
+          "common_loss": 0.0207004
+        },
+        "interaction_full": {
+          "loss": 0.0589815,
+          "both": 0.882716,
+          "responded": 0.1111111,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5135442,
+          "common_response": 0.119403,
+          "common_loss": 0.0250589
+        },
+        "trees_full": {
+          "loss": 0.0732141,
+          "both": 0.8935185,
+          "responded": 0.0509259,
+          "required_both": 0.0222222,
+          "required_response": 0.0222222,
+          "required_loss": 0.508044,
+          "common_response": 0.053068,
+          "common_loss": 0.0407641
+        }
+      }
+    },
+    "changed_dearer": {
+      "paired_dates": 93,
+      "comparisons": 744,
+      "must_change": 43,
+      "required_share": 0.0577957,
+      "low_optimal": 0.9287634,
+      "low_loss": 0.0931804,
+      "common_floor": 0.0196013,
+      "policies": {
+        "closed": {
+          "loss": 0.2295221,
+          "both": 0.7365591,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5334759,
+          "common_response": 0.0,
+          "common_loss": 0.2108773
+        },
+        "low": {
+          "loss": 0.0931804,
+          "both": 0.8575269,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3481191,
+          "common_response": 0.0,
+          "common_loss": 0.0775423
+        },
+        "high": {
+          "loss": 0.302301,
+          "both": 0.7580645,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.7106574,
+          "common_response": 0.0,
+          "common_loss": 0.2159111
+        },
+        "repeat": {
+          "loss": 0.2594133,
+          "both": 0.7284946,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5263529,
+          "common_response": 0.0,
+          "common_loss": 0.2430389
+        },
+        "successful": {
+          "loss": 0.2088603,
+          "both": 0.7567204,
+          "responded": 0.0645161,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3540948,
+          "common_response": 0.0684736,
+          "common_loss": 0.1999515
+        },
+        "graph_current_73_levels": {
+          "loss": 0.1366588,
+          "both": 0.7526882,
+          "responded": 0.0604839,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3493407,
+          "common_response": 0.064194,
+          "common_loss": 0.1236127
+        },
+        "graph_current_73_cost": {
+          "loss": 0.1485954,
+          "both": 0.7513441,
+          "responded": 0.0403226,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5701176,
+          "common_response": 0.042796,
+          "common_loss": 0.1227389
+        },
+        "graph_current_79_levels": {
+          "loss": 0.1420436,
+          "both": 0.8145161,
+          "responded": 0.0040323,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4049632,
+          "common_response": 0.0042796,
+          "common_loss": 0.1259158
+        },
+        "graph_current_79_cost": {
+          "loss": 0.1001696,
+          "both": 0.844086,
+          "responded": 0.0053763,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3525853,
+          "common_response": 0.0057061,
+          "common_loss": 0.0846862
+        },
+        "graph_recent_73_levels": {
+          "loss": 0.1140303,
+          "both": 0.8010753,
+          "responded": 0.0564516,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3557587,
+          "common_response": 0.0599144,
+          "common_loss": 0.0992025
+        },
+        "graph_recent_73_cost": {
+          "loss": 0.2379515,
+          "both": 0.8037634,
+          "responded": 0.0120968,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.7109182,
+          "common_response": 0.0128388,
+          "common_loss": 0.1475984
+        },
+        "graph_recent_79_levels": {
+          "loss": 0.1189478,
+          "both": 0.8198925,
+          "responded": 0.030914,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3988274,
+          "common_response": 0.0328103,
+          "common_loss": 0.1017797
+        },
+        "graph_recent_79_cost": {
+          "loss": 0.1252681,
+          "both": 0.7836022,
+          "responded": 0.047043,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3992737,
+          "common_response": 0.0499287,
+          "common_loss": 0.1084603
+        },
+        "graph_carry_73_levels": {
+          "loss": 0.166148,
+          "both": 0.7862903,
+          "responded": 0.0900538,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.520176,
+          "common_response": 0.0955777,
+          "common_loss": 0.1444316
+        },
+        "graph_carry_73_cost": {
+          "loss": 0.1898577,
+          "both": 0.7862903,
+          "responded": 0.0349462,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.3291815,
+          "common_response": 0.0370899,
+          "common_loss": 0.1199705
+        },
+        "graph_carry_73_reset_levels": {
+          "loss": 0.170959,
+          "both": 0.7701613,
+          "responded": 0.0685484,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5334759,
+          "common_response": 0.0727532,
+          "common_loss": 0.1487218
+        },
+        "graph_carry_73_reset_cost": {
+          "loss": 0.1134727,
+          "both": 0.7916667,
+          "responded": 0.061828,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.34958,
+          "common_response": 0.0656205,
+          "common_loss": 0.0989897
+        },
+        "graph_carry_79_levels": {
+          "loss": 0.1183163,
+          "both": 0.8077957,
+          "responded": 0.016129,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3491063,
+          "common_response": 0.0171184,
+          "common_loss": 0.1041594
+        },
+        "graph_carry_79_cost": {
+          "loss": 0.0803584,
+          "both": 0.8615591,
+          "responded": 0.0389785,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3525853,
+          "common_response": 0.0413695,
+          "common_loss": 0.0636597
+        },
+        "graph_carry_79_reset_levels": {
+          "loss": 0.1221759,
+          "both": 0.8051075,
+          "responded": 0.0188172,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3491063,
+          "common_response": 0.0199715,
+          "common_loss": 0.1082558
+        },
+        "graph_carry_79_reset_cost": {
+          "loss": 0.0961076,
+          "both": 0.8494624,
+          "responded": 0.0228495,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3485927,
+          "common_response": 0.0242511,
+          "common_loss": 0.0806199
+        },
+        "graph_internal_73_levels": {
+          "loss": 0.1325114,
+          "both": 0.8239247,
+          "responded": 0.0255376,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3584184,
+          "common_response": 0.0271041,
+          "common_loss": 0.118654
+        },
+        "graph_internal_73_cost": {
+          "loss": 0.2402128,
+          "both": 0.8091398,
+          "responded": 0.0026882,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 1.3816106,
+          "common_response": 0.0028531,
+          "common_loss": 0.1701984
+        },
+        "graph_internal_73_reset_levels": {
+          "loss": 0.1193518,
+          "both": 0.8252688,
+          "responded": 0.0120968,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3584184,
+          "common_response": 0.0128388,
+          "common_loss": 0.1046873
+        },
+        "graph_internal_73_reset_cost": {
+          "loss": 0.2034327,
+          "both": 0.7903226,
+          "responded": 0.0215054,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.8835427,
+          "common_response": 0.0228245,
+          "common_loss": 0.1617141
+        },
+        "graph_internal_79_levels": {
+          "loss": 0.1467977,
+          "both": 0.7782258,
+          "responded": 0.0322581,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3602219,
+          "common_response": 0.0342368,
+          "common_loss": 0.133706
+        },
+        "graph_internal_79_cost": {
+          "loss": 0.0998857,
+          "both": 0.8413978,
+          "responded": 0.016129,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3579048,
+          "common_response": 0.0171184,
+          "common_loss": 0.0840585
+        },
+        "graph_internal_79_reset_levels": {
+          "loss": 0.1467977,
+          "both": 0.7782258,
+          "responded": 0.0322581,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3602219,
+          "common_response": 0.0342368,
+          "common_loss": 0.133706
+        },
+        "graph_internal_79_reset_cost": {
+          "loss": 0.0993835,
+          "both": 0.8427419,
+          "responded": 0.0174731,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3579048,
+          "common_response": 0.0185449,
+          "common_loss": 0.0835255
+        },
+        "flat_current_73_levels": {
+          "loss": 0.1205419,
+          "both": 0.8252688,
+          "responded": 0.0147849,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5153296,
+          "common_response": 0.0156919,
+          "common_loss": 0.0963252
+        },
+        "flat_current_73_cost": {
+          "loss": 0.1400095,
+          "both": 0.8306452,
+          "responded": 0.0322581,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4914082,
+          "common_response": 0.0342368,
+          "common_loss": 0.1184544
+        },
+        "flat_current_79_levels": {
+          "loss": 0.1378402,
+          "both": 0.8145161,
+          "responded": 0.0080645,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5138324,
+          "common_response": 0.0085592,
+          "common_loss": 0.1147764
+        },
+        "flat_current_79_cost": {
+          "loss": 0.0987392,
+          "both": 0.8387097,
+          "responded": 0.0053763,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3736263,
+          "common_response": 0.0057061,
+          "common_loss": 0.0818773
+        },
+        "flat_recent_73_levels": {
+          "loss": 0.1495014,
+          "both": 0.813172,
+          "responded": 0.0201613,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5223604,
+          "common_response": 0.021398,
+          "common_loss": 0.1266299
+        },
+        "flat_recent_73_cost": {
+          "loss": 0.1254372,
+          "both": 0.8212366,
+          "responded": 0.016129,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5125395,
+          "common_response": 0.0171184,
+          "common_loss": 0.101692
+        },
+        "flat_recent_79_levels": {
+          "loss": 0.1429116,
+          "both": 0.8104839,
+          "responded": 0.0174731,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4982397,
+          "common_response": 0.0185449,
+          "common_loss": 0.1211154
+        },
+        "flat_recent_79_cost": {
+          "loss": 0.1202341,
+          "both": 0.8225806,
+          "responded": 0.0120968,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3602219,
+          "common_response": 0.0128388,
+          "common_loss": 0.105513
+        },
+        "flat_carry_73_levels": {
+          "loss": 0.1424021,
+          "both": 0.8239247,
+          "responded": 0.0134409,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5223604,
+          "common_response": 0.0142653,
+          "common_loss": 0.1190951
+        },
+        "flat_carry_73_cost": {
+          "loss": 0.1057434,
+          "both": 0.8387097,
+          "responded": 0.0094086,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4941553,
+          "common_response": 0.0099857,
+          "common_loss": 0.0819179
+        },
+        "flat_carry_73_reset_levels": {
+          "loss": 0.1193,
+          "both": 0.8360215,
+          "responded": 0.0053763,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5223604,
+          "common_response": 0.0057061,
+          "common_loss": 0.0945759
+        },
+        "flat_carry_73_reset_cost": {
+          "loss": 0.1117088,
+          "both": 0.8373656,
+          "responded": 0.0120968,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4918818,
+          "common_response": 0.0128388,
+          "common_loss": 0.0883886
+        },
+        "flat_carry_79_levels": {
+          "loss": 0.1216547,
+          "both": 0.8306452,
+          "responded": 0.0201613,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4735536,
+          "common_response": 0.021398,
+          "common_loss": 0.1000689
+        },
+        "flat_carry_79_cost": {
+          "loss": 0.1077033,
+          "both": 0.8319892,
+          "responded": 0.0268817,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3942054,
+          "common_response": 0.0285307,
+          "common_loss": 0.090129
+        },
+        "flat_carry_79_reset_levels": {
+          "loss": 0.1265971,
+          "both": 0.8266129,
+          "responded": 0.0107527,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4879452,
+          "common_response": 0.0114123,
+          "common_loss": 0.1044317
+        },
+        "flat_carry_79_reset_cost": {
+          "loss": 0.1097838,
+          "both": 0.827957,
+          "responded": 0.0188172,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3539152,
+          "common_response": 0.0199715,
+          "common_loss": 0.0948085
+        },
+        "combined_current_73_levels": {
+          "loss": 0.1875513,
+          "both": 0.7916667,
+          "responded": 0.0147849,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.557504,
+          "common_response": 0.0156919,
+          "common_loss": 0.1648581
+        },
+        "combined_current_73_cost": {
+          "loss": 0.1089836,
+          "both": 0.8037634,
+          "responded": 0.0349462,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3491063,
+          "common_response": 0.0370899,
+          "common_loss": 0.0942542
+        },
+        "combined_current_79_levels": {
+          "loss": 0.1430608,
+          "both": 0.8024194,
+          "responded": 0.0147849,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5097924,
+          "common_response": 0.0156919,
+          "common_loss": 0.1205652
+        },
+        "combined_current_79_cost": {
+          "loss": 0.0918918,
+          "both": 0.8387097,
+          "responded": 0.0120968,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3481191,
+          "common_response": 0.0128388,
+          "common_loss": 0.0761746
+        },
+        "combined_recent_73_levels": {
+          "loss": 0.1244024,
+          "both": 0.8400538,
+          "responded": 0.0336022,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4923954,
+          "common_response": 0.0356633,
+          "common_loss": 0.1018294
+        },
+        "combined_recent_73_cost": {
+          "loss": 0.1160093,
+          "both": 0.797043,
+          "responded": 0.0389785,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3495642,
+          "common_response": 0.0413695,
+          "common_loss": 0.1016828
+        },
+        "combined_recent_79_levels": {
+          "loss": 0.1365413,
+          "both": 0.8145161,
+          "responded": 0.0094086,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5090637,
+          "common_response": 0.0099857,
+          "common_loss": 0.1136904
+        },
+        "combined_recent_79_cost": {
+          "loss": 0.1251649,
+          "both": 0.8010753,
+          "responded": 0.0282258,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3521117,
+          "common_response": 0.0299572,
+          "common_loss": 0.1112437
+        },
+        "combined_carry_73_levels": {
+          "loss": 0.2083736,
+          "both": 0.7674731,
+          "responded": 0.0188172,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5272099,
+          "common_response": 0.0199715,
+          "common_loss": 0.1888159
+        },
+        "combined_carry_73_cost": {
+          "loss": 0.1016758,
+          "both": 0.8185484,
+          "responded": 0.0188172,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3531076,
+          "common_response": 0.0199715,
+          "common_loss": 0.0862528
+        },
+        "combined_carry_73_reset_levels": {
+          "loss": 0.2127887,
+          "both": 0.7634409,
+          "responded": 0.0080645,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5298726,
+          "common_response": 0.0085592,
+          "common_loss": 0.1933385
+        },
+        "combined_carry_73_reset_cost": {
+          "loss": 0.0988806,
+          "both": 0.8346774,
+          "responded": 0.0080645,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3485927,
+          "common_response": 0.0085592,
+          "common_loss": 0.083563
+        },
+        "combined_carry_79_levels": {
+          "loss": 0.1857524,
+          "both": 0.7876344,
+          "responded": 0.0255376,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5210741,
+          "common_response": 0.0271041,
+          "common_loss": 0.1651835
+        },
+        "combined_carry_79_cost": {
+          "loss": 0.101751,
+          "both": 0.8252688,
+          "responded": 0.0120968,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3552451,
+          "common_response": 0.0128388,
+          "common_loss": 0.0862014
+        },
+        "combined_carry_79_reset_levels": {
+          "loss": 0.1920063,
+          "both": 0.7782258,
+          "responded": 0.0147849,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5200869,
+          "common_response": 0.0156919,
+          "common_loss": 0.1718816
+        },
+        "combined_carry_79_reset_cost": {
+          "loss": 0.1006314,
+          "both": 0.827957,
+          "responded": 0.0134409,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3539152,
+          "common_response": 0.0142653,
+          "common_loss": 0.0850947
+        },
+        "combined_internal_73_levels": {
+          "loss": 0.1597564,
+          "both": 0.8051075,
+          "responded": 0.0080645,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5173853,
+          "common_response": 0.0085592,
+          "common_loss": 0.1378191
+        },
+        "combined_internal_73_cost": {
+          "loss": 0.096556,
+          "both": 0.8346774,
+          "responded": 0.016129,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3491063,
+          "common_response": 0.0171184,
+          "common_loss": 0.0810643
+        },
+        "combined_internal_73_reset_levels": {
+          "loss": 0.1560485,
+          "both": 0.811828,
+          "responded": 0.0094086,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5173853,
+          "common_response": 0.0099857,
+          "common_loss": 0.1338838
+        },
+        "combined_internal_73_reset_cost": {
+          "loss": 0.0966976,
+          "both": 0.8346774,
+          "responded": 0.0147849,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3491063,
+          "common_response": 0.0156919,
+          "common_loss": 0.0812146
+        },
+        "combined_internal_79_levels": {
+          "loss": 0.1414638,
+          "both": 0.8225806,
+          "responded": 0.0053763,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4834948,
+          "common_response": 0.0057061,
+          "common_loss": 0.1204833
+        },
+        "combined_internal_79_cost": {
+          "loss": 0.1100014,
+          "both": 0.8172043,
+          "responded": 0.0228495,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3481191,
+          "common_response": 0.0242511,
+          "common_loss": 0.095395
+        },
+        "combined_internal_79_reset_levels": {
+          "loss": 0.1399912,
+          "both": 0.8212366,
+          "responded": 0.0053763,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4915127,
+          "common_response": 0.0057061,
+          "common_loss": 0.1184286
+        },
+        "combined_internal_79_reset_cost": {
+          "loss": 0.1072283,
+          "both": 0.8198925,
+          "responded": 0.0255376,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3481191,
+          "common_response": 0.0271041,
+          "common_loss": 0.0924518
+        },
+        "mean_current": {
+          "loss": 0.0948319,
+          "both": 0.8575269,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3766933,
+          "common_response": 0.0,
+          "common_loss": 0.0775423
+        },
+        "nearest_current": {
+          "loss": 0.2026949,
+          "both": 0.7674731,
+          "responded": 0.0228495,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5290097,
+          "common_response": 0.0242511,
+          "common_loss": 0.1826784
+        },
+        "ridge_current": {
+          "loss": 0.0931804,
+          "both": 0.8575269,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3481191,
+          "common_response": 0.0,
+          "common_loss": 0.0775423
+        },
+        "interaction_current": {
+          "loss": 0.1303467,
+          "both": 0.8346774,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5200869,
+          "common_response": 0.0,
+          "common_loss": 0.1064396
+        },
+        "trees_current": {
+          "loss": 0.1001301,
+          "both": 0.8427419,
+          "responded": 0.0174731,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3530989,
+          "common_response": 0.0185449,
+          "common_loss": 0.0846128
+        },
+        "mean_recent": {
+          "loss": 0.0948319,
+          "both": 0.8575269,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3766933,
+          "common_response": 0.0,
+          "common_loss": 0.0775423
+        },
+        "nearest_recent": {
+          "loss": 0.1845246,
+          "both": 0.766129,
+          "responded": 0.0416667,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.5290097,
+          "common_response": 0.0442225,
+          "common_loss": 0.1633936
+        },
+        "ridge_recent": {
+          "loss": 0.0931804,
+          "both": 0.8575269,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3481191,
+          "common_response": 0.0,
+          "common_loss": 0.0775423
+        },
+        "interaction_recent": {
+          "loss": 0.0939845,
+          "both": 0.8413978,
+          "responded": 0.0537634,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3481191,
+          "common_response": 0.0570613,
+          "common_loss": 0.0783957
+        },
+        "trees_recent": {
+          "loss": 0.1015825,
+          "both": 0.8481183,
+          "responded": 0.0120968,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3481191,
+          "common_response": 0.0128388,
+          "common_loss": 0.0864597
+        },
+        "mean_full": {
+          "loss": 0.0948319,
+          "both": 0.8575269,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3766933,
+          "common_response": 0.0,
+          "common_loss": 0.0775423
+        },
+        "nearest_full": {
+          "loss": 0.1503431,
+          "both": 0.7983871,
+          "responded": 0.0322581,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.4283263,
+          "common_response": 0.0342368,
+          "common_loss": 0.1332913
+        },
+        "ridge_full": {
+          "loss": 0.0931804,
+          "both": 0.8575269,
+          "responded": 0.0,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3481191,
+          "common_response": 0.0,
+          "common_loss": 0.0775423
+        },
+        "interaction_full": {
+          "loss": 0.0939895,
+          "both": 0.8400538,
+          "responded": 0.0537634,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3481191,
+          "common_response": 0.0570613,
+          "common_loss": 0.078401
+        },
+        "trees_full": {
+          "loss": 0.0922081,
+          "both": 0.8602151,
+          "responded": 0.0215054,
+          "required_both": 0.0,
+          "required_response": 0.0,
+          "required_loss": 0.3481191,
+          "common_response": 0.0228245,
+          "common_loss": 0.0765102
+        }
+      }
+    }
+  }
+}
