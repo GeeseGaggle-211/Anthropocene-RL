@@ -78,10 +78,10 @@ def restore(path, aided, arm, variant, seed):
     return model.eval(), save
 
 
-def fit(path, seed, prepared, *, variants=VARIANTS, network=Forecast):
+def fit(path, seed, prepared, *, variants=VARIANTS, network=Forecast, arms=p.ARMS):
     batches, spec, order = prepared
     for variant in variants:
-        for arm in p.ARMS:
+        for arm in arms:
             tag = name(spec["aided"], arm, variant, seed)
             start = time.time()
             torch.manual_seed(seed)

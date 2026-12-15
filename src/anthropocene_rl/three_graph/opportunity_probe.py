@@ -147,13 +147,13 @@ class PlanEncoder(nn.Module):
         self.state = layer(size, 128, 64)
         self.plan = layer(len(data.ACTION_NAMES) + 32 * int(bool(self.graph)), 128, 64)
 
-    def encode(self, b):
+    def encode(self, b, *, context=None):
         parts = [b.common]
         if self.flat:
             parts.append((b.state - self.state_mean) / self.state_scale)
         choices = [b.x]
         if self.graph:
-            ctx = self.graph.observe(b.graph)
+            ctx = self.graph.observe(b.graph) if context is None else context
             logits = self.graph.scores(b.graph, ctx, b.state.new_full((b.graph.size, 2), 0.5))
             local = self.link(
                 torch.cat([ctx.candidates[b.candidate], logits[b.candidate, :3], b.amounts], 1)
