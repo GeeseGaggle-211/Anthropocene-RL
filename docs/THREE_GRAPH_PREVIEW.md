@@ -94,3 +94,34 @@ moving the same decision into a wider menu. Evaluate repeated
 simultaneous decisions where practical. An improvement on an
 imitation or regression loss alone cannot answer the strategy question.
 No posttraining, reward choice or changes to gameplay.
+
+### Addendum after validating the pilot, before fitting
+
+The incumbent towns have gatherers, fishers, herders and farmers.
+Repeat the project comparisons with a separate edit transferring
+a crew to building where offered. Cross the transfer with each
+request, including the no-new-project case. Also price a separate
+bundle that requests housing material and hand tools before the
+new investment where those are offered. Keep all six projects
+separate. These are tests of joint programs, without guaranteed
+funding. Exclude the short initial collection from estimation.
+
+Record actual first and second external transactions separately
+and count eligible camps at the intervening native handoff. Match
+outlook amounts to the submitted camps and resident production.
+FisheryHarvest belongs to resident fishers. Fishing by a party is
+outside this forecast. Split partial and absent coverage. Record
+labor and output separately. The first investment target counts
+**types** among the six with any positive output, including progress.
+One unit here is neither a completed facility nor a valuation.
+
+Cross the ledger on/off with the projected bands on/off. Add a
+choice-only adaptation of the same frozen pooled backbone, which
+already learned forecasting in the earlier experiment. Retain an
+identical model width throughout. Use the learning rate .003,
+eight shuffled passes and eight complete menus per batch. Normalize
+each question's choice loss over informative fitting openings, not
+the number of programs. Keep ties over all maximizing submissions.
+A separate learned map from detached predictions to the choice
+logits starts at zero. Compare its trained and muted outputs
+without re-fitting.

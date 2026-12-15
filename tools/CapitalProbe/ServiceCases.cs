@@ -8,7 +8,7 @@ using static LandscapeCases;
 // ordinary DecisionHost outlook query. Diagnostics below are outcome labels.
 internal static class ServiceCases
 {
-    private static object Estimate(WorldState view, int owner, ElderPlan plan, PlanningIndex index)
+    internal static object Estimate(WorldState view, int owner, ElderPlan plan, PlanningIndex index)
     {
         var rows = ElderOutlook.Project(view, owner, plan, index);
         return new
@@ -21,7 +21,7 @@ internal static class ServiceCases
         };
     }
 
-    private static object Outcomes(TurnRecord record, HashSet<int> camps)
+    internal static object Outcomes(TurnRecord record, HashSet<int> camps)
     {
         var d = record.Demographics.Where(x => camps.Contains(x.Camp)).ToArray();
         var work = record.Production.Where(x => camps.Contains(x.Camp));

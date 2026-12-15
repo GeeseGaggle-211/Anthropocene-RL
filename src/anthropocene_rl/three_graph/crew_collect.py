@@ -169,8 +169,19 @@ def filename(path, seed, shape):
 
 
 def collect(
-    path, probe, seed, shape, limit=None, *, proposer=propose, validator=verify, supplies=False
+    path,
+    probe,
+    seed,
+    shape,
+    limit=None,
+    *,
+    proposer=propose,
+    validator=verify,
+    supplies=False,
+    preview=False,
 ):
+    if supplies and preview:
+        raise ValueError("incompatible receipt extensions")
     towns = shape == u.TOWN
     count = u.COUNT[seed] if towns else len(c.lc.AGES) * 10
     if (seed, shape) not in (*FIT, *HELD) or (limit is not None and not 0 < limit <= count):
@@ -191,6 +202,8 @@ def collect(
         ]
     )
     start = time.monotonic()
+    if preview:
+        cmd[2] = "--union-preview" if towns else "--landscape-preview"
     cells = path / f"cells-{seed}-{shape}"
     cells.mkdir(parents=True, exist_ok=True)
     files = []
@@ -213,13 +226,22 @@ def collect(
                     catalog.program(x, Counter())
                 location = cells / f"{i}.gz"
                 skip = location.exists()
-                sent = menu["requests"] if not skip or towns else []
+                sent = menu["requests"] if not skip or towns or preview else []
                 print(
                     json.dumps(sent, separators=(",", ":"), allow_nan=False),
                     file=proc.stdin,
                     flush=True,
                 )
+                if preview:
+                    public = json.loads(proc.stdout.readline())
+                    if set(public) != {"outlook"}:
+                        raise ValueError("unexpected data ahead of settlement")
                 result = json.loads(proc.stdout.readline())
+                if preview:
+                    if "outlook" in result:
+                        raise ValueError("projection supplied after settlement")
+                    result.update(public)
+                    c.separate_food(result)
                 if result["native"] != raw["native"]:
                     raise ValueError("changed automatic counterfactual")
                 if skip:
@@ -227,7 +249,7 @@ def collect(
                         prev = json.load(f)
                     if any(prev[k] != v for k, v in {**check, **menu}.items()):
                         raise ValueError("different prices or assignments")
-                    if towns and any(prev[k] != v for k, v in result.items()):
+                    if (towns or preview) and any(prev[k] != v for k, v in result.items()):
                         raise ValueError("changed outcomes")
                     if supplies and len(prev.get("funding", [])) != len(menu["requests"]):
                         raise ValueError("missing requested production receipts")

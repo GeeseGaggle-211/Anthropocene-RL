@@ -247,6 +247,11 @@ internal static class LandscapeCases
             var view = ElderObservation.Build(frozen, owner);
             Console.WriteLine(JsonSerializer.Serialize(new { t, owner, view }, Json));
             var proposals = JsonSerializer.Deserialize<Proposal[]>(Console.ReadLine(), options);
+            if (mode == "--landscape-preview")
+            {
+                PreviewCases.Emit(raw, owner, proposals);
+                continue;
+            }
             if (mode == "--landscape-services")
             {
                 Console.WriteLine(JsonSerializer.Serialize(ServiceCases.Resolve(raw, frozen, owner, ai, proposals), Json));
