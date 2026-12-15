@@ -70,6 +70,7 @@ def resolve(client, snap, calc, origin, digest, request):
         raise ValueError("different opening order")
     root = client.restore(snap)
     log = []
+    failure = None
     for i in range(w.STEPS):
         if not root.players:
             break
@@ -79,7 +80,15 @@ def resolve(client, snap, calc, origin, digest, request):
             step = w.dispatch(client, root, nonce, request)
             stamp.update(requests=digest, audit=w.audit(request, step))
         else:
-            step = client.step(root, nonce, native=root.players)
+            try:
+                step = client.step(root, nonce, native=root.players)
+            except w.DecisionError as exc:
+                # The original request was accepted. Preserve the last good
+                # state when the host refuses a later, fully native decision.
+                if str(exc) != "rejected":
+                    raise
+                failure = dict(**stamp, reason=str(exc), decision=i + 1)
+                break
             stamp.update(native=list(root.players))
         log.append(dict(**stamp, after=list(step.after.players), duration=step.duration))
         root = step.after
@@ -87,6 +96,8 @@ def resolve(client, snap, calc, origin, digest, request):
     scores = calc(len(log), checkpoint)
     if (scores["closing"]["Turn"], scores["closing"]["Days"]) != (root.turn, root.days):
         raise ValueError("incorrect final boundary")
+    if failure is not None:
+        scores["failure"] = failure
     return dict(
         origin=origin, build=client.build, terminal=checkpoint.split(":")[2], log=log, **scores
     )
@@ -131,10 +142,18 @@ def check(branch, reference, digest):
         if bool(people) != bool(owners) or people < 0 or len(set(owners)) != len(owners):
             raise ValueError("invalid survival account")
     end = branch["closing"]
+    failure = branch.get("failure")
+    if failure is not None and (
+        not people
+        or len(branch["log"]) >= w.STEPS
+        or failure
+        != dict(reason="rejected", t=t, days=days, owners=owners, decision=len(branch["log"]) + 1)
+    ):
+        raise ValueError("unmatched rejected continuation")
     if (
         (end["Turn"], end["Days"], end["people"]) != (t, days, people)
         or len(branch["log"]) > w.STEPS
-        or (people and len(branch["log"]) != w.STEPS)
+        or (failure is None and people and len(branch["log"]) != w.STEPS)
     ):
         raise ValueError("incorrect horizon or terminal population")
 
@@ -143,7 +162,7 @@ def address(path, key, digest):
     return path / KEY / f"{key[0]}-{key[1]}-{digest}.json"
 
 
-def run(path, probe, out, part, total, include_early):
+def run(path, probe, out, part, total, include_early, trace=None):
     if not 0 <= part < total:
         raise ValueError("invalid partition")
     outdir = path / KEY
@@ -152,7 +171,7 @@ def run(path, probe, out, part, total, include_early):
     orders, links = catalogue(out, include_early)
     print("jobs", len(links), {str(k): len(v) for k, v in orders.items()}, flush=True)
     with (
-        w.DecisionClient(["dotnet", str(probe)], privileged=True) as client,
+        w.DecisionClient(["dotnet", str(trace or probe)], privileged=True) as client,
         w.accountant(probe) as calc,
     ):
         for shape in w.ld.SHAPES:
@@ -165,15 +184,21 @@ def run(path, probe, out, part, total, include_early):
                 frame = client.load(w.Checkpoint(client.build, checkpoint, ()))
                 snap = client.capture(frame)
                 try:
-                    if part == 0:
+                    if part == 0 and trace is None:
                         native = w.play(client, snap, calc, None, *key, "native")
                         if any(value != baseline[k] for k, value in native.items()):
                             raise ValueError("native reference differs")
                         print("native", *key, len(jobs), flush=True)
                     for h, request in jobs:
                         dest = address(path, key, h)
-                        if dest.exists():
-                            check(json.loads(dest.read_text()), baseline, h)
+                        if trace is not None or dest.exists():
+                            prior = json.loads(dest.read_text())
+                            check(prior, baseline, h)
+                            if trace is not None and prior.get("failure") is not None:
+                                replayed = resolve(client, snap, calc, origin, h, request)
+                                if replayed != prior:
+                                    raise ValueError("failed continuation did not reproduce")
+                                print("verified rejection", *key, h, flush=True)
                             continue
                         now = time.monotonic()
                         branch = resolve(client, snap, calc, origin, h, request)
@@ -181,7 +206,7 @@ def run(path, probe, out, part, total, include_early):
                         with dest.open("x") as stream:
                             json.dump(branch, stream, separators=(",", ":"), allow_nan=False)
                         print(
-                            "ok",
+                            "native-rejection" if branch.get("failure") else "ok",
                             *key,
                             h[:10],
                             branch["closing"]["people"],
@@ -200,5 +225,10 @@ if __name__ == "__main__":
     parser.add_argument("--part", type=int, default=0)
     parser.add_argument("--parts", type=int, default=1)
     parser.add_argument("--early", action="store_true")
+    parser.add_argument(
+        "--trace-rejections",
+        type=Path,
+        help="Offline ContinuationTrace DLL. Requires completed collection. No writes.",
+    )
     args = parser.parse_args()
-    run(args.path, args.probe, args.out, args.part, args.parts, args.early)
+    run(args.path, args.probe, args.out, args.part, args.parts, args.early, args.trace_rejections)

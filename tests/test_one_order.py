@@ -135,3 +135,85 @@ def test_json_party_ids_are_restored_without_changing_the_joint_program():
     assert "3" in raw["hunts"]
     with pytest.raises(ValueError, match="party key"):
         u.request_for_client(dict(raw, hunts={"03": "Abstain"}))
+
+
+def test_native_rejection_keeps_only_the_verified_prefix():
+    ref, branch = sample()
+    branch["log"] = branch["log"][:3]
+    branch["intervals"] = branch["intervals"][:3]
+    branch["closing"].update(Turn=10, Days=48, people=21)
+    branch["failure"] = dict(reason="rejected", decision=4, t=10, days=48, owners=[2, 5, 7])
+    u.check(branch, ref, "abc")
+    with pytest.raises(ValueError, match="incomplete"):
+        o.metrics(branch, ref)
+    for k, bad in (
+        ("reason", "invalid_request"),
+        ("owners", [2, 5]),
+        ("decision", 3),
+        ("days", 50),
+        ("t", 9),
+    ):
+        with pytest.raises(ValueError, match="rejected continuation"):
+            u.check(dict(branch, failure=dict(branch["failure"], **{k: bad})), ref, "abc")
+
+
+def test_missing_continuation_cannot_be_scored_as_zero_or_replace_real_play():
+    import json
+
+    p = np.ones((4, len(o.FIELDS)))
+    p[:, 5] = [0.4, 0.5, 0.6, 0.7]
+    r = np.ones(len(o.FIELDS))
+    r[5] = 0.9
+    table = json.loads(json.dumps(o.paired_paths([r, None, r, r], p, 2, 2), allow_nan=False))
+    assert table["available"] == [[True, False], [True, True]]
+    assert table["complete_starts"] == [False, True]
+    assert table["handback"][0][1] == [None] * len(o.FIELDS)
+    assert table["gaps"][0][1] == [None] * 3
+    assert table["repeated"][0][1][5] == 0.5
+    assert table["gaps"][0][0] == [0.1, 0.5, 0.6]
+    assert table["gaps"][1][1] == [0.1, 0.2, 0.3]
+    with pytest.raises(ValueError, match="count"):
+        o.paired_paths([r, r], p, 2, 2)
+
+
+def test_only_known_rejections_after_the_initial_dispatch_can_be_recorded(monkeypatch):
+    from types import SimpleNamespace
+
+    _, branch = sample()
+    start = SimpleNamespace(turn=7, days=42, players=(2, 5))
+    after = SimpleNamespace(turn=8, days=44, players=(2, 5, 7))
+
+    def refuse(*args, **kwargs):
+        raise u.w.DecisionError("rejected")
+
+    client = SimpleNamespace(
+        build=branch["build"],
+        restore=lambda snap: start,
+        step=refuse,
+        save=lambda root: SimpleNamespace(native="1:build:" + "ab" * 32),
+    )
+    monkeypatch.setattr(u.w, "dispatch", refuse)
+    request = {2: {}, 5: {}}
+    origin = dict(branch["origin"], sha="xyz")
+
+    def calc(n, checkpoint):
+        assert n == 1 and checkpoint.endswith("ab" * 32)
+        return dict(closing=dict(Turn=8, Days=44, people=19), intervals=branch["intervals"][:1])
+
+    def attempt():
+        return u.resolve(client, None, calc, origin, u.w.pc.signature(request), request)
+
+    with pytest.raises(u.w.DecisionError, match="rejected"):
+        attempt()
+    monkeypatch.setattr(u.w, "dispatch", lambda *args: SimpleNamespace(after=after, duration=2))
+    monkeypatch.setattr(u.w, "audit", lambda *args: {"plans": 2})
+    row = attempt()
+    assert row["failure"] == dict(t=8, days=44, owners=[2, 5, 7], reason="rejected", decision=2)
+    assert len(row["log"]) == len(row["intervals"]) == 1
+
+    def protocol_error(*args, **kwargs):
+        raise u.w.DecisionError("invalid_request")
+
+    client.step = protocol_error
+    with pytest.raises(u.w.DecisionError, match="invalid_request"):
+        attempt()

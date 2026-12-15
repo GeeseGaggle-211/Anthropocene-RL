@@ -182,6 +182,27 @@ all neural fits, all simple controls, dates and maps. No repeated
 selection within the native continuation. Inspect actual elapsed
 time because a matched decision count need not match the calendar.
 
+### When the native planner cannot continue
+
+We encountered a rejected native step after an accepted joint
+order during collection. We added the following rules at that
+point, before scoring the full comparison.
+
+* Preserve the last accepted ledger, terminal fingerprint, next
+  roster, calendar and failed decision number. Require the first
+  order and its results to match the repeated path even for these
+  cases. A refused initial order or an unexpected protocol error
+  stops the collector.
+* Record a missing continuation and missing decomposition as
+  JSON nulls. Keep the observed repeated trajectory. Only an
+  actual extinction gets zeros for subsequent population. The
+  original repeated-play study retains all its completed runs.
+* For any comparison of continuation rules, use the same starts
+  for both terms and every fit or controller compared. Also show
+  the intersection across all 168 general controllers. Report
+  which orders lost coverage. A rejection may depend on the
+  opening order, so missing outcomes can bias this comparison.
+
 ### Reproducing the continuation comparison
 
 Finish the [general deployments](THREE_GRAPH_FORECAST_PLAY.md#reproduction-and-version-checks)
@@ -493,3 +514,62 @@ The first and later population ratios use different native
 denominators. The later result includes the intervening automatic
 orders of every owner. It is not an estimate of repeatedly choosing
 that objective.
+
+## A legal grazing choice can outlive visibility
+
+On Continents after 21 decisions, the mean predictor with
+original proposals selected a legal joint order. One component
+set pasture destination 2597 for camp 20, owner 6, with 56% away
+time. The submission digest is
+`e7b46297d44583619d2f5d40afbae0cd14ab015a19bedf1857b729261037ba2b`.
+Both continued play and the one-order experiment accepted it.
+When all players returned to native control the next **two**
+decisions succeeded. The third automatic decision failed.
+
+| Turn before resolution | Camp tile | Population of camp 20 | Husbandry | Sees 2597 | Reachable distance | Native step |
+|---|---:|---:|---|---|---|---|
+| 23 | 2217 | 489 | Yes | Yes | 4 | Accepted |
+| 24 | 2217 | 665 | Yes | Yes | 4 | Accepted |
+| 25 | 2217 | 799 | Yes | No | No visible route | Rejected |
+
+The distance limit stayed at four. The [persisted policy](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/EconomicIntents.cs#L98-L101)
+entered the [automatic plan](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/TurnPlanning.cs#L460-L476)
+again. The planner [rebuilds the reachable set](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/TurnPlanning.cs#L483-L500)
+from [visible traversable tiles](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/PastureEconomy.cs#L66-L81).
+Turn 25 failed the [destination check](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/EconomicIntents.cs#L87-L88).
+The [host](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Tools/DecisionHost/Program.cs#L138-L152) sends back only
+`rejected`. In a separate privileged replay the underlying
+exception was `Invalid automatic economic plan: Pasture destination must be known reachable land within the local travel range.`
+The replay reproduced the full prefix and last good checkpoint
+fingerprint. The fully native reference from the same start
+completed all six decisions.
+
+**Implication for visibility.** The [public institution](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/ElderObservation.cs#L621-L637)
+lists the mode, time away, willingness to pay and bid. It omits
+the chosen destination. A pasture agreement has its own location
+and does not necessarily identify the intended destination.
+[Current offers](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/ElderObservation.cs#L517-L518)
+also cannot recover a choice that is no longer visible. Include
+the owner's last requested destination and whether it remains
+eligible in any future commitment history. Reveal no new facts
+about a hidden tile. The simulator needs a decision about whether
+an inaccessible standing order suspends or expires, with a receipt
+either way. These experiments leave the standing order and the
+reachability rule untouched.
+
+### Offline diagnosis of a rejection
+
+Use the [trace tool](../tools/ContinuationTrace/Program.cs) only
+on the trusted coordinator, after collection. It references the
+same executable, runs its existing decision session and inspects
+a private copy of the pre-step bytes. Only standard error receives
+the diagnostic details. The collector replays each failed branch,
+checks it against the saved prefix including the final fingerprint
+and refuses to overwrite any results. No actor reads the trace.
+
+```bash
+dotnet build tools/ContinuationTrace -c Release -p:ProbePath="$(realpath "$probe")"
+trace=tools/ContinuationTrace/bin/Release/net8.0/ContinuationTrace.dll
+python -m "$tg.one_order" "$lab/wego" --probe "$probe" --out "$out" --early \
+  --trace-rejections "$trace" 2> "$lab/wego/rejections.jsonl"
+```

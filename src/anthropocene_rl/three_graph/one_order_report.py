@@ -46,6 +46,8 @@ def match(first, repeat, source, submission):
 
 
 def metrics(branch, native):
+    if branch.get("failure") is not None:
+        raise ValueError("incomplete resolution")
     series = play.series(branch)
     if not len(series) or (len(series) < trial.w.STEPS and series[-1] != 0):
         raise ValueError("incomplete resolution")
@@ -85,8 +87,32 @@ def partition(handback, repeated):
     )
 
 
+def paired_paths(handed, repeated, nstarts, nmethods):
+    """Keep every repeated result. Missing native continuations have no terminal metrics."""
+    shape = nstarts, nmethods
+    valid = np.array([r is not None for r in handed], dtype=bool)
+    p = np.stack(repeated)
+    if p.shape != (nstarts * nmethods, len(FIELDS)) or valid.shape != (len(p),):
+        raise ValueError("incorrect path count")
+    r = np.full(p.shape, None, dtype=object)
+    gaps = np.full((len(p), 3), None, dtype=object)
+    if valid.any():
+        measured = np.stack([x for x in handed if x is not None])
+        gaps[valid] = partition(measured, p[valid]).round(9)
+        r[valid] = measured.round(9)
+    valid = valid.reshape(shape)
+    return dict(
+        available=valid.tolist(),
+        complete_starts=valid.all(axis=1).tolist(),
+        handback=r.reshape(*shape, len(FIELDS)).tolist(),
+        repeated=p.round(9).reshape(*shape, len(FIELDS)).tolist(),
+        gaps=gaps.reshape(*shape, 3).tolist(),
+    )
+
+
 def report(links, reference, branches, runs):
     seen = set()
+    failures = []
     panels = {}
     for source in SOURCES:
         early = source == trial.early.KEY
@@ -110,21 +136,29 @@ def report(links, reference, branches, runs):
                 seen.add(address)
                 row = by.pop((origin, name))
                 match(item, row, source, link)
-                handed.append(metrics(item, reference[origin]))
+                if item.get("failure") is None:
+                    handed.append(metrics(item, reference[origin]))
+                else:
+                    failures.append(
+                        dict(
+                            source=source,
+                            start=list(origin),
+                            method=name,
+                            requests=link[0],
+                            **item["failure"],
+                        )
+                    )
+                    handed.append(None)
                 repeated.append(metrics(row, reference[origin]))
         if by:
             raise ValueError("unmatched controllers")
-        shape = len(starts), len(methods), len(FIELDS)
-        r, p = (np.stack(x).reshape(shape) for x in (handed, repeated))
         panels[source] = dict(
             starts=[list(k) for k in starts],
             methods=methods,
             native=np.stack([metrics(reference[k], reference[k]) for k in starts])
             .round(9)
             .tolist(),
-            handback=r.round(9).tolist(),
-            repeated=p.round(9).tolist(),
-            gaps=partition(r, p).round(9).tolist(),
+            **paired_paths(handed, repeated, len(starts), len(methods)),
         )
     if set(branches) != seen or len(links) != 1920:
         raise ValueError("unused order or missing intervention")
@@ -133,6 +167,7 @@ def report(links, reference, branches, runs):
         components=["native_minus_handback", "handback_minus_repeated", "native_minus_repeated"],
         comparisons=len(links),
         distinct=len(seen),
+        failures=failures,
         panels=panels,
     )
 

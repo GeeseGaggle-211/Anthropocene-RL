@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ProbePath Condition="'$(ProbePath)' == ''">../CapitalProbe/bin/Release/net8.0/CapitalProbe.dll</ProbePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Load the precise executable used to make the saves. No recompilation of the host. -->
+    <Reference Include="CapitalProbe">
+      <HintPath>$(ProbePath)</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
