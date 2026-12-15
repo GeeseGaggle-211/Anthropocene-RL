@@ -121,8 +121,14 @@ def review(raw, scores, groups, topic, prior):
                     count=int(mask.sum()),
                     above_ten=int(large.sum()),
                     most=float(peaks.max()),
-                    median=float(np.median(peaks)),
-                    large=perfect[0, mask][large].mean(0).tolist() if large.any() else None,
+                    opening_median=float(np.median(peaks)),
+                    large=np.average(
+                        perfect[0, mask][large],
+                        axis=0,
+                        weights=None if weights is None else weights[large],
+                    ).tolist()
+                    if large.any()
+                    else None,
                     votes="population" if weights is not None else "opening",
                 )
             panels[group][question] = average(results).round(9).tolist()

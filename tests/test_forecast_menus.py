@@ -105,6 +105,13 @@ def test_replayed_food_accounts_have_the_same_order_scores_and_native_receipts()
     result = json.loads((OUT / (study.KEY + ".json")).read_text())
     assert result.pop("sha256") == {name.name: f.checksum(name) for name in inputs}
     assert result == study.report(primary, fresh, extra, prior)
+    flows = study.accounts(extra["truth"])
+    maxima = study.choose(flows, flows[:, 0][None, :], extra["sizes"], "top")[0]
+    large = maxima[:, 0] > 10
+    np.testing.assert_allclose(
+        result["wide"]["panels"]["weighted"]["large"],
+        np.average(maxima[large], axis=0, weights=extra["population"][large]),
+    )
     for menu in ("edits", "wide"):
         for panel in result[menu]["panels"].values():
             for key in ("first_people", "first_food"):
@@ -116,3 +123,30 @@ def test_replayed_food_accounts_have_the_same_order_scores_and_native_receipts()
         study.accounts(altered)
     with pytest.raises(AssertionError):
         study.report(primary, fresh, dict(extra, t=extra["t"] + 1), prior)
+
+
+def test_frozen_food_questions_only_change_readout_and_use_the_same_native_proposals():
+    from anthropocene_rl.three_graph import food_queries as study
+
+    data = study.r.arrays(OUT / (study.KEY + ".npz"))
+    raw = [study.r.arrays(OUT / k) for k in study.INPUTS[:3]]
+    saved = json.loads((OUT / (study.KEY + ".json")).read_text())
+    assert saved.pop("sha256") == {k: f.checksum(OUT / k) for k in study.INPUTS}
+    assert saved == study.report(data, *raw)
+    for menu in ("edits", "wide"):
+        for goal in study.GOALS:
+            for panel in saved[menu][goal].values():
+                assert np.min(panel["loss"][1:]) >= -1e-9
+                assert panel["loss"][2] == 0
+                assert panel["active"] <= panel["n"]
+                amounts = np.array(panel["amounts"])
+                food, other, meat, overflow, *_ = amounts.T
+                np.testing.assert_allclose(food, other + meat - overflow, atol=2.1e-10)
+                if goal == "first_missing":
+                    np.testing.assert_allclose(amounts[2, 4], amounts[1:, 4].min())
+    with pytest.raises(ValueError, match="questions"):
+        study.report(dict(data, goals=data["goals"][::-1]), *raw)
+    scores = data["wide"].copy()
+    scores[-1, 0, 0] += 1
+    with pytest.raises(AssertionError):
+        study.report(dict(data, wide=scores), *raw)

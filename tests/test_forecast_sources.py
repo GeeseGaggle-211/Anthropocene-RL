@@ -117,3 +117,26 @@ def test_published_field_removals_match_own_forecast_deletion_in_both_archives()
         audit.report(dict(scans, wide=scans["wide"] + 1e6), *raw, doc)
     with pytest.raises(ValueError, match="labels"):
         audit.report(dict(scans, fields=scans["fields"][::-1]), *raw, doc)
+
+
+def test_coincident_food_labels_are_one_quantity_with_two_forecast_pairs():
+    from anthropocene_rl.three_graph import forecast_aliases as joined
+
+    out = s.r.OUTPUT
+    sources = [s.r.arrays(out / k) for k in joined.INPUTS]
+    inputs = s.r.arrays(out / (joined.KEY + ".npz"))
+    saved = json.loads((out / (joined.KEY + ".json")).read_text())
+    assert saved.pop("sha256") == {k: s.fresh.checksum(out / k) for k in joined.INPUTS}
+    assert saved == joined.report(inputs, *sources)
+    original = json.loads((out / (s.KEY + ".json")).read_text())
+    for menu, scores in saved["menus"].items():
+        for label, measure in scores.items():
+            totals = np.array(original["menus"][menu][label]["gain"])[:, joined.FOOD]
+            np.testing.assert_allclose(np.sum(measure[:4], 0), totals, atol=3e-10)
+            np.testing.assert_allclose(measure[-1], totals, atol=2e-10)
+    altered = sources[0]["truth"].copy()
+    altered[0, joined.RECEIVED] -= 1
+    with pytest.raises(AssertionError):
+        joined.check(altered)
+    with pytest.raises(AssertionError):
+        joined.report(dict(inputs, edits=inputs["edits"] * 0), *sources)
