@@ -54,3 +54,28 @@ This decomposes the cost of genuinely hidden terms from avoidable loss.
 On later decisions the stock and receipt histories can differ.
 Compare the two trajectories without treating them as identical
 observations. No hidden prices or branch results enter a live choice.
+
+## Effect of the regression correction
+
+The 1,280 training roots varied from 19 to 26 proposals.
+[Equal-decision regression](../src/anthropocene_rl/three_graph/market_weighting.py)
+gave the **same top choice in every irregular menu** for both ridge
+variants across the 672 inspection roots. This was true for both
+training targets. No matched crew or bid choice changed on the fixed
+grids for the regressions. The group means moved somewhat.
+
+| Training target and selector | Original irregular loss | Equal opening weights | Decisions changed |
+|---|---:|---:|---:|
+| Local production, means | 94.04 | 93.62 | 12 |
+| Local production, ridge | 57.90 | 57.90 | 0 |
+| Local production, interaction ridge | 22.94 | 22.94 | 0 |
+| Complete harvest, means | 98.07 | 97.54 | 42 |
+| Complete harvest, ridge | 62.36 | 62.36 | 0 |
+| Complete harvest, interaction ridge | 24.98 | 24.98 | 0 |
+
+Each row uses its own stated target both for selection and for
+measurement. The [table and per-panel changes](../evidence/three-graph-elder/opportunity/market-weighting.json)
+can be reconstructed from the paired indices in the adjacent archive
+and the [harvest data](THREE_GRAPH_HARVEST.md).
+The two estimates need not agree when the number of sampled offers
+varies more or depends strongly on the economic condition.
