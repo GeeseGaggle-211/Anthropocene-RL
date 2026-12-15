@@ -162,6 +162,16 @@ def audit(raw):
     return sizes
 
 
+def tied_result(z, pred):
+    """Evaluate the lottery over all co-maximizers using one choice across opponents."""
+    if z.ndim != 2 or pred.ndim != 2 or z.shape[1] != pred.shape[1]:
+        raise ValueError("misaligned public menu")
+    mask = pred == pred.max(1, keepdims=True)
+    if not np.isfinite(z).all() or not np.isfinite(pred).all() or not mask.any(1).all():
+        raise ValueError("invalid outcome or prediction")
+    return (z @ mask.T) / mask.sum(1)
+
+
 def decompose(cases):
     """Each case is [rival, program]. Use a common action across hidden rivals."""
     best = np.stack([z.max(1) for z in cases], 1)
@@ -172,6 +182,7 @@ def decompose(cases):
     common_idx = np.array([int(z.mean(0).argmax()) for z in cases])
     native_idx = np.array([int(z[0].argmax()) for z in cases])
     transfer = np.stack([z[:, j] for z, j in zip(cases, native_idx, strict=True)], 1)
+    tied = np.stack([tied_result(z, z[:1])[:, 0] for z in cases], 1)
     check = np.stack([z[:, j] for z, j in zip(cases, common_idx, strict=True)], 1)
     if not np.allclose(common, check.mean(0)) or np.any(freedom < -1.0e-8):
         raise ValueError("invalid information bound")
@@ -187,6 +198,7 @@ def decompose(cases):
             changed_programs=int(varies.sum()),
             max_spread=round(float(max_spread.max()), 7),
             price_of_native_assumption=r.summarize(best[1:] - transfer[1:]),
+            tied_native_assumption=r.summarize(best[1:] - tied[1:]),
             per_owner=freedom.round(7).tolist(),
         ),
     )
@@ -217,6 +229,15 @@ def evaluate(raw):
         )
         chosen = np.stack([z[:, j, :] for z, j in zip(programs, indices, strict=True)], 1)
         value = chosen[:, :, :, t]
+        # Preserve every actual sampled request. Randomize ties only in the
+        # additional retrospective scoring of the full proposal union.
+        lottery = np.concatenate(
+            [
+                value[:, :, : len(regimes) - 1],
+                np.stack([tied_result(z, q[:, :, t]) for z, q in zip(cases, pred, strict=True)], 1),
+            ],
+            2,
+        )
         gap = best[:, :, None] - value
         avoidable = common[:, None] - value.mean(0)
         if not np.allclose(gap.mean(0), avoidable + (best.mean(0) - common)[:, None]) or np.any(
@@ -228,6 +249,8 @@ def evaluate(raw):
             realized=value.mean((0, 1)),
             gap=gap.mean((0, 1)),
             avoidable=avoidable.mean(0),
+            tied_avoidable=(common[:, None] - lottery.mean(0)).mean(0),
+            tied_gap=(best[:, :, None] - lottery).mean((0, 1)),
             against_native=gap[0].mean(0),
             against_others=gap[1:].mean((0, 1)),
             above_native=(value > actual[:, :, None] + EPS).mean((0, 1)),

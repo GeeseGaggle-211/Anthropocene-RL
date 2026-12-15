@@ -25,6 +25,10 @@ def test_opponent_identity_matters_only_when_the_best_fixed_program_loses():
     assert bounds["conflicts"] == 1
     assert bounds["changed_programs"] == 4
     assert bounds["price_of_native_assumption"] == 0.5
+    z = np.array([[1.0, 1.0, 0.0], [4.0, 0.0, 1.0]])
+    np.testing.assert_array_equal(r.tied_result(z, z[:1]), [[1.0], [2.0]])
+    assert r.decompose([z])[2]["tied_native_assumption"] == 2.0
+    assert r.decompose([z[:, ::-1]])[2]["tied_native_assumption"] == 2.0
 
 
 @pytest.mark.skipif(not os.getenv("ANTHROPOCENE_CAPITAL_PROBE"), reason="requires native lab")
@@ -63,6 +67,7 @@ def test_all_rival_comparisons_verify_from_archived_outcomes():
         loss = block["reference"]["mean_hidden_loss"]
         for model in block["mean"].values():
             assert model["gap"] - model["avoidable"] == pytest.approx(loss, abs=1e-6)
+            assert model["tied_gap"] - model["tied_avoidable"] == pytest.approx(loss, abs=1e-6)
     invalid = raw["submitted"].copy()
     invalid[0, 0] = raw["meta"][0, 3]
     with pytest.raises(ValueError, match="illegal choice"):
