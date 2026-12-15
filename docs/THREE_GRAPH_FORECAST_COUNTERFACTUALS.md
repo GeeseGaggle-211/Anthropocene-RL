@@ -85,9 +85,10 @@ scores. `expected` is the exact categorical expectation of the
 learned choice head. Each has separate first population and first
 food questions. Compare the old sampled policies in expectation with
 the new expected population choices. Compare the older maxima in
-expectation with the new population top choices. The movement fits
-are tested on recorded alternatives. Their later joint trajectories
-are not observed.
+expectation with the new population top choices. The movement
+transfer scores use recorded alternatives. A separate
+[early deployment](THREE_GRAPH_CONDITIONAL_RETURNS.md#early-deployment-protocol)
+observes subsequent joint trajectories at the earliest starts.
 
 ## Reproduction
 
@@ -119,3 +120,57 @@ binds all predictions to those orders. The
 matches the archived responses and the joint trajectories by their
 starting save. No actor receives the fingerprint or other
 participants' actions.
+
+## How far does one joint submission carry?
+
+Pretraining generally asks about one owner's intervention against
+native opponents. The first [early deployments](THREE_GRAPH_CONDITIONAL_RETURNS.md#early-deployment-protocol)
+showed that the population gap could grow after the first order.
+We therefore added one comparison to the design above. Fix the
+following analysis before executing this continuation. This is
+a diagnostic after seeing some repeated trajectories.
+
+1. For every one of the 1,512 general and 408 additional early
+   trajectories, recover the actual first submissions from the
+   archived public menus and scores. Restore the same starting
+   save. Dispatch the identical **joint** order for all owners
+   simultaneously. Check the order receipts and compare rosters,
+   work audit, elapsed duration and physical accounts available in
+   the replay. Require agreement with uninterrupted learned play
+   on all recorded first-decision fields.
+2. For decisions two through six return every then-active owner
+   to the ordinary [DecisionHost native path](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Tools/DecisionHost/Program.cs#L263-L311)
+   including successors. Keep existing commitments and the actual
+   social, demographic and economic consequences. No edits to a
+   camp, price schedule, calendar or reserve. The native planner
+   can choose an ordinary order on any of these turns. This
+   differs from forcing an explicit economic order at every eligible
+   settlement, as in the second step of the unilateral study.
+3. Reuse a resolution only when the starting identity and
+   **entire** joint submission agree. Retain each controller's
+   weight when averaging. Check fully native replays against all
+   nine references separately. No policy sees any of these future
+   observations or returns. No refitting.
+
+Let $N$ be the population after six native decisions. Let $R$ be
+the population after the tested order and five native decisions,
+divided by $N$. Let $P$ be the final population under continued use
+of the same controller, divided by $N$. On every matched start,
+
+$$
+1-P = (1-R) + (R-P).
+$$
+
+The first term is the residual deficit under a common planner.
+The second measures the change attributable to **the entire
+continuation rule** from the same first result. Both can be
+negative. This intervention cannot separate subsequent changes
+in state from the responses to those changes. A strong recovery
+under native continuation would not by itself demonstrate an
+optimization failure, reward misalignment or forgetting.
+
+Report first, intermediate and final ratios and cumulative
+person-years. Keep both proposal generators, both selection rules,
+all neural fits, all simple controls, dates and maps. No repeated
+selection within the native continuation. Inspect actual elapsed
+time because a matched decision count need not match the calendar.
