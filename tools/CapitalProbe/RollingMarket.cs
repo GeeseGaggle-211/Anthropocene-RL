@@ -37,21 +37,48 @@ internal static class RollingMarket
             return new(view, menu, new { trial.good, view, past, branches = menu.Select(x => new { x.tokens }).ToArray() });
         }
 
-        internal object Select(int step, Input q, int choice)
+        internal object Select(int step, Input q, int choice, double[][] audit)
         {
             var good = trial.good;
             double price = change && step >= 2 ? trial.other : trial.initial;
             bool ai = choice == -1;
             var w = SaveCodec.Load(state);
             var action = ai ? null : q.options[choice];
-            var actual = Period(w, good, price, action, native: ai);
+            // This optional audit is produced only after publication. Slot 24
+            // asks native to automate the same decision. Only w can advance.
+            Result Evaluate(WorldState branch, int j)
+            {
+                bool automatic = j < 0;
+                var option = automatic ? null : q.options[j];
+                if (audit == null) return Period(branch, good, price, option, native: automatic);
+                double harvest = 0, receipts = 0, eaten = 0;
+                int camp = Home(branch).Id;
+                var y = Period(branch, good, price, option, native: automatic, observeTurn: (_, record) =>
+                {
+                    var d = record.Demographics.Single(x => x.Camp == camp);
+                    HarvestCases.Flows(record, camp);
+                    harvest += d.FoodProduced - d.SlaughterFood;
+                    receipts += d.FoodReceived;
+                    eaten += d.FoodConsumed;
+                });
+                audit[automatic ? 24 : j] = new[] { y.land + y.products + y.fish, y.exchange,
+                    harvest, receipts, eaten, y.shortage, y.slaughter, y.animals, y.people, y.received, y.paid };
+                return y;
+            }
+            var actual = Evaluate(w, choice);
             // These alternatives are computed only after choice. They never
             // enter the continuing state, the public trace or the next query.
-            Result Outcome(int j) => j == choice ? actual : Period(SaveCodec.Load(state), good, price, q.options[j]);
+            var cache = new Result[24];
+            Result Outcome(int j) => j == choice ? actual : cache[j] ??= Evaluate(SaveCodec.Load(state), j);
             double[] values = ai ? Array.Empty<double>() : Enumerable.Range(0, 3)
                 .Select(i => Outcome(choice / 3 * 3 + i).exchange).ToArray();
             double[] food = ai || index % 8 != 0 ? Array.Empty<double>() : Enumerable.Range(0, 8)
                 .Select(i => Outcome(3 * i + choice % 3)).Select(y => y.land + y.products + y.fish).ToArray();
+            if (audit != null)
+            {
+                for (int i = 0; i < 24; ++i) Outcome(i);
+                if (!ai) Evaluate(SaveCodec.Load(state), -1);
+            }
             state = SaveCodec.Save(w);
             double bid = ai ? 0 : OpportunityMenu.Bid(q.view, action);
             if (!ai)
@@ -100,12 +127,15 @@ internal static class RollingMarket
                     int[] picks = JsonSerializer.Deserialize<int[]>(Console.ReadLine());
                     if (picks.Length != inputs.Length || picks.Any(j => j < -1 || j >= 24))
                         throw new InvalidOperationException("Unexpected plan selection");
+                    var audit = args[0] == "--rolling-audit"
+                        ? group.Select(_ => new double[25][]).ToArray() : null;
                     object Settle(int j)
                     {
-                        try { return group[j].Select(t, inputs[j], picks[j]); }
+                        try { return group[j].Select(t, inputs[j], picks[j], audit?[j]); }
                         catch (Exception ex) { throw new InvalidOperationException($"run {run}, step {t}, opening {group[j].index}, option {picks[j]}", ex); }
                     }
                     Console.WriteLine(JsonSerializer.Serialize(Enumerable.Range(0, group.Length).Select(Settle), Json));
+                    if (audit != null) Console.WriteLine(JsonSerializer.Serialize(audit, Json));
                 }
         }
         return 0;
