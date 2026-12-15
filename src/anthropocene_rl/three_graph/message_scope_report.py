@@ -220,7 +220,7 @@ def report(data, old, redraw):
 
 
 def run(path, out):
-    rows, data, coverage = u.inspect(path, q.MODELS, path.parent / "common")
+    rows, data, coverage = u.inspect(path, tuple(q.MODELS), path.parent / "common")
     old = r.arrays(out / "union.npz")
     redraw = r.arrays(out / "redraw.npz")
     other = [

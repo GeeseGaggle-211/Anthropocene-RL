@@ -77,7 +77,11 @@ def test_published_redraw():
     old = d.r.arrays(OUT / "union.npz")
     assert doc["reference"] == d.u.checksum(OUT / "union.npz")
     assert doc["decisions"] == 384 and doc["proposed"] == 30720
-    assert len(doc["catalogs"]) == 32
+    expected = {f"{method}/{size}" for method in q.KINDS for size in (1, 2, 4)}
+    for panel in ("diverse", "simple"):
+        expected.add(panel)
+        expected.update(f"{panel}_independent{j}" for j in range(4))
+    assert set(doc["catalogs"]) == expected and len(expected) == 40
     for k, v in d.summary(data, old).items():
         assert doc[k] == v
     with pytest.raises(ValueError, match="incomplete"):

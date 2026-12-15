@@ -92,7 +92,9 @@ def inspect(path, methods=m.METHODS, source=None):
     keys = ("panel", "regime", "time", "owner", "population", "counts", "offered", "species")
     data = {k: np.array(v) for k, v in zip(keys, zip(*meta, strict=True), strict=True)}
     data.update(
-        methods=np.array(methods),
+        # Model registries can be ordered mappings. Persist the same ordered
+        # keys used to read traces, never a scalar array of a Python dict.
+        methods=np.asarray(tuple(methods)),
         fields=np.array(m.p.ld.FIELDS),
         side=np.array(old.SIDE),
         primary=np.array(PRIMARY),
