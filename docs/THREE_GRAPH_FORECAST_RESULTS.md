@@ -496,6 +496,10 @@ management and the quality of subsequent plans deserve testing.
 
 ## Architecture implications
 
+The [paired error analysis](THREE_GRAPH_SHARED_ERRORS.md) asks
+how much of a failure is shared at the same openings and how
+much an alternative prediction could have recovered.
+
 The evidence identifies several failures shared by all three models.
 Keep all three comparators for pretraining. The [routing test](THREE_GRAPH_ROUTING.md)
 and [message delivery test](THREE_GRAPH_MESSAGE_SCOPE.md) found that
