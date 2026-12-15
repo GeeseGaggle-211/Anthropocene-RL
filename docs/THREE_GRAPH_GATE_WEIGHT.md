@@ -226,3 +226,59 @@ reserve level. Count switches toward and away from management and
 publication within a matched root. More spending when hungry could
 come from price curvature alone. Check active decisions before changing
 price units. No fit or actor access to the new asks.
+
+The linked forecast and the unconstrained shift are affine functions
+of the same embedding. Their sum can be folded into one affine map
+for inference. Muting the forecast term measures reliance on it in
+that parameterization. It cannot establish a capacity advantage,
+causal reasoning or that the forecasts are necessary. Publication in
+the price sweep requires Wood plus the offered good. That good is Food
+on the reserve panel. The pressure test counts shifts in consumption
+larger than one physical unit, compared with the 1e-5 tolerance in
+the first reserve test.
+
+### A more active Elder can still miss an emergency
+
+In 48 paired villages with two initializations per village, increasing
+the weight of the first decision moved all three policies into the
+settlement economy much more often. But almost the same decisions
+occurred when food reserves were ample. **At most one of 96 paired
+draws per architecture** switched into economic management on account
+of low reserves with the linked policy. One combined draw published
+both schedules only at low reserves and two only with ample reserves.
+The graph had one and zero such draws, the flat model zero and one.
+
+| Policy | Managed, low / ample | Food and wood prices, low / ample | Low imports | Ample imports | Low wood paid | Low unmet need |
+|---|---:|---:|---:|---:|---:|---:|
+| Graph original | 39 / 39 | 24 / 24 | 5.04 | 5.57 | 5.08 | 52.67 |
+| Graph frequency | 88 / 88 | 55 / 55 | 12.61 | 13.45 | 13.11 | 47.78 |
+| Graph linked | 93 / 92 | 57 / 56 | 12.83 | 13.57 | 13.33 | 47.36 |
+| Flat original | 29 / 29 | 15 / 16 | 3.88 | 3.98 | 4.18 | 71.38 |
+| Flat frequency | 88 / 88 | 52 / 53 | 12.11 | 12.93 | 13.15 | 53.06 |
+| Flat linked | 92 / 92 | 55 / 56 | 12.82 | 13.69 | 13.74 | 55.10 |
+| Combined original | 43 / 43 | 22 / 24 | 4.75 | 5.88 | 5.00 | 61.98 |
+| Combined frequency | 88 / 88 | 49 / 51 | 10.94 | 12.42 | 11.57 | 48.51 |
+| Combined linked | 92 / 91 | 51 / 52 | 11.16 | 12.61 | 11.79 | 48.09 |
+| Pooled ridge | 64 / 65 | 42 / 43 | 12.02 | 12.07 | 13.21 | 73.40 |
+| Pooled trees | 81 / 81 | 53 / 53 | 14.59 | 14.69 | 16.08 | 70.76 |
+| Previous staffing | 94 / 94 | 60 / 60 | 16.41 | 16.48 | 18.13 | 67.10 |
+
+The counts precede the price intervention. Amounts are physical means
+over two resolutions, both latent starts and both supplier asks under
+the two price adjustments together. Compare only the price change
+with explicitly declining barter for the very same learned orders.
+No linked draw at any reserve gained or lost more than a unit of
+consumption. Additional imports arrive after much of the loss.
+The frequency-only control recovers most of the change in unmet need
+and sometimes does better. At low stock the flat linked model missed
+49.64 units on start 73 and 60.57 on 79. The two starts disagree
+on how it compares with the original graph model. Forecasts trained
+on general exploratory orders have yet to demonstrate sensitivity
+to the **specific** urgent decision. The [herd test](THREE_GRAPH_RELIEF.md)
+varies a possible source of immediate food directly.
+
+Run `gate_pressure` on the pressure directory in order with `draft`,
+`settle`, then `report` after the prior reserve study. Supply
+`--probe` for the first two. The [arrays](../evidence/three-graph-elder/opportunity/gate-pressure.npz)
+and [report](../evidence/three-graph-elder/opportunity/gate-pressure.json)
+include both starts, all six price cases and the actions that differ.

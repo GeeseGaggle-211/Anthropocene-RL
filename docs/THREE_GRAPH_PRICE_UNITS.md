@@ -153,8 +153,10 @@ use the same 144 towns and 68 proposers. Across 9,792 positions, four
 interpretations produced 15,774 distinct submissions. Imported food
 totaled 0, 753.19, 32.38 and 2,747.83 in table order. Total trades
 in any good went down with the fourth rule, from 1,452 positions
-trading to 1,332. The curve changed consumption above the comparison
-tolerance at 570 positions and population at 47. Average consumption
+trading to 1,332. The curve changed recorded consumption above 1e-5 at
+570 positions and population at 47. The archived consumption values
+use float32. Around 560, one step is about .000061. The count reflects
+rounded readings and small differences can disappear. Average consumption
 went from 560.182 to 560.179. An import alone says little about need.
 
 Consider only the 18 food suppliers. Combine the two starts to give

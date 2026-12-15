@@ -139,3 +139,23 @@ def test_crossed_price_gate_evidence():
     prior["native"][0, 0] += 1
     with pytest.raises(ValueError, match="unmatched"):
         prices.combined(raw, prior)
+
+
+def test_published_gates_across_stocks():
+    from anthropocene_rl.three_graph import gate_pressure as pressure
+
+    out = pressure.r.OUTPUT
+    data = pressure.r.arrays(out / "gate-pressure.npz")
+    previous = pressure.r.arrays(out / "risk-fresh.npz")
+    doc = pressure.combined(data, previous)
+    reported = json.loads((out / "gate-pressure.json").read_text())
+    for field, results in doc.items():
+        assert reported[field] == results
+    for row in doc["actors"].values():
+        for k in ("managed", "both"):
+            t = row[k]
+            assert t["totals"][0] - t["totals"][-1] == t["only_low"] - t["only_ample"]
+        assert np.max(np.abs(row["policies"]["closed"]["vs_closed"])) == 0
+    previous["stock"][0] += 0.1
+    with pytest.raises(ValueError):
+        pressure.combined(data, previous)
