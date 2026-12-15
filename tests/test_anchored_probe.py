@@ -119,3 +119,19 @@ def test_published_direct_orders():
     bad[0, 0] = raw["counts"][0]
     with pytest.raises(ValueError, match="wrong decision"):
         report.audit(dict(raw, indices=bad), old, services)
+
+
+def test_published_repeated_actors():
+    import hashlib
+
+    from anthropocene_rl.three_graph import anchored_wego as repeated
+
+    file = OUT / "anchor-play.json.gz"
+    prior = OUT / "wego.json.gz"
+    doc = json.loads((OUT / "anchor-play.json").read_text())
+    assert doc.pop("sha256") == {
+        q.name: hashlib.sha256(q.read_bytes()).hexdigest() for q in (file, prior)
+    }
+    rebuilt = repeated.summary(repeated.w.load(file), repeated.w.load(prior))
+    assert doc == json.loads(json.dumps(rebuilt, allow_nan=False))
+    assert doc["deployments"] == 9 * 57 and len(doc["contrasts"]) == 15
