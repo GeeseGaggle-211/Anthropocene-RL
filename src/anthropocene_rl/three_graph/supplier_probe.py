@@ -190,7 +190,7 @@ def restore(path, arm, mode, seed):
     return model.eval(), record
 
 
-def predict(path, held):
+def predict(path, held, *, recall=None):
     stats = {}
     scores = {}
     batches = None
@@ -211,11 +211,14 @@ def predict(path, held):
                 for j, k in enumerate(("levels", "cost")):
                     key = tag + ("_reset" if reset else "") + "_" + k
                     scores[key] = torch.cat([x[j] for x in output]).numpy()
+            if recall is not None:
+                changed = recall.replay(model, batches, tag, scores)
+                scores.update(changed)
             print(tag, flush=True)
     return scores, stats
 
 
-def controls(fitting, held):
+def controls(fitting, held, *, recall=None):
     train, spec = setup(fitting)
     test = chunks(held, p.data.Registry(spec["registry"]), spec["columns"])
     scores = {}
@@ -226,6 +229,9 @@ def controls(fitting, held):
         preds = []
         for batch in test:
             q = ctrl.predict([history(b, mode, h) for b, _, h in batch])
+            if recall is not None and mode == "full":
+                shifted = ctrl.predict([history(b, mode, recall(h, 2)) for b, _, h in batch])
+                q.update({k + "_swap": v for k, v in shifted.items()})
             preds.append(
                 {
                     k: z.reshape(data.STEPS, -1, 24, len(data.J)).transpose(0, 1)
@@ -233,7 +239,8 @@ def controls(fitting, held):
                 }
             )
         for k in preds[0]:
-            scores[k + "_" + mode] = torch.cat([v[k] for v in preds]).numpy()
+            key = k.removesuffix("_swap") + "_" + mode + ("_swap" if k.endswith("_swap") else "")
+            scores[key] = torch.cat([v[k] for v in preds]).numpy()
         print("controls", mode, flush=True)
     return scores
 
