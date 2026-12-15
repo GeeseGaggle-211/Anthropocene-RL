@@ -86,7 +86,7 @@ ACTION = (
     "bid",
     "idle",
 )
-FIRST = ("complete", "plants", "livestock", "fish", "other", "missing", "slaughter")
+FIRST = ("complete", "plants", "livestock", "active_fishing", "other", "missing", "slaughter")
 
 
 def key(arm, seed):
@@ -98,8 +98,8 @@ def measured(steps):
     sources = [
         first["land"] + first["crop"],
         first["products"],
-        first["lake"] + first["marine"] + first["fishing"],
-        first["hunt"] + first["forage"],
+        first["fishing"],
+        first["lake"] + first["marine"] + first["hunt"] + first["forage"],
     ]
     total = first["gross"] - first["slaughter"]
     if not math.isclose(sum(sources), total, rel_tol=1e-6, abs_tol=1e-6):
@@ -301,6 +301,7 @@ def run(path, seed, out, *, sample=False):
             truth=truth,
             native=native,
             first=first,
+            first_columns=FIRST,
             sha=checksum(source),
             blocks=index,
             columns=spec["columns"],
