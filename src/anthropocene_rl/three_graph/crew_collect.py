@@ -168,7 +168,7 @@ def filename(path, seed, shape):
     return path / f"crew-{seed}-{shape}.gz"
 
 
-def collect(path, probe, seed, shape, limit=None):
+def collect(path, probe, seed, shape, limit=None, *, proposer=propose, validator=verify):
     towns = shape == u.TOWN
     count = u.COUNT[seed] if towns else len(c.lc.AGES) * 10
     if (seed, shape) not in (*FIT, *HELD) or (limit is not None and not 0 < limit <= count):
@@ -199,7 +199,7 @@ def collect(path, probe, seed, shape, limit=None):
                 if (v["t"], v["owner"], h) != (raw["t"], raw["owner"], raw["view_hash"]):
                     raise ValueError("mismatched openings")
                 view = c.Observation.decode(v["view"])
-                menu = propose(view, v, raw, seed, shape)
+                menu = proposer(view, v, raw, seed, shape)
                 catalog = u.ld.Catalog(view)
                 for x in menu["requests"]:
                     catalog.program(x, Counter())
@@ -221,9 +221,9 @@ def collect(path, probe, seed, shape, limit=None):
                         raise ValueError("different prices or assignments")
                     if towns and any(prev[k] != v for k, v in result.items()):
                         raise ValueError("changed outcomes")
-                    verify(menu, raw, prev)
+                    validator(menu, raw, prev)
                 else:
-                    verify(menu, raw, result)
+                    validator(menu, raw, result)
                     item = dict(**check, **menu, **result)
                     with gzip.open(location, "xt", compresslevel=2) as f:
                         json.dump(item, f, allow_nan=False, separators=(",", ":"))
