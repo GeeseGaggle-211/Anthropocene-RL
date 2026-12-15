@@ -1,0 +1,3360 @@
+{
+  "visible": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 1.0
+    },
+    "mae": {
+      "Dairying": 0.00024414,
+      "Netmaking": 0.00024414,
+      "OperatingWeir": 0.00024414,
+      "Plough": 0.00024414,
+      "capacity": 0.00073242
+    },
+    "sensitivity": {
+      "Dairying": 0.5547002,
+      "Netmaking": 0.5547002,
+      "OperatingWeir": 0.5547002,
+      "Plough": 0.5547002,
+      "capacity": 1.66410059
+    }
+  },
+  "constant": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 0.5
+    },
+    "mae": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 1.5
+    },
+    "sensitivity": {
+      "Dairying": 0.0,
+      "Netmaking": 0.0,
+      "OperatingWeir": 0.0,
+      "Plough": 0.0,
+      "capacity": 0.0
+    }
+  },
+  "graph_initial_73/initial_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 1.0
+    },
+    "mae": {
+      "Dairying": 8.18e-06,
+      "Netmaking": 8.16e-06,
+      "OperatingWeir": 7.63e-06,
+      "Plough": 8.11e-06,
+      "capacity": 0.07570657
+    },
+    "sensitivity": {
+      "Dairying": 0.46949047,
+      "Netmaking": 0.47813538,
+      "OperatingWeir": 1.80099609,
+      "Plough": 0.46994855,
+      "capacity": 0.29415421
+    }
+  },
+  "graph_initial_73/final_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.99479167
+    },
+    "mae": {
+      "Dairying": 0.0003523,
+      "Netmaking": 0.00039328,
+      "OperatingWeir": 0.00075074,
+      "Plough": 0.00041731,
+      "capacity": 0.12673415
+    },
+    "sensitivity": {
+      "Dairying": 0.32763909,
+      "Netmaking": 0.39002121,
+      "OperatingWeir": 1.89056776,
+      "Plough": 0.35310969,
+      "capacity": 0.15776012
+    }
+  },
+  "graph_initial_73/recurrent": {
+    "accuracy": {
+      "Dairying": 0.76497396,
+      "Netmaking": 0.85286458,
+      "OperatingWeir": 1.0,
+      "Plough": 0.76041667,
+      "capacity": 0.16731771
+    },
+    "mae": {
+      "Dairying": 0.34094825,
+      "Netmaking": 0.28130397,
+      "OperatingWeir": 0.09194795,
+      "Plough": 0.340296,
+      "capacity": 1.10992956
+    },
+    "sensitivity": {
+      "Dairying": 0.08457051,
+      "Netmaking": 0.10842155,
+      "OperatingWeir": 0.34325122,
+      "Plough": 0.08634347,
+      "capacity": 0.07693095
+    }
+  },
+  "graph_initial_73/pooled": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.96940104
+    },
+    "mae": {
+      "Dairying": 0.00403674,
+      "Netmaking": 0.00864711,
+      "OperatingWeir": 0.00098626,
+      "Plough": 0.00624035,
+      "capacity": 0.18845232
+    },
+    "sensitivity": {
+      "Dairying": 0.01433159,
+      "Netmaking": 0.01706285,
+      "OperatingWeir": 0.94817438,
+      "Plough": 0.01551469,
+      "capacity": 0.10671135
+    }
+  },
+  "graph_initial_73/state": {
+    "accuracy": {
+      "Dairying": 0.67122396,
+      "Netmaking": 0.69661458,
+      "OperatingWeir": 1.0,
+      "Plough": 0.68945312,
+      "capacity": 0.69596354
+    },
+    "mae": {
+      "Dairying": 0.40933827,
+      "Netmaking": 0.39039803,
+      "OperatingWeir": 0.01460079,
+      "Plough": 0.39856264,
+      "capacity": 0.3675029
+    },
+    "sensitivity": {
+      "Dairying": 0.01495129,
+      "Netmaking": 0.01833335,
+      "OperatingWeir": 0.85023349,
+      "Plough": 0.01733133,
+      "capacity": 0.13261759
+    }
+  },
+  "graph_initial_73/action": {
+    "accuracy": {
+      "Dairying": 0.50455729,
+      "Netmaking": 0.50260417,
+      "OperatingWeir": 0.70833333,
+      "Plough": 0.50260417,
+      "capacity": 0.20963542
+    },
+    "mae": {
+      "Dairying": 0.49993381,
+      "Netmaking": 0.49989566,
+      "OperatingWeir": 0.41978839,
+      "Plough": 0.4998872,
+      "capacity": 1.94141567
+    },
+    "sensitivity": {
+      "Dairying": 0.00062987,
+      "Netmaking": 0.00089541,
+      "OperatingWeir": 0.0452635,
+      "Plough": 0.00087675,
+      "capacity": 0.00419232
+    }
+  },
+  "graph_initial_73/scores": {
+    "accuracy": {
+      "Dairying": 0.50390625,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.50846354,
+      "Plough": 0.50325521,
+      "capacity": 0.328125
+    },
+    "mae": {
+      "Dairying": 0.49998879,
+      "Netmaking": 0.4999806,
+      "OperatingWeir": 0.49719301,
+      "Plough": 0.49998963,
+      "capacity": 1.51664698
+    },
+    "sensitivity": {
+      "Dairying": 0.00101857,
+      "Netmaking": 0.00136129,
+      "OperatingWeir": 0.04345465,
+      "Plough": 0.0012121,
+      "capacity": 0.00761793
+    }
+  },
+  "graph_initial_79/initial_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 1.0
+    },
+    "mae": {
+      "Dairying": 7.63e-06,
+      "Netmaking": 7.87e-06,
+      "OperatingWeir": 7.81e-06,
+      "Plough": 7.91e-06,
+      "capacity": 0.08369429
+    },
+    "sensitivity": {
+      "Dairying": 0.51875443,
+      "Netmaking": 0.55586633,
+      "OperatingWeir": 1.75094178,
+      "Plough": 0.54531023,
+      "capacity": 0.24237595
+    }
+  },
+  "graph_initial_79/final_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 1.0
+    },
+    "mae": {
+      "Dairying": 0.00048992,
+      "Netmaking": 0.00048921,
+      "OperatingWeir": 0.00056382,
+      "Plough": 0.0007177,
+      "capacity": 0.14525346
+    },
+    "sensitivity": {
+      "Dairying": 0.46391853,
+      "Netmaking": 0.48282308,
+      "OperatingWeir": 1.8148694,
+      "Plough": 0.48924601,
+      "capacity": 0.08581654
+    }
+  },
+  "graph_initial_79/recurrent": {
+    "accuracy": {
+      "Dairying": 0.73567708,
+      "Netmaking": 0.76692708,
+      "OperatingWeir": 1.0,
+      "Plough": 0.73046875,
+      "capacity": 0.19075521
+    },
+    "mae": {
+      "Dairying": 0.35850063,
+      "Netmaking": 0.33387682,
+      "OperatingWeir": 0.09466103,
+      "Plough": 0.35822585,
+      "capacity": 1.03709543
+    },
+    "sensitivity": {
+      "Dairying": 0.13974267,
+      "Netmaking": 0.15282569,
+      "OperatingWeir": 0.63669551,
+      "Plough": 0.13499613,
+      "capacity": 0.08396532
+    }
+  },
+  "graph_initial_79/pooled": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.91145833
+    },
+    "mae": {
+      "Dairying": 0.00961399,
+      "Netmaking": 0.00753686,
+      "OperatingWeir": 0.00121665,
+      "Plough": 0.01075462,
+      "capacity": 0.24893683
+    },
+    "sensitivity": {
+      "Dairying": 0.02155685,
+      "Netmaking": 0.02247947,
+      "OperatingWeir": 0.91216504,
+      "Plough": 0.02286804,
+      "capacity": 0.06479006
+    }
+  },
+  "graph_initial_79/state": {
+    "accuracy": {
+      "Dairying": 0.68945312,
+      "Netmaking": 0.71549479,
+      "OperatingWeir": 1.0,
+      "Plough": 0.6953125,
+      "capacity": 0.53385417
+    },
+    "mae": {
+      "Dairying": 0.39030257,
+      "Netmaking": 0.36662826,
+      "OperatingWeir": 0.01320703,
+      "Plough": 0.38425586,
+      "capacity": 0.54404181
+    },
+    "sensitivity": {
+      "Dairying": 0.02343336,
+      "Netmaking": 0.02440552,
+      "OperatingWeir": 0.80315872,
+      "Plough": 0.02354954,
+      "capacity": 0.08301018
+    }
+  },
+  "graph_initial_79/action": {
+    "accuracy": {
+      "Dairying": 0.50716146,
+      "Netmaking": 0.51106771,
+      "OperatingWeir": 0.59440104,
+      "Plough": 0.52018229,
+      "capacity": 0.16666667
+    },
+    "mae": {
+      "Dairying": 0.49951532,
+      "Netmaking": 0.49947074,
+      "OperatingWeir": 0.50817686,
+      "Plough": 0.49932697,
+      "capacity": 2.10306287
+    },
+    "sensitivity": {
+      "Dairying": 0.00124656,
+      "Netmaking": 0.00128673,
+      "OperatingWeir": 0.01617384,
+      "Plough": 0.00142958,
+      "capacity": 0.00462562
+    }
+  },
+  "graph_initial_79/scores": {
+    "accuracy": {
+      "Dairying": 0.50130208,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.59505208,
+      "Plough": 0.5,
+      "capacity": 0.33854167
+    },
+    "mae": {
+      "Dairying": 0.49999914,
+      "Netmaking": 0.4999989,
+      "OperatingWeir": 0.47407439,
+      "Plough": 0.49999821,
+      "capacity": 1.49995577
+    },
+    "sensitivity": {
+      "Dairying": 0.00139483,
+      "Netmaking": 0.0014188,
+      "OperatingWeir": 0.04869268,
+      "Plough": 0.00140783,
+      "capacity": 0.00474433
+    }
+  },
+  "graph_ordinary_73/initial_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 1.0
+    },
+    "mae": {
+      "Dairying": 8.11e-06,
+      "Netmaking": 8.22e-06,
+      "OperatingWeir": 7.86e-06,
+      "Plough": 8.27e-06,
+      "capacity": 0.07318769
+    },
+    "sensitivity": {
+      "Dairying": 0.47589903,
+      "Netmaking": 0.48215421,
+      "OperatingWeir": 1.79393133,
+      "Plough": 0.47600465,
+      "capacity": 0.31028597
+    }
+  },
+  "graph_ordinary_73/final_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.30273438
+    },
+    "mae": {
+      "Dairying": 0.00980788,
+      "Netmaking": 0.00934036,
+      "OperatingWeir": 0.00013236,
+      "Plough": 0.00901162,
+      "capacity": 0.82107252
+    },
+    "sensitivity": {
+      "Dairying": 0.00113504,
+      "Netmaking": 0.00116944,
+      "OperatingWeir": 1.99999905,
+      "Plough": 0.00102334,
+      "capacity": 0.00018186
+    }
+  },
+  "graph_ordinary_73/recurrent": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.72916667,
+      "Plough": 0.50130208,
+      "capacity": 0.5
+    },
+    "mae": {
+      "Dairying": 0.49999785,
+      "Netmaking": 0.49999794,
+      "OperatingWeir": 0.49635351,
+      "Plough": 0.49999759,
+      "capacity": 1.50001061
+    },
+    "sensitivity": {
+      "Dairying": 0.00421962,
+      "Netmaking": 0.00444232,
+      "OperatingWeir": 0.16172656,
+      "Plough": 0.00444233,
+      "capacity": 0.00510884
+    }
+  },
+  "graph_ordinary_73/pooled": {
+    "accuracy": {
+      "Dairying": 0.75,
+      "Netmaking": 0.75,
+      "OperatingWeir": 1.0,
+      "Plough": 0.75,
+      "capacity": 0.29166667
+    },
+    "mae": {
+      "Dairying": 0.40170363,
+      "Netmaking": 0.39594522,
+      "OperatingWeir": 0.00013946,
+      "Plough": 0.41845062,
+      "capacity": 0.8321963
+    },
+    "sensitivity": {
+      "Dairying": 7.243e-05,
+      "Netmaking": 7.469e-05,
+      "OperatingWeir": 1.12594323,
+      "Plough": 6.544e-05,
+      "capacity": 0.00042375
+    }
+  },
+  "graph_ordinary_73/state": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 1.0,
+      "Plough": 0.5,
+      "capacity": 0.35416667
+    },
+    "mae": {
+      "Dairying": 0.49999997,
+      "Netmaking": 0.49999997,
+      "OperatingWeir": 0.00152609,
+      "Plough": 0.5,
+      "capacity": 1.49998343
+    },
+    "sensitivity": {
+      "Dairying": 1.6e-06,
+      "Netmaking": 1.68e-06,
+      "OperatingWeir": 0.13561472,
+      "Plough": 1.56e-06,
+      "capacity": 2.796e-05
+    }
+  },
+  "graph_ordinary_73/action": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 0.17708333
+    },
+    "mae": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 1.71555853
+    },
+    "sensitivity": {
+      "Dairying": 3.4e-07,
+      "Netmaking": 3.4e-07,
+      "OperatingWeir": 2.07e-06,
+      "Plough": 3.4e-07,
+      "capacity": 5.2e-07
+    }
+  },
+  "graph_ordinary_73/scores": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.52083333,
+      "Plough": 0.5,
+      "capacity": 0.22916667
+    },
+    "mae": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.497969,
+      "Plough": 0.5,
+      "capacity": 1.56098843
+    },
+    "sensitivity": {
+      "Dairying": 2.9e-07,
+      "Netmaking": 2.9e-07,
+      "OperatingWeir": 0.0117077,
+      "Plough": 2.9e-07,
+      "capacity": 2.34e-06
+    }
+  },
+  "graph_ordinary_79/initial_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 1.0
+    },
+    "mae": {
+      "Dairying": 7.75e-06,
+      "Netmaking": 7.87e-06,
+      "OperatingWeir": 7.69e-06,
+      "Plough": 8.12e-06,
+      "capacity": 0.08437733
+    },
+    "sensitivity": {
+      "Dairying": 0.51954152,
+      "Netmaking": 0.55267785,
+      "OperatingWeir": 1.75307946,
+      "Plough": 0.54205072,
+      "capacity": 0.23982751
+    }
+  },
+  "graph_ordinary_79/final_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.21875
+    },
+    "mae": {
+      "Dairying": 0.00077403,
+      "Netmaking": 0.00085932,
+      "OperatingWeir": 0.00027995,
+      "Plough": 0.00098771,
+      "capacity": 0.83408898
+    },
+    "sensitivity": {
+      "Dairying": 0.01458835,
+      "Netmaking": 0.0150988,
+      "OperatingWeir": 1.99983778,
+      "Plough": 0.01435969,
+      "capacity": 0.00021964
+    }
+  },
+  "graph_ordinary_79/recurrent": {
+    "accuracy": {
+      "Dairying": 0.63671875,
+      "Netmaking": 0.62955729,
+      "OperatingWeir": 0.96875,
+      "Plough": 0.625,
+      "capacity": 0.5
+    },
+    "mae": {
+      "Dairying": 0.49949515,
+      "Netmaking": 0.49952003,
+      "OperatingWeir": 0.47436932,
+      "Plough": 0.49951971,
+      "capacity": 1.50008774
+    },
+    "sensitivity": {
+      "Dairying": 0.02450789,
+      "Netmaking": 0.0238755,
+      "OperatingWeir": 0.17993165,
+      "Plough": 0.02388994,
+      "capacity": 0.00461893
+    }
+  },
+  "graph_ordinary_79/pooled": {
+    "accuracy": {
+      "Dairying": 0.94986979,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 0.80794271,
+      "capacity": 0.19791667
+    },
+    "mae": {
+      "Dairying": 0.23675394,
+      "Netmaking": 0.20714484,
+      "OperatingWeir": 0.00039526,
+      "Plough": 0.26712236,
+      "capacity": 0.86279607
+    },
+    "sensitivity": {
+      "Dairying": 0.00088611,
+      "Netmaking": 0.0009308,
+      "OperatingWeir": 1.11671206,
+      "Plough": 0.00087227,
+      "capacity": 0.00079332
+    }
+  },
+  "graph_ordinary_79/state": {
+    "accuracy": {
+      "Dairying": 0.50325521,
+      "Netmaking": 0.50716146,
+      "OperatingWeir": 1.0,
+      "Plough": 0.51302083,
+      "capacity": 0.30208333
+    },
+    "mae": {
+      "Dairying": 0.49999008,
+      "Netmaking": 0.49998942,
+      "OperatingWeir": 0.006679,
+      "Plough": 0.49998996,
+      "capacity": 1.49994719
+    },
+    "sensitivity": {
+      "Dairying": 1.095e-05,
+      "Netmaking": 1.078e-05,
+      "OperatingWeir": 0.05972205,
+      "Plough": 1.105e-05,
+      "capacity": 9.45e-06
+    }
+  },
+  "graph_ordinary_79/action": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 0.26041667
+    },
+    "mae": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.49999997,
+      "Plough": 0.5,
+      "capacity": 1.75182641
+    },
+    "sensitivity": {
+      "Dairying": 4.9e-07,
+      "Netmaking": 4.8e-07,
+      "OperatingWeir": 9.61e-06,
+      "Plough": 4.9e-07,
+      "capacity": 1.11e-06
+    }
+  },
+  "graph_ordinary_79/scores": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.52083333,
+      "Plough": 0.5,
+      "capacity": 0.234375
+    },
+    "mae": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.49933934,
+      "Plough": 0.5,
+      "capacity": 1.57840383
+    },
+    "sensitivity": {
+      "Dairying": 6.5e-07,
+      "Netmaking": 6e-07,
+      "OperatingWeir": 0.00597829,
+      "Plough": 6.6e-07,
+      "capacity": 6.6e-07
+    }
+  },
+  "graph_paired_73/initial_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 1.0
+    },
+    "mae": {
+      "Dairying": 8.22e-06,
+      "Netmaking": 8.64e-06,
+      "OperatingWeir": 7.63e-06,
+      "Plough": 8.15e-06,
+      "capacity": 0.07323459
+    },
+    "sensitivity": {
+      "Dairying": 0.49125068,
+      "Netmaking": 0.50119748,
+      "OperatingWeir": 1.77854792,
+      "Plough": 0.50375206,
+      "capacity": 0.30079063
+    }
+  },
+  "graph_paired_73/final_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.40755208
+    },
+    "mae": {
+      "Dairying": 0.00403103,
+      "Netmaking": 0.0034917,
+      "OperatingWeir": 2.929e-05,
+      "Plough": 0.00427059,
+      "capacity": 1.49465895
+    },
+    "sensitivity": {
+      "Dairying": 0.01042943,
+      "Netmaking": 0.00772673,
+      "OperatingWeir": 1.99991121,
+      "Plough": 0.01363338,
+      "capacity": 1.1e-05
+    }
+  },
+  "graph_paired_73/recurrent": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.89322917,
+      "Plough": 0.50260417,
+      "capacity": 0.5
+    },
+    "mae": {
+      "Dairying": 0.49988961,
+      "Netmaking": 0.49995694,
+      "OperatingWeir": 0.49649879,
+      "Plough": 0.49990532,
+      "capacity": 1.50000143
+    },
+    "sensitivity": {
+      "Dairying": 0.04657554,
+      "Netmaking": 0.02928172,
+      "OperatingWeir": 0.25907002,
+      "Plough": 0.04298219,
+      "capacity": 0.00106484
+    }
+  },
+  "graph_paired_73/pooled": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.35416667
+    },
+    "mae": {
+      "Dairying": 0.02928188,
+      "Netmaking": 0.09888972,
+      "OperatingWeir": 4.64e-05,
+      "Plough": 0.03781882,
+      "capacity": 1.49602735
+    },
+    "sensitivity": {
+      "Dairying": 0.00061792,
+      "Netmaking": 0.00045767,
+      "OperatingWeir": 1.28063978,
+      "Plough": 0.00080802,
+      "capacity": 1.561e-05
+    }
+  },
+  "graph_paired_73/state": {
+    "accuracy": {
+      "Dairying": 0.50260417,
+      "Netmaking": 0.5,
+      "OperatingWeir": 1.0,
+      "Plough": 0.5,
+      "capacity": 0.27018229
+    },
+    "mae": {
+      "Dairying": 0.49999848,
+      "Netmaking": 0.4999994,
+      "OperatingWeir": 0.00090637,
+      "Plough": 0.49999812,
+      "capacity": 1.50000131
+    },
+    "sensitivity": {
+      "Dairying": 6.09e-06,
+      "Netmaking": 3.13e-06,
+      "OperatingWeir": 0.86853038,
+      "Plough": 6.82e-06,
+      "capacity": 1.98e-06
+    }
+  },
+  "graph_paired_73/action": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 0.23958333
+    },
+    "mae": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 1.65038264
+    },
+    "sensitivity": {
+      "Dairying": 3.2e-07,
+      "Netmaking": 3.2e-07,
+      "OperatingWeir": 6.58e-06,
+      "Plough": 3.2e-07,
+      "capacity": 3.2e-07
+    }
+  },
+  "graph_paired_73/scores": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.97916667,
+      "Plough": 0.5,
+      "capacity": 0.296875
+    },
+    "mae": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.19250904,
+      "Plough": 0.5,
+      "capacity": 1.52889347
+    },
+    "sensitivity": {
+      "Dairying": 2.03e-06,
+      "Netmaking": 6.8e-07,
+      "OperatingWeir": 0.43414393,
+      "Plough": 1.28e-06,
+      "capacity": 1.09e-06
+    }
+  },
+  "graph_paired_79/initial_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 1.0
+    },
+    "mae": {
+      "Dairying": 7.76e-06,
+      "Netmaking": 7.92e-06,
+      "OperatingWeir": 7.63e-06,
+      "Plough": 8.1e-06,
+      "capacity": 0.08495434
+    },
+    "sensitivity": {
+      "Dairying": 0.52243954,
+      "Netmaking": 0.5618694,
+      "OperatingWeir": 1.74894927,
+      "Plough": 0.54500393,
+      "capacity": 0.235599
+    }
+  },
+  "graph_paired_79/final_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.18229167
+    },
+    "mae": {
+      "Dairying": 0.00059271,
+      "Netmaking": 0.00051049,
+      "OperatingWeir": 4.578e-05,
+      "Plough": 0.00054317,
+      "capacity": 1.37848008
+    },
+    "sensitivity": {
+      "Dairying": 0.00394352,
+      "Netmaking": 0.00392084,
+      "OperatingWeir": 1.99998888,
+      "Plough": 0.0036695,
+      "capacity": 4.285e-05
+    }
+  },
+  "graph_paired_79/recurrent": {
+    "accuracy": {
+      "Dairying": 0.53710938,
+      "Netmaking": 0.53059896,
+      "OperatingWeir": 0.75,
+      "Plough": 0.52473958,
+      "capacity": 0.5
+    },
+    "mae": {
+      "Dairying": 0.49994501,
+      "Netmaking": 0.49994576,
+      "OperatingWeir": 0.48818541,
+      "Plough": 0.49994862,
+      "capacity": 1.50001085
+    },
+    "sensitivity": {
+      "Dairying": 0.01910059,
+      "Netmaking": 0.01894974,
+      "OperatingWeir": 0.28734157,
+      "Plough": 0.01851234,
+      "capacity": 0.00319696
+    }
+  },
+  "graph_paired_79/pooled": {
+    "accuracy": {
+      "Dairying": 0.75,
+      "Netmaking": 0.75,
+      "OperatingWeir": 1.0,
+      "Plough": 0.75,
+      "capacity": 0.25
+    },
+    "mae": {
+      "Dairying": 0.33127239,
+      "Netmaking": 0.33495903,
+      "OperatingWeir": 0.00011104,
+      "Plough": 0.35267386,
+      "capacity": 1.38087881
+    },
+    "sensitivity": {
+      "Dairying": 0.00021214,
+      "Netmaking": 0.00020985,
+      "OperatingWeir": 1.42863683,
+      "Plough": 0.00019725,
+      "capacity": 5.992e-05
+    }
+  },
+  "graph_paired_79/state": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 1.0,
+      "Plough": 0.5,
+      "capacity": 0.35416667
+    },
+    "mae": {
+      "Dairying": 0.49999931,
+      "Netmaking": 0.4999994,
+      "OperatingWeir": 0.00110547,
+      "Plough": 0.49999943,
+      "capacity": 1.49999821
+    },
+    "sensitivity": {
+      "Dairying": 3.94e-06,
+      "Netmaking": 3.92e-06,
+      "OperatingWeir": 1.10478061,
+      "Plough": 3.77e-06,
+      "capacity": 1.34e-06
+    }
+  },
+  "graph_paired_79/action": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 0.23958333
+    },
+    "mae": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 1.66407871
+    },
+    "sensitivity": {
+      "Dairying": 3.4e-07,
+      "Netmaking": 3.5e-07,
+      "OperatingWeir": 2.08e-06,
+      "Plough": 3.5e-07,
+      "capacity": 4.1e-07
+    }
+  },
+  "graph_paired_79/scores": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.88541667,
+      "Plough": 0.5,
+      "capacity": 0.27604167
+    },
+    "mae": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.25180268,
+      "Plough": 0.5,
+      "capacity": 1.53021562
+    },
+    "sensitivity": {
+      "Dairying": 8.6e-07,
+      "Netmaking": 8.9e-07,
+      "OperatingWeir": 0.42138504,
+      "Plough": 8.4e-07,
+      "capacity": 4.6e-07
+    }
+  },
+  "graph_typed_73/initial_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 1.0
+    },
+    "mae": {
+      "Dairying": 8.17e-06,
+      "Netmaking": 8.34e-06,
+      "OperatingWeir": 7.68e-06,
+      "Plough": 8.24e-06,
+      "capacity": 0.07496221
+    },
+    "sensitivity": {
+      "Dairying": 0.46676299,
+      "Netmaking": 0.47545766,
+      "OperatingWeir": 1.80333112,
+      "Plough": 0.46578897,
+      "capacity": 0.29514374
+    }
+  },
+  "graph_typed_73/final_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.34375
+    },
+    "mae": {
+      "Dairying": 0.00223717,
+      "Netmaking": 0.00198216,
+      "OperatingWeir": 0.00019575,
+      "Plough": 0.00207679,
+      "capacity": 0.96433258
+    },
+    "sensitivity": {
+      "Dairying": 0.00840564,
+      "Netmaking": 0.00856172,
+      "OperatingWeir": 1.99994936,
+      "Plough": 0.00745425,
+      "capacity": 0.00016051
+    }
+  },
+  "graph_typed_73/recurrent": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.80859375,
+      "Plough": 0.5,
+      "capacity": 0.5
+    },
+    "mae": {
+      "Dairying": 0.49999627,
+      "Netmaking": 0.49999556,
+      "OperatingWeir": 0.49622992,
+      "Plough": 0.49999651,
+      "capacity": 1.50002468
+    },
+    "sensitivity": {
+      "Dairying": 0.00710912,
+      "Netmaking": 0.00733905,
+      "OperatingWeir": 0.20423765,
+      "Plough": 0.00677229,
+      "capacity": 0.00471541
+    }
+  },
+  "graph_typed_73/pooled": {
+    "accuracy": {
+      "Dairying": 0.87044271,
+      "Netmaking": 0.75,
+      "OperatingWeir": 1.0,
+      "Plough": 0.7890625,
+      "capacity": 0.265625
+    },
+    "mae": {
+      "Dairying": 0.25489572,
+      "Netmaking": 0.31139618,
+      "OperatingWeir": 0.00020108,
+      "Plough": 0.28819749,
+      "capacity": 1.01470089
+    },
+    "sensitivity": {
+      "Dairying": 0.00051833,
+      "Netmaking": 0.00052285,
+      "OperatingWeir": 1.20389348,
+      "Plough": 0.00045984,
+      "capacity": 0.0004668
+    }
+  },
+  "graph_typed_73/state": {
+    "accuracy": {
+      "Dairying": 0.52083333,
+      "Netmaking": 0.52473958,
+      "OperatingWeir": 1.0,
+      "Plough": 0.50585938,
+      "capacity": 0.35416667
+    },
+    "mae": {
+      "Dairying": 0.49998716,
+      "Netmaking": 0.49998415,
+      "OperatingWeir": 0.00379084,
+      "Plough": 0.49998641,
+      "capacity": 1.49994862
+    },
+    "sensitivity": {
+      "Dairying": 9.46e-06,
+      "Netmaking": 1.043e-05,
+      "OperatingWeir": 0.08737085,
+      "Plough": 9.77e-06,
+      "capacity": 1.832e-05
+    }
+  },
+  "graph_typed_73/action": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 0.16666667
+    },
+    "mae": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 1.72133255
+    },
+    "sensitivity": {
+      "Dairying": 2.7e-07,
+      "Netmaking": 2.6e-07,
+      "OperatingWeir": 2.28e-06,
+      "Plough": 2.6e-07,
+      "capacity": 4.5e-07
+    }
+  },
+  "graph_typed_73/scores": {
+    "accuracy": {
+      "Dairying": 0.58333333,
+      "Netmaking": 0.50911458,
+      "OperatingWeir": 0.51822917,
+      "Plough": 0.50651042,
+      "capacity": 0.57291667
+    },
+    "mae": {
+      "Dairying": 0.4619976,
+      "Netmaking": 0.48576722,
+      "OperatingWeir": 0.47597542,
+      "Plough": 0.49983963,
+      "capacity": 0.80451781
+    },
+    "sensitivity": {
+      "Dairying": 0.08986546,
+      "Netmaking": 0.49710803,
+      "OperatingWeir": 0.59222755,
+      "Plough": 0.04167085,
+      "capacity": 1.5051287
+    }
+  },
+  "graph_typed_79/initial_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 1.0
+    },
+    "mae": {
+      "Dairying": 7.79e-06,
+      "Netmaking": 7.87e-06,
+      "OperatingWeir": 7.63e-06,
+      "Plough": 8.09e-06,
+      "capacity": 0.08463293
+    },
+    "sensitivity": {
+      "Dairying": 0.52219534,
+      "Netmaking": 0.55620446,
+      "OperatingWeir": 1.7498372,
+      "Plough": 0.54739802,
+      "capacity": 0.23743166
+    }
+  },
+  "graph_typed_79/final_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.25
+    },
+    "mae": {
+      "Dairying": 0.001884,
+      "Netmaking": 0.00183385,
+      "OperatingWeir": 0.00020643,
+      "Plough": 0.00210475,
+      "capacity": 0.8831411
+    },
+    "sensitivity": {
+      "Dairying": 0.02757053,
+      "Netmaking": 0.03339271,
+      "OperatingWeir": 1.99919502,
+      "Plough": 0.03653568,
+      "capacity": 0.00019527
+    }
+  },
+  "graph_typed_79/recurrent": {
+    "accuracy": {
+      "Dairying": 0.58723958,
+      "Netmaking": 0.57161458,
+      "OperatingWeir": 0.88476562,
+      "Plough": 0.59570312,
+      "capacity": 0.44010417
+    },
+    "mae": {
+      "Dairying": 0.49912754,
+      "Netmaking": 0.49902892,
+      "OperatingWeir": 0.45269045,
+      "Plough": 0.49876007,
+      "capacity": 1.49999607
+    },
+    "sensitivity": {
+      "Dairying": 0.02576551,
+      "Netmaking": 0.02738785,
+      "OperatingWeir": 0.20947078,
+      "Plough": 0.03084763,
+      "capacity": 0.00433689
+    }
+  },
+  "graph_typed_79/pooled": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.30208333
+    },
+    "mae": {
+      "Dairying": 0.04003212,
+      "Netmaking": 0.03710578,
+      "OperatingWeir": 0.00016874,
+      "Plough": 0.04115688,
+      "capacity": 0.87644762
+    },
+    "sensitivity": {
+      "Dairying": 0.00175238,
+      "Netmaking": 0.00213783,
+      "OperatingWeir": 1.14240958,
+      "Plough": 0.0023231,
+      "capacity": 0.00106965
+    }
+  },
+  "graph_typed_79/state": {
+    "accuracy": {
+      "Dairying": 0.5390625,
+      "Netmaking": 0.56640625,
+      "OperatingWeir": 1.0,
+      "Plough": 0.56119792,
+      "capacity": 0.35416667
+    },
+    "mae": {
+      "Dairying": 0.49995136,
+      "Netmaking": 0.49990031,
+      "OperatingWeir": 0.00409692,
+      "Plough": 0.49990734,
+      "capacity": 1.4999218
+    },
+    "sensitivity": {
+      "Dairying": 1.973e-05,
+      "Netmaking": 2.742e-05,
+      "OperatingWeir": 0.08798537,
+      "Plough": 2.822e-05,
+      "capacity": 2.557e-05
+    }
+  },
+  "graph_typed_79/action": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 0.22916667
+    },
+    "mae": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.49999997,
+      "Plough": 0.5,
+      "capacity": 1.62346685
+    },
+    "sensitivity": {
+      "Dairying": 4.1e-07,
+      "Netmaking": 3.8e-07,
+      "OperatingWeir": 2.538e-05,
+      "Plough": 3.6e-07,
+      "capacity": 5.9e-07
+    }
+  },
+  "graph_typed_79/scores": {
+    "accuracy": {
+      "Dairying": 0.59895833,
+      "Netmaking": 0.50325521,
+      "OperatingWeir": 0.51171875,
+      "Plough": 0.50846354,
+      "capacity": 0.57421875
+    },
+    "mae": {
+      "Dairying": 0.46355781,
+      "Netmaking": 0.48900056,
+      "OperatingWeir": 0.47562143,
+      "Plough": 0.4996815,
+      "capacity": 0.80187035
+    },
+    "sensitivity": {
+      "Dairying": 0.09553848,
+      "Netmaking": 0.46363249,
+      "OperatingWeir": 0.59088135,
+      "Plough": 0.04257917,
+      "capacity": 1.52417415
+    }
+  },
+  "flat_initial_73/pooled": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.9375
+    },
+    "mae": {
+      "Dairying": 0.00024414,
+      "Netmaking": 0.00024414,
+      "OperatingWeir": 0.00024414,
+      "Plough": 0.00024414,
+      "capacity": 0.24984084
+    },
+    "sensitivity": {
+      "Dairying": 0.29754188,
+      "Netmaking": 0.29754188,
+      "OperatingWeir": 0.29754187,
+      "Plough": 0.29754188,
+      "capacity": 0.26177765
+    }
+  },
+  "flat_initial_73/state": {
+    "accuracy": {
+      "Dairying": 0.88411458,
+      "Netmaking": 0.89518229,
+      "OperatingWeir": 0.92643229,
+      "Plough": 0.94140625,
+      "capacity": 0.30924479
+    },
+    "mae": {
+      "Dairying": 0.2518841,
+      "Netmaking": 0.28363314,
+      "OperatingWeir": 0.23171908,
+      "Plough": 0.22345454,
+      "capacity": 0.94506425
+    },
+    "sensitivity": {
+      "Dairying": 0.32997768,
+      "Netmaking": 0.32000409,
+      "OperatingWeir": 0.34470925,
+      "Plough": 0.33756211,
+      "capacity": 0.27858396
+    }
+  },
+  "flat_initial_73/action": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 0.21875
+    },
+    "mae": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 1.86058939
+    },
+    "sensitivity": {
+      "Dairying": 0.0,
+      "Netmaking": 0.0,
+      "OperatingWeir": 0.0,
+      "Plough": 0.0,
+      "capacity": 0.0
+    }
+  },
+  "flat_initial_73/scores": {
+    "accuracy": {
+      "Dairying": 0.52604167,
+      "Netmaking": 0.54296875,
+      "OperatingWeir": 0.59375,
+      "Plough": 0.53125,
+      "capacity": 0.27929688
+    },
+    "mae": {
+      "Dairying": 0.49590623,
+      "Netmaking": 0.4963381,
+      "OperatingWeir": 0.4828546,
+      "Plough": 0.49781385,
+      "capacity": 1.48355067
+    },
+    "sensitivity": {
+      "Dairying": 0.06918021,
+      "Netmaking": 0.05618628,
+      "OperatingWeir": 0.11141783,
+      "Plough": 0.06682651,
+      "capacity": 0.0800297
+    }
+  },
+  "flat_initial_79/pooled": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.9375
+    },
+    "mae": {
+      "Dairying": 0.00024414,
+      "Netmaking": 0.00024414,
+      "OperatingWeir": 0.00024414,
+      "Plough": 0.00024414,
+      "capacity": 0.24984084
+    },
+    "sensitivity": {
+      "Dairying": 0.29754188,
+      "Netmaking": 0.29754188,
+      "OperatingWeir": 0.29754187,
+      "Plough": 0.29754188,
+      "capacity": 0.26177765
+    }
+  },
+  "flat_initial_79/state": {
+    "accuracy": {
+      "Dairying": 0.89453125,
+      "Netmaking": 0.91861979,
+      "OperatingWeir": 0.89973958,
+      "Plough": 0.91992188,
+      "capacity": 0.30208333
+    },
+    "mae": {
+      "Dairying": 0.25085637,
+      "Netmaking": 0.24164814,
+      "OperatingWeir": 0.25251999,
+      "Plough": 0.23616762,
+      "capacity": 0.89844972
+    },
+    "sensitivity": {
+      "Dairying": 0.33579852,
+      "Netmaking": 0.33657289,
+      "OperatingWeir": 0.33933335,
+      "Plough": 0.40700755,
+      "capacity": 0.34818075
+    }
+  },
+  "flat_initial_79/action": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 0.13541667
+    },
+    "mae": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 1.9060421
+    },
+    "sensitivity": {
+      "Dairying": 0.0,
+      "Netmaking": 0.0,
+      "OperatingWeir": 0.0,
+      "Plough": 0.0,
+      "capacity": 0.0
+    }
+  },
+  "flat_initial_79/scores": {
+    "accuracy": {
+      "Dairying": 0.52734375,
+      "Netmaking": 0.52083333,
+      "OperatingWeir": 0.52929688,
+      "Plough": 0.53645833,
+      "capacity": 0.22916667
+    },
+    "mae": {
+      "Dairying": 0.49821424,
+      "Netmaking": 0.49895296,
+      "OperatingWeir": 0.49658534,
+      "Plough": 0.49219453,
+      "capacity": 1.50303972
+    },
+    "sensitivity": {
+      "Dairying": 0.06374914,
+      "Netmaking": 0.06481157,
+      "OperatingWeir": 0.06232507,
+      "Plough": 0.08160452,
+      "capacity": 0.07138293
+    }
+  },
+  "flat_ordinary_73/pooled": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.9375
+    },
+    "mae": {
+      "Dairying": 0.00024414,
+      "Netmaking": 0.00024414,
+      "OperatingWeir": 0.00024414,
+      "Plough": 0.00024414,
+      "capacity": 0.24984084
+    },
+    "sensitivity": {
+      "Dairying": 0.29754188,
+      "Netmaking": 0.29754188,
+      "OperatingWeir": 0.29754187,
+      "Plough": 0.29754188,
+      "capacity": 0.26177765
+    }
+  },
+  "flat_ordinary_73/state": {
+    "accuracy": {
+      "Dairying": 0.94791667,
+      "Netmaking": 0.84830729,
+      "OperatingWeir": 0.93684896,
+      "Plough": 0.99088542,
+      "capacity": 0.29947917
+    },
+    "mae": {
+      "Dairying": 0.22634248,
+      "Netmaking": 0.28712136,
+      "OperatingWeir": 0.23403163,
+      "Plough": 0.14906234,
+      "capacity": 0.87886792
+    },
+    "sensitivity": {
+      "Dairying": 0.22144386,
+      "Netmaking": 0.19418684,
+      "OperatingWeir": 0.32111684,
+      "Plough": 0.47816655,
+      "capacity": 0.60447181
+    }
+  },
+  "flat_ordinary_73/action": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 0.22916667
+    },
+    "mae": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 1.68167317
+    },
+    "sensitivity": {
+      "Dairying": 0.0,
+      "Netmaking": 0.0,
+      "OperatingWeir": 0.0,
+      "Plough": 0.0,
+      "capacity": 0.0
+    }
+  },
+  "flat_ordinary_73/scores": {
+    "accuracy": {
+      "Dairying": 0.56835938,
+      "Netmaking": 0.53255208,
+      "OperatingWeir": 0.55924479,
+      "Plough": 0.57421875,
+      "capacity": 0.25976562
+    },
+    "mae": {
+      "Dairying": 0.49082324,
+      "Netmaking": 0.49662653,
+      "OperatingWeir": 0.4878962,
+      "Plough": 0.49016485,
+      "capacity": 1.11593187
+    },
+    "sensitivity": {
+      "Dairying": 0.07314743,
+      "Netmaking": 0.1959529,
+      "OperatingWeir": 0.33856686,
+      "Plough": 0.11569259,
+      "capacity": 0.88664555
+    }
+  },
+  "flat_ordinary_79/pooled": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.9375
+    },
+    "mae": {
+      "Dairying": 0.00024414,
+      "Netmaking": 0.00024414,
+      "OperatingWeir": 0.00024414,
+      "Plough": 0.00024414,
+      "capacity": 0.24984084
+    },
+    "sensitivity": {
+      "Dairying": 0.29754188,
+      "Netmaking": 0.29754188,
+      "OperatingWeir": 0.29754187,
+      "Plough": 0.29754188,
+      "capacity": 0.26177765
+    }
+  },
+  "flat_ordinary_79/state": {
+    "accuracy": {
+      "Dairying": 0.99414062,
+      "Netmaking": 0.83268229,
+      "OperatingWeir": 0.88151042,
+      "Plough": 0.96679688,
+      "capacity": 0.24414062
+    },
+    "mae": {
+      "Dairying": 0.16532016,
+      "Netmaking": 0.30983329,
+      "OperatingWeir": 0.28956336,
+      "Plough": 0.19459043,
+      "capacity": 0.90266562
+    },
+    "sensitivity": {
+      "Dairying": 0.23353922,
+      "Netmaking": 0.21455591,
+      "OperatingWeir": 0.33849809,
+      "Plough": 0.45373176,
+      "capacity": 0.67423413
+    }
+  },
+  "flat_ordinary_79/action": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 0.16666667
+    },
+    "mae": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 1.7703234
+    },
+    "sensitivity": {
+      "Dairying": 0.0,
+      "Netmaking": 0.0,
+      "OperatingWeir": 0.0,
+      "Plough": 0.0,
+      "capacity": 0.0
+    }
+  },
+  "flat_ordinary_79/scores": {
+    "accuracy": {
+      "Dairying": 0.54361979,
+      "Netmaking": 0.54492188,
+      "OperatingWeir": 0.58203125,
+      "Plough": 0.49739583,
+      "capacity": 0.31705729
+    },
+    "mae": {
+      "Dairying": 0.49178883,
+      "Netmaking": 0.4960804,
+      "OperatingWeir": 0.48700944,
+      "Plough": 0.49953988,
+      "capacity": 0.99662846
+    },
+    "sensitivity": {
+      "Dairying": 0.08379899,
+      "Netmaking": 0.1992137,
+      "OperatingWeir": 0.34870093,
+      "Plough": 0.09619056,
+      "capacity": 0.91560452
+    }
+  },
+  "flat_paired_73/pooled": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.9375
+    },
+    "mae": {
+      "Dairying": 0.00024414,
+      "Netmaking": 0.00024414,
+      "OperatingWeir": 0.00024414,
+      "Plough": 0.00024414,
+      "capacity": 0.24984084
+    },
+    "sensitivity": {
+      "Dairying": 0.29754188,
+      "Netmaking": 0.29754188,
+      "OperatingWeir": 0.29754187,
+      "Plough": 0.29754188,
+      "capacity": 0.26177765
+    }
+  },
+  "flat_paired_73/state": {
+    "accuracy": {
+      "Dairying": 0.77799479,
+      "Netmaking": 0.80143229,
+      "OperatingWeir": 0.85286458,
+      "Plough": 0.73697917,
+      "capacity": 0.28059896
+    },
+    "mae": {
+      "Dairying": 0.34845921,
+      "Netmaking": 0.33378777,
+      "OperatingWeir": 0.30873197,
+      "Plough": 0.38370427,
+      "capacity": 0.83213758
+    },
+    "sensitivity": {
+      "Dairying": 0.2009382,
+      "Netmaking": 0.18296948,
+      "OperatingWeir": 0.29226908,
+      "Plough": 0.14686377,
+      "capacity": 0.65638481
+    }
+  },
+  "flat_paired_73/action": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 0.1875
+    },
+    "mae": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 1.82356644
+    },
+    "sensitivity": {
+      "Dairying": 0.0,
+      "Netmaking": 0.0,
+      "OperatingWeir": 0.0,
+      "Plough": 0.0,
+      "capacity": 0.0
+    }
+  },
+  "flat_paired_73/scores": {
+    "accuracy": {
+      "Dairying": 0.61002604,
+      "Netmaking": 0.53710938,
+      "OperatingWeir": 0.57161458,
+      "Plough": 0.49934896,
+      "capacity": 0.40559896
+    },
+    "mae": {
+      "Dairying": 0.47323188,
+      "Netmaking": 0.49686036,
+      "OperatingWeir": 0.4881742,
+      "Plough": 0.49984527,
+      "capacity": 1.0095973
+    },
+    "sensitivity": {
+      "Dairying": 0.10011682,
+      "Netmaking": 0.27420411,
+      "OperatingWeir": 0.47304164,
+      "Plough": 0.03920921,
+      "capacity": 0.99880561
+    }
+  },
+  "flat_paired_79/pooled": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.9375
+    },
+    "mae": {
+      "Dairying": 0.00024414,
+      "Netmaking": 0.00024414,
+      "OperatingWeir": 0.00024414,
+      "Plough": 0.00024414,
+      "capacity": 0.24984084
+    },
+    "sensitivity": {
+      "Dairying": 0.29754188,
+      "Netmaking": 0.29754188,
+      "OperatingWeir": 0.29754187,
+      "Plough": 0.29754188,
+      "capacity": 0.26177765
+    }
+  },
+  "flat_paired_79/state": {
+    "accuracy": {
+      "Dairying": 0.76822917,
+      "Netmaking": 0.76692708,
+      "OperatingWeir": 0.81901042,
+      "Plough": 0.72460938,
+      "capacity": 0.25325521
+    },
+    "mae": {
+      "Dairying": 0.38230434,
+      "Netmaking": 0.35044619,
+      "OperatingWeir": 0.31747672,
+      "Plough": 0.39012149,
+      "capacity": 0.82051712
+    },
+    "sensitivity": {
+      "Dairying": 0.20449833,
+      "Netmaking": 0.16516023,
+      "OperatingWeir": 0.27475352,
+      "Plough": 0.16626452,
+      "capacity": 0.58350858
+    }
+  },
+  "flat_paired_79/action": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 0.1875
+    },
+    "mae": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 1.71997595
+    },
+    "sensitivity": {
+      "Dairying": 0.0,
+      "Netmaking": 0.0,
+      "OperatingWeir": 0.0,
+      "Plough": 0.0,
+      "capacity": 0.0
+    }
+  },
+  "flat_paired_79/scores": {
+    "accuracy": {
+      "Dairying": 0.58919271,
+      "Netmaking": 0.53841146,
+      "OperatingWeir": 0.58007812,
+      "Plough": 0.50520833,
+      "capacity": 0.34440104
+    },
+    "mae": {
+      "Dairying": 0.4743512,
+      "Netmaking": 0.49820432,
+      "OperatingWeir": 0.48944342,
+      "Plough": 0.49934945,
+      "capacity": 1.1081847
+    },
+    "sensitivity": {
+      "Dairying": 0.09147563,
+      "Netmaking": 0.24914002,
+      "OperatingWeir": 0.45942748,
+      "Plough": 0.04966088,
+      "capacity": 0.94476472
+    }
+  },
+  "flat_typed_73/pooled": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.9375
+    },
+    "mae": {
+      "Dairying": 0.00024414,
+      "Netmaking": 0.00024414,
+      "OperatingWeir": 0.00024414,
+      "Plough": 0.00024414,
+      "capacity": 0.24984084
+    },
+    "sensitivity": {
+      "Dairying": 0.29754188,
+      "Netmaking": 0.29754188,
+      "OperatingWeir": 0.29754187,
+      "Plough": 0.29754188,
+      "capacity": 0.26177765
+    }
+  },
+  "flat_typed_73/state": {
+    "accuracy": {
+      "Dairying": 0.76236979,
+      "Netmaking": 0.74414062,
+      "OperatingWeir": 0.859375,
+      "Plough": 0.77864583,
+      "capacity": 0.30143229
+    },
+    "mae": {
+      "Dairying": 0.35925987,
+      "Netmaking": 0.36631528,
+      "OperatingWeir": 0.307827,
+      "Plough": 0.31596413,
+      "capacity": 0.99107796
+    },
+    "sensitivity": {
+      "Dairying": 0.10930957,
+      "Netmaking": 0.17190008,
+      "OperatingWeir": 0.29645096,
+      "Plough": 0.2421822,
+      "capacity": 0.43230895
+    }
+  },
+  "flat_typed_73/action": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 0.1875
+    },
+    "mae": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 1.6348356
+    },
+    "sensitivity": {
+      "Dairying": 0.0,
+      "Netmaking": 0.0,
+      "OperatingWeir": 0.0,
+      "Plough": 0.0,
+      "capacity": 0.0
+    }
+  },
+  "flat_typed_73/scores": {
+    "accuracy": {
+      "Dairying": 0.60026042,
+      "Netmaking": 0.52799479,
+      "OperatingWeir": 0.54947917,
+      "Plough": 0.51106771,
+      "capacity": 0.55598958
+    },
+    "mae": {
+      "Dairying": 0.45545164,
+      "Netmaking": 0.48940003,
+      "OperatingWeir": 0.47575891,
+      "Plough": 0.4994702,
+      "capacity": 0.78630763
+    },
+    "sensitivity": {
+      "Dairying": 0.10087448,
+      "Netmaking": 0.46535236,
+      "OperatingWeir": 0.59971656,
+      "Plough": 0.04094786,
+      "capacity": 1.49513475
+    }
+  },
+  "flat_typed_79/pooled": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.9375
+    },
+    "mae": {
+      "Dairying": 0.00024414,
+      "Netmaking": 0.00024414,
+      "OperatingWeir": 0.00024414,
+      "Plough": 0.00024414,
+      "capacity": 0.24984084
+    },
+    "sensitivity": {
+      "Dairying": 0.29754188,
+      "Netmaking": 0.29754188,
+      "OperatingWeir": 0.29754187,
+      "Plough": 0.29754188,
+      "capacity": 0.26177765
+    }
+  },
+  "flat_typed_79/state": {
+    "accuracy": {
+      "Dairying": 0.66796875,
+      "Netmaking": 0.82226562,
+      "OperatingWeir": 0.82552083,
+      "Plough": 0.81184896,
+      "capacity": 0.22005208
+    },
+    "mae": {
+      "Dairying": 0.38423601,
+      "Netmaking": 0.30673474,
+      "OperatingWeir": 0.32834503,
+      "Plough": 0.30655894,
+      "capacity": 0.96459883
+    },
+    "sensitivity": {
+      "Dairying": 0.08224259,
+      "Netmaking": 0.18169323,
+      "OperatingWeir": 0.27912372,
+      "Plough": 0.20470637,
+      "capacity": 0.4388141
+    }
+  },
+  "flat_typed_79/action": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 0.25
+    },
+    "mae": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 1.677773
+    },
+    "sensitivity": {
+      "Dairying": 0.0,
+      "Netmaking": 0.0,
+      "OperatingWeir": 0.0,
+      "Plough": 0.0,
+      "capacity": 0.0
+    }
+  },
+  "flat_typed_79/scores": {
+    "accuracy": {
+      "Dairying": 0.57942708,
+      "Netmaking": 0.49674479,
+      "OperatingWeir": 0.51627604,
+      "Plough": 0.52018229,
+      "capacity": 0.5078125
+    },
+    "mae": {
+      "Dairying": 0.45878306,
+      "Netmaking": 0.49099192,
+      "OperatingWeir": 0.47868824,
+      "Plough": 0.49974355,
+      "capacity": 0.80326885
+    },
+    "sensitivity": {
+      "Dairying": 0.0920723,
+      "Netmaking": 0.45163769,
+      "OperatingWeir": 0.58467117,
+      "Plough": 0.03829304,
+      "capacity": 1.46929502
+    }
+  },
+  "combined_initial_73/initial_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 1.0
+    },
+    "mae": {
+      "Dairying": 8.18e-06,
+      "Netmaking": 8.16e-06,
+      "OperatingWeir": 7.63e-06,
+      "Plough": 8.11e-06,
+      "capacity": 0.07570657
+    },
+    "sensitivity": {
+      "Dairying": 0.46949047,
+      "Netmaking": 0.47813538,
+      "OperatingWeir": 1.80099609,
+      "Plough": 0.46994855,
+      "capacity": 0.29415421
+    }
+  },
+  "combined_initial_73/final_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.99479167
+    },
+    "mae": {
+      "Dairying": 0.0003523,
+      "Netmaking": 0.00039328,
+      "OperatingWeir": 0.00075074,
+      "Plough": 0.00041731,
+      "capacity": 0.12673415
+    },
+    "sensitivity": {
+      "Dairying": 0.32763909,
+      "Netmaking": 0.39002121,
+      "OperatingWeir": 1.89056776,
+      "Plough": 0.35310969,
+      "capacity": 0.15776012
+    }
+  },
+  "combined_initial_73/recurrent": {
+    "accuracy": {
+      "Dairying": 0.76497396,
+      "Netmaking": 0.85286458,
+      "OperatingWeir": 1.0,
+      "Plough": 0.76041667,
+      "capacity": 0.16731771
+    },
+    "mae": {
+      "Dairying": 0.34094825,
+      "Netmaking": 0.28130397,
+      "OperatingWeir": 0.09194795,
+      "Plough": 0.340296,
+      "capacity": 1.10992956
+    },
+    "sensitivity": {
+      "Dairying": 0.08457051,
+      "Netmaking": 0.10842155,
+      "OperatingWeir": 0.34325122,
+      "Plough": 0.08634347,
+      "capacity": 0.07693095
+    }
+  },
+  "combined_initial_73/pooled": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.94596354
+    },
+    "mae": {
+      "Dairying": 0.00172963,
+      "Netmaking": 0.002063,
+      "OperatingWeir": 0.00134015,
+      "Plough": 0.00204357,
+      "capacity": 0.18528481
+    },
+    "sensitivity": {
+      "Dairying": 0.24477335,
+      "Netmaking": 0.24483145,
+      "OperatingWeir": 0.59840026,
+      "Plough": 0.24479728,
+      "capacity": 0.22383296
+    }
+  },
+  "combined_initial_73/state": {
+    "accuracy": {
+      "Dairying": 0.97981771,
+      "Netmaking": 0.96419271,
+      "OperatingWeir": 1.0,
+      "Plough": 0.98567708,
+      "capacity": 0.44010417
+    },
+    "mae": {
+      "Dairying": 0.1685278,
+      "Netmaking": 0.19439805,
+      "OperatingWeir": 0.0732783,
+      "Plough": 0.18701513,
+      "capacity": 0.62435025
+    },
+    "sensitivity": {
+      "Dairying": 0.23808132,
+      "Netmaking": 0.19734131,
+      "OperatingWeir": 0.64532357,
+      "Plough": 0.25996613,
+      "capacity": 0.23341524
+    }
+  },
+  "combined_initial_73/action": {
+    "accuracy": {
+      "Dairying": 0.50195312,
+      "Netmaking": 0.50455729,
+      "OperatingWeir": 0.6640625,
+      "Plough": 0.50065104,
+      "capacity": 0.21354167
+    },
+    "mae": {
+      "Dairying": 0.49992034,
+      "Netmaking": 0.49989954,
+      "OperatingWeir": 0.47928187,
+      "Plough": 0.499892,
+      "capacity": 1.82406461
+    },
+    "sensitivity": {
+      "Dairying": 0.00045938,
+      "Netmaking": 0.0006436,
+      "OperatingWeir": 0.0413008,
+      "Plough": 0.00065933,
+      "capacity": 0.00480754
+    }
+  },
+  "combined_initial_73/scores": {
+    "accuracy": {
+      "Dairying": 0.56510417,
+      "Netmaking": 0.51757812,
+      "OperatingWeir": 0.5390625,
+      "Plough": 0.51302083,
+      "capacity": 0.30989583
+    },
+    "mae": {
+      "Dairying": 0.4897978,
+      "Netmaking": 0.49882582,
+      "OperatingWeir": 0.49602783,
+      "Plough": 0.4991554,
+      "capacity": 1.53098547
+    },
+    "sensitivity": {
+      "Dairying": 0.02806249,
+      "Netmaking": 0.01872384,
+      "OperatingWeir": 0.05245423,
+      "Plough": 0.01941019,
+      "capacity": 0.02023622
+    }
+  },
+  "combined_initial_79/initial_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 1.0
+    },
+    "mae": {
+      "Dairying": 7.63e-06,
+      "Netmaking": 7.87e-06,
+      "OperatingWeir": 7.81e-06,
+      "Plough": 7.91e-06,
+      "capacity": 0.08369429
+    },
+    "sensitivity": {
+      "Dairying": 0.51875443,
+      "Netmaking": 0.55586633,
+      "OperatingWeir": 1.75094178,
+      "Plough": 0.54531023,
+      "capacity": 0.24237595
+    }
+  },
+  "combined_initial_79/final_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 1.0
+    },
+    "mae": {
+      "Dairying": 0.00048992,
+      "Netmaking": 0.00048921,
+      "OperatingWeir": 0.00056382,
+      "Plough": 0.0007177,
+      "capacity": 0.14525346
+    },
+    "sensitivity": {
+      "Dairying": 0.46391853,
+      "Netmaking": 0.48282308,
+      "OperatingWeir": 1.8148694,
+      "Plough": 0.48924601,
+      "capacity": 0.08581654
+    }
+  },
+  "combined_initial_79/recurrent": {
+    "accuracy": {
+      "Dairying": 0.73567708,
+      "Netmaking": 0.76692708,
+      "OperatingWeir": 1.0,
+      "Plough": 0.73046875,
+      "capacity": 0.19075521
+    },
+    "mae": {
+      "Dairying": 0.35850063,
+      "Netmaking": 0.33387682,
+      "OperatingWeir": 0.09466103,
+      "Plough": 0.35822585,
+      "capacity": 1.03709543
+    },
+    "sensitivity": {
+      "Dairying": 0.13974267,
+      "Netmaking": 0.15282569,
+      "OperatingWeir": 0.63669551,
+      "Plough": 0.13499613,
+      "capacity": 0.08396532
+    }
+  },
+  "combined_initial_79/pooled": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.92773438
+    },
+    "mae": {
+      "Dairying": 0.00225263,
+      "Netmaking": 0.00191228,
+      "OperatingWeir": 0.00141923,
+      "Plough": 0.00232248,
+      "capacity": 0.22846724
+    },
+    "sensitivity": {
+      "Dairying": 0.24604791,
+      "Netmaking": 0.2460748,
+      "OperatingWeir": 0.57564185,
+      "Plough": 0.24608646,
+      "capacity": 0.21934129
+    }
+  },
+  "combined_initial_79/state": {
+    "accuracy": {
+      "Dairying": 0.98958333,
+      "Netmaking": 0.97721354,
+      "OperatingWeir": 1.0,
+      "Plough": 0.97851562,
+      "capacity": 0.50846354
+    },
+    "mae": {
+      "Dairying": 0.16079505,
+      "Netmaking": 0.16073103,
+      "OperatingWeir": 0.08336664,
+      "Plough": 0.1519623,
+      "capacity": 0.5678485
+    },
+    "sensitivity": {
+      "Dairying": 0.25490393,
+      "Netmaking": 0.2310753,
+      "OperatingWeir": 0.55925789,
+      "Plough": 0.30551115,
+      "capacity": 0.25537986
+    }
+  },
+  "combined_initial_79/action": {
+    "accuracy": {
+      "Dairying": 0.50846354,
+      "Netmaking": 0.50325521,
+      "OperatingWeir": 0.60677083,
+      "Plough": 0.50260417,
+      "capacity": 0.13476562
+    },
+    "mae": {
+      "Dairying": 0.49946797,
+      "Netmaking": 0.49941397,
+      "OperatingWeir": 0.48528934,
+      "Plough": 0.49936852,
+      "capacity": 2.22888017
+    },
+    "sensitivity": {
+      "Dairying": 0.00127429,
+      "Netmaking": 0.00134409,
+      "OperatingWeir": 0.01564362,
+      "Plough": 0.00148231,
+      "capacity": 0.00335919
+    }
+  },
+  "combined_initial_79/scores": {
+    "accuracy": {
+      "Dairying": 0.54036458,
+      "Netmaking": 0.5078125,
+      "OperatingWeir": 0.52213542,
+      "Plough": 0.50585938,
+      "capacity": 0.31054688
+    },
+    "mae": {
+      "Dairying": 0.49753091,
+      "Netmaking": 0.49982175,
+      "OperatingWeir": 0.49654147,
+      "Plough": 0.49990174,
+      "capacity": 1.50453436
+    },
+    "sensitivity": {
+      "Dairying": 0.0198915,
+      "Netmaking": 0.01746451,
+      "OperatingWeir": 0.03536241,
+      "Plough": 0.0142995,
+      "capacity": 0.02715821
+    }
+  },
+  "combined_ordinary_73/initial_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 1.0
+    },
+    "mae": {
+      "Dairying": 8.05e-06,
+      "Netmaking": 8.36e-06,
+      "OperatingWeir": 7.63e-06,
+      "Plough": 8.15e-06,
+      "capacity": 0.07230264
+    },
+    "sensitivity": {
+      "Dairying": 0.47671908,
+      "Netmaking": 0.48046896,
+      "OperatingWeir": 1.79455642,
+      "Plough": 0.47588826,
+      "capacity": 0.30819817
+    }
+  },
+  "combined_ordinary_73/final_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.24153646
+    },
+    "mae": {
+      "Dairying": 0.03631506,
+      "Netmaking": 0.03388542,
+      "OperatingWeir": 0.00021487,
+      "Plough": 0.03662154,
+      "capacity": 1.43545628
+    },
+    "sensitivity": {
+      "Dairying": 0.00227789,
+      "Netmaking": 0.0023633,
+      "OperatingWeir": 1.99999589,
+      "Plough": 0.00227631,
+      "capacity": 0.00018398
+    }
+  },
+  "combined_ordinary_73/recurrent": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.50390625,
+      "capacity": 0.5
+    },
+    "mae": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.4999893,
+      "Plough": 0.5,
+      "capacity": 1.50000036
+    },
+    "sensitivity": {
+      "Dairying": 0.00514008,
+      "Netmaking": 0.00559798,
+      "OperatingWeir": 0.13381774,
+      "Plough": 0.0057945,
+      "capacity": 0.00446953
+    }
+  },
+  "combined_ordinary_73/pooled": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.91666667
+    },
+    "mae": {
+      "Dairying": 0.00024414,
+      "Netmaking": 0.00024414,
+      "OperatingWeir": 0.00012144,
+      "Plough": 0.00024414,
+      "capacity": 0.24795575
+    },
+    "sensitivity": {
+      "Dairying": 0.29355128,
+      "Netmaking": 0.29355128,
+      "OperatingWeir": 0.39310683,
+      "Plough": 0.29355128,
+      "capacity": 0.25826673
+    }
+  },
+  "combined_ordinary_73/state": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 0.94661458,
+      "OperatingWeir": 0.99348958,
+      "Plough": 1.0,
+      "capacity": 0.27994792
+    },
+    "mae": {
+      "Dairying": 0.06676113,
+      "Netmaking": 0.21712977,
+      "OperatingWeir": 0.14423482,
+      "Plough": 0.08585463,
+      "capacity": 0.80732316
+    },
+    "sensitivity": {
+      "Dairying": 0.25121656,
+      "Netmaking": 0.1755558,
+      "OperatingWeir": 0.30781682,
+      "Plough": 0.63631247,
+      "capacity": 0.58425047
+    }
+  },
+  "combined_ordinary_73/action": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 0.25
+    },
+    "mae": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 1.62169981
+    },
+    "sensitivity": {
+      "Dairying": 2.6e-07,
+      "Netmaking": 2.6e-07,
+      "OperatingWeir": 2.62e-06,
+      "Plough": 2.6e-07,
+      "capacity": 8.6e-07
+    }
+  },
+  "combined_ordinary_73/scores": {
+    "accuracy": {
+      "Dairying": 0.59309896,
+      "Netmaking": 0.53190104,
+      "OperatingWeir": 0.58138021,
+      "Plough": 0.515625,
+      "capacity": 0.18359375
+    },
+    "mae": {
+      "Dairying": 0.4860287,
+      "Netmaking": 0.49756637,
+      "OperatingWeir": 0.49184728,
+      "Plough": 0.49885705,
+      "capacity": 1.23641956
+    },
+    "sensitivity": {
+      "Dairying": 0.07384784,
+      "Netmaking": 0.14533051,
+      "OperatingWeir": 0.27182411,
+      "Plough": 0.06851577,
+      "capacity": 0.64279108
+    }
+  },
+  "combined_ordinary_79/initial_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 1.0
+    },
+    "mae": {
+      "Dairying": 7.63e-06,
+      "Netmaking": 7.87e-06,
+      "OperatingWeir": 7.86e-06,
+      "Plough": 8.05e-06,
+      "capacity": 0.08195119
+    },
+    "sensitivity": {
+      "Dairying": 0.52332082,
+      "Netmaking": 0.56164091,
+      "OperatingWeir": 1.74559434,
+      "Plough": 0.55033366,
+      "capacity": 0.24643064
+    }
+  },
+  "combined_ordinary_79/final_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.5
+    },
+    "mae": {
+      "Dairying": 0.00748509,
+      "Netmaking": 0.00757016,
+      "OperatingWeir": 1.299e-05,
+      "Plough": 0.00807189,
+      "capacity": 1.49523163
+    },
+    "sensitivity": {
+      "Dairying": 0.00547422,
+      "Netmaking": 0.00600244,
+      "OperatingWeir": 1.9999749,
+      "Plough": 0.00579391,
+      "capacity": 3.874e-05
+    }
+  },
+  "combined_ordinary_79/recurrent": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.53255208,
+      "Plough": 0.5,
+      "capacity": 0.5
+    },
+    "mae": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.49999854,
+      "Plough": 0.5,
+      "capacity": 1.5000006
+    },
+    "sensitivity": {
+      "Dairying": 0.01462324,
+      "Netmaking": 0.01418741,
+      "OperatingWeir": 0.09819768,
+      "Plough": 0.01451883,
+      "capacity": 0.00704998
+    }
+  },
+  "combined_ordinary_79/pooled": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.92708333
+    },
+    "mae": {
+      "Dairying": 0.00024409,
+      "Netmaking": 0.00024408,
+      "OperatingWeir": 0.00013421,
+      "Plough": 0.00024408,
+      "capacity": 0.24824859
+    },
+    "sensitivity": {
+      "Dairying": 0.29486764,
+      "Netmaking": 0.29486764,
+      "OperatingWeir": 0.34042367,
+      "Plough": 0.29486764,
+      "capacity": 0.25942486
+    }
+  },
+  "combined_ordinary_79/state": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 0.92513021,
+      "OperatingWeir": 0.97851562,
+      "Plough": 1.0,
+      "capacity": 0.28971354
+    },
+    "mae": {
+      "Dairying": 0.04822766,
+      "Netmaking": 0.23807526,
+      "OperatingWeir": 0.19190168,
+      "Plough": 0.10557595,
+      "capacity": 0.80156493
+    },
+    "sensitivity": {
+      "Dairying": 0.26385553,
+      "Netmaking": 0.17404855,
+      "OperatingWeir": 0.31323344,
+      "Plough": 0.59256262,
+      "capacity": 0.58739158
+    }
+  },
+  "combined_ordinary_79/action": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 0.22916667
+    },
+    "mae": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 1.64830506
+    },
+    "sensitivity": {
+      "Dairying": 2.5e-07,
+      "Netmaking": 2.5e-07,
+      "OperatingWeir": 1.39e-06,
+      "Plough": 2.5e-07,
+      "capacity": 3e-07
+    }
+  },
+  "combined_ordinary_79/scores": {
+    "accuracy": {
+      "Dairying": 0.58072917,
+      "Netmaking": 0.52408854,
+      "OperatingWeir": 0.54817708,
+      "Plough": 0.51627604,
+      "capacity": 0.22591146
+    },
+    "mae": {
+      "Dairying": 0.48772395,
+      "Netmaking": 0.49820468,
+      "OperatingWeir": 0.49212363,
+      "Plough": 0.49874938,
+      "capacity": 1.20721805
+    },
+    "sensitivity": {
+      "Dairying": 0.0595584,
+      "Netmaking": 0.13153582,
+      "OperatingWeir": 0.26229025,
+      "Plough": 0.07120152,
+      "capacity": 0.62242748
+    }
+  },
+  "combined_paired_73/initial_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 1.0
+    },
+    "mae": {
+      "Dairying": 7.99e-06,
+      "Netmaking": 8.57e-06,
+      "OperatingWeir": 7.85e-06,
+      "Plough": 7.87e-06,
+      "capacity": 0.07419076
+    },
+    "sensitivity": {
+      "Dairying": 0.46954951,
+      "Netmaking": 0.47593691,
+      "OperatingWeir": 1.79961944,
+      "Plough": 0.47324089,
+      "capacity": 0.30069959
+    }
+  },
+  "combined_paired_73/final_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.5
+    },
+    "mae": {
+      "Dairying": 0.06113892,
+      "Netmaking": 0.0579938,
+      "OperatingWeir": 2.458e-05,
+      "Plough": 0.06065446,
+      "capacity": 1.49561012
+    },
+    "sensitivity": {
+      "Dairying": 0.00184658,
+      "Netmaking": 0.00186743,
+      "OperatingWeir": 1.99999734,
+      "Plough": 0.00182071,
+      "capacity": 3.513e-05
+    }
+  },
+  "combined_paired_73/recurrent": {
+    "accuracy": {
+      "Dairying": 0.52539062,
+      "Netmaking": 0.52539062,
+      "OperatingWeir": 0.59895833,
+      "Plough": 0.52669271,
+      "capacity": 0.5
+    },
+    "mae": {
+      "Dairying": 0.49999997,
+      "Netmaking": 0.49999985,
+      "OperatingWeir": 0.49997818,
+      "Plough": 0.49999997,
+      "capacity": 1.50000095
+    },
+    "sensitivity": {
+      "Dairying": 0.01595653,
+      "Netmaking": 0.01698833,
+      "OperatingWeir": 0.12433757,
+      "Plough": 0.01498212,
+      "capacity": 0.00498613
+    }
+  },
+  "combined_paired_73/pooled": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.92708333
+    },
+    "mae": {
+      "Dairying": 0.00024414,
+      "Netmaking": 0.00024414,
+      "OperatingWeir": 4.54e-05,
+      "Plough": 0.00024414,
+      "capacity": 0.24818818
+    },
+    "sensitivity": {
+      "Dairying": 0.29000722,
+      "Netmaking": 0.29000722,
+      "OperatingWeir": 0.49912508,
+      "Plough": 0.29000722,
+      "capacity": 0.25514865
+    }
+  },
+  "combined_paired_73/state": {
+    "accuracy": {
+      "Dairying": 0.99869792,
+      "Netmaking": 0.90690104,
+      "OperatingWeir": 0.98502604,
+      "Plough": 0.96028646,
+      "capacity": 0.30013021
+    },
+    "mae": {
+      "Dairying": 0.14246626,
+      "Netmaking": 0.23826368,
+      "OperatingWeir": 0.17746252,
+      "Plough": 0.21343659,
+      "capacity": 0.77579576
+    },
+    "sensitivity": {
+      "Dairying": 0.20516463,
+      "Netmaking": 0.14324112,
+      "OperatingWeir": 0.30107542,
+      "Plough": 0.10593006,
+      "capacity": 0.69091783
+    }
+  },
+  "combined_paired_73/action": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 0.25
+    },
+    "mae": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 1.68624306
+    },
+    "sensitivity": {
+      "Dairying": 3e-07,
+      "Netmaking": 3e-07,
+      "OperatingWeir": 7.8e-07,
+      "Plough": 3e-07,
+      "capacity": 4.4e-07
+    }
+  },
+  "combined_paired_73/scores": {
+    "accuracy": {
+      "Dairying": 0.60611979,
+      "Netmaking": 0.54296875,
+      "OperatingWeir": 0.58658854,
+      "Plough": 0.50325521,
+      "capacity": 0.33138021
+    },
+    "mae": {
+      "Dairying": 0.47062767,
+      "Netmaking": 0.49606654,
+      "OperatingWeir": 0.48097625,
+      "Plough": 0.4999671,
+      "capacity": 0.97315294
+    },
+    "sensitivity": {
+      "Dairying": 0.08310317,
+      "Netmaking": 0.18010268,
+      "OperatingWeir": 0.38400602,
+      "Plough": 0.01439621,
+      "capacity": 0.96960782
+    }
+  },
+  "combined_paired_79/initial_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 1.0
+    },
+    "mae": {
+      "Dairying": 7.63e-06,
+      "Netmaking": 7.87e-06,
+      "OperatingWeir": 7.63e-06,
+      "Plough": 8e-06,
+      "capacity": 0.08191596
+    },
+    "sensitivity": {
+      "Dairying": 0.51199972,
+      "Netmaking": 0.55203253,
+      "OperatingWeir": 1.75584086,
+      "Plough": 0.53920069,
+      "capacity": 0.24372494
+    }
+  },
+  "combined_paired_79/final_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.38085938
+    },
+    "mae": {
+      "Dairying": 0.01199738,
+      "Netmaking": 0.00973387,
+      "OperatingWeir": 2.083e-05,
+      "Plough": 0.00941291,
+      "capacity": 1.45520175
+    },
+    "sensitivity": {
+      "Dairying": 0.00356243,
+      "Netmaking": 0.00397863,
+      "OperatingWeir": 1.99998867,
+      "Plough": 0.00404752,
+      "capacity": 9.712e-05
+    }
+  },
+  "combined_paired_79/recurrent": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 0.5
+    },
+    "mae": {
+      "Dairying": 0.49999258,
+      "Netmaking": 0.49999431,
+      "OperatingWeir": 0.49995291,
+      "Plough": 0.49999341,
+      "capacity": 1.49999797
+    },
+    "sensitivity": {
+      "Dairying": 0.01491383,
+      "Netmaking": 0.01293406,
+      "OperatingWeir": 0.03743791,
+      "Plough": 0.01360966,
+      "capacity": 0.00076314
+    }
+  },
+  "combined_paired_79/pooled": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.92708333
+    },
+    "mae": {
+      "Dairying": 0.00024412,
+      "Netmaking": 0.00024411,
+      "OperatingWeir": 9.456e-05,
+      "Plough": 0.00024411,
+      "capacity": 0.24731661
+    },
+    "sensitivity": {
+      "Dairying": 0.29397718,
+      "Netmaking": 0.29397718,
+      "OperatingWeir": 0.36845193,
+      "Plough": 0.29397718,
+      "capacity": 0.25864143
+    }
+  },
+  "combined_paired_79/state": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 0.91927083,
+      "OperatingWeir": 0.96940104,
+      "Plough": 0.99348958,
+      "capacity": 0.31966146
+    },
+    "mae": {
+      "Dairying": 0.13646041,
+      "Netmaking": 0.23534888,
+      "OperatingWeir": 0.18945087,
+      "Plough": 0.17027737,
+      "capacity": 0.78367454
+    },
+    "sensitivity": {
+      "Dairying": 0.17751834,
+      "Netmaking": 0.16413906,
+      "OperatingWeir": 0.31534629,
+      "Plough": 0.09519494,
+      "capacity": 0.72471412
+    }
+  },
+  "combined_paired_79/action": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 0.16666667
+    },
+    "mae": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 1.74488413
+    },
+    "sensitivity": {
+      "Dairying": 3e-07,
+      "Netmaking": 3.1e-07,
+      "OperatingWeir": 2.14e-06,
+      "Plough": 3.1e-07,
+      "capacity": 4.5e-07
+    }
+  },
+  "combined_paired_79/scores": {
+    "accuracy": {
+      "Dairying": 0.56705729,
+      "Netmaking": 0.55078125,
+      "OperatingWeir": 0.58268229,
+      "Plough": 0.50455729,
+      "capacity": 0.35807292
+    },
+    "mae": {
+      "Dairying": 0.4750402,
+      "Netmaking": 0.49585411,
+      "OperatingWeir": 0.48258948,
+      "Plough": 0.49993584,
+      "capacity": 1.00671065
+    },
+    "sensitivity": {
+      "Dairying": 0.08346124,
+      "Netmaking": 0.20123537,
+      "OperatingWeir": 0.39916884,
+      "Plough": 0.01562523,
+      "capacity": 0.99372224
+    }
+  },
+  "combined_typed_73/initial_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 1.0
+    },
+    "mae": {
+      "Dairying": 8.11e-06,
+      "Netmaking": 8.52e-06,
+      "OperatingWeir": 7.7e-06,
+      "Plough": 8e-06,
+      "capacity": 0.07390805
+    },
+    "sensitivity": {
+      "Dairying": 0.46813374,
+      "Netmaking": 0.47882313,
+      "OperatingWeir": 1.79966774,
+      "Plough": 0.47439595,
+      "capacity": 0.29618188
+    }
+  },
+  "combined_typed_73/final_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.23177083
+    },
+    "mae": {
+      "Dairying": 0.00709421,
+      "Netmaking": 0.00752638,
+      "OperatingWeir": 5.165e-05,
+      "Plough": 0.00809229,
+      "capacity": 1.3843869
+    },
+    "sensitivity": {
+      "Dairying": 0.00980845,
+      "Netmaking": 0.01177239,
+      "OperatingWeir": 1.99989256,
+      "Plough": 0.01255448,
+      "capacity": 0.00017594
+    }
+  },
+  "combined_typed_73/recurrent": {
+    "accuracy": {
+      "Dairying": 0.52278646,
+      "Netmaking": 0.50520833,
+      "OperatingWeir": 0.54166667,
+      "Plough": 0.51757812,
+      "capacity": 0.5
+    },
+    "mae": {
+      "Dairying": 0.49999869,
+      "Netmaking": 0.49999797,
+      "OperatingWeir": 0.49987403,
+      "Plough": 0.49999797,
+      "capacity": 1.50000107
+    },
+    "sensitivity": {
+      "Dairying": 0.01729737,
+      "Netmaking": 0.01958789,
+      "OperatingWeir": 0.15262128,
+      "Plough": 0.01922907,
+      "capacity": 0.00206831
+    }
+  },
+  "combined_typed_73/pooled": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.921875
+    },
+    "mae": {
+      "Dairying": 0.00024361,
+      "Netmaking": 0.00024337,
+      "OperatingWeir": 2.434e-05,
+      "Plough": 0.0002433,
+      "capacity": 0.24787281
+    },
+    "sensitivity": {
+      "Dairying": 0.29064591,
+      "Netmaking": 0.29064592,
+      "OperatingWeir": 0.4675538,
+      "Plough": 0.29064592,
+      "capacity": 0.25571057
+    }
+  },
+  "combined_typed_73/state": {
+    "accuracy": {
+      "Dairying": 0.99804688,
+      "Netmaking": 0.95898438,
+      "OperatingWeir": 0.98307292,
+      "Plough": 0.98242188,
+      "capacity": 0.19986979
+    },
+    "mae": {
+      "Dairying": 0.12866588,
+      "Netmaking": 0.20512468,
+      "OperatingWeir": 0.1627342,
+      "Plough": 0.18773419,
+      "capacity": 0.86513668
+    },
+    "sensitivity": {
+      "Dairying": 0.09976755,
+      "Netmaking": 0.21417719,
+      "OperatingWeir": 0.34460879,
+      "Plough": 0.12158768,
+      "capacity": 0.4978865
+    }
+  },
+  "combined_typed_73/action": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 0.20833333
+    },
+    "mae": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 1.75684166
+    },
+    "sensitivity": {
+      "Dairying": 2.8e-07,
+      "Netmaking": 2.8e-07,
+      "OperatingWeir": 3.94e-06,
+      "Plough": 2.8e-07,
+      "capacity": 3.8e-07
+    }
+  },
+  "combined_typed_73/scores": {
+    "accuracy": {
+      "Dairying": 0.61067708,
+      "Netmaking": 0.51171875,
+      "OperatingWeir": 0.52994792,
+      "Plough": 0.51106771,
+      "capacity": 0.54622396
+    },
+    "mae": {
+      "Dairying": 0.45194125,
+      "Netmaking": 0.48627105,
+      "OperatingWeir": 0.47310778,
+      "Plough": 0.49964878,
+      "capacity": 0.80478936
+    },
+    "sensitivity": {
+      "Dairying": 0.10872404,
+      "Netmaking": 0.47498198,
+      "OperatingWeir": 0.60336152,
+      "Plough": 0.04737613,
+      "capacity": 1.48896789
+    }
+  },
+  "combined_typed_79/initial_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 1.0
+    },
+    "mae": {
+      "Dairying": 7.69e-06,
+      "Netmaking": 7.87e-06,
+      "OperatingWeir": 7.63e-06,
+      "Plough": 7.91e-06,
+      "capacity": 0.0822792
+    },
+    "sensitivity": {
+      "Dairying": 0.51505934,
+      "Netmaking": 0.55376896,
+      "OperatingWeir": 1.75305966,
+      "Plough": 0.54090884,
+      "capacity": 0.24950607
+    }
+  },
+  "combined_typed_79/final_nodes": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.30794271
+    },
+    "mae": {
+      "Dairying": 0.01078222,
+      "Netmaking": 0.00896667,
+      "OperatingWeir": 5.613e-05,
+      "Plough": 0.00898712,
+      "capacity": 1.46031237
+    },
+    "sensitivity": {
+      "Dairying": 0.00559327,
+      "Netmaking": 0.00628749,
+      "OperatingWeir": 1.99997262,
+      "Plough": 0.00612681,
+      "capacity": 0.00011901
+    }
+  },
+  "combined_typed_79/recurrent": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 0.5
+    },
+    "mae": {
+      "Dairying": 0.49999991,
+      "Netmaking": 0.49999997,
+      "OperatingWeir": 0.49998066,
+      "Plough": 0.49999991,
+      "capacity": 1.49999917
+    },
+    "sensitivity": {
+      "Dairying": 0.01558176,
+      "Netmaking": 0.01608671,
+      "OperatingWeir": 0.17690502,
+      "Plough": 0.01576126,
+      "capacity": 0.01198119
+    }
+  },
+  "combined_typed_79/pooled": {
+    "accuracy": {
+      "Dairying": 1.0,
+      "Netmaking": 1.0,
+      "OperatingWeir": 1.0,
+      "Plough": 1.0,
+      "capacity": 0.92708333
+    },
+    "mae": {
+      "Dairying": 0.0002441,
+      "Netmaking": 0.00024409,
+      "OperatingWeir": 0.00021596,
+      "Plough": 0.00024409,
+      "capacity": 0.24731322
+    },
+    "sensitivity": {
+      "Dairying": 0.29575892,
+      "Netmaking": 0.29575892,
+      "OperatingWeir": 0.32824306,
+      "Plough": 0.29575892,
+      "capacity": 0.26020901
+    }
+  },
+  "combined_typed_79/state": {
+    "accuracy": {
+      "Dairying": 0.98893229,
+      "Netmaking": 0.94075521,
+      "OperatingWeir": 0.94010417,
+      "Plough": 0.98502604,
+      "capacity": 0.27604167
+    },
+    "mae": {
+      "Dairying": 0.15779108,
+      "Netmaking": 0.22340436,
+      "OperatingWeir": 0.22116113,
+      "Plough": 0.18651955,
+      "capacity": 0.8066237
+    },
+    "sensitivity": {
+      "Dairying": 0.10203337,
+      "Netmaking": 0.18739835,
+      "OperatingWeir": 0.31453447,
+      "Plough": 0.18633039,
+      "capacity": 0.51362749
+    }
+  },
+  "combined_typed_79/action": {
+    "accuracy": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 0.21875
+    },
+    "mae": {
+      "Dairying": 0.5,
+      "Netmaking": 0.5,
+      "OperatingWeir": 0.5,
+      "Plough": 0.5,
+      "capacity": 1.71520436
+    },
+    "sensitivity": {
+      "Dairying": 3e-07,
+      "Netmaking": 3e-07,
+      "OperatingWeir": 2.7e-06,
+      "Plough": 3e-07,
+      "capacity": 4.3e-07
+    }
+  },
+  "combined_typed_79/scores": {
+    "accuracy": {
+      "Dairying": 0.58919271,
+      "Netmaking": 0.50390625,
+      "OperatingWeir": 0.51822917,
+      "Plough": 0.52018229,
+      "capacity": 0.5703125
+    },
+    "mae": {
+      "Dairying": 0.46163228,
+      "Netmaking": 0.4866583,
+      "OperatingWeir": 0.47479153,
+      "Plough": 0.4995698,
+      "capacity": 0.79335791
+    },
+    "sensitivity": {
+      "Dairying": 0.10080327,
+      "Netmaking": 0.47969212,
+      "OperatingWeir": 0.60965666,
+      "Plough": 0.03625321,
+      "capacity": 1.49860394
+    }
+  }
+}
