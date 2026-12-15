@@ -145,3 +145,49 @@ The [mixed study](THREE_GRAPH_UNION.md) adds controlled trade and
 technology combinations. The [crew study](THREE_GRAPH_CREW.md) tests
 a way to give the actor supervision on the value of an occupation
 while holding its other choices fixed.
+
+## Six simultaneous decisions
+
+The [joint deployment table](../evidence/three-graph-elder/opportunity/anchor-play.json)
+combines the [new traces](../evidence/three-graph-elder/opportunity/anchor-play.json.gz)
+with the original direct and native [WEGO traces](THREE_GRAPH_WEGO.md).
+All 513 deployments completed, including 80,028 decisions by active
+owners, 78,836 under direct control. The horizon averages about 101
+simulated years and differs slightly with play. Compute final people
+relative to unrestricted native in each of nine shared starts, then
+average starts and initializations. Coverage is the fraction of food
+demand served across the trajectory.
+
+| Frozen actor | Ending people / native | Coverage | Mean trades | Mean capital events |
+|---|---:|---:|---:|---:|
+| Native | 100% | 82.32% | 2.1 | 179.6 |
+| Original graph, joint | 40.30% | 67.42% | 22.6 | 0.1 |
+| Original flat, joint | 42.86% | 67.30% | 22.2 | 0.3 |
+| Original combined, joint | 41.31% | 66.92% | 18.8 | 0.0 |
+| Direct graph, joint | 39.76% | 67.81% | 22.8 | 1.7 |
+| Direct flat, joint | 41.25% | 68.22% | 23.9 | 4.2 |
+| Direct combined, joint | 35.58% | 67.23% | 22.7 | 2.1 |
+| Direct mean | 40.79% | 69.15% | 34.9 | 23.0 |
+| Direct nearest | 45.71% | 69.93% | 44.8 | 19.3 |
+| Direct ridge | 36.74% | 67.43% | 57.2 | 11.8 |
+| Direct interaction | 40.67% | 69.43% | 45.7 | 18.9 |
+| Direct trees | 48.81% | 70.27% | 26.4 | 11.3 |
+| Prior centered on previous counts | 41.36% | 69.92% | 49.6 | 27.3 |
+| Prior centered on equal shares | 12.30% | 54.00% | 76.3 | 34.6 |
+
+The matched starting-location ablation changes relative population by
++2.71, +3.15 and +0.17 percentage points for graph, flat and combined.
+The graph changed by −0.73 points in one initialization and +6.15 in
+the other. Even when it helped, preserving work continuity alone
+left a large gap. All three joint variants trailed the earlier joint
+actors in aggregate. The comparison with the earlier actors changes
+the supervision and exploration as well as the starting location.
+
+The number of trades is especially misleading here. Equal shares had
+the most transactions and the lowest coverage. The low volume of
+capital work and unmet food support testing changes to **what is
+proposed** under the continuing [deployment protocol](THREE_GRAPH_DEPLOYMENT.md).
+Causality requires isolating each head with matched alternatives.
+Recompute the report with
+`python -m anthropocene_rl.three_graph.anchored_wego "$lab/wego" --out "$out"`
+after obtaining the original and new trajectories.
