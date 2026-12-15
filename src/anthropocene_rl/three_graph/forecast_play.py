@@ -95,7 +95,7 @@ def menu(view, shape, t, owner, *, anchored=False):
 def sample_order(name, prepared, scores, shape, t, owner):
     orders, slots, original, count = prepared
     keys = [w.pc.signature(m) for m in orders]
-    sampling = name == "uniform" or (name in NEURAL and NEURAL[name][0] == "sample")
+    sampling = name == "uniform" or name.startswith("sample_")
     meta = select(scores, keys, shape, t, owner, sampling)
     i = meta["index"]
     source = next((k for k, v in slots.items() if v == i), "template")

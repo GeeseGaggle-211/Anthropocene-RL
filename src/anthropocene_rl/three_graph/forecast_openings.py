@@ -142,20 +142,22 @@ def validate(table, scores, origins=wr.ORIGINS):
         raise ValueError("missing opening scores")
 
 
-def emit(table, scores):
+def emit(table, scores, *, methods=f.POLICIES):
     """Replay the keyed choices without a model, world or fitting data."""
+    if scores.ndim != 2 or scores.shape[1] != len(methods) or len(set(methods)) != len(methods):
+        raise ValueError("unmatched opening controllers")
     cursor = 0
     for root in table:
         (shape, t), source = indices(root)
-        submitted = {name: {} for name in f.POLICIES}
-        meta = {name: {} for name in f.POLICIES}
+        submitted = {name: {} for name in methods}
+        meta = {name: {} for name in methods}
         for cell in root["cells"]:
             i = cell["owner"]
             orders = cell["orders"]
             slot = dict(zip(d.SLOTS, cell["slots"], strict=True))
             last = cursor + len(orders)
             keys = [w.pc.signature(k) for k in orders]
-            for j, name in enumerate(f.POLICIES):
+            for j, name in enumerate(methods):
                 sampled = name == "uniform" or name.startswith("sample_")
                 selected = f.select(scores[cursor:last, j], keys, shape, t, i, sampled)
                 index = selected["index"]
@@ -171,7 +173,7 @@ def emit(table, scores):
                     entry["profile"] = source
                 meta[name][str(i)] = entry
             cursor = last
-        for name in f.POLICIES:
+        for name in methods:
             yield ((shape, t), source, name), (w.pc.signature(submitted[name]), meta[name])
     if cursor != len(scores):
         raise ValueError("extra opening scores")

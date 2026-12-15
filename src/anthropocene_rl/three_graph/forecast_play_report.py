@@ -55,9 +55,9 @@ def contrasts():
         yield f"cost_{arm}_linked", f"max_{arm}_linked"
 
 
-def metadata(row, source):
+def metadata(row, source, *, methods=f.POLICIES):
     """Check acquisition and decision records even after the common first frame."""
-    if source not in CONDITIONS or row["name"] not in f.POLICIES:
+    if source not in CONDITIONS or row["name"] not in methods:
         raise ValueError("unknown controller")
     who = row["name"]
     sample = who.startswith("sample_") or who == "uniform"
