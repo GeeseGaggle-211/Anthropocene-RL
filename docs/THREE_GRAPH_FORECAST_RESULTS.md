@@ -79,6 +79,45 @@ the same choices.
   These charges are sensitivity probes. They imply no choice of a
   posttraining reward.
 
+## Where the forecasts still fail
+
+The most revealing cases hold almost everything fixed and change
+which action pays. A small average error can hide a systematic
+failure to switch.
+
+| Challenge | Graph | Flat | Combined | Control |
+|---|---:|---:|---:|---|
+| [Farming versus a distant herd](THREE_GRAPH_UNEVEN_FIELDS.md), right on both sides of 84 reversals | 5.95% | 5.36% | 4.76% | Plain trees 19.05% |
+| [Crew with the same jobs in reverse order](THREE_GRAPH_DELIVERY.md), right on both sides of 85 reversals | 2.35% | .59% | 1.76% | Trees with links 1.18% |
+| [Crew with different jobs](THREE_GRAPH_DELIVERY.md), right on both sides of 117 reversals | 21.79% | 20.94% | 13.68% | Trees with links 27.35% |
+| [Recurrent supplier forecast](THREE_GRAPH_TRADE_EVIDENCE.md), average later bid loss on active histories | .407 | .470 | .436 | Last purchase rule .184 |
+
+The first row uses the sign of the predicted harvest advantage
+without requiring a minimum predicted margin. The crew rows use
+public occupation and production links with the original full
+and empty job lists for supervision. A common random ordering
+breaks ties. These are forecasts of physical differences from
+different studies. The supplier row measures score forgone per
+bid in exchange units, with lower values better.
+
+* On the newer field grid the earlier gains from explicit products
+  largely vanished. The [controlled pairing study](THREE_GRAPH_LOCAL_CHANGES.md)
+  holds training observations fixed and varies how far apart paired
+  production states are.
+* [First-turn delivery](THREE_GRAPH_DELIVERY.md) measures quantities
+  delivered in the focal settlement. Increasing measured labor across
+  the owner over two decisions left initial output unchanged in
+  576 of 1,435 transfers. The [work outlook experiment](THREE_GRAPH_WORK_OUTLOOK.md)
+  distinguishes understanding an order from projecting its delivery.
+* Of 1,089 conflicting price choices after a supplier change, 354
+  still had identical public histories. No memory can recover hidden
+  terms in these pairs. On the other hand, when only older receipts
+  in the recorded tape differed, there were 88 job comparisons
+  from 11 starts. Swapping the old payments raised the last-purchase
+  rule's loss from .004 to 1.491. The three recurrent cost heads
+  scarcely reacted. Other current state also differed on those
+  starts. This tests dependence on input history.
+
 ## Can the actor actually use the information?
 
 At 384 matched openings, asking each actor to rank four of its
@@ -122,6 +161,47 @@ across reserves reversed the shortage comparison. All three variants
 missed 36–38 units, compared with 35 for native. Only the first
 decision used the learned intervention.
 
+## When imitation improves and outcomes deteriorate
+
+The original supervised loss weighted a mode decision less if the
+resulting program contained many instructions. On the fitting
+sample, 81.2% of active teacher choices chose to manage the economy.
+Weighting by reciprocal length reduced the effective share to
+19.9%. The [likelihood experiment](THREE_GRAPH_LIKELIHOOD.md)
+compared that objective with two alternatives. Each cell gives the
+original, constant and separate weighting, in that order.
+
+| Direct sampler | Mode log loss | Settled exchanges | Unmet food | People after two decisions per opening resident |
+|---|---:|---:|---:|---:|
+| Graph orders | 1.121 / .664 / .636 | .096 / .180 / .185 | 14.96% / 17.02% / 16.38% | 1.1589 / 1.1399 / 1.1462 |
+| Flat orders | 1.183 / .661 / .652 | .105 / .182 / .177 | 15.78% / 17.09% / 16.66% | 1.1662 / 1.1505 / 1.1416 |
+| Combined orders | .985 / .651 / .643 | .112 / .180 / .163 | 15.68% / 17.02% / 16.56% | 1.1622 / 1.1446 / 1.1415 |
+| Tree orders | — | .168 | 14.68% | 1.1837 |
+| Native orders | — | .070 | 12.00% | 1.2078 |
+
+Log loss is in nats on the 315 inspection settlement choices with
+alternatives. The other columns average all 384 openings. **All
+twelve paired comparisons** improved log loss, traded more, missed
+more food and supported fewer people. The increase in average food
+received came with more slaughter in towns. On generated maps food
+received fell in each paired mean. The [decoder intervention](THREE_GRAPH_MODE_CROSS.md)
+separates the mode decision from its downstream choices, and the
+[joint deployments](THREE_GRAPH_DEPLOYMENT.md) repeat decisions
+over physical time. Neither experiment determines the social value
+the Elder should optimize.
+
+## Reading the remaining experiments
+
+* [Which outcomes can the actor steer?](THREE_GRAPH_PRIORITIES.md)
+  Change the requested objective while keeping the opening and
+  sampling keys fixed.
+* [Changing the occupation](THREE_GRAPH_CREW.md) and [changing the
+  work list](THREE_GRAPH_WORK_ORDERS.md) separate the person moved
+  from the orders that could use their work.
+* [Public action forecasts](THREE_GRAPH_PREVIEW.md) cover food,
+  construction and exchange. [Repeated management](THREE_GRAPH_CONTINUITY.md)
+  follows the consequences of work left unfunded.
+
 ## Architecture implications
 
 The evidence identifies several failures shared by all three models.
@@ -142,5 +222,5 @@ The [coastal comparison](THREE_GRAPH_COASTAL_MARKETS.md) uses a
 different engine and remains separate. The linked pages give
 reproduction steps and the [numeric archives](../evidence/three-graph-elder/opportunity)
 contain the inspection data. Run `python -m pytest tests/test_forecast_index.py`
-to check the two tables against the published reports without
+to check the tables against the published reports without
 installing the simulator or running a training job.

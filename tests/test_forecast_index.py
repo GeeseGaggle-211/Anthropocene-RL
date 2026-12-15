@@ -80,3 +80,58 @@ def test_direct_choice_table_uses_separate_init_and_opening_averages():
         headline = [draws["first"], actual, draws["best"], 100 * fraction]
         for shown, measured in zip(columns(actor.title() + " |"), headline, strict=True):
             printed(shown, measured)
+
+
+def test_switches_and_hidden_signals():
+    terrain = read("uneven-fields")["field"]
+    delivery = read("delivery")
+    exchange = read("supplier-evidence")
+    bids = exchange["contrasts"]["receipts"]["exchange"]["all"]
+    assert terrain["reversals"] == 84 and bids["must_change"] == 1089
+    assert exchange["contrasts"]["receipts"]["exchange"]["identical_public"]["must_change"] == 354
+    for j, arm in enumerate(ARMS):
+        printed(
+            columns("[Farming versus a distant herd]")[j],
+            100 * terrain["mean"][arm + "_ledger_paired_cost"]["both"],
+        )
+        for key, title, n in (
+            ("priority", "[Crew with the same", 85),
+            ("substitution", "[Crew with different", 117),
+        ):
+            z = delivery["comparisons"][key]["all"]["equivalent"]
+            assert z["reversals"] == n
+            printed(columns(title)[j], 100 * z["hit"][delivery["rankers"].index(arm + "_local")])
+        loss = mean(bids["policies"][f"{arm}_carry_{s}_cost"]["loss"] for s in (73, 79))
+        printed(columns("[Recurrent supplier forecast]")[j], loss)
+
+
+def test_log_likelihood_and_native_outcomes():
+    raw = read("likelihood")
+    public = raw["choices"]["all"]["scores"]
+    totals = raw["groups"]["all"]
+    for arm in ARMS:
+        row = columns(arm.title() + " orders")
+        for j, kind in enumerate(("base", "constant", "separate")):
+            key = arm + "_" + kind
+            printed(row[0].split(" / ")[j], public[key]["mean"][0])
+            who = key if j else f"pooled_{arm}_joint"
+            stats = totals["scores"][who]
+            for col, k in enumerate(("trades", "shortfall", "people"), 1):
+                scale = 100 if k == "shortfall" else 1
+                index = raw["fields"].index(k)
+                printed(row[col].split(" / ")[j], scale * stats["mean"][index])
+                if j:
+                    for old, new in zip(
+                        totals["scores"][f"pooled_{arm}_joint"]["per_start"],
+                        stats["per_start"],
+                        strict=True,
+                    ):
+                        assert new[index] < old[index] if k == "people" else new[index] > old[index]
+    for name, stats in (
+        ("Tree orders", totals["scores"]["pooled_trees"]["mean"]),
+        ("Native orders", totals["native"]),
+    ):
+        for text, measure in zip(columns(name)[1:], ("trades", "shortfall", "people"), strict=True):
+            printed(
+                text, (100 if measure == "shortfall" else 1) * stats[raw["fields"].index(measure)]
+            )
