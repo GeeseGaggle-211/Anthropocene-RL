@@ -21,16 +21,9 @@ TOL = 1e-7
 CODES = np.stack([d.goal(k).numpy().astype(float) for k in d.QUERIES])
 CODES /= CODES.sum(1, keepdims=True)
 FRESH = (
-    "previous/4",
-    "trees/4",
-    "interaction/4",
-    "graph_joint/4",
-    "flat_joint/4",
-    "combined_joint/4",
-    "diverse",
-    "simple",
-    "diverse_independent0",
-    "simple_independent0",
+    *(k + "/4" for k in g.redraw.q.KINDS),
+    *g.redraw.q.PANELS,
+    *(f"{k}_independent{i}" for k in g.redraw.q.PANELS for i in range(g.redraw.q.COUNT)),
 )
 
 
@@ -149,6 +142,23 @@ def sets(raw):
         yield str(name), raw["regime"] == name
 
 
+def sensitivity(regret, reference, population):
+    """Use the two-start mean per opening before counting paired wins."""
+    if (
+        regret.shape != reference.shape
+        or population.shape != (len(regret),)
+        or np.any(population <= 0)
+    ):
+        raise ValueError("unpaired losses")
+    delta = regret - reference
+    return dict(
+        weighted=vector(np.average(regret, weights=population, axis=0)),
+        better=(delta < -TOL).sum(0).tolist(),
+        worse=(delta > TOL).sum(0).tolist(),
+        largest=vector(regret.max(0)),
+    )
+
+
 def forecasts(raw, idx=None):
     truth = raw["truth"]
     table = dict(zip(g.RANKERS, raw["forecasts"], strict=True))
@@ -171,8 +181,6 @@ def forecasts(raw, idx=None):
     first = next(iter(results.values()))
     groups = {}
     for key, mask in sets(raw):
-        if idx is not None and key not in ("all", "maps", "towns", "Archipelagos"):
-            continue
         groups[key] = dict(
             roots=int(mask.sum()),
             maximum=vector(first["maximum"][mask].mean(0)),
@@ -181,6 +189,13 @@ def forecasts(raw, idx=None):
             regret={k: vector(z["regret"][mask].mean(0)) for k, z in results.items()},
         )
         if key == "all":
+            groups[key]["uniform_weighted"] = vector(
+                np.average(first["uniform"], axis=0, weights=raw["population"])
+            )
+            groups[key]["against_trees"] = {
+                k: sensitivity(z["regret"], results["trees"]["regret"], raw["population"])
+                for k, z in results.items()
+            }
             for stat in ("centered_mae", "changed"):
                 groups[key][stat] = {k: vector(z[stat].mean(0)) for k, z in results.items()}
     return dict(groups=groups, individual=single)
@@ -190,6 +205,52 @@ def gather(raw):
     pos = raw["counts"].cumsum() - raw["counts"]
     offsets = raw["indices"] + pos
     return {k: raw["outputs"][v] for k, v in zip(g.DIRECT, offsets, strict=True)}
+
+
+def mixed_support(raw):
+    """Check goal-code dependence and repeated orders in the four-source catalog."""
+    indices = next(ix for name, ix in g.redraw.menus(raw) if name == "diverse")
+    ordered = np.sort(indices, axis=-1)
+    # Rows index distinct complete submissions within an opening.
+    keep = np.ones_like(ordered, dtype=bool)
+    keep[..., 1:] = np.diff(ordered, axis=-1) != 0
+    y = raw["truth"][ordered]
+    table = dict(zip(g.RANKERS, raw["forecasts"], strict=True))
+
+    def leaders(name):
+        z = np.stack(
+            [
+                table[name if name in g.SIMPLE else f"{name}_{seed}"][ix]
+                for seed, ix in zip(play.STARTS, ordered, strict=True)
+            ]
+        )
+        return z == z.max(-2, keepdims=True)
+
+    def regret(top):
+        gap = y.max(-2, keepdims=True) - y
+        return ((gap * top).sum(-2) / top.sum(-2)).mean(0)
+
+    names = (*g.SIMPLE, *(arm + "_conditional_cost" for arm in play.ARMS))
+    choices = {name: leaders(name) for name in names}
+    losses = {name: regret(v) for name, v in choices.items()}
+    unique = {name: regret(v & keep[..., None]) for name, v in choices.items()}
+    agree = {
+        arm: (choices[arm + "_conditional_cost"] == leaders(arm + "_blind_cost")).all(-2)
+        for arm in play.ARMS
+    }
+    groups = {}
+    for key, mask in sets(raw):
+        groups[key] = dict(
+            draws=int(keep[:, mask].shape[0] * mask.sum()),
+            repeated=int((~keep[:, mask].all(-1)).sum()),
+            same_top={arm: v[:, mask].sum((0, 1)).tolist() for arm, v in agree.items()},
+            distinct={name: vector(v[mask].mean(0)) for name, v in unique.items()},
+            largest_ten={
+                name: vector(np.sort((losses["trees"] - v)[mask], axis=0)[-10:].sum(0))
+                for name, v in losses.items()
+            },
+        )
+    return groups
 
 
 def view(catalog, name, task):
@@ -310,6 +371,7 @@ def tables(menu, fresh, direct, old, repeat):
         training=json.loads(str(menu["training"])),
         menu=forecasts(menu),
         fresh=repeated,
+        mixed_support=mixed_support(fresh),
         orders=orders(direct, menu),
     )
 

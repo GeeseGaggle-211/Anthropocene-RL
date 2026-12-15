@@ -173,3 +173,29 @@ def test_published_economic_priorities():
     assert refs == {k + ".npz": report.g.lr.checksum(out / (k + ".npz")) for k in files}
     assert saved.pop("inputs")
     assert saved == json.loads(json.dumps(tables, allow_nan=False))
+    audit = saved["mixed_support"]
+    j = saved["tasks"].index("fishing")
+    assert (audit["all"]["draws"], audit["all"]["repeated"]) == (768, 311)
+    assert audit["all"]["same_top"]["graph"][j] == 755
+    assert audit["towns"]["same_top"]["graph"][j] == 288
+    for k in ("all", "maps", "towns"):
+        raw = saved["fresh"]["diverse"]["groups"][k]["regret"]
+        np.testing.assert_allclose(
+            raw["graph_conditional_cost"][j],
+            audit[k]["distinct"]["graph_conditional_cost"][j],
+            atol=1e-7,
+        )
+
+
+def test_population_weights_keep_a_large_opening_and_close_tie_distinct():
+    from anthropocene_rl.three_graph import goal_report as report
+
+    base = np.ones((3, 2))
+    z = np.array([[0.0, 2.0], [1.0, 1 + 1e-9], [4.0, 0.0]])
+    w = np.array([1, 1, 18])
+    results = report.sensitivity(z, base, w)
+    np.testing.assert_allclose(results["weighted"], [3.65, 0.15])
+    assert results["better"] == [1, 1] and results["worse"] == [1, 1]
+    assert results["largest"] == [4, 2]
+    with pytest.raises(ValueError):
+        report.sensitivity(z, base, w[:-1])
