@@ -150,7 +150,7 @@ def assess(path, out):
     r.write(out / "gate-weight.json", doc)
 
 
-def combined(data, old):
+def combined(data, old, methods=p.METHODS):
     u.validate(old)
     for k in (
         "panel",
@@ -166,7 +166,7 @@ def combined(data, old):
     ):
         if not np.array_equal(data[k], old[k]):
             raise ValueError("gate comparisons do not share an opening")
-    if data["methods"].tolist() != list(p.METHODS):
+    if data["methods"].tolist() != list(methods):
         raise ValueError("missing gate")
 
     def outcomes(raw):
