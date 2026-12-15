@@ -157,6 +157,32 @@ internal static class RollingMarket
         return 0;
     }
 
+    internal static int Participation(int count)
+    {
+        if (count < 1 || count > 48) return 2;
+        int i = 0;
+        foreach (var trial in Starts(count))
+        {
+            for (int side = 0; side < 2; ++side)
+            {
+                var original = SaveCodec.Load(trial.start);
+                var ordinary = SaveCodec.Load(trial.start);
+                int owner = TradeParticipation.OrdinarySlot(ordinary);
+                for (int t = 0; t < Steps; t++)
+                {
+                    double ask = side != 0 && t >= trial.changeAt ? trial.other : trial.initial;
+                    var old = Period(original, trial.good, ask, native: true);
+                    var current = Period(ordinary, trial.good, ask, native: true, owner: owner);
+                    Console.WriteLine(JsonSerializer.Serialize(new { i, t, side, old, current }, Json));
+                    original = SaveCodec.Load(SaveCodec.Save(original));
+                    ordinary = SaveCodec.Load(SaveCodec.Save(ordinary));
+                }
+            }
+            i++;
+        }
+        return 0;
+    }
+
     internal static int Emit(string[] args)
     {
         if (args.Length != 3) return 2;

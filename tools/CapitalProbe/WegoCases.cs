@@ -103,13 +103,19 @@ internal static class WegoCases
         {
             if (ages.Contains(t))
             {
+                var source = world;
+                if (args[0] == "--wego-ordinary")
+                {
+                    source = SaveCodec.Load(SaveCodec.Save(world));
+                    TradeParticipation.MovePlayer(source);
+                }
                 Console.WriteLine(JsonSerializer.Serialize(new
                 {
                     t,
-                    initial = Totals(world),
+                    initial = Totals(source),
                     world.Config.DailyConsumption,
                     world.Config.DaysPerYear,
-                    checkpoint = DecisionSession.Encode(SaveCodec.Save(world))
+                    checkpoint = DecisionSession.Encode(SaveCodec.Save(source))
                 }));
             }
             if (t < ages.Max()) LandscapeCases.Native(world);

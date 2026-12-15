@@ -10,12 +10,14 @@ internal static class CapitalProbe
 {
     public static int Main(string[] args)
     {
+        if (args.Length > 0 && args[0] == "--participation") return TradeParticipation.Emit(args);
+        if (args.Length > 0 && args[0] is "--union" or "--union-zero") return UnionCases.Emit(args);
         if (args.Length > 0 && args[0] == "--horizon") return HorizonCases.Emit(args);
         if (args.Length > 0 && args[0] == "--practice") return PracticeCases.Emit(args);
         if (args.Length > 0 && args[0] is "--herds" or "--herd-food" or "--herd-gradient") return HerdCases.Emit(args);
         if (args.Length > 0 && args[0] == "--harvest") return HarvestCases.Emit(args);
         if (args.Length > 0 && args[0] == "--rivals") return RivalCases.Emit(args);
-        if (args.Length > 0 && args[0] == "--wego") return WegoCases.Emit(args);
+        if (args.Length > 0 && args[0] is "--wego" or "--wego-ordinary") return WegoCases.Emit(args);
         if (args.Length > 0 && args[0] == "--cue") return SkillTransfer.Capacity(args);
         if (args.Length > 0 && args[0] == "--grounds") return GroundTrials.Emit(args);
         if (args.Length > 0 && args[0] == "--transfer") return SkillTransfer.Emit(args);

@@ -91,9 +91,10 @@ internal static class OpportunityCases
     // participates in the second handshake. No branch sees the other orders.
     internal static Result Period(WorldState w, TradeGood good, double ask,
         OpportunityAction action = null, bool native = false, double history = 0,
-        Action<ElderForaging.FishingReceipt> observeGround = null, Action<int, TurnRecord> observeTurn = null)
+        Action<ElderForaging.FishingReceipt> observeGround = null, Action<int, TurnRecord> observeTurn = null,
+        int owner = 0)
     {
-        var h = Home(w);
+        var h = w.Camps.Single(c => c.Player == owner);
         var s = Peer(w);
         var result = new Result();
         var learnt = Technologies.Select(t => h.People.HasTech(t)).ToArray();
@@ -102,10 +103,10 @@ internal static class OpportunityCases
         double opening = h.Food, wood = h.Inventory.Wood;
         for (int step = 0; step < 2; step++)
         {
-            var orders = new Dictionary<int, List<Order>> { [0] = step == 0 && action != null ? action.orders : new List<Order>() };
+            var orders = new Dictionary<int, List<Order>> { [owner] = step == 0 && action != null ? action.orders : new List<Order>() };
             var plans = new Dictionary<int, ElderPlan[]> { [1] = new[] { Standing(w, s, good, ask, true, step == 1) } };
             if (native) h.EconomyAutomationTurns = -1;
-            else plans[0] = new[] { step == 0 && action != null ? action.plan : Standing(w, h, good, history, false, step == 1) };
+            else plans[owner] = new[] { step == 0 && action != null ? action.plan : Standing(w, h, good, history, false, step == 1) };
             var prep = ElderDecision.Prepare(w, orders, plans);
             if (prep.Rejections.Count != 0) throw new InvalidOperationException("Rejected order");
             if (prep.AutomatedCamps.Contains(h.Id) != native || prep.AutomatedCamps.Contains(s.Id))
@@ -114,11 +115,11 @@ internal static class OpportunityCases
             var record = resolver.Resolve(w, prep);
             observeTurn?.Invoke(step, record);
             if (observeGround != null)
-                observeGround(resolver.LastFishing.Single(x => x.Player == 0 && x.Camp == h.Id && x.Tile == Sea(w, h)));
+                observeGround(resolver.LastFishing.Single(x => x.Player == owner && x.Camp == h.Id && x.Tile == Sea(w, h)));
             if (record.Duration != w.Config.TurnDays || w.Camps.Count != 2 || h.Population <= 0 || s.Population <= 0)
                 throw new InvalidOperationException("Interrupted diagnostic horizon");
             var receipts = ElderDecision.Receipts(prep, record, plans.Keys);
-            foreach (var (owner, p) in plans) Verify(p.Single(), receipts[owner].Single());
+            foreach (var (player, p) in plans) Verify(p.Single(), receipts[player].Single());
             if (step == 0 && action != null && ((int)h.CivicFocus != action.orders[0].Target ||
                 (int)h.FissionPolicy != action.orders[1].Target || (int)h.ImmigrationPolicy != action.orders[2].Target))
                 throw new InvalidOperationException("Changed civic policy");
@@ -149,7 +150,7 @@ internal static class OpportunityCases
             {
                 foreach (var entry in record.Production.Where(p => p.Camp == h.Id)) result.outputs[(int)entry.Good] += entry.Output;
             }
-            else foreach (var entry in receipts[0].Single().Work) result.outputs[(int)entry.Good] += entry.Output;
+            else foreach (var entry in receipts[owner].Single().Work) result.outputs[(int)entry.Good] += entry.Output;
         }
         result.unlocked = Technologies.Select((t, i) => !learnt[i] && h.People.HasTech(t) ? 1 : 0).ToArray();
         result.practice = Practice().Zip(before, (x, y) => x - y).ToArray();

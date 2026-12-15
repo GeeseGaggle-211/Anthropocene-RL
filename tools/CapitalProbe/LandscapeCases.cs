@@ -114,7 +114,8 @@ internal static class LandscapeCases
     }
 
     internal static Effects Run(byte[] frozen, int owner, PlanningResult ai, Proposal proposed, LandscapeAudit audit = null,
-        Action<TurnRecord, HashSet<int>> first = null)
+        Action<TurnRecord, HashSet<int>> first = null, Func<WorldState, ElderPlan> partner = null,
+        Action<TurnRecord, HashSet<int>> second = null)
     {
         var w = SaveCodec.Load(frozen);
         var own = w.Camps.Where(c => c.Player == owner).ToArray();
@@ -129,6 +130,13 @@ internal static class LandscapeCases
         var orders = ai.Orders.ToDictionary(p => p.Key, p => p.Value.Select(x => x.Copy()).ToList());
         var direct = new Dictionary<int, ElderPlan[]>();
         var controllers = new List<int>();
+        if (partner != null)
+        {
+            if (owner == 1 || w.Camps.Count != 2) throw new InvalidOperationException("Unexpected two-town assignment");
+            controllers.Add(1);
+            orders[1] = new List<Order>();
+            direct[1] = new[] { partner(w) };
+        }
         if (proposed != null)
         {
             controllers.Add(owner);
@@ -147,6 +155,11 @@ internal static class LandscapeCases
         if (p.Rejections.Count > 0) throw new InvalidOperationException(string.Join(",", p.Rejections));
         var resolver = new TurnResolver();
         var record = resolver.Resolve(w, p);
+        if (partner != null)
+        {
+            if (p.AutomatedCamps.Contains(direct[1][0].Camp)) throw new InvalidOperationException("Supplier was automated");
+            OpportunityCases.Verify(direct[1][0], ElderDecision.Receipt(p, record, 1).Single());
+        }
         if (audit != null)
         {
             audit.Observe(record, resolver, owner, camps);
@@ -180,7 +193,12 @@ internal static class LandscapeCases
         result.firstSlaughter = result.slaughter;
         result.firstHarvest = result.harvest;
         result.firstRequired = result.required;
-        if (w.Camps.Count > 0) Observe(result, camps, Native(w, camps), w);
+        if (w.Camps.Count > 0)
+        {
+            var next = Native(w, camps);
+            second?.Invoke(next, camps);
+            Observe(result, camps, next, w);
+        }
         if (audit != null) audit.Learned(LandscapeAudit.Technologies(societies).Except(skills), 2);
         result.mastery = Mastery() - tech;
         result.practice = Practice() - practice;
