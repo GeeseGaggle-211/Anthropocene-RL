@@ -200,3 +200,21 @@ def test_trajectories_keep_the_controller_and_population_denominators_separate()
             )
             == count
         )
+
+
+def test_cloth_levels_and_effects_use_the_fraction_scale():
+    doc = read("textile")
+    z = doc["panels"]["all"]["calibration"]
+    assert (z["response"], z["gain"], z["loss"]) == (206, 26, 180)
+    methods = doc["absolute"]
+    errors = z["effect_fraction_error"]
+    neural = [q for k, row in zip(methods, errors, strict=True) if k.startswith(ARMS) for q in row]
+    assert len(neural) == 36 and min(neural) > z["zero_fraction_error"] > errors[0][0]
+    for i, a in enumerate((*ARMS, "trees")):
+        for j, view in enumerate(("request", "bands")):
+            keys = [k for k, n in enumerate(methods) if n.startswith(a + "_" + view)]
+            for h, name in enumerate(
+                ("With tools requested", "With tool request removed", "Effect of removal")
+            ):
+                target = mean(z["fraction_error"][k][h][0] if h < 2 else errors[k][0] for k in keys)
+                printed(columns(name)[i].split(" → ")[j], 100 * target)

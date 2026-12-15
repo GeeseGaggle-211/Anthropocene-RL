@@ -104,6 +104,37 @@ row averages 86 changed requests equally. The last two rows weight
 on every material case. That makes learning *how much* the village
 loses a more revealing test than guessing which direction it goes.
 
+### A good estimate of cloth production can miss the value of tools
+
+In the [textile test](THREE_GRAPH_TEXTILE_INPUTS.md), leave all
+workers and the cloth order in place. Remove a request for hand
+tools. Does cloth production fall because tools run out, or rise
+because the same people can now make cloth? Of 986 staffing cases
+at 275 openings, it fell in 180 and rose in 26. The remaining 780
+changed by at most .00001 units. The native cloth forecast midpoint
+did not move in 127 of the 206 cases where the output changed.
+
+The table shows mean absolute error in percentage points of cloth
+requested. Give each opening one vote split across the staffing
+alternatives. The first two rows measure how well the model predicted
+the amount produced. The last row measures how well subtracting
+the two predictions estimated the effect of the edit. All models
+here learned from orders that included the tools. The arrows add
+the public outlook to the requested work.
+
+| Question about the cloth order | Graph | Flat | Combined | Trees |
+|---|---:|---:|---:|---:|
+| With tools requested | 15.67 → 10.89 | 16.56 → 11.55 | 16.28 → 11.68 | 16.80 → 10.92 |
+| With tool request removed | 15.88 → 9.72 | 16.56 → 9.99 | 15.98 → 10.59 | 18.02 → 11.48 |
+| Effect of removal | 5.32 → 5.06 | 5.59 → 5.16 | 6.03 → 5.48 | 5.34 → 5.03 |
+
+Predicting no change scored 3.90 points. The public midpoint
+difference scored 2.88. All 36 neural estimates of the change,
+including an extra capacity estimate and a second output scale, lost
+to zero. The [paired practice test](THREE_GRAPH_INPUT_PRACTICE.md)
+adds explicit examples of canceling the upstream order and checks
+transfer to a new edit that retains a quarter of the tools.
+
 ## Where the forecasts still fail
 
 The most revealing cases hold almost everything fixed and change
