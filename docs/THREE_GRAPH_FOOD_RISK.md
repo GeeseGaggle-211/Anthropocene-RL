@@ -156,3 +156,46 @@ negotiating skill would be a mistake. The
 [exploratory archive](../evidence/three-graph-elder/opportunity/risk.npz)
 and [tables](../evidence/three-graph-elder/opportunity/risk.json) also
 retain the ordinary observation treatments and the separate asks.
+
+## Individual policies facing changes in reserves
+
+Each [fresh request](../evidence/three-graph-elder/opportunity/risk-fresh.npz)
+uses a fixed sampling key across all reserve levels of one root.
+Resolve both seller terms on the same publication. These are
+arithmetic means across the 48 roots, both asks and two starts
+for each sampler, using 96 policy draws and 192 resolutions per
+row per reserve level. Native has a single policy. The table
+covers the first two decisions. Missing food is the sum of positive
+unmet requirements. Wood paid refers to barter transactions.
+
+| Original sampler | Imports at .15 | Imports at 6 | Wood at .15 | Consumed at .15 | Missing at .15 |
+|---|---:|---:|---:|---:|---:|
+| Native | 14.05 | 13.61 | 19.57 | 453.20 | 2.51 |
+| Pooled graph | 5.53 | .84 | 6.68 | 399.44 | 52.67 |
+| Pooled flat | 4.18 | .36 | 4.97 | 380.28 | 71.38 |
+| Pooled combined | 5.82 | .70 | 6.78 | 389.93 | 61.98 |
+| Pooled mean | 18.15 | 2.60 | 22.35 | 389.66 | 61.55 |
+| Pooled neighbors | 17.65 | 2.44 | 21.53 | 384.31 | 66.91 |
+| Pooled ridge | 12.45 | 1.73 | 15.46 | 377.83 | 73.40 |
+| Pooled interaction | 15.68 | 1.42 | 19.20 | 379.46 | 71.31 |
+| Pooled trees | 15.65 | 1.84 | 19.22 | 380.48 | 70.76 |
+| Previous | 18.17 | 2.64 | 22.43 | 383.97 | 67.10 |
+| Equal | 18.70 | 2.49 | 22.87 | 340.61 | 109.36 |
+
+For graph, flat and combined the two [inventory corrections](THREE_GRAPH_PRICE_UNITS.md)
+together gave **5.04, 3.88 and 4.75** imported in low reserves
+and **5.57, 3.98 and 5.88** with ample reserves. The original
+curves preserved a useful response to starting stock. Extra trade
+in a rich village provides a poor reason to change price units.
+In the low stock panel, 32 of the 3,264 direct positions across all
+68 controllers gained consumption above $10^{-5}$ averaged over
+the two asks by switching from withholding to a strong bid.
+See the [gate comparison](THREE_GRAPH_GATE_WEIGHT.md) for actual
+changes of publication decisions and the [herd interventions](THREE_GRAPH_RELIEF.md)
+for a way to address the opening deficit.
+
+Reproduce with `food_risk` stages `draft` and `fresh` on the risk
+directory with `--probe "$probe"` after the four curricula, then
+`food_risk_report` with `--direct`. Recompute all
+[summary values](../evidence/three-graph-elder/opportunity/risk-fresh.json)
+from the released arrays using `test_published_risk`.
