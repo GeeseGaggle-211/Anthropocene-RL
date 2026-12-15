@@ -321,3 +321,36 @@ def test_changed_lists_and_forecasts_on_the_same_occupation_comparisons():
                 for view in ("none", "request", "bands", "correction"):
                     suffix = f"{arm}_{view}_{s}"
                     assert rows[f"expanded_{suffix}"] < rows[f"fit_{suffix}"]
+
+
+def test_destination_forecasts_and_conditional_examples():
+    movement = read("movement-returns")
+    fish = movement["groups"]["fish"]["all"]
+    q = movement["questions"].index("first_food")
+
+    def missed(name):
+        return 100 * (fish["best"][q] - fish["achieved"][movement["names"].index(name)][q])
+
+    for arm, pair in zip(ARMS, columns("[Fish order]")[:3], strict=True):
+        for view, amount in zip(("same/prior", "extra/projected"), pair.split(" → "), strict=True):
+            printed(amount, mean(missed(f"{view}/{arm}_policy_{s}") for s in (73, 79)))
+    printed("1.71", missed("extra/projected/trees"))
+    printed("2.28", missed("rule"))
+    source = read("fishing-outcomes")
+    for panel, field, printed_value in [
+        ("joint", "first_food", "2.57"),
+        ("joint", "first_fishing", "0.03"),
+        ("joint", "forage", "2.01"),
+        ("fixed_destination", "first_fishing", "0.66"),
+    ]:
+        j = source["fields"].index(field)
+        printed(printed_value, 100 * mean(row[j] for row in source["groups"][panel]["by_opening"]))
+    cond = read("conditional-returns")
+    task = cond["groups"]["dispatch"]["all"]
+    q = cond["fields"].index("people")
+    for mode, amount in (("pooled", "13.25"), ("subject", "6.36")):
+        probs = [
+            task["sample"][i][q] for i, k in enumerate(cond["policies"]) if k.startswith(mode + "/")
+        ]
+        assert len(probs) == 6
+        printed(amount, 100 * (task["best"][q] - mean(probs)))

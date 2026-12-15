@@ -31,6 +31,9 @@ the other players. Some early owners have no workforce decision.
 The [destination forecasts](THREE_GRAPH_MOVEMENT_RETURNS.md) and
 [comparisons within a single party](THREE_GRAPH_CONDITIONAL_RETURNS.md)
 test how an Elder could still learn from those openings.
+The [dispatch accounts](#when-the-action-changes-what-the-score-measures)
+show why using a shortfall as the sole objective can reduce
+the number of people fed.
 
 ## What changed in the experiment
 
@@ -118,6 +121,7 @@ the same choices.
 | [Which job goes first](THREE_GRAPH_JOB_OUTLOOK.md), value missed × 1,000, ledger → add projected output and gaps | 7.705 → 4.487 | 6.848 → 4.196 | 6.740 → 3.799 | Quantity rule 4.573, trees 5.659 |
 | [Stewardship and upkeep](THREE_GRAPH_RETURN_AUDIT.md#stewardship-and-upkeep), first population missed in percentage points per person, service accounts → also add outlook | .292 → 1.237 | .185 → .341 | .300 → 1.142 | Plain trees .240 |
 | [Herd target under scarcity](THREE_GRAPH_FRESH_HOUSEHOLDS.md), score missed at .25, conditional → correct a public calculation | .08050 → .00739 | .15643 → .00800 | .15654 → .00669 | Calculation .00877, trees .03284 |
+| [Fish order](THREE_GRAPH_MOVEMENT_RETURNS.md), first food missed per 100 need, add destination data, calculations and practice | 6.25 → 2.10 | 3.34 → 1.80 | 4.04 → 2.02 | Trees 1.71, public calculation 2.28 |
 
 **What the comparisons isolate**
 
@@ -251,6 +255,43 @@ the better assignment changed. The public midpoint alone missed
 .1099 but got both sides right 46.2% of the time. All three models
 learned to avoid more costly errors while still missing many of
 the switches. The earlier numbers below use different inputs.
+
+### When the action changes what the score measures
+
+At the earliest three starts in repeated play **33 of 48 owners**
+could not issue an economic plan. They had residents. They lacked
+the [technology access](THREE_GRAPH_FORECAST_PLAY.md#who-can-ask-for-a-workforce-forecast)
+that enables that plan. A per-job forecast cannot distinguish
+their choices. We added public estimates of what a settlement or
+party could obtain at different locations. We also compared
+identical fitting inputs with and without 9,636 additional
+programs that change one subject at a time.
+
+* **Where to fish.** Across the six greedy policies the owner
+  obtained 2.57 more food per 100 units of opening need when
+  choosing among Fish orders after both changes. Of that, 2.01
+  was party foraging and .03 was catch. Party travel can differ
+  between two Fish orders. Holding the destination fixed and
+  changing only the water target raised catch by .66 on average.
+  [The source breakdown](THREE_GRAPH_MOVEMENT_RETURNS.md) also
+  shows how a few decisions can dominate the average.
+* **How many people to send.** Keeping those inputs and all
+  27,170 fitting programs, we compared two six-question losses.
+  Adding [comparisons within a single decision](THREE_GRAPH_CONDITIONAL_RETURNS.md#comparing-orders-for-the-same-settlement-or-party)
+  reduced the expected loss from sampled dispatch choices after
+  a native continuation from 13.25 to 6.36 people per 100 initial
+  residents. All six fits improved. Five of six got worse at
+  obtaining food with a Fish order.
+* **Which demand was met.** In the same dispatch decisions,
+  switching the greedy question from first population to smallest
+  first unmet demand reduced the reported shortfall from 42.76 to
+  21.05 per 100 units of opening need. It also reduced the portion
+  of requirements covered from 107.86 to 101.96. The requirement
+  includes a growth allowance that responds to current decisions.
+  After the next decision the population was 103.55 versus 142.06
+  per 100 starting people. Trees also lost population. Keep
+  [service, requirement and growth](THREE_GRAPH_CONDITIONAL_RETURNS.md#why-fewer-unmet-meals-can-mean-less-food)
+  visible separately.
 
 ## Where the forecasts still fail
 
