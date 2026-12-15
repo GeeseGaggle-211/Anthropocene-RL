@@ -20,7 +20,8 @@ internal static class CapitalProbe
         if (args.Length > 0 && args[0] is "--horizon" or "--horizon-ordinary") return HorizonCases.Emit(args);
         if (args.Length > 0 && args[0] == "--practice") return PracticeCases.Emit(args);
         if (args.Length > 0 && args[0] is "--herds" or "--herd-food" or "--herd-gradient" or
-            "--herd-ordinary" or "--gradient-ordinary") return HerdCases.Emit(args);
+            "--herd-ordinary" or "--gradient-ordinary" or "--herd-forecast" or "--gradient-forecast")
+            return HerdCases.Emit(args);
         if (args.Length > 0 && args[0] == "--harvest") return HarvestCases.Emit(args);
         if (args.Length > 0 && args[0] == "--rivals") return RivalCases.Emit(args);
         if (args.Length > 0 && args[0] is "--wego" or "--wego-ordinary") return WegoCases.Emit(args);

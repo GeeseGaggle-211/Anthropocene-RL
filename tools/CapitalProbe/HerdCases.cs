@@ -149,7 +149,7 @@ internal static class HerdCases
         }
     }
 
-    private static void Sample(int seed, int i, Random rng, bool withFood, bool gradient, bool audit)
+    private static void Sample(int seed, int i, Random rng, bool withFood, bool gradient, bool audit, bool forecast)
     {
         bool held = seed == 83;
         var world = Make(seed, i, "fusion", rng);
@@ -170,6 +170,14 @@ internal static class HerdCases
         var fields = held ? new[] { 4f, 540f } : new[] { (float)Math.Exp(rng.NextDouble() * Math.Log(750)) };
         var forage = held ? new[] { 0f, 580f } : new[] { rng.Next(2) == 1 ? 0f : (float)Math.Exp(rng.NextDouble() * Math.Log(720)) };
         var speciesPanel = Kinds.Take(held ? 8 : 3).ToArray();
+        if (forecast && !held)
+        {
+            // Half a period in log space. Do not move the random stream,
+            // worker assignments, offers or equipment on the paired draw.
+            double half = Math.Sqrt(750);
+            float f = fields[0];
+            fields = new[] { f, (float)(f < half ? f * half : f / half) };
+        }
         if (gradient)
         {
             if (world.Config.ReferenceIntensity != q)
@@ -236,6 +244,22 @@ internal static class HerdCases
                             continue;
                         }
                         var handles = Enumerable.Range(0, view.Candidates.Length).ToDictionary(j => Key(view.Candidates[j]));
+                        OpportunityToken[] Rebind(OpportunityAction a) => a.tokens.Select(t =>
+                            new OpportunityToken(handles[Key(basis.Candidates[t.address])], t.x)).ToArray();
+                        if (forecast)
+                        {
+                            // Publish the public question and the ordinary outlook
+                            // before touching the resolver. The grid already has labels.
+                            var detached = SaveCodec.Load(checkpoint);
+                            var index = new PlanningIndex(detached);
+                            var offers = proposals.Select(a => new
+                            {
+                                tokens = Rebind(a),
+                                estimate = ServiceCases.Estimate(detached, 0, a.plan, index)
+                            }).ToArray();
+                            Console.WriteLine(JsonSerializer.Serialize(new { view, good, offers }, Json));
+                            if (held) continue;
+                        }
                         // Re-run exactly the same worlds and orders. The extra
                         // accounting is derived from resolved turn records only.
                         var flows = withFood ? new object[proposals.Length + 1, 2] : null;
@@ -247,7 +271,7 @@ internal static class HerdCases
                             observeTurn: (step, r) => Record(0, step, r));
                         var branches = proposals.Select((a, position) =>
                         {
-                            var tokens = a.tokens.Select(t => new OpportunityToken(handles[Key(basis.Candidates[t.address])], t.x)).ToArray();
+                            var tokens = Rebind(a);
                             double newborn = 0, losses = 0, firstProducts = 0, firstLand = 0;
                             void Observe(int step, TurnRecord r)
                             {
@@ -304,13 +328,15 @@ internal static class HerdCases
         int seed = int.Parse(args[1], CultureInfo.InvariantCulture);
         int n = int.Parse(args[2], CultureInfo.InvariantCulture);
         if (seed is not (73 or 79 or 83) || n < 1 || n > (seed == 83 ? 32 : 64)) return 2;
-        bool gradient = args[0] is "--herd-gradient" or "--gradient-ordinary";
+        bool gradient = args[0] is "--herd-gradient" or "--gradient-ordinary" or "--gradient-forecast";
+        bool forecast = args[0] is "--herd-forecast" or "--gradient-forecast";
         bool audit = args[0] is "--herd-ordinary" or "--gradient-ordinary";
-        if ((gradient || audit) && seed != 83) return 2;
+        if (((gradient || audit) && seed != 83) || (forecast && !gradient && seed == 83)) return 2;
         var rng = new Random(seed);
         int skip = gradient ? 8034253 : 6000143;
         for (int k = 0; k < skip; k++) rng.Next();
-        for (int i = 0; i < n; i++) Sample(seed, i, rng, gradient || args[0] == "--herd-food", gradient, audit);
+        for (int i = 0; i < n; i++)
+            Sample(seed, i, rng, gradient || forecast || args[0] == "--herd-food", gradient, audit, forecast);
         return 0;
     }
 }
