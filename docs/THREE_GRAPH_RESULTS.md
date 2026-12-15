@@ -24,11 +24,14 @@ opening. It can choose outside any proposed menu.
 | [One fresh supervised order](THREE_GRAPH_PROPOSALS.md), receipts / opening need, joint | 1.237 | 1.245 | 1.241 | Trees 1.248, native 1.296 |
 | Same order, closing people / opening people | 1.249 | 1.263 | 1.245 | Trees 1.272, native 1.317 |
 | [Switching suppliers](THREE_GRAPH_OPPORTUNITY.md#repeated-supplier-switches-under-the-models-own-actions), value missed at fixed staff, shared → joint | .833 → .374 | .999 → .506 | .961 → .450 | Ridge .271 |
+| [All gathering sources](THREE_GRAPH_HARVEST.md), irregular food missed, dedicated with aggregate labels → also predict each source | 62.14 → 28.29 | 39.64 → 25.00 | 44.00 → 24.92 | Interaction ridge 24.98 |
+| [All domestic species](THREE_GRAPH_HERDS.md), local food missed, dedicated plain → with explicit links and species traits | 90.37 → 26.75 | 39.67 → 34.40 | 43.28 → 30.54 | Trees 21.77 |
+| [Coastal markets](THREE_GRAPH_COASTAL_MARKETS.md), food missed / resident, novel skill combinations, joint | .439 | .363 | .346 | Trees .260 |
 
-Lower is better in the first two rows and last row. Higher is better in
-the two fresh-order rows. Different studies use different openings,
-forecasters and targets. The first and last use explicit trade heads in
-two-town markets. The local production target in the first row excludes
+Higher is better in the two fresh-order rows. Lower is better in all
+other rows. Different studies use different openings, forecasters and
+targets. The two-town studies include price decisions. The local
+production target in the first and domestic-species rows excludes
 slaughter and passive aquatic gathering. The map test includes the full
 food receipt. The supervised policy in the third row samples the actual
 conditional action decoder. The simple classifiers there choose a proposal
@@ -61,6 +64,17 @@ family and draw an order.
   output relative to native in some cases. Native liquidated more animals
   and ended with more people. Report the physical quantities separately
   pending a decision on long-run objectives.
+* **Missing receipts.** Passive freshwater and marine gathering changed
+  which irregular order was best in 142 of 672 openings. In one, ignoring
+  marine gathering lost 288 food. The game assigns gathering across
+  sources. One labor change affects more than one receipt.
+* **Missing rule knowledge.** On poor soils with abundant nonfarm
+  pasture, moving a crew from crop production to distant herding gained
+  70.54 local food. It cost 101.31 on productive fields. Explicit links
+  from jobs to land and animal quantities made a large difference.
+  Adding fixed species traits further helped identify which animals
+  benefit from Dairying. Predicting zero change still beat the listed
+  learned models for sales, births and draft animal time.
 
 ## Coverage and limits
 
@@ -79,13 +93,15 @@ openings had Fish Weirs mastered. Two-town training recorded 1,503 new
 masteries and 205 instances of construction output across alternative
 histories. Count these as simulated alternatives, never independent villages.
 
-The [separate coastal test](THREE_GRAPH_LANDSCAPE.md#separate-coastal-study)
+The [first coastal test](THREE_GRAPH_LANDSCAPE.md#separate-coastal-study)
 uses [#69](https://github.com/GeeseGaggle-211/Anthropocene/commit/36f799d38a3993e75bd32e179e28749510538788)
 for active Sailing and Food Preservation. It resolves workforce orders
-in one settlement with no trading counterpart. The main branch provides
-the exchange tests. Do not pool the engines or claim exhaustive coverage
-of continuous plans. The [herd study](THREE_GRAPH_HERDS.md) extends
-species coverage. The [service study](THREE_GRAPH_SERVICES.md) tests
+in one settlement. The [second](THREE_GRAPH_COASTAL_MARKETS.md)
+adds a partner with changing terms and tests Sailing, Food Preservation,
+Dairying and Netmaking jointly. The demographic trade field missed
+all 10,240 ordinary deliveries, which the trade ledger recorded.
+Do not pool the engines or claim exhaustive coverage of continuous
+plans. The [service study](THREE_GRAPH_SERVICES.md) tests
 whether neglecting civic work explains some population losses.
 
 All are local stability diagnostics. Fit streams and paired
