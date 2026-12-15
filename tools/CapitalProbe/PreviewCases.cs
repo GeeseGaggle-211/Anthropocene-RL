@@ -44,14 +44,18 @@ internal static class PreviewCases
         }).ToArray();
     }
 
-    internal static void Emit(byte[] bytes, int owner, Proposal[] orders, Func<WorldState, ElderPlan> partner = null)
+    internal static void Project(byte[] bytes, int owner, Proposal[] orders)
     {
         if (orders == null || orders.Length == 0) throw new InvalidOperationException("Missing preview catalog");
         var copy = SaveCodec.Load(bytes);
         var index = new PlanningIndex(copy);
         var outlook = orders.Select(q => q.plans.Select(p => ServiceCases.Estimate(copy, owner, p, index)).ToArray()).ToArray();
         Console.WriteLine(JsonSerializer.Serialize(new { outlook }, Json));
+    }
 
+    internal static void Emit(byte[] bytes, int owner, Proposal[] orders, Func<WorldState, ElderPlan> partner = null)
+    {
+        Project(bytes, owner, orders);
         var ai = AiPlanning.Decide(SaveCodec.Load(bytes));
         var execution = new List<Dictionary<string,int>>();
         var observations = new List<object>();

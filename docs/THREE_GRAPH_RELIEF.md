@@ -55,7 +55,7 @@ pooled action representation with a readable inventory and staffing
 ledger, the official projection and an extra rough estimate. Train
 a small return model on fitting outcomes. Use only the *other*
 stream to produce the estimate for each fitting town, then both for
-inspection. Estimate the change in available food and in animals
+inspection. Estimate the change in gross carcass food and in end-of-turn animals
 from the target relative to the matching no-target request. Inputs
 may include owned counts by species, the announced target, assigned
 herders, visible breeding policy and time. Do not supply real breeding
@@ -63,6 +63,20 @@ results, exact future species yields, uptake or any outcome from that
 opening. Bucket the estimated return before adding it to the visible
 features. Record calibration. The estimate is a training-harness
 experiment with no changes to the Elder's in-game permissions.
+
+These treatments are cumulative. `plain` uses the pooled representation,
+`ledger` adds the public inventory and staffing, `outlook` adds the official
+bands to that ledger and `preview` includes all of those and the rough
+estimate. In the earlier project factorial, `outlook` omits the ledger.
+The `bands` rule treats the midpoint of public Food.Shortfall as missing
+meals, even though craft inputs can also contribute. The `rough` rule
+subtracts estimated additional gross carcass food from that amount and
+adds the estimated relative herd change to one. It assumes the no-target
+request maintains the opening herd. Both rules ignore some of the timing,
+births, death, wastage and storage effects. Calibrate the estimates against
+paired gross carcass and animal changes. Score choices against actual
+unmet meals. Keep terrestrial, lake and marine gathering, mobile foraging,
+crops, total fishing, hunting, slaughter and animal products separate in receipts.
 
 ### Decide and score
 
@@ -86,3 +100,19 @@ measure separately, the automatic reference, menu ceilings and
 the exact-tie average. Compare losses first within each staffing
 and then across all distinct programs. No optimization on the
 inspection stream or posttraining.
+
+### Sampling correction before fitting
+
+The preliminary generator assigned species by the index modulo six.
+Independent review found that this also identified two switches in
+[OpportunityWorld](../tools/CapitalProbe/OpportunityWorld.cs#L168-L235).
+Abandon that preliminary collection and rotate the species by one
+place per six-town block, with a two-place shift between fit streams.
+Each training species must occur in both lake conditions and both
+first-tier assignment rules. Check this on all the fitting records.
+The historical 83 reserve cases stay unchanged for paired comparisons.
+Within an inspection panel the index can still associate species with
+the lake switch, and the complex panels have extra technology. Report
+single and mixed herds separately. Differences between these groups
+cannot isolate causal transfer to a new species or a new technology.
+The paired changes of target and reserves share those conditions.

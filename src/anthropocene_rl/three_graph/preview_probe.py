@@ -83,7 +83,11 @@ def representations(data, actor, variant):
     return x, sizes, owner
 
 
-def norm(x, y, owner, count):
+def objectives(y):
+    return y[:, d.TARGET]
+
+
+def norm(x, y, owner, count, *, targets=objectives):
     def moments(v, floor):
         return v.mean(0), v.std(0, correction=0).clamp_min(floor)
 
@@ -93,10 +97,7 @@ def norm(x, y, owner, count):
     # Same weight per informative opening for each question throughout
     # fitting, even when most of a minibatch lacks a market.
     active = torch.stack(
-        [
-            (z.amax(0) > z.amin(0)).float()
-            for z in y[:, d.TARGET].split(torch.bincount(owner).tolist())
-        ]
+        [(z.amax(0) > z.amin(0)).float() for z in targets(y).split(torch.bincount(owner).tolist())]
     ).sum(0)
     return dict(
         avg=avg,
@@ -108,7 +109,7 @@ def norm(x, y, owner, count):
     )
 
 
-def choices(logits, y, sizes, frequency):
+def choices(logits, y, sizes, frequency, *, targets=objectives):
     """Give every physically maximizing program the same target mass.
 
     Skip menus that cannot distinguish a decision for that target.
@@ -116,7 +117,7 @@ def choices(logits, y, sizes, frequency):
     """
     total = []
     mask = []
-    for x, r in zip(logits.split(sizes), y[:, d.TARGET].split(sizes), strict=True):
+    for x, r in zip(logits.split(sizes), targets(y).split(sizes), strict=True):
         best = (r == r.amax(0)).float()
         mask.append(best.sum(0) < len(x))
         total.append(-(best * x.log_softmax(0)).sum(0) / best.sum(0))
@@ -125,19 +126,21 @@ def choices(logits, y, sizes, frequency):
 
 
 class Policy(nn.Module):
-    def __init__(self, variant, normalization):
+    def __init__(self, variant, normalization, *, targets=objectives):
         super().__init__()
         if variant not in MODES:
             raise ValueError("unknown choice path")
         self.use_link = variant == "linked"
+        self.targets = targets
         self.supervise = variant != "choice"
         for k, z in normalization.items():
             self.register_buffer(k, z)
         self.embed = base.layer(len(self.avg), 128, 96)
-        self.action = base.layer(96, 64, QUERIES)
-        self.levels = base.layer(96, 64, ATTRIBUTES)
-        self.costs = base.layer(96, 64, ATTRIBUTES)
-        self.returns = nn.Linear(2 * ATTRIBUTES, QUERIES, bias=False)
+        attributes, questions = len(self.level), len(self.frequency)
+        self.action = base.layer(96, 64, questions)
+        self.levels = base.layer(96, 64, attributes)
+        self.costs = base.layer(96, 64, attributes)
+        self.returns = nn.Linear(2 * attributes, questions, bias=False)
         nn.init.zeros_(self.returns.weight)
 
     def forward(self, x):
@@ -164,7 +167,7 @@ class Policy(nn.Module):
 
         resid = a - (y - self.level) / self.scale
         cost = center(m - y / self.cost_scale)
-        policy = choices(logits, y, sizes, self.frequency)
+        policy = choices(logits, y, sizes, self.frequency, targets=self.targets)
         if not self.supervise:
             return y.new_zeros(()), y.new_zeros(()), policy
         return mse(resid) + mse(center(resid)), mse(cost), policy
@@ -183,7 +186,19 @@ def chunks(x, y, sizes):
         raise ValueError("missing labels")
 
 
-def train(path, seed, rows, *, epochs=base.EPOCHS, variants=VARIANTS, arms=ARMS):
+def train(
+    path,
+    seed,
+    rows,
+    *,
+    epochs=base.EPOCHS,
+    variants=VARIANTS,
+    arms=ARMS,
+    encode=representations,
+    targets=objectives,
+    fields=d.FIELDS,
+    goals=d.GOALS,
+):
     if seed not in SEEDS or "muted" in variants:
         raise ValueError("unknown initialization or separate mute fit")
     clock = time.monotonic()
@@ -199,11 +214,11 @@ def train(path, seed, rows, *, epochs=base.EPOCHS, variants=VARIANTS, arms=ARMS)
     for arm in arms:
         actor = key(arm, seed)
         for variant in variants:
-            x, _, owner = representations(rows, actor, variant)
-            scales = norm(x, y, owner, len(sizes))
+            x, _, owner = encode(rows, actor, variant)
+            scales = norm(x, y, owner, len(sizes), targets=targets)
             blocks = list(chunks(x[indices], y[indices], sizes[perm]))
             torch.manual_seed(seed)
-            policy = Policy(variant, scales)
+            policy = Policy(variant, scales, targets=targets)
             optimizer = torch.optim.AdamW(policy.parameters(), lr=0.003)
             tag = f"{arm}_{variant}_{seed}"
             curve = []
@@ -231,8 +246,8 @@ def train(path, seed, rows, *, epochs=base.EPOCHS, variants=VARIANTS, arms=ARMS)
                         parameters=policy.state_dict(),
                         norm=scales,
                         source=str(rows["source"][d.ACTORS.index(actor)]),
-                        fields=d.FIELDS,
-                        goals=d.GOALS,
+                        fields=fields,
+                        goals=goals,
                         history=curve,
                     ),
                     f,
@@ -240,7 +255,7 @@ def train(path, seed, rows, *, epochs=base.EPOCHS, variants=VARIANTS, arms=ARMS)
             print(tag, round(time.monotonic() - clock, 2), curve[-1], flush=True)
 
 
-def restore(path, method, source):
+def restore(path, method, source, *, fields=d.FIELDS, goals=d.GOALS, targets=objectives):
     arm, variant, seed = METHODS[method]
     tag = method.replace("_muted_", "_linked_")
     raw = torch.load(path / (tag + ".pt"), weights_only=True)
@@ -248,11 +263,11 @@ def restore(path, method, source):
     if (
         raw["tag"] != tag
         or raw["source"] != source[d.ACTORS.index(actor)]
-        or tuple(raw["fields"]) != d.FIELDS
-        or tuple(raw["goals"]) != d.GOALS
+        or tuple(raw["fields"]) != fields
+        or tuple(raw["goals"]) != goals
     ):
         raise ValueError("different base or forecasting targets")
-    model = Policy(variant, raw["norm"])
+    model = Policy(variant, raw["norm"], targets=targets)
     model.load_state_dict(raw["parameters"], strict=True)
     return model.requires_grad_(False).eval(), raw
 

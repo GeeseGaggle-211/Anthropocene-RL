@@ -14,33 +14,80 @@ internal static class FoodRiskCases
 
     internal static int Emit(string[] args)
     {
-        if (args.Length is not (3 or 4) || (args.Length == 4 && args[3] != "views")) return 2;
+        bool relief = args[0] == "--relief";
+        if (relief ? args.Length != 4 : args.Length is not (3 or 4) || (args.Length == 4 && args[3] != "views")) return 2;
+        int seed = relief ? int.Parse(args[3], CultureInfo.InvariantCulture) : 83;
+        if (seed is not (73 or 79 or 83)) return 2;
+        bool held = seed == 83;
+        var stocks = held ? Stocks : new[] { .3, 1, 4 };
         int start = int.Parse(args[1], CultureInfo.InvariantCulture);
         int count = int.Parse(args[2], CultureInfo.InvariantCulture);
         if (start < 0 || start >= 48 || count <= 0 || count > 48 - start) return 2;
-        var rng = new Random(83);
+        var rng = new Random(seed);
         for (int k = 0; k < 15000439; ++k) rng.Next();
         for (int i = 0; i < start + count; ++i)
         {
-            string panel = i % 3 == 0 ? "mix" : i % 3 == 1 ? "fusion" : "frontier";
-            var source = Make(83, i, panel, rng);
-            string species = HerdCases.Kinds[(i / 3) % 8];
-            UnionCases.Endow(source, species, rng, true);
+            string panel = !held || i % 3 == 0 ? "mix" : i % 3 == 1 ? "fusion" : "frontier";
+            var source = Make(seed, i, panel, rng);
+            // Rotate within six-root blocks so a training species cannot encode
+            // the lake and guaranteed first-tier switches in OpportunityWorld.
+            // Reuse the existing reserve panel exactly for inspection.
+            int kind = held ? (i / 3) % 8 : (i + i / 6 + (seed == 79 ? 2 : 0)) % 6;
+            string species = HerdCases.Kinds[kind];
+            UnionCases.Endow(source, species, rng, held);
             Home(source).Inventory.Wood = rng.Next(65, 111);
             if (i < start) continue;
             var frozen = SaveCodec.Save(source);
-            for (int j = 0; j < Stocks.Length; ++j)
+            for (int j = 0; j < stocks.Length; ++j)
             {
                 var w = SaveCodec.Load(frozen);
                 var c = Home(w);
                 c.AnimalFood = c.AquaticFood = 0;
-                c.PlantFood = Stocks[j] * c.Population * w.Config.Consumption * w.Config.GenerationIntervals;
+                c.PlantFood = stocks[j] * c.Population * w.Config.Consumption * w.Config.GenerationIntervals;
                 int owner = TradeParticipation.OrdinarySlot(w);
-                UnionCases.Query(w, owner, Stocks.Length * i + j, panel, species, TradeGood.Food, Asks,
-                    args.Length == 4, reserves: args[0] == "--reserves");
+                UnionCases.Query(w, owner, stocks.Length * i + j, panel, species, TradeGood.Food, Asks,
+                    !relief && args.Length == 4, reserves: args[0] == "--reserves", relief: relief);
             }
         }
         return 0;
+    }
+
+    // Output only after projection. Retain realized first-turn use and animals,
+    // in addition to both decisions' aggregate accounts.
+    internal static object Relief(byte[] raw, int owner, double ask, LandscapeCases.Proposal[] proposals)
+    {
+        var ai = AiPlanning.Decide(SaveCodec.Load(raw));
+        ElderPlan Partner(WorldState w) => OpportunityCases.Standing(w, Peer(w), TradeGood.Food, ask, true, false);
+        object Run(LandscapeCases.Proposal order)
+        {
+            LandscapeCases.Effects first = null;
+            HarvestCases.Sources sources = null;
+            int animals = -1, closing = -1;
+            double paidWood = 0;
+            void Inspect(WorldState w, HashSet<int> own, TurnRecord record)
+            {
+                foreach (var deal in record.Trades)
+                {
+                    bool buyer = own.Contains(deal.Requester);
+                    if (buyer == own.Contains(deal.Responder)) continue;
+                    if ((buyer ? deal.Give : deal.Want) == TradeGood.Wood)
+                        paidWood += buyer ? deal.GiveQuantity : deal.WantQuantity;
+                }
+                var step = new LandscapeCases.Effects();
+                if (first == null) sources = HarvestCases.Summarize(record, own);
+                LandscapeCases.Observe(step, own, record, w);
+                closing = w.Herds.Where(h => own.Contains(h.DomesticCamp)).Sum(h => h.Animals);
+                if (first != null) return;
+                first = step;
+                animals = closing;
+            }
+            var both = LandscapeCases.Run(raw, owner, ai, order, new LandscapeAudit(), partner: Partner, inspect: Inspect);
+            if (first == null || animals < 0 || first.imports != 0 || first.deliveries != 0 ||
+                both.firstPeople != first.people || both.firstFood != first.food)
+                throw new InvalidOperationException("Unmatched first settlement");
+            return new { first, animals, closing, paidWood, both, sources };
+        }
+        return new { ask, native = Run(null), labels = proposals.Select(Run).ToArray() };
     }
 
     // Keep the original two-decision settlement intact and continue the
