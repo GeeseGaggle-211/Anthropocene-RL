@@ -109,6 +109,21 @@ def test_replay_matching_opening_and_no_fit_on_inspection(tmp_path, monkeypatch)
         w.resolve(path, PROBE, 83, town)
 
 
+def test_calibration_uses_one_pottery_account_per_requesting_opening():
+    x = np.zeros((5, 1, len(d.GOODS), 6))
+    x[:, 0, b.POT[0]] = [2, 4, 0, 4, 0, 0]
+    x[:, 0, b.POT[1]] = [2, 4, 0, 4, 0, 0]
+    y = np.zeros((5, 1, len(d.GOODS), len(d.VALUES)))
+    y[:2, 0, b.POT, d.VALUES.index("Output")] = 1
+    stats = report.accounts(x, y, np.array([2, 3]), np.array([True, True]))
+    assert list(stats) == ["Pots"]
+    assert stats["Pots"]["requests"] == 2
+    assert stats["Pots"]["projected"] == 0.5
+    assert stats["Pots"]["actual"] == 0.25
+    assert stats["Pots"]["unrealized"] == 0.5
+    assert stats["Pots"]["covered"] == 1
+
+
 def test_saved_requests_and_receipt_level_choice_losses():
     source = b.r.OUTPUT / "delivery.npz"
     base = b.r.arrays(source)

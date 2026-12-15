@@ -51,6 +51,54 @@ def variation(y, mid, sizes, valid):
     return result
 
 
+def accounts(public, actual, sizes, valid):
+    """Calibration of the full order by named physical production account.
+
+    Give each opening requesting an item one vote, split among its legal
+    occupations. Compare quantities for pots once across both techniques.
+    """
+    start = np.r_[0, sizes.cumsum()[:-1]]
+    table = {}
+    for j, name in enumerate(d.GOODS):
+        if j == b.POT[1]:
+            continue
+        cols = b.POT if j == b.POT[0] else [j]
+        planned = public[:, 0, cols, 0].sum(1)
+        requested = valid & (planned[start] > 0)
+        if not requested.any():
+            continue
+        made = actual[:, 0, cols, d.VALUES.index("Output")].sum(1)
+        low = public[:, 0, cols, 2].max(1)
+        high = public[:, 0, cols, 3].max(1)
+        y = b.ratio(made, planned)
+        z = b.ratio((low + high) / 2, planned)
+
+        def responsive(x, requested=requested):
+            delta = np.maximum.reduceat(x, start) - np.minimum.reduceat(x, start)
+            return requested & (delta > metric.EPS)
+
+        def mean(x, requested=requested):
+            average = np.add.reduceat(x.astype(float), start) / sizes
+            return float(average[requested].mean())
+
+        moves, visible = responsive(y), responsive(z)
+        table[name] = dict(
+            requests=int(requested.sum()),
+            positive=mean(made > 0),
+            possible=mean(high > 0),
+            unanticipated=mean((made > 0) & (high == 0)),
+            unrealized=mean((made == 0) & (high > 0)),
+            covered=mean((made >= low - metric.EPS) & (made <= high + metric.EPS)),
+            actual=mean(y),
+            projected=mean(z),
+            mae=mean(abs(y - z)),
+            changes=int(moves.sum()),
+            missed=int((moves & ~visible).sum()),
+            spurious=int((~moves & visible).sum()),
+        )
+    return table
+
+
 def shifts(data):
     n = data["sizes"]
     y = data["truth"][..., J]
@@ -133,7 +181,11 @@ def summary(data, base):
             atol=2e-6,
             rtol=2e-6,
         )
-    return dict(**result, per_fit=individual, activity=activity)
+    by_account = {
+        k: accounts(data["public"], base["details"], data["sizes"], mask)
+        for k, mask in panels.items()
+    }
+    return dict(**result, per_fit=individual, activity=activity, accounts=by_account)
 
 
 def run(path, out):
