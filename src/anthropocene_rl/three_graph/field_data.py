@@ -117,10 +117,15 @@ def receipts(raw):
     return records[1:], records[0], np.array([measured(s) for s in steps[1:]], dtype=np.float32)
 
 
-def audit_pair(a, q):
+def audit_pair(a, q, *, nearby=False):
     f = a["field"]
-    half = math.sqrt(750)
-    if not math.isclose(q["field"], f * half if f < half else f / half, rel_tol=1e-6):
+    if nearby:
+        index = max(0, min(15, math.floor(16 * math.log(f, 750))))
+        factor = 750 ** ((1 if index % 2 == 0 else -1) / 16)
+    else:
+        half = math.sqrt(750)
+        factor = half if f < half else 1 / half
+    if not math.isclose(q["field"], f * factor, rel_tol=1e-6):
         raise ValueError("incorrect sister field")
     if any(
         a[k] != q[k] for k in ("index", "species", "dairy", "grass", "site", "q", "good", "rules")
@@ -219,8 +224,10 @@ def features(models, spec, rows):
     return result
 
 
-def blocks(path, seed, count, *, sample=False):
+def blocks(path, seed, count, *, sample=False, nearby=False):
     held = seed == 83
+    if nearby and seed not in SEEDS:
+        raise ValueError("nearby comparisons are training only")
     directory = "gradient" if held else "herds"
     replay = path.parent / directory / f"{seed}.jsonl.gz"
     file = path / (("test-" if sample else "") + f"{seed}.gz")
@@ -237,7 +244,10 @@ def blocks(path, seed, count, *, sample=False):
                     if q["species"] != h.SINGLE[j % 6 // 2] or q["dairy"] != bool(j % 2):
                         raise ValueError("species panel")
                     if j < 6:
-                        if json.loads(next(old)) != q:
+                        original = json.loads(next(old))
+                        if nearby:
+                            audit_pair(original, q, nearby=True)
+                        elif original != q:
                             raise ValueError("unmatched original fit case")
                         pairs.append(q)
                     else:
@@ -249,9 +259,11 @@ def blocks(path, seed, count, *, sample=False):
             raise ValueError("extra observation")
 
 
-def run(path, seed, out, *, sample=False, extra_inspection=None):
+def run(path, seed, out, *, sample=False, extra_inspection=None, nearby=False):
     if extra_inspection is not None and (seed != 83 or sample):
         raise ValueError("extra openings are for inspection only")
+    if nearby and (extra_inspection is not None or seed not in SEEDS):
+        raise ValueError("invalid field collection")
     models, spec = encoders(path)
     held = seed == 83
     size = 1 if sample else (g.STARTS if held else h.TRAIN)
@@ -267,7 +279,11 @@ def run(path, seed, out, *, sample=False, extra_inspection=None):
         buffer.clear()
         index += 1
 
-    rows = blocks(path, seed, size, sample=sample) if extra_inspection is None else extra_inspection
+    rows = (
+        blocks(path, seed, size, sample=sample, nearby=nearby)
+        if extra_inspection is None
+        else extra_inspection
+    )
     for q, bands, y in rows:
         query = g.public_key(q)
         digest = hashlib.sha256(bands.tobytes()).hexdigest()

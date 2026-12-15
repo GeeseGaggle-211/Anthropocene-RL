@@ -71,3 +71,47 @@ actual switches as before. Include full 16-way menu and bid losses
 and measured harvest, missing food, animals and consumption. Check
 the influence of layout and start. Preserve counts of informative
 pairs and both optimizer initializations.
+
+## Which changes can a public actor distinguish?
+
+The comparison holds all four training states fixed. Their 3,072
+physical instances across 128 fitting starts yield **2,244 distinct
+public inputs**. The identifier covers the observation, good, public
+history and tokens of all submissions. The archive separately checks
+that all 48 public projections agree when the identifiers match.
+The [observation](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/ElderObservation.cs#L155-L169)
+exposes land in bands. Two patches can support different harvests
+inside one band. Neither a better decoder nor a different encoder can
+reliably distinguish two identical public cases with identical memory.
+
+Each row below contains 1,536 paired contrasts. The first compares
+remote herding to local farming. The other two hold the destination
+constant. The last column is the root mean square of the change in
+herding advantage in units of harvest.
+
+| Comparison | Spacing | Publicly identical | Active | Switches | Hidden switches | Distinguishable switches | Starts with switches | RMS |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Change job and destination | Far | 0 | 1,266 | 267 | 0 | 267 | 38 | 35.68 |
+| Change job and destination | Near | 828 | 1,301 | 62 | 18 | 44 | 21 | 19.78 |
+| Stay home | Far | 0 | 1,280 | 192 | 0 | 192 | 21 | 38.20 |
+| Stay home | Near | 828 | 1,302 | 40 | 2 | 38 | 8 | 17.78 |
+| Stay away | Far | 0 | 1,280 | 192 | 0 | 192 | 21 | 38.20 |
+| Stay away | Near | 828 | 1,302 | 40 | 2 | 38 | 8 | 17.78 |
+
+Counting switches alone can overstate the cost of insufficient
+visibility. Let $d_1,d_2$ denote signed harvest advantages on the
+two sides. On each hidden material switch any common deterministic
+choice loses at least $\min(|d_1|, |d_2|)$ summed over both sides.
+Dividing the sum of those losses by 3,072 gives a lower bound of
+.0227 harvest units per state for the joint change, and .0010
+for either fixed destination. This is a bound on the fitting
+examples. The inspections have their own information limits.
+
+The two fixed-destination contrasts are nearly duplicates. Together
+they supply two of three terms in the focused loss. Training
+standardizes differences using one pooled scale for both distances.
+The nearby pairs therefore contain fewer switches, smaller changes
+and many pairs for which a deterministic predictor cannot change its
+answer. Near versus far tests all of these properties together.
+An improvement would not identify distance alone as its cause.
+Individual programs are still supervised even when a pair matches.

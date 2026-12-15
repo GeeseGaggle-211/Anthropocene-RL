@@ -171,7 +171,7 @@ internal static class HerdCases
         return ids.Select(id => (float)w.Tiles[id].PotentialFood).ToArray();
     }
 
-    private static void Sample(int seed, int i, Random rng, bool withFood, bool gradient, bool audit, bool forecast, bool uneven)
+    private static void Sample(int seed, int i, Random rng, bool withFood, bool gradient, bool audit, bool forecast, bool uneven, bool nearby)
     {
         bool held = seed == 83;
         var world = Make(seed, i, "fusion", rng);
@@ -199,6 +199,14 @@ internal static class HerdCases
             double half = Math.Sqrt(750);
             float f = fields[0];
             fields = new[] { f, (float)(f < half ? f * half : f / half) };
+            if (nearby)
+            {
+                // Toggle the final bit of the log bin, using the original
+                // member for both to avoid different rounding at the edges.
+                int bin = Math.Clamp((int)Math.Floor(16 * Math.Log(f) / Math.Log(750)), 0, 15);
+                double factor = Math.Pow(750, (bin % 2 == 0 ? 1 : -1) / 16.0);
+                fields = fields.Select(x => (float)(x * factor)).ToArray();
+            }
         }
         if (gradient)
         {
@@ -368,17 +376,18 @@ internal static class HerdCases
         int seed = int.Parse(args[1], CultureInfo.InvariantCulture);
         int n = int.Parse(args[2], CultureInfo.InvariantCulture);
         if (seed is not (73 or 79 or 83) || n < 1 || n > (seed == 83 ? 32 : 64)) return 2;
-        bool uneven = args[0] == "--uneven-fields";
+        bool nearby = args[0] == "--field-neighbors";
+        bool uneven = args[0] is "--uneven-fields" or "--field-transfer";
         if (uneven && n > 16) return 2;
         bool gradient = uneven || args[0] is "--herd-gradient" or "--gradient-ordinary" or "--gradient-forecast";
-        bool forecast = uneven || args[0] is "--herd-forecast" or "--gradient-forecast";
+        bool forecast = uneven || nearby || args[0] is "--herd-forecast" or "--gradient-forecast";
         bool audit = args[0] is "--herd-ordinary" or "--gradient-ordinary";
         if (((gradient || audit) && seed != 83) || (forecast && !gradient && seed == 83)) return 2;
         var rng = new Random(seed);
-        int skip = uneven ? 19315213 : gradient ? 8034253 : 6000143;
+        int skip = args[0] == "--field-transfer" ? 27687427 : uneven ? 19315213 : gradient ? 8034253 : 6000143;
         for (int k = 0; k < skip; k++) rng.Next();
         for (int i = 0; i < n; i++)
-            Sample(seed, i, rng, gradient || forecast || args[0] == "--herd-food", gradient, audit, forecast, uneven);
+            Sample(seed, i, rng, gradient || forecast || args[0] == "--herd-food", gradient, audit, forecast, uneven, nearby);
         return 0;
     }
 }
