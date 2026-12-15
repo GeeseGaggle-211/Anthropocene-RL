@@ -265,3 +265,20 @@ addition once. It samples a subset of permutations. It is neither
 an independently fitted policy nor an expectation over all possible
 mismatches. Keep singletons unchanged. Use the same local arms,
 starts, openings and forecasts without fitting any new parameters.
+
+### Which other outcomes matter?
+
+On the wide menus, forecasts of differences in other quantities made
+the largest contribution for three questions. As an exploratory
+follow-up, block both predictions for one named physical outcome
+at a time. Keep the direct policy and the other 42 pairs of
+predictions exactly as fitted. Measure the change in expected
+physical return, on edited orders and fresh orders separately.
+Recover the earlier result for keeping only the other predictions
+when the channel removed matches the question. Include the
+individual fits and the generated map and town breakdowns. A
+difference under a single deletion measures dependence conditional
+on the remaining features. It cannot uniquely allocate credit
+among redundant forecasts or identify the effect of retraining.
+The sum of these differences need not equal the gain of the link.
+No ranking from this comparison will determine training settings.
