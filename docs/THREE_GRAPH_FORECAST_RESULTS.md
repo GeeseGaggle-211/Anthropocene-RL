@@ -88,7 +88,8 @@ The first row measures reliance. The second is the better comparison
 for deciding whether to add the connection. The last tests the
 whole change to representation and prediction. Relative to the
 original representation the clearest improvements were in the
-number of project types receiving work and the number of trades.
+number of new project types with positive output and the
+number of exchanges with other owners over two decisions.
 Neither measure assigns economic value to that activity.
 
 When choosing the **highest score** on the same menus, trees beat
@@ -496,9 +497,25 @@ management and the quality of subsequent plans deserve testing.
 
 ## Architecture implications
 
-The [paired error analysis](THREE_GRAPH_SHARED_ERRORS.md) asks
-how much of a failure is shared at the same openings and how
-much an alternative prediction could have recovered.
+The [paired error analysis](THREE_GRAPH_SHARED_ERRORS.md) found
+that **98 of the 211** wide menus with different population
+outcomes defeated all six linked fits. None ranked a best order
+first, even in a tie. **Across all 384 openings**, the six
+fits averaged a deficit relative to native of 6.99 people per
+100 starting people, counting shortfalls
+before averaging. Of that, 3.11 came from missing offers, 1.67
+persisted across all six after allowing for the missing offers,
+and 2.21 depended on which fit acted. The average difference
+in loss across the 384 openings between architectures was 2.51 people per 100, close
+to the 2.48 difference between initializations. Those last two
+numbers measure differences relative to the best offered order.
+
+With destination information and the extra practice, 18 cases
+where all six missed the best order gained at least one fit
+that ranked it first. Six new cases lost that property. This is
+the matched change from 99 to 87 shared misses within the
+movement experiment, which uses a revised treatment of returning
+workers.
 
 The evidence identifies several failures shared by all three models.
 Keep all three comparators for pretraining. The [routing test](THREE_GRAPH_ROUTING.md)

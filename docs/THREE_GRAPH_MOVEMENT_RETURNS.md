@@ -584,8 +584,9 @@ extra outcomes enters an observation.
 The following table switches to **actual quantities, higher is
 better for the stated question**. The Elder chooses separately
 for each row. Count first people per 100 initial people, first
-food per 100 units of need, project types receiving first work
-per 100 openings and trades over two decisions per 100 openings.
+food per 100 units of need, new project types with positive first
+output per 100 openings and trades with outsiders over two decisions
+per 100 openings.
 Native can choose outside the test menu. Best is the highest
 available outcome for that one question in hindsight. Before
 and after are the same two treatments as above. The architecture

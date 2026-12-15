@@ -354,3 +354,25 @@ def test_destination_forecasts_and_conditional_examples():
         ]
         assert len(probs) == 6
         printed(amount, 100 * (task["best"][q] - mean(probs)))
+
+
+def test_population_errors_shared_at_the_same_opening():
+    a = read("shared-errors")
+    linked = a["visibility"]["wide/all"]["linked"]
+    assert linked["no_best"][0] == 98 and linked["changing"][0] == 211
+    assert a["visibility"]["wide/maps"]["linked"]["no_best"][0] == 96
+    greedy, native = linked["top"], linked["native"]
+    for key, n in [
+        ("architecture", "2.51"),
+        ("initialization", "2.48"),
+        ("mean", "4.93"),
+        ("common", "2.54"),
+        ("with_tree", "1.48"),
+    ]:
+        printed(n, 100 * greedy[key][0])
+    printed("6.99", 100 * native["mean"][0])
+    printed("3.11", 100 * native["unavailable"][0])
+    printed("1.67", 100 * (native["common"][0] - native["unavailable"][0]))
+    printed("2.21", 100 * (native["mean"][0] - native["common"][0]))
+    paired = a["movement"]["wide/all"]["changes"]["same/prior to extra/projected"]
+    assert [paired[k][0] for k in ("both", "recovered", "introduced")] == [81, 18, 6]

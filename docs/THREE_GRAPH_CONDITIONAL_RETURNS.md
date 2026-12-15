@@ -275,9 +275,10 @@ use the controls in this experiment for this comparison.
 Each entry is again an amount missed. Cost chooses the largest
 predicted physical advantage from the subject model, reversing
 the sign for unmet demand. Actor uses its dedicated choice scores.
-First and later are people. Capital counts types of new project
-with positive work. Trade counts successful exchanges over two
-decisions. Both counts are per 100 openings. Unmet is excess
+First and later are people. Capital counts distinct types of new
+project with positive output in the first decision. Trade counts
+exchanges with outsiders over two decisions. Both counts are per
+100 openings. Unmet is excess
 above the smallest attainable first shortfall per 100 units of
 opening need. A dash indicates no public arithmetic for that
 question.

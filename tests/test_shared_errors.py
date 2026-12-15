@@ -136,3 +136,18 @@ def test_underlying_held_choices_match_including_unmet_demand(key, source):
                 selected = np.array(prev[method])[[models.index(k) for k in ids], :count]
                 gap = (np.asarray(prev["best"][:count]) - selected.mean(0)) * sign
                 np.testing.assert_allclose(v[rule]["mean"], gap, rtol=0, atol=1.2e-8)
+
+
+def test_four_way_optimum_depends_on_which_questions_vary():
+    with np.load(OUT / "forecast-fresh.npz", allow_pickle=False) as inputs:
+        amounts = inputs["truth"]
+        widths = inputs["limits"][:, -1]
+    changing = simultaneous = both = 0
+    for start, n in zip(widths.cumsum() - widths, widths, strict=True):
+        y = amounts[start : start + n]
+        varies = bool((np.ptp(y, 0) > 1e-7).all())
+        joint = bool(((y.max(0) - y <= 1e-7).all(1)).any())
+        changing += varies
+        simultaneous += joint
+        both += joint and varies
+    assert (len(widths), changing, simultaneous, both) == (384, 41, 149, 0)
