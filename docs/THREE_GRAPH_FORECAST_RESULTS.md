@@ -23,6 +23,15 @@ shows where adding examples of competing jobs helped. The
 [longer deployments](#repeating-the-decision-over-a-century) used
 earlier controllers. They establish the scale of the problem.
 
+The follow-up tests apply the direct connection to
+[repeated decisions](THREE_GRAPH_FORECAST_PLAY.md) with two proposal
+generators. [Unilateral comparisons](THREE_GRAPH_FORECAST_COUNTERFACTUALS.md)
+separate the offered programs from the choice and the response of
+the other players. Some early owners have no workforce decision.
+The [destination forecasts](THREE_GRAPH_MOVEMENT_RETURNS.md) and
+[comparisons within a single party](THREE_GRAPH_CONDITIONAL_RETURNS.md)
+test how an Elder could still learn from those openings.
+
 ## What changed in the experiment
 
 1. **Public state.** Expose the existing stocks, occupations, service
