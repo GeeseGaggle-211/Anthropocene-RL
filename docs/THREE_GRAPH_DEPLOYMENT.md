@@ -35,11 +35,32 @@ Report age, physical time, end population, exposure over time, unmet
 demand, production and its sources, capital, work and trade alongside
 native ratios. Track whether opening the economic choice changes
 how many work orders get made, how often they yield output and the
-shares of idle and assigned workers. The whole world uses each
+shares of idle and assigned workers. All assigned roles together
+partition the resident population. Idle and material work come out
+of the Gatherer assignment. Use accepted food gatherers before
+expedition departure for the food share and report the gross assignment
+separately. These are per-decision labor counts and can include a
+person across several turns. The whole world uses each
 policy. The result blends choices by an Elder with changes in its
 counterparties. A corrected policy can influence every later
 observation. Paired random keys improve comparison but do not
 guarantee identical evolved histories.
+
+The [trade eligibility test](THREE_GRAPH_PARTICIPATION.md) identified
+an asymmetry for the player at slot zero under manual versus native
+management. The map deployments preserve the original owners, including
+slot zero where present. The paired ordinary town interventions provide
+a separate comparison.
+
+In the raw archive, `filled` means any positive output on an explicit
+work item. The historical `capital` counter is the number of positive
+infrastructure receipts, including maintenance and excluding housing.
+For the construction comparison count the six named projects with
+positive output across all camps once per type per world turn. Sum
+over the trajectory as `project_turns`. Count positive canal, civic
+and sanitation upkeep types separately as `maintenance_turns`. A
+fractional output counts as activity and can leave a project unfinished.
+These metrics use the [production records](../tools/CapitalProbe/WegoCases.cs#L69-L71).
 
 The 83 trajectories are reused for diagnosis. These outcomes cannot
 choose a training variant or establish that a change will transfer to

@@ -23,8 +23,11 @@ def labor(row):
     total = Counter()
     for step in row["log"]:
         total.update(step["audit"])
-    roles = sum(n for k, n in total.items() if k.startswith("labor/"))
-    residents = roles + total["idle"]
+    # Idle and the material crews are subsets of the assigned gatherers.
+    residents = sum(n for k, n in total.items() if k.startswith("labor/"))
+    material = total["labor/Gatherer"] - total["idle"] - total["gather"]
+    if material < -1e-5:
+        raise ValueError("inconsistent gatherer receipt")
 
     def share(jobs):
         return sum(total["labor/" + job] for job in jobs) / max(1, residents)
@@ -35,7 +38,9 @@ def labor(row):
         farming=share(("Farmer",)),
         husbandry=share(("Herder",)),
         fishing=share(("Fisher",)),
-        collecting=share(("Gatherer",)),
+        collecting=total["gather"] / max(1, residents),
+        material_gathering=max(0.0, material) / max(1, residents),
+        assigned_gatherers=share(("Gatherer",)),
         stewards=share(("Steward",)),
         builders=share(("Builder",)),
         upkeep=sum(total["filled/" + x] for x in ("CivicMaintenance", "SanitationMaintenance")),

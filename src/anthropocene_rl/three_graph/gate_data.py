@@ -107,7 +107,9 @@ def features(b, actors):
     if not layout:
         return {}, layout
     offset = torch.cat([c.logits(v) for v in b.graph.views])
-    ledgers = [prev.Ledger(v).opening() for v in b.graph.views]
+    ledgers = {
+        i: prev.Ledger(b.graph.views[i]).opening() for i in sorted({a for a, _, _ in layout})
+    }
     mask = torch.tensor([[bool(g) for g in rows] for _, _, rows in layout])
     parts = dict(ledger=np.stack([ledgers[i] for i, _, _ in layout]), mask=mask.numpy())
     for k, model in actors.items():

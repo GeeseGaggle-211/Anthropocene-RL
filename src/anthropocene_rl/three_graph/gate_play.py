@@ -83,13 +83,18 @@ class Calibrated:
         return self.models[name](x, prior, mask)[0]
 
     @torch.no_grad()
-    def generate(self, b, streams):
-        raw, layout = d.features(b, self.actors)
+    def generate(self, b, streams, *, only=None):
+        actors, names = self.actors, self.names
+        if only is not None:
+            if only not in self.names:
+                raise ValueError("unknown deployed policy")
+            arm, _, seed = p.METHODS[only]
+            k = p.a.key(arm, seed)
+            actors, names = {k: actors[k]}, (only,)
+        raw, layout = d.features(b, actors)
         offset = torch.cat([d.c.logits(v) for v in b.graph.views])
-        original = {
-            k: model.logits(b, model.observe(b), offset) for k, model in self.actors.items()
-        }
-        for name in self.names:
+        original = {k: model.logits(b, model.observe(b), offset) for k, model in actors.items()}
+        for name in names:
             arm, _, seed = p.METHODS[name]
             scores = original[p.a.key(arm, seed)]
             head = [{} for _ in b.graph.views]
