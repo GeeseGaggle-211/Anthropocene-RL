@@ -155,7 +155,7 @@ class Policy(nn.Module):
         a, m, logits = self(x)
         return a * self.scale + self.level, m * self.cost_scale, logits
 
-    def losses(self, x, y, sizes, owner):
+    def losses(self, x, y, sizes, owner, *, choice_loss=choices):
         a, m, logits = self(x)
         weights = base.loss_weight(owner, len(sizes))
 
@@ -167,7 +167,7 @@ class Policy(nn.Module):
 
         resid = a - (y - self.level) / self.scale
         cost = center(m - y / self.cost_scale)
-        policy = choices(logits, y, sizes, self.frequency, targets=self.targets)
+        policy = choice_loss(logits, y, sizes, self.frequency, targets=self.targets)
         if not self.supervise:
             return y.new_zeros(()), y.new_zeros(()), policy
         return mse(resid) + mse(center(resid)), mse(cost), policy
@@ -198,6 +198,7 @@ def train(
     targets=objectives,
     fields=d.FIELDS,
     goals=d.GOALS,
+    choice_batches=None,
 ):
     if seed not in SEEDS or "muted" in variants:
         raise ValueError("unknown initialization or separate mute fit")
@@ -211,6 +212,11 @@ def train(
     groups = torch.arange(len(y)).split(sizes.tolist())
     indices = torch.cat([groups[i] for i in perm])
     order = [torch.randperm(len(sizes) // BATCH, generator=gen).tolist() for _ in range(epochs)]
+    objectives_by_batch = (
+        [choices] * (len(sizes) // BATCH) if choice_batches is None else choice_batches(rows, perm)
+    )
+    if len(objectives_by_batch) * BATCH != len(sizes):
+        raise ValueError("incorrect number of training blocks")
     for arm in arms:
         actor = key(arm, seed)
         for variant in variants:
@@ -225,7 +231,7 @@ def train(
             for batches in order:
                 history = []
                 for j in batches:
-                    losses = policy.losses(*blocks[j])
+                    losses = policy.losses(*blocks[j], choice_loss=objectives_by_batch[j])
                     optimizer.zero_grad(set_to_none=True)
                     sum(losses).backward()
                     for module in (
