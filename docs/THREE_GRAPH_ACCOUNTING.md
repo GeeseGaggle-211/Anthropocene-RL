@@ -65,3 +65,90 @@ unrestricted planner. Keep consumption, missed production and ending
 herds visible alongside receipts. This is an inference-time feature
 ablation on a fixed data set. It changes no native mechanics and
 implies no preference for liquidation.
+
+## Findings on the original menus
+
+Extra labels helped when they described *different economic events*.
+Doubling up the aggregate labels changed graph regret from 62.14 to
+59.23. Predicting the sources separately reduced it to 28.29. All
+results below average two initialization-specific decisions after
+ranking, with one weight per opening. The [record](../evidence/three-graph-elder/opportunity/accounting.json)
+keeps each initialization, observation panel, ordinary forecast and
+cost head separately.
+
+| Dedicated selection | Aggregate | Repeated | Rotated | Sources | Bid loss with repeated / rotated / sources |
+|---|---:|---:|---:|---:|---:|
+| Graph | 62.14 | 59.23 | 39.12 | 28.29 | .180 / .221 / .252 |
+| Flat | 39.64 | 38.93 | 23.57 | 25.00 | .270 / .287 / .307 |
+| Combined | 44.00 | 45.14 | 25.13 | 24.92 | .212 / .248 / .231 |
+
+The first four columns use food missed among the irregular options,
+before slaughter. Interaction ridge missed 24.98 and trees missed
+36.97. The ordinary heads with repeated labels missed 72.04, 51.37
+and 55.84, compared with 41.86, 33.86 and 32.82 with sources.
+Exposing distinct physical targets helped both heads. Bid loss
+measures a different decision on the grid of matched workers and
+prices. The same auxiliary supervision did not consistently help trade.
+
+For graph, the rotated auxiliary targets gave 25.90 and 52.34 across
+the two starts. Separate physical targets gave 26.43 and 30.15.
+The means obscure a reversal between starts. Flat and combined gained
+from the additional physical information even when its coordinates
+were mixed. These data support collecting the physical components.
+Which target basis is desirable remains open.
+
+## A public calculation explains much of the livestock gap
+
+There were 19,022 offers with 1,342 positive slaughter receipts. The
+opening calculation predicted a positive value on 1,338 and was
+accurate to .0001 food on 18,862 of all offers. Mean absolute error
+was .99 food overall, 13.99 conditional on actual slaughter and at
+most 150 here. The low unconditional error includes many zeros.
+[Native culling](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/HerdLabour.cs#L542-L583)
+uses the herds present at execution, with integer apportionment.
+The estimate uses the opening herds and fractional apportionment.
+The simple rule is an approximation for these orders.
+
+Each cell in the first three numeric columns below gives the food
+receipts missed on the entire menu. Direct uses a trained receipt
+score. The third column adds the public estimate to predicted
+production without slaughter. The last two columns show outcomes
+of that third choice. The first three models use the dedicated head
+with source supervision.
+
+| Selector | Production alone | Direct | Production plus estimated meat | Unmet need | Ending animals |
+|---|---:|---:|---:|---:|---:|
+| Graph | 2,236.40 | 296.60 | 7.73 | 15.51 | 20.52 |
+| Flat | 2,201.23 | 309.06 | 7.23 | 15.18 | 20.50 |
+| Combined | 2,224.35 | 278.53 | 6.80 | 15.26 | 20.50 |
+| Interaction ridge | 2,178.45 | 22.71 | 7.20 | 15.97 | 20.50 |
+| Exposure ridge | 2,086.47 | 1,951.87 | 6.29 | 15.72 | 20.56 |
+| Trees | 2,260.40 | 109.86 | 8.52 | 14.98 | 20.44 |
+
+The opening meat estimate by itself missed 32.98. Even the oracle
+maximizing receipts consumed only 551.26, left 14.94 unmet and
+retained 20.64 animals. Native consumed 563.24, left 4.22 unmet
+and retained 31.99. It received 1,446.92 food against the oracle's
+2,837.55. Much of the additional food wound up in inventory. Retaining
+an animal, consuming food and obtaining receipts have different
+consequences. This comparison makes no long-run judgment about them.
+
+## Reproduction
+
+Use the [harvest streams, checkpoints and archive](THREE_GRAPH_HARVEST.md#reproduction)
+and the fixed public species yields from [herds](THREE_GRAPH_HERDS.md).
+The comparison requires the original forecasts to reproduce every
+saved selection before constructing any new metrics. The [numeric
+archive](../evidence/three-graph-elder/opportunity/accounting.npz)
+stores primary scores, action indices and public meat estimates.
+The simulator probe only runs in the live unit test.
+
+```bash
+tg=anthropocene_rl.three_graph
+for s in 73 79
+do
+    python -m "$tg.accounting_probe" "$lab/harvest" --seed "$s"
+done
+python -m "$tg.accounting_report" "$lab/harvest" --out "$out"
+ANTHROPOCENE_CAPITAL_PROBE="$probe" python -m pytest -q tests/test_accounting_probe.py
+```
