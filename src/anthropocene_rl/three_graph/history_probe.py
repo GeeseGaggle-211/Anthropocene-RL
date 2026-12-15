@@ -162,8 +162,8 @@ class Forecast(nn.Module):
             nn.Linear(32 + 21 + 3, 96), nn.GELU(), nn.Linear(96, 6 * len(FIELDS))
         )
 
-    def forward(self, b):
-        g, ids, q, flat, hist = b
+    def encode(self, b):
+        g, ids, q, flat, _ = b
         parts = [flat] if self.flat else []
         if self.graph:
             ctx = self.graph.observe(g)
@@ -177,11 +177,16 @@ class Forecast(nn.Module):
                     scores[q][:, :, :3].flatten(1),
                 ]
             )
-        z = self.state(torch.cat(parts, 1))
+        return self.state(torch.cat(parts, 1))
+
+    def forward(self, b):
+        return self.decode(self.encode(b), b[-1])
+
+    def decode(self, z, hist):
         common = torch.cat([z[:, None].expand(-1, hist.size(1), -1), hist], -1)
-        jobs = torch.eye(3).expand(len(flat), hist.size(1), -1, -1)
+        jobs = torch.eye(3).expand(len(z), hist.size(1), -1, -1)
         context = torch.cat([common[:, :, None].expand(-1, -1, 3, -1), jobs], -1)
-        return self.terms(context).reshape(len(flat), hist.size(1), 3, 6, len(FIELDS))
+        return self.terms(context).reshape(len(z), hist.size(1), 3, 6, len(FIELDS))
 
 
 def value(y, charges=CHARGES):

@@ -1,0 +1,1245 @@
+{
+  "train": {
+    "actions": 28794,
+    "changed": 657,
+    "hidden_pairs": 0,
+    "known/Carpentry": 871,
+    "known/Construction": 865,
+    "known/Dairying": 651,
+    "known/FishWeirs": 544,
+    "known/Irrigation": 426,
+    "known/KilnFiring": 431,
+    "known/Netmaking": 644,
+    "known/Plough": 404,
+    "known/Pottery": 855,
+    "known/Toolmaking": 867,
+    "known/Weaving": 1048,
+    "offered/CivicFocus": 3840,
+    "offered/Dispatch": 1232,
+    "offered/Economy": 1280,
+    "offered/FissionPolicy": 3840,
+    "offered/ImmigrationPolicy": 3840,
+    "offered/Move": 7680,
+    "offered/NoOp": 1280,
+    "offered/activity": 7680,
+    "offered/assign/Builder": 865,
+    "offered/assign/Carpenter": 871,
+    "offered/assign/ClayMiner": 855,
+    "offered/assign/Craftsperson": 1280,
+    "offered/assign/Farmer": 1280,
+    "offered/assign/Fisher": 1280,
+    "offered/assign/Gatherer": 1280,
+    "offered/assign/Herder": 1280,
+    "offered/assign/Potter": 855,
+    "offered/assign/Steward": 1280,
+    "offered/assign/Stonecutter": 867,
+    "offered/assign/Toolmaker": 867,
+    "offered/assign/Weaver": 1048,
+    "offered/assign/Woodcutter": 871,
+    "offered/craft/AnimalFabric": 1280,
+    "offered/craft/CanalConstruction": 10936,
+    "offered/craft/CanalMaintenance": 426,
+    "offered/craft/CivicConstruction": 1280,
+    "offered/craft/CivicMaintenance": 1280,
+    "offered/craft/Cloth": 1280,
+    "offered/craft/FarmTools": 1280,
+    "offered/craft/FishingTools": 1280,
+    "offered/craft/HandTools": 1280,
+    "offered/craft/HerdingTools": 1280,
+    "offered/craft/Housing": 1280,
+    "offered/craft/HousingMaterial": 1280,
+    "offered/craft/KilnConstruction": 323,
+    "offered/craft/KilnPots": 431,
+    "offered/craft/LightHousing": 1280,
+    "offered/craft/Pots": 1280,
+    "offered/craft/SanitationConstruction": 865,
+    "offered/craft/SanitationMaintenance": 865,
+    "offered/craft/Tools": 867,
+    "offered/craft/WeirConstruction": 213,
+    "offered/expedition/Clay": 1280,
+    "offered/expedition/Stone": 1280,
+    "offered/expedition/Wood": 1280,
+    "offered/extract/Clay": 1280,
+    "offered/extract/Stone": 1280,
+    "offered/extract/Wood": 1280,
+    "offered/fish": 1280,
+    "offered/livestock/antelope": 1280,
+    "offered/livestock/bison": 1280,
+    "offered/livestock/camel": 1280,
+    "offered/livestock/cattle": 1280,
+    "offered/livestock/goat": 1280,
+    "offered/livestock/horse": 1280,
+    "offered/pasture": 21760,
+    "offered/value/AnimalFabric": 1280,
+    "offered/value/Clay": 1280,
+    "offered/value/Cloth": 1280,
+    "offered/value/FarmTools": 1280,
+    "offered/value/Food": 1280,
+    "offered/value/HandTools": 1280,
+    "offered/value/HousingMaterial": 1280,
+    "offered/value/LightHousing": 1280,
+    "offered/value/Pots": 1280,
+    "offered/value/Stone": 1280,
+    "offered/value/Wood": 1280,
+    "positive/AnimalFabric": 1747,
+    "positive/CanalConstruction": 384,
+    "positive/CanalMaintenance": 179,
+    "positive/Carpentry": 148,
+    "positive/CivicConstruction": 1411,
+    "positive/CivicMaintenance": 1366,
+    "positive/Cloth": 1801,
+    "positive/Construction": 1506,
+    "positive/Dairying": 2306,
+    "positive/FarmTools": 22108,
+    "positive/FishWeirs": 1503,
+    "positive/FishingTools": 4272,
+    "positive/HandTools": 2187,
+    "positive/HerdingTools": 4695,
+    "positive/Housing": 1429,
+    "positive/HousingMaterial": 5291,
+    "positive/Irrigation": 1949,
+    "positive/KilnConstruction": 319,
+    "positive/KilnFiring": 0,
+    "positive/KilnPots": 196,
+    "positive/LightHousing": 1461,
+    "positive/Netmaking": 412,
+    "positive/Plough": 114,
+    "positive/Pots": 1530,
+    "positive/Pottery": 0,
+    "positive/SanitationConstruction": 886,
+    "positive/SanitationMaintenance": 829,
+    "positive/Toolmaking": 26,
+    "positive/Tools": 1083,
+    "positive/Weaving": 244,
+    "positive/WeirConstruction": 205,
+    "positive/animals": 28794,
+    "positive/expedition": 4390,
+    "positive/extraction": 10051,
+    "positive/fish": 28794,
+    "positive/food": 12774,
+    "positive/grazing": 14246,
+    "positive/intensity": 28794,
+    "positive/land": 28794,
+    "positive/paid": 7562,
+    "positive/payment": 2439,
+    "positive/people": 28794,
+    "positive/products": 28794,
+    "positive/purchase": 2460,
+    "positive/received": 7562,
+    "positive/shortage": 27983,
+    "positive/slaughter": 1608,
+    "positive/sold": 728,
+    "positive/stratification": 14106,
+    "positive/timber": 339,
+    "positive/traction": 2021,
+    "requested/CivicFocus": 28794,
+    "requested/Economy": 28794,
+    "requested/FissionPolicy": 28794,
+    "requested/ImmigrationPolicy": 28794,
+    "requested/assign/Builder": 8980,
+    "requested/assign/Carpenter": 7711,
+    "requested/assign/ClayMiner": 1338,
+    "requested/assign/Craftsperson": 15537,
+    "requested/assign/Farmer": 28794,
+    "requested/assign/Fisher": 28794,
+    "requested/assign/Gatherer": 28794,
+    "requested/assign/Herder": 28794,
+    "requested/assign/Potter": 2635,
+    "requested/assign/Steward": 2307,
+    "requested/assign/Stonecutter": 1413,
+    "requested/assign/Toolmaker": 3267,
+    "requested/assign/Weaver": 7298,
+    "requested/assign/Woodcutter": 1362,
+    "requested/craft/AnimalFabric": 2220,
+    "requested/craft/CanalConstruction": 656,
+    "requested/craft/CanalMaintenance": 578,
+    "requested/craft/CivicConstruction": 2265,
+    "requested/craft/CivicMaintenance": 2246,
+    "requested/craft/Cloth": 2259,
+    "requested/craft/FarmTools": 6132,
+    "requested/craft/FishingTools": 5618,
+    "requested/craft/HandTools": 2220,
+    "requested/craft/HerdingTools": 6262,
+    "requested/craft/Housing": 2240,
+    "requested/craft/HousingMaterial": 6227,
+    "requested/craft/KilnConstruction": 489,
+    "requested/craft/KilnPots": 622,
+    "requested/craft/LightHousing": 2234,
+    "requested/craft/Pots": 2052,
+    "requested/craft/SanitationConstruction": 1369,
+    "requested/craft/SanitationMaintenance": 1382,
+    "requested/craft/Tools": 1463,
+    "requested/craft/WeirConstruction": 331,
+    "requested/expedition/Clay": 1486,
+    "requested/expedition/Stone": 1464,
+    "requested/expedition/Wood": 1521,
+    "requested/extract/Clay": 6604,
+    "requested/extract/Stone": 6717,
+    "requested/extract/Wood": 6673,
+    "requested/fish": 28794,
+    "requested/livestock/antelope": 1232,
+    "requested/livestock/bison": 1081,
+    "requested/livestock/camel": 1409,
+    "requested/livestock/cattle": 22838,
+    "requested/livestock/goat": 1130,
+    "requested/livestock/horse": 1104,
+    "requested/pasture": 14246,
+    "requested/value/Clay": 2640,
+    "requested/value/Cloth": 2160,
+    "requested/value/FarmTools": 2437,
+    "requested/value/Food": 9146,
+    "requested/value/HandTools": 2786,
+    "requested/value/HousingMaterial": 2303,
+    "requested/value/LightHousing": 2245,
+    "requested/value/Pots": 2447,
+    "requested/value/Stone": 2630,
+    "requested/value/Wood": 28794,
+    "roots": 1280
+  },
+  "training": {
+    "graph_detached_73": {
+      "parameters": 461447,
+      "history": [
+        [
+          1.3242037296295166,
+          0.8368616104125977
+        ],
+        [
+          1.067004919052124,
+          0.7173622846603394
+        ],
+        [
+          0.9647880792617798,
+          0.6708640456199646
+        ],
+        [
+          0.9142394065856934,
+          0.647830605506897
+        ],
+        [
+          0.878685474395752,
+          0.6315647959709167
+        ],
+        [
+          0.8504085540771484,
+          0.6187236309051514
+        ],
+        [
+          0.8298264741897583,
+          0.6093199849128723
+        ],
+        [
+          0.812961757183075,
+          0.6012235879898071
+        ]
+      ]
+    },
+    "graph_joint_73": {
+      "parameters": 461447,
+      "history": [
+        [
+          1.341331124305725,
+          0.7981502413749695
+        ],
+        [
+          1.0934555530548096,
+          0.6816004514694214
+        ],
+        [
+          0.9808152914047241,
+          0.6293013691902161
+        ],
+        [
+          0.9256588816642761,
+          0.605806827545166
+        ],
+        [
+          0.8875061273574829,
+          0.5817687511444092
+        ],
+        [
+          0.8450282216072083,
+          0.5445985198020935
+        ],
+        [
+          0.8188329935073853,
+          0.5184544324874878
+        ],
+        [
+          0.7878085970878601,
+          0.4887511134147644
+        ]
+      ]
+    },
+    "graph_detached_79": {
+      "parameters": 461447,
+      "history": [
+        [
+          1.328857183456421,
+          0.8452046513557434
+        ],
+        [
+          1.0869024991989136,
+          0.7302829623222351
+        ],
+        [
+          1.0037152767181396,
+          0.693192183971405
+        ],
+        [
+          0.9517116546630859,
+          0.6690680384635925
+        ],
+        [
+          0.8968931436538696,
+          0.6413966417312622
+        ],
+        [
+          0.8421682119369507,
+          0.6221292614936829
+        ],
+        [
+          0.7954872250556946,
+          0.6034576296806335
+        ],
+        [
+          0.7689650654792786,
+          0.5942578911781311
+        ]
+      ]
+    },
+    "graph_joint_79": {
+      "parameters": 461447,
+      "history": [
+        [
+          1.3461265563964844,
+          0.806006908416748
+        ],
+        [
+          1.1118338108062744,
+          0.694312334060669
+        ],
+        [
+          1.0104973316192627,
+          0.650788426399231
+        ],
+        [
+          0.9402656555175781,
+          0.6167795658111572
+        ],
+        [
+          0.8876857757568359,
+          0.5889686346054077
+        ],
+        [
+          0.8390461206436157,
+          0.5487678647041321
+        ],
+        [
+          0.8055961728096008,
+          0.5223413109779358
+        ],
+        [
+          0.782795786857605,
+          0.5106838345527649
+        ]
+      ]
+    },
+    "flat_detached_73": {
+      "parameters": 131404,
+      "history": [
+        [
+          1.2196266651153564,
+          0.8026081323623657
+        ],
+        [
+          0.930641770362854,
+          0.6540787816047668
+        ],
+        [
+          0.8313363194465637,
+          0.5985981822013855
+        ],
+        [
+          0.7714475393295288,
+          0.5609860420227051
+        ],
+        [
+          0.7255221605300903,
+          0.5310284495353699
+        ],
+        [
+          0.6808561086654663,
+          0.5026884078979492
+        ],
+        [
+          0.6449324488639832,
+          0.4816819131374359
+        ],
+        [
+          0.6123021245002747,
+          0.46120285987854004
+        ]
+      ]
+    },
+    "flat_joint_73": {
+      "parameters": 131404,
+      "history": [
+        [
+          1.2413082122802734,
+          0.7579941749572754
+        ],
+        [
+          0.9611692428588867,
+          0.5923104882240295
+        ],
+        [
+          0.8566373586654663,
+          0.5365921854972839
+        ],
+        [
+          0.7862693071365356,
+          0.4983866214752197
+        ],
+        [
+          0.7318992018699646,
+          0.45670223236083984
+        ],
+        [
+          0.6621322631835938,
+          0.3982101082801819
+        ],
+        [
+          0.6123796701431274,
+          0.3619992733001709
+        ],
+        [
+          0.5708091259002686,
+          0.3392264246940613
+        ]
+      ]
+    },
+    "flat_detached_79": {
+      "parameters": 131404,
+      "history": [
+        [
+          1.2193586826324463,
+          0.8017712831497192
+        ],
+        [
+          0.9242817759513855,
+          0.6511862277984619
+        ],
+        [
+          0.8243200182914734,
+          0.5970263481140137
+        ],
+        [
+          0.7621349096298218,
+          0.5532969236373901
+        ],
+        [
+          0.7106096148490906,
+          0.5232056379318237
+        ],
+        [
+          0.668363094329834,
+          0.5031712651252747
+        ],
+        [
+          0.6358126401901245,
+          0.48624247312545776
+        ],
+        [
+          0.6080058813095093,
+          0.4716819226741791
+        ]
+      ]
+    },
+    "flat_joint_79": {
+      "parameters": 131404,
+      "history": [
+        [
+          1.24105966091156,
+          0.7583035230636597
+        ],
+        [
+          0.9624885320663452,
+          0.5872651934623718
+        ],
+        [
+          0.8505797386169434,
+          0.531761646270752
+        ],
+        [
+          0.7795648574829102,
+          0.4894535541534424
+        ],
+        [
+          0.7228015065193176,
+          0.4488026201725006
+        ],
+        [
+          0.6676871180534363,
+          0.40286120772361755
+        ],
+        [
+          0.6231864094734192,
+          0.3740607798099518
+        ],
+        [
+          0.585119366645813,
+          0.349337637424469
+        ]
+      ]
+    },
+    "combined_detached_73": {
+      "parameters": 478215,
+      "history": [
+        [
+          1.316266417503357,
+          0.8387348055839539
+        ],
+        [
+          0.9951333999633789,
+          0.6739593148231506
+        ],
+        [
+          0.8673871755599976,
+          0.6195400953292847
+        ],
+        [
+          0.7974322438240051,
+          0.5810385942459106
+        ],
+        [
+          0.7513850331306458,
+          0.5514305233955383
+        ],
+        [
+          0.7136815786361694,
+          0.5315217971801758
+        ],
+        [
+          0.6778787970542908,
+          0.5124293565750122
+        ],
+        [
+          0.6482492089271545,
+          0.4928928315639496
+        ]
+      ]
+    },
+    "combined_joint_73": {
+      "parameters": 478215,
+      "history": [
+        [
+          1.3257721662521362,
+          0.7953717112541199
+        ],
+        [
+          1.0330697298049927,
+          0.6167029142379761
+        ],
+        [
+          0.9020291566848755,
+          0.5577484369277954
+        ],
+        [
+          0.8289068341255188,
+          0.5156757235527039
+        ],
+        [
+          0.7647386193275452,
+          0.4708281457424164
+        ],
+        [
+          0.6912109851837158,
+          0.4100196957588196
+        ],
+        [
+          0.6488422155380249,
+          0.384551465511322
+        ],
+        [
+          0.6161521673202515,
+          0.36694127321243286
+        ]
+      ]
+    },
+    "combined_detached_79": {
+      "parameters": 478215,
+      "history": [
+        [
+          1.312334656715393,
+          0.8361199498176575
+        ],
+        [
+          1.0008600950241089,
+          0.6826173663139343
+        ],
+        [
+          0.8687238693237305,
+          0.6185836791992188
+        ],
+        [
+          0.7971311807632446,
+          0.5773890614509583
+        ],
+        [
+          0.7508258819580078,
+          0.5488340854644775
+        ],
+        [
+          0.7021434903144836,
+          0.5244182348251343
+        ],
+        [
+          0.6702183485031128,
+          0.5020794868469238
+        ],
+        [
+          0.6430281400680542,
+          0.4827820658683777
+        ]
+      ]
+    },
+    "combined_joint_79": {
+      "parameters": 478215,
+      "history": [
+        [
+          1.3290808200836182,
+          0.7955725193023682
+        ],
+        [
+          1.0470670461654663,
+          0.6321715116500854
+        ],
+        [
+          0.9029248356819153,
+          0.5618702173233032
+        ],
+        [
+          0.8273739814758301,
+          0.5213232040405273
+        ],
+        [
+          0.7710819244384766,
+          0.4816663861274719
+        ],
+        [
+          0.7022307515144348,
+          0.42995405197143555
+        ],
+        [
+          0.6467868089675903,
+          0.3907252252101898
+        ],
+        [
+          0.609870195388794,
+          0.3643525540828705
+        ]
+      ]
+    }
+  },
+  "panels": {
+    "mix": {
+      "actions": 5081,
+      "changed": 101,
+      "hidden_pairs": 56,
+      "known/Carpentry": 145,
+      "known/Construction": 145,
+      "known/Dairying": 104,
+      "known/FishWeirs": 98,
+      "known/Irrigation": 76,
+      "known/KilnFiring": 74,
+      "known/Netmaking": 114,
+      "known/Plough": 68,
+      "known/Pottery": 147,
+      "known/Toolmaking": 159,
+      "known/Weaving": 190,
+      "offered/CivicFocus": 672,
+      "offered/Dispatch": 215,
+      "offered/Economy": 224,
+      "offered/FissionPolicy": 672,
+      "offered/ImmigrationPolicy": 672,
+      "offered/Move": 1344,
+      "offered/NoOp": 224,
+      "offered/activity": 1344,
+      "offered/assign/Builder": 145,
+      "offered/assign/Carpenter": 145,
+      "offered/assign/ClayMiner": 147,
+      "offered/assign/Craftsperson": 224,
+      "offered/assign/Farmer": 224,
+      "offered/assign/Fisher": 224,
+      "offered/assign/Gatherer": 224,
+      "offered/assign/Herder": 224,
+      "offered/assign/Potter": 147,
+      "offered/assign/Steward": 224,
+      "offered/assign/Stonecutter": 159,
+      "offered/assign/Toolmaker": 159,
+      "offered/assign/Weaver": 190,
+      "offered/assign/Woodcutter": 145,
+      "offered/craft/AnimalFabric": 224,
+      "offered/craft/CanalConstruction": 1922,
+      "offered/craft/CanalMaintenance": 76,
+      "offered/craft/CivicConstruction": 224,
+      "offered/craft/CivicMaintenance": 224,
+      "offered/craft/Cloth": 224,
+      "offered/craft/FarmTools": 224,
+      "offered/craft/FishingTools": 224,
+      "offered/craft/HandTools": 224,
+      "offered/craft/HerdingTools": 224,
+      "offered/craft/Housing": 224,
+      "offered/craft/HousingMaterial": 224,
+      "offered/craft/KilnConstruction": 51,
+      "offered/craft/KilnPots": 74,
+      "offered/craft/LightHousing": 224,
+      "offered/craft/Pots": 224,
+      "offered/craft/SanitationConstruction": 145,
+      "offered/craft/SanitationMaintenance": 145,
+      "offered/craft/Tools": 159,
+      "offered/craft/WeirConstruction": 30,
+      "offered/expedition/Clay": 224,
+      "offered/expedition/Stone": 224,
+      "offered/expedition/Wood": 224,
+      "offered/extract/Clay": 224,
+      "offered/extract/Stone": 224,
+      "offered/extract/Wood": 224,
+      "offered/fish": 224,
+      "offered/livestock/antelope": 224,
+      "offered/livestock/bison": 224,
+      "offered/livestock/camel": 224,
+      "offered/livestock/cattle": 224,
+      "offered/livestock/goat": 224,
+      "offered/livestock/horse": 224,
+      "offered/pasture": 3808,
+      "offered/value/AnimalFabric": 224,
+      "offered/value/Clay": 224,
+      "offered/value/Cloth": 224,
+      "offered/value/FarmTools": 224,
+      "offered/value/Food": 224,
+      "offered/value/HandTools": 224,
+      "offered/value/HousingMaterial": 224,
+      "offered/value/LightHousing": 224,
+      "offered/value/Pots": 224,
+      "offered/value/Stone": 224,
+      "offered/value/Wood": 224,
+      "positive/AnimalFabric": 339,
+      "positive/CanalConstruction": 73,
+      "positive/CanalMaintenance": 32,
+      "positive/Carpentry": 15,
+      "positive/CivicConstruction": 227,
+      "positive/CivicMaintenance": 240,
+      "positive/Cloth": 295,
+      "positive/Construction": 258,
+      "positive/Dairying": 441,
+      "positive/FarmTools": 3887,
+      "positive/FishWeirs": 305,
+      "positive/FishingTools": 857,
+      "positive/HandTools": 372,
+      "positive/HerdingTools": 759,
+      "positive/Housing": 262,
+      "positive/HousingMaterial": 865,
+      "positive/Irrigation": 303,
+      "positive/KilnConstruction": 50,
+      "positive/KilnFiring": 0,
+      "positive/KilnPots": 55,
+      "positive/LightHousing": 284,
+      "positive/Netmaking": 69,
+      "positive/Plough": 0,
+      "positive/Pots": 304,
+      "positive/Pottery": 0,
+      "positive/SanitationConstruction": 172,
+      "positive/SanitationMaintenance": 142,
+      "positive/Toolmaking": 5,
+      "positive/Tools": 214,
+      "positive/Weaving": 33,
+      "positive/WeirConstruction": 27,
+      "positive/animals": 5081,
+      "positive/expedition": 784,
+      "positive/extraction": 1773,
+      "positive/fish": 5081,
+      "positive/food": 2405,
+      "positive/grazing": 2528,
+      "positive/intensity": 5081,
+      "positive/land": 5081,
+      "positive/paid": 1258,
+      "positive/payment": 397,
+      "positive/people": 5081,
+      "positive/products": 5081,
+      "positive/purchase": 400,
+      "positive/received": 1258,
+      "positive/shortage": 5037,
+      "positive/slaughter": 303,
+      "positive/sold": 127,
+      "positive/stratification": 2509,
+      "positive/timber": 52,
+      "positive/traction": 346,
+      "requested/CivicFocus": 5081,
+      "requested/Economy": 5081,
+      "requested/FissionPolicy": 5081,
+      "requested/ImmigrationPolicy": 5081,
+      "requested/assign/Builder": 1528,
+      "requested/assign/Carpenter": 1291,
+      "requested/assign/ClayMiner": 232,
+      "requested/assign/Craftsperson": 2774,
+      "requested/assign/Farmer": 5081,
+      "requested/assign/Fisher": 5081,
+      "requested/assign/Gatherer": 5081,
+      "requested/assign/Herder": 5081,
+      "requested/assign/Potter": 498,
+      "requested/assign/Steward": 413,
+      "requested/assign/Stonecutter": 281,
+      "requested/assign/Toolmaker": 603,
+      "requested/assign/Weaver": 1379,
+      "requested/assign/Woodcutter": 259,
+      "requested/craft/AnimalFabric": 417,
+      "requested/craft/CanalConstruction": 120,
+      "requested/craft/CanalMaintenance": 112,
+      "requested/craft/CivicConstruction": 383,
+      "requested/craft/CivicMaintenance": 369,
+      "requested/craft/Cloth": 380,
+      "requested/craft/FarmTools": 1160,
+      "requested/craft/FishingTools": 1130,
+      "requested/craft/HandTools": 379,
+      "requested/craft/HerdingTools": 986,
+      "requested/craft/Housing": 400,
+      "requested/craft/HousingMaterial": 993,
+      "requested/craft/KilnConstruction": 87,
+      "requested/craft/KilnPots": 134,
+      "requested/craft/LightHousing": 409,
+      "requested/craft/Pots": 392,
+      "requested/craft/SanitationConstruction": 254,
+      "requested/craft/SanitationMaintenance": 203,
+      "requested/craft/Tools": 277,
+      "requested/craft/WeirConstruction": 43,
+      "requested/expedition/Clay": 252,
+      "requested/expedition/Stone": 257,
+      "requested/expedition/Wood": 286,
+      "requested/extract/Clay": 1149,
+      "requested/extract/Stone": 1206,
+      "requested/extract/Wood": 1162,
+      "requested/fish": 5081,
+      "requested/livestock/antelope": 245,
+      "requested/livestock/bison": 171,
+      "requested/livestock/camel": 187,
+      "requested/livestock/cattle": 3987,
+      "requested/livestock/goat": 278,
+      "requested/livestock/horse": 213,
+      "requested/pasture": 2528,
+      "requested/value/Clay": 456,
+      "requested/value/Cloth": 506,
+      "requested/value/FarmTools": 533,
+      "requested/value/Food": 1510,
+      "requested/value/HandTools": 418,
+      "requested/value/HousingMaterial": 391,
+      "requested/value/LightHousing": 336,
+      "requested/value/Pots": 465,
+      "requested/value/Stone": 466,
+      "requested/value/Wood": 5081,
+      "roots": 224
+    },
+    "fusion": {
+      "actions": 6960,
+      "changed": 116,
+      "hidden_pairs": 56,
+      "known/Carpentry": 224,
+      "known/Construction": 224,
+      "known/Dairying": 224,
+      "known/FishWeirs": 224,
+      "known/Irrigation": 224,
+      "known/KilnFiring": 224,
+      "known/Netmaking": 224,
+      "known/Plough": 224,
+      "known/Pottery": 224,
+      "known/Toolmaking": 224,
+      "known/Weaving": 224,
+      "offered/CivicFocus": 672,
+      "offered/Dispatch": 214,
+      "offered/Economy": 224,
+      "offered/FissionPolicy": 672,
+      "offered/ImmigrationPolicy": 672,
+      "offered/Move": 1344,
+      "offered/NoOp": 224,
+      "offered/activity": 1344,
+      "offered/assign/Builder": 224,
+      "offered/assign/Carpenter": 224,
+      "offered/assign/ClayMiner": 224,
+      "offered/assign/Craftsperson": 224,
+      "offered/assign/Farmer": 224,
+      "offered/assign/Fisher": 224,
+      "offered/assign/Gatherer": 224,
+      "offered/assign/Herder": 224,
+      "offered/assign/Potter": 224,
+      "offered/assign/Steward": 224,
+      "offered/assign/Stonecutter": 224,
+      "offered/assign/Toolmaker": 224,
+      "offered/assign/Weaver": 224,
+      "offered/assign/Woodcutter": 224,
+      "offered/craft/AnimalFabric": 224,
+      "offered/craft/CanalConstruction": 5446,
+      "offered/craft/CanalMaintenance": 224,
+      "offered/craft/CivicConstruction": 224,
+      "offered/craft/CivicMaintenance": 224,
+      "offered/craft/Cloth": 224,
+      "offered/craft/FarmTools": 224,
+      "offered/craft/FishingTools": 224,
+      "offered/craft/HandTools": 224,
+      "offered/craft/HerdingTools": 224,
+      "offered/craft/Housing": 224,
+      "offered/craft/HousingMaterial": 224,
+      "offered/craft/KilnConstruction": 224,
+      "offered/craft/KilnPots": 224,
+      "offered/craft/LightHousing": 224,
+      "offered/craft/Pots": 224,
+      "offered/craft/SanitationConstruction": 224,
+      "offered/craft/SanitationMaintenance": 224,
+      "offered/craft/Tools": 224,
+      "offered/craft/WeirConstruction": 224,
+      "offered/expedition/Clay": 224,
+      "offered/expedition/Stone": 224,
+      "offered/expedition/Wood": 224,
+      "offered/extract/Clay": 224,
+      "offered/extract/Stone": 224,
+      "offered/extract/Wood": 224,
+      "offered/fish": 224,
+      "offered/livestock/antelope": 224,
+      "offered/livestock/bison": 224,
+      "offered/livestock/camel": 224,
+      "offered/livestock/cattle": 224,
+      "offered/livestock/goat": 224,
+      "offered/livestock/horse": 224,
+      "offered/pasture": 3808,
+      "offered/value/AnimalFabric": 224,
+      "offered/value/Clay": 224,
+      "offered/value/Cloth": 224,
+      "offered/value/FarmTools": 224,
+      "offered/value/Food": 224,
+      "offered/value/HandTools": 224,
+      "offered/value/HousingMaterial": 224,
+      "offered/value/LightHousing": 224,
+      "offered/value/Pots": 224,
+      "offered/value/Stone": 224,
+      "offered/value/Wood": 224,
+      "positive/AnimalFabric": 804,
+      "positive/CanalConstruction": 490,
+      "positive/CanalMaintenance": 254,
+      "positive/Carpentry": 0,
+      "positive/CivicConstruction": 603,
+      "positive/CivicMaintenance": 540,
+      "positive/Cloth": 822,
+      "positive/Construction": 0,
+      "positive/Dairying": 0,
+      "positive/FarmTools": 4770,
+      "positive/FishWeirs": 0,
+      "positive/FishingTools": 1220,
+      "positive/HandTools": 1017,
+      "positive/HerdingTools": 1101,
+      "positive/Housing": 570,
+      "positive/HousingMaterial": 1244,
+      "positive/Irrigation": 0,
+      "positive/KilnConstruction": 536,
+      "positive/KilnFiring": 0,
+      "positive/KilnPots": 314,
+      "positive/LightHousing": 669,
+      "positive/Netmaking": 0,
+      "positive/Plough": 0,
+      "positive/Pots": 910,
+      "positive/Pottery": 0,
+      "positive/SanitationConstruction": 514,
+      "positive/SanitationMaintenance": 513,
+      "positive/Toolmaking": 0,
+      "positive/Tools": 767,
+      "positive/Weaving": 0,
+      "positive/WeirConstruction": 437,
+      "positive/animals": 6960,
+      "positive/expedition": 1387,
+      "positive/extraction": 3189,
+      "positive/fish": 6960,
+      "positive/food": 3232,
+      "positive/grazing": 3422,
+      "positive/intensity": 6960,
+      "positive/land": 6960,
+      "positive/paid": 1768,
+      "positive/payment": 743,
+      "positive/people": 6960,
+      "positive/products": 6960,
+      "positive/purchase": 748,
+      "positive/received": 1768,
+      "positive/shortage": 6869,
+      "positive/slaughter": 508,
+      "positive/sold": 271,
+      "positive/stratification": 3139,
+      "positive/timber": 117,
+      "positive/traction": 1560,
+      "requested/CivicFocus": 6960,
+      "requested/Economy": 6960,
+      "requested/FissionPolicy": 6960,
+      "requested/ImmigrationPolicy": 6960,
+      "requested/assign/Builder": 4545,
+      "requested/assign/Carpenter": 2964,
+      "requested/assign/ClayMiner": 610,
+      "requested/assign/Craftsperson": 3588,
+      "requested/assign/Farmer": 6960,
+      "requested/assign/Fisher": 6960,
+      "requested/assign/Gatherer": 6960,
+      "requested/assign/Herder": 6960,
+      "requested/assign/Potter": 1943,
+      "requested/assign/Steward": 575,
+      "requested/assign/Stonecutter": 531,
+      "requested/assign/Toolmaker": 1923,
+      "requested/assign/Weaver": 3052,
+      "requested/assign/Woodcutter": 565,
+      "requested/craft/AnimalFabric": 1044,
+      "requested/craft/CanalConstruction": 1043,
+      "requested/craft/CanalMaintenance": 1050,
+      "requested/craft/CivicConstruction": 1119,
+      "requested/craft/CivicMaintenance": 1047,
+      "requested/craft/Cloth": 1120,
+      "requested/craft/FarmTools": 1685,
+      "requested/craft/FishingTools": 1897,
+      "requested/craft/HandTools": 1065,
+      "requested/craft/HerdingTools": 1688,
+      "requested/craft/Housing": 1063,
+      "requested/craft/HousingMaterial": 1736,
+      "requested/craft/KilnConstruction": 1066,
+      "requested/craft/KilnPots": 1079,
+      "requested/craft/LightHousing": 1120,
+      "requested/craft/Pots": 1067,
+      "requested/craft/SanitationConstruction": 1049,
+      "requested/craft/SanitationMaintenance": 1116,
+      "requested/craft/Tools": 1082,
+      "requested/craft/WeirConstruction": 1067,
+      "requested/expedition/Clay": 451,
+      "requested/expedition/Stone": 462,
+      "requested/expedition/Wood": 486,
+      "requested/extract/Clay": 2143,
+      "requested/extract/Stone": 2097,
+      "requested/extract/Wood": 2151,
+      "requested/fish": 6960,
+      "requested/livestock/antelope": 245,
+      "requested/livestock/bison": 295,
+      "requested/livestock/camel": 244,
+      "requested/livestock/cattle": 5645,
+      "requested/livestock/goat": 246,
+      "requested/livestock/horse": 285,
+      "requested/pasture": 3422,
+      "requested/value/Clay": 643,
+      "requested/value/Cloth": 530,
+      "requested/value/FarmTools": 640,
+      "requested/value/Food": 2738,
+      "requested/value/HandTools": 465,
+      "requested/value/HousingMaterial": 541,
+      "requested/value/LightHousing": 336,
+      "requested/value/Pots": 663,
+      "requested/value/Stone": 404,
+      "requested/value/Wood": 6960,
+      "roots": 224
+    },
+    "frontier": {
+      "actions": 6981,
+      "changed": 113,
+      "hidden_pairs": 56,
+      "known/Carpentry": 145,
+      "known/Construction": 143,
+      "known/Dairying": 115,
+      "known/FishWeirs": 83,
+      "known/Irrigation": 71,
+      "known/KilnFiring": 71,
+      "known/Netmaking": 117,
+      "known/Plough": 76,
+      "known/Pottery": 146,
+      "known/Toolmaking": 148,
+      "known/Weaving": 191,
+      "offered/CivicFocus": 672,
+      "offered/Dispatch": 175,
+      "offered/Economy": 224,
+      "offered/FissionPolicy": 672,
+      "offered/ImmigrationPolicy": 672,
+      "offered/Move": 1344,
+      "offered/NoOp": 224,
+      "offered/activity": 1344,
+      "offered/assign/Builder": 143,
+      "offered/assign/Carpenter": 145,
+      "offered/assign/ClayMiner": 146,
+      "offered/assign/Craftsperson": 224,
+      "offered/assign/Farmer": 224,
+      "offered/assign/Fisher": 224,
+      "offered/assign/Gatherer": 224,
+      "offered/assign/Herder": 224,
+      "offered/assign/Potter": 146,
+      "offered/assign/Steward": 224,
+      "offered/assign/Stonecutter": 148,
+      "offered/assign/Toolmaker": 148,
+      "offered/assign/Weaver": 191,
+      "offered/assign/Woodcutter": 145,
+      "offered/craft/AnimalFabric": 224,
+      "offered/craft/CanalConstruction": 1676,
+      "offered/craft/CanalMaintenance": 71,
+      "offered/craft/CivicConstruction": 224,
+      "offered/craft/CivicMaintenance": 224,
+      "offered/craft/Cloth": 224,
+      "offered/craft/FarmTools": 224,
+      "offered/craft/FishingTools": 224,
+      "offered/craft/HandTools": 224,
+      "offered/craft/HerdingTools": 224,
+      "offered/craft/Housing": 224,
+      "offered/craft/HousingMaterial": 224,
+      "offered/craft/KilnConstruction": 45,
+      "offered/craft/KilnPots": 71,
+      "offered/craft/LightHousing": 224,
+      "offered/craft/Pots": 224,
+      "offered/craft/SanitationConstruction": 143,
+      "offered/craft/SanitationMaintenance": 143,
+      "offered/craft/Tools": 148,
+      "offered/craft/WeirConstruction": 34,
+      "offered/expedition/Clay": 224,
+      "offered/expedition/Stone": 224,
+      "offered/expedition/Wood": 224,
+      "offered/extract/Clay": 224,
+      "offered/extract/Stone": 224,
+      "offered/extract/Wood": 224,
+      "offered/fish": 224,
+      "offered/livestock/antelope": 224,
+      "offered/livestock/bison": 224,
+      "offered/livestock/camel": 224,
+      "offered/livestock/cattle": 224,
+      "offered/livestock/goat": 224,
+      "offered/livestock/horse": 224,
+      "offered/pasture": 3808,
+      "offered/value/AnimalFabric": 224,
+      "offered/value/Clay": 224,
+      "offered/value/Cloth": 224,
+      "offered/value/FarmTools": 224,
+      "offered/value/Food": 224,
+      "offered/value/HandTools": 224,
+      "offered/value/HousingMaterial": 224,
+      "offered/value/LightHousing": 224,
+      "offered/value/Pots": 224,
+      "offered/value/Stone": 224,
+      "offered/value/Wood": 224,
+      "positive/AnimalFabric": 835,
+      "positive/CanalConstruction": 163,
+      "positive/CanalMaintenance": 76,
+      "positive/Carpentry": 0,
+      "positive/CivicConstruction": 491,
+      "positive/CivicMaintenance": 473,
+      "positive/Cloth": 840,
+      "positive/Construction": 396,
+      "positive/Dairying": 451,
+      "positive/FarmTools": 3223,
+      "positive/FishWeirs": 337,
+      "positive/FishingTools": 909,
+      "positive/HandTools": 1394,
+      "positive/HerdingTools": 767,
+      "positive/Housing": 556,
+      "positive/HousingMaterial": 1172,
+      "positive/Irrigation": 487,
+      "positive/KilnConstruction": 102,
+      "positive/KilnFiring": 0,
+      "positive/KilnPots": 98,
+      "positive/LightHousing": 510,
+      "positive/Netmaking": 201,
+      "positive/Plough": 18,
+      "positive/Pots": 796,
+      "positive/Pottery": 0,
+      "positive/SanitationConstruction": 377,
+      "positive/SanitationMaintenance": 353,
+      "positive/Toolmaking": 107,
+      "positive/Tools": 575,
+      "positive/Weaving": 61,
+      "positive/WeirConstruction": 50,
+      "positive/animals": 6981,
+      "positive/expedition": 1281,
+      "positive/extraction": 3208,
+      "positive/fish": 6981,
+      "positive/food": 2095,
+      "positive/grazing": 3379,
+      "positive/intensity": 6981,
+      "positive/land": 6981,
+      "positive/paid": 1373,
+      "positive/payment": 625,
+      "positive/people": 6981,
+      "positive/products": 6981,
+      "positive/purchase": 628,
+      "positive/received": 1373,
+      "positive/shortage": 6434,
+      "positive/slaughter": 531,
+      "positive/sold": 315,
+      "positive/stratification": 3167,
+      "positive/timber": 327,
+      "positive/traction": 669,
+      "requested/CivicFocus": 6981,
+      "requested/Economy": 6981,
+      "requested/FissionPolicy": 6981,
+      "requested/ImmigrationPolicy": 6981,
+      "requested/assign/Builder": 2784,
+      "requested/assign/Carpenter": 2162,
+      "requested/assign/ClayMiner": 434,
+      "requested/assign/Craftsperson": 4968,
+      "requested/assign/Farmer": 6981,
+      "requested/assign/Fisher": 6981,
+      "requested/assign/Gatherer": 6981,
+      "requested/assign/Herder": 6981,
+      "requested/assign/Potter": 1274,
+      "requested/assign/Steward": 734,
+      "requested/assign/Stonecutter": 413,
+      "requested/assign/Toolmaker": 1516,
+      "requested/assign/Weaver": 2936,
+      "requested/assign/Woodcutter": 458,
+      "requested/craft/AnimalFabric": 1448,
+      "requested/craft/CanalConstruction": 380,
+      "requested/craft/CanalMaintenance": 357,
+      "requested/craft/CivicConstruction": 1429,
+      "requested/craft/CivicMaintenance": 1414,
+      "requested/craft/Cloth": 1476,
+      "requested/craft/FarmTools": 2243,
+      "requested/craft/FishingTools": 2229,
+      "requested/craft/HandTools": 1415,
+      "requested/craft/HerdingTools": 1938,
+      "requested/craft/Housing": 1435,
+      "requested/craft/HousingMaterial": 2078,
+      "requested/craft/KilnConstruction": 241,
+      "requested/craft/KilnPots": 430,
+      "requested/craft/LightHousing": 1378,
+      "requested/craft/Pots": 1450,
+      "requested/craft/SanitationConstruction": 858,
+      "requested/craft/SanitationMaintenance": 850,
+      "requested/craft/Tools": 914,
+      "requested/craft/WeirConstruction": 197,
+      "requested/expedition/Clay": 466,
+      "requested/expedition/Stone": 468,
+      "requested/expedition/Wood": 469,
+      "requested/extract/Clay": 2163,
+      "requested/extract/Stone": 2160,
+      "requested/extract/Wood": 2141,
+      "requested/fish": 6981,
+      "requested/livestock/antelope": 255,
+      "requested/livestock/bison": 212,
+      "requested/livestock/camel": 302,
+      "requested/livestock/cattle": 5670,
+      "requested/livestock/goat": 246,
+      "requested/livestock/horse": 296,
+      "requested/pasture": 3379,
+      "requested/value/Clay": 466,
+      "requested/value/Cloth": 350,
+      "requested/value/FarmTools": 755,
+      "requested/value/Food": 2299,
+      "requested/value/HandTools": 843,
+      "requested/value/HousingMaterial": 475,
+      "requested/value/LightHousing": 590,
+      "requested/value/Pots": 606,
+      "requested/value/Stone": 597,
+      "requested/value/Wood": 6981,
+      "roots": 224
+    }
+  },
+  "sha256": {
+    "83-mix.jsonl": "c394ce2a1c069a019cd32db1d6405fceed4e626c5946b3409b390d3389a4194e",
+    "83-fusion.jsonl": "3ea40b561a876d1249c906a814f4713c33f0ab16e6ac65f4c9238ca848ae2c70",
+    "83-frontier.jsonl": "9e9805d673c417ba600d1a57fcbd3fd70c2fb53707768514ceb306705fdfd1df",
+    "73-mix.jsonl": "5f3c69bd43aa394da4ca1c3ab8237026f22c5da503df4d0ea1155d2c15974fce",
+    "79-mix.jsonl": "a590a5bd0556e3f8af493a3f578f81365d38f7de92a764004ee6148c6df63c0f"
+  }
+}

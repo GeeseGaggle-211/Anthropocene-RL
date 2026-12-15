@@ -1,0 +1,3920 @@
+{
+  "openings": 48,
+  "steps": 5,
+  "means": {
+    "both": {
+      "native": {
+        "local": 425.237893,
+        "value": 0.171189,
+        "received": 0.0,
+        "paid": 0.0,
+        "slaughter": 313.625,
+        "gain_loss": null,
+        "labor_loss": null,
+        "knowledge": 0.2875,
+        "trade": 0.0,
+        "food": 1402.446369,
+        "people": 179.041667,
+        "animals": 24.4375
+      },
+      "uniform": {
+        "local": 416.567678,
+        "value": 1.370579,
+        "received": 2.549528,
+        "paid": 3.035495,
+        "slaughter": 107.5,
+        "gain_loss": 0.600126,
+        "labor_loss": 73.939514,
+        "knowledge": 0.15,
+        "trade": 0.239583,
+        "food": 216.403221,
+        "people": 168.78125,
+        "animals": 33.4375
+      },
+      "closed": {
+        "local": 406.297814,
+        "value": 1.70664,
+        "received": 0.0,
+        "paid": 0.0,
+        "slaughter": 0.0,
+        "gain_loss": 1.058213,
+        "labor_loss": 94.61862,
+        "knowledge": 0.133333,
+        "trade": 0.0,
+        "food": -209.616685,
+        "people": 166.604167,
+        "animals": 38.895833
+      },
+      "farm_high": {
+        "local": 405.622285,
+        "value": 0.555238,
+        "received": 3.842809,
+        "paid": 5.354745,
+        "slaughter": 0.0,
+        "gain_loss": 1.033377,
+        "labor_loss": 96.254239,
+        "knowledge": 0.129167,
+        "trade": 0.3,
+        "food": -203.113264,
+        "people": 167.0,
+        "animals": 38.895833
+      },
+      "herd_high": {
+        "local": 439.669492,
+        "value": 0.547353,
+        "received": 3.854748,
+        "paid": 5.374569,
+        "slaughter": 0.0,
+        "gain_loss": 1.036078,
+        "labor_loss": 104.502793,
+        "knowledge": 0.1375,
+        "trade": 0.304167,
+        "food": -143.468149,
+        "people": 168.729167,
+        "animals": 38.833333
+      },
+      "fish_high": {
+        "local": 440.986398,
+        "value": 0.546969,
+        "received": 3.85459,
+        "paid": 5.374796,
+        "slaughter": 0.0,
+        "gain_loss": 1.040781,
+        "labor_loss": 51.226572,
+        "knowledge": 0.133333,
+        "trade": 0.304167,
+        "food": -127.291838,
+        "people": 168.666667,
+        "animals": 38.895833
+      },
+      "gather_high": {
+        "local": 388.422928,
+        "value": 0.556219,
+        "received": 3.843663,
+        "paid": 5.354618,
+        "slaughter": 0.0,
+        "gain_loss": 1.035843,
+        "labor_loss": 117.295727,
+        "knowledge": 0.129167,
+        "trade": 0.3,
+        "food": -98.009654,
+        "people": 168.729167,
+        "animals": 38.895833
+      },
+      "mean": {
+        "local": 406.404165,
+        "value": 2.153196,
+        "received": 1.939516,
+        "paid": 1.65508,
+        "slaughter": 0.0,
+        "gain_loss": 0.276493,
+        "labor_loss": 94.61862,
+        "knowledge": 0.133333,
+        "trade": 0.177083,
+        "food": -205.253374,
+        "people": 166.822917,
+        "animals": 38.895833
+      },
+      "nearest": {
+        "local": 438.437559,
+        "value": 1.2559,
+        "received": 2.447931,
+        "paid": 3.123289,
+        "slaughter": 161.875,
+        "gain_loss": 0.875841,
+        "labor_loss": 66.568361,
+        "knowledge": 0.158333,
+        "trade": 0.235417,
+        "food": 488.883557,
+        "people": 169.625,
+        "animals": 32.4375
+      },
+      "ridge": {
+        "local": 453.424688,
+        "value": 2.013612,
+        "received": 1.706075,
+        "paid": 1.472187,
+        "slaughter": 56.25,
+        "gain_loss": 0.27149,
+        "labor_loss": 48.485533,
+        "knowledge": 0.145833,
+        "trade": 0.1625,
+        "food": 115.092789,
+        "people": 168.875,
+        "animals": 36.645833
+      },
+      "interaction": {
+        "local": 501.5187,
+        "value": 1.972091,
+        "received": 1.714282,
+        "paid": 1.55092,
+        "slaughter": 41.5,
+        "gain_loss": 0.292201,
+        "labor_loss": 7.577992,
+        "knowledge": 0.145833,
+        "trade": 0.18125,
+        "food": 214.404119,
+        "people": 169.260417,
+        "animals": 37.541667
+      },
+      "trees": {
+        "local": 492.372739,
+        "value": 1.406629,
+        "received": 2.967812,
+        "paid": 3.524242,
+        "slaughter": 0.0,
+        "gain_loss": 0.604875,
+        "labor_loss": 13.912869,
+        "knowledge": 0.133333,
+        "trade": 0.235417,
+        "food": 101.071068,
+        "people": 169.302083,
+        "animals": 38.6875
+      },
+      "graph_shared": {
+        "local": 436.641151,
+        "value": 0.724856,
+        "received": 3.391018,
+        "paid": 4.604306,
+        "slaughter": 70.6875,
+        "gain_loss": 0.833204,
+        "labor_loss": 116.244244,
+        "knowledge": 0.159375,
+        "trade": 0.335417,
+        "food": 165.008136,
+        "people": 168.9375,
+        "animals": 35.296875
+      },
+      "flat_shared": {
+        "local": 453.426158,
+        "value": 0.601591,
+        "received": 3.743608,
+        "paid": 5.210509,
+        "slaughter": 100.0,
+        "gain_loss": 0.999305,
+        "labor_loss": 55.946574,
+        "knowledge": 0.152083,
+        "trade": 0.36875,
+        "food": 266.442541,
+        "people": 169.140625,
+        "animals": 34.927083
+      },
+      "combined_shared": {
+        "local": 443.871878,
+        "value": 0.686389,
+        "received": 3.804749,
+        "paid": 5.200317,
+        "slaughter": 137.875,
+        "gain_loss": 0.961077,
+        "labor_loss": 58.59167,
+        "knowledge": 0.151042,
+        "trade": 0.382292,
+        "food": 325.537343,
+        "people": 169.901042,
+        "animals": 34.166667
+      },
+      "graph_joint": {
+        "local": 463.699681,
+        "value": 1.709171,
+        "received": 2.282921,
+        "paid": 2.453621,
+        "slaughter": 41.8125,
+        "gain_loss": 0.374256,
+        "labor_loss": 34.137569,
+        "knowledge": 0.141667,
+        "trade": 0.2125,
+        "food": 161.309253,
+        "people": 168.984375,
+        "animals": 36.875
+      },
+      "flat_joint": {
+        "local": 499.902193,
+        "value": 1.745283,
+        "received": 1.503699,
+        "paid": 1.597365,
+        "slaughter": 48.0,
+        "gain_loss": 0.506003,
+        "labor_loss": 17.244192,
+        "knowledge": 0.147917,
+        "trade": 0.139583,
+        "food": 297.021969,
+        "people": 169.567708,
+        "animals": 37.020833
+      },
+      "combined_joint": {
+        "local": 504.47363,
+        "value": 1.740112,
+        "received": 1.687607,
+        "paid": 1.765972,
+        "slaughter": 61.625,
+        "gain_loss": 0.45028,
+        "labor_loss": 20.372084,
+        "knowledge": 0.15,
+        "trade": 0.172917,
+        "food": 406.38693,
+        "people": 169.020833,
+        "animals": 36.572917
+      },
+      "graph_omit": {
+        "local": 464.675061,
+        "value": 1.711676,
+        "received": 2.291091,
+        "paid": 2.460278,
+        "slaughter": 41.8125,
+        "gain_loss": 0.373737,
+        "labor_loss": 32.789932,
+        "knowledge": 0.141667,
+        "trade": 0.215625,
+        "food": 166.63964,
+        "people": 169.010417,
+        "animals": 36.875
+      },
+      "flat_omit": {
+        "local": 499.349999,
+        "value": 1.804333,
+        "received": 1.411392,
+        "paid": 1.42703,
+        "slaughter": 48.0625,
+        "gain_loss": 0.499026,
+        "labor_loss": 16.394447,
+        "knowledge": 0.145834,
+        "trade": 0.138541,
+        "food": 304.476992,
+        "people": 169.598958,
+        "animals": 36.989583
+      },
+      "combined_omit": {
+        "local": 503.73234,
+        "value": 1.743257,
+        "received": 1.699758,
+        "paid": 1.775271,
+        "slaughter": 51.625,
+        "gain_loss": 0.446842,
+        "labor_loss": 19.560493,
+        "knowledge": 0.147917,
+        "trade": 0.170833,
+        "food": 351.36162,
+        "people": 169.067708,
+        "animals": 36.916667
+      }
+    },
+    "food": {
+      "native": {
+        "local": 376.973365,
+        "value": 0.13505,
+        "received": 0.0,
+        "paid": 0.0,
+        "slaughter": 316.5,
+        "gain_loss": null,
+        "labor_loss": null,
+        "knowledge": 0.308333,
+        "trade": 0.0,
+        "food": 1125.708968,
+        "people": 165.833333,
+        "animals": 20.666667
+      },
+      "uniform": {
+        "local": 380.897899,
+        "value": 1.014598,
+        "received": 2.513319,
+        "paid": 3.103872,
+        "slaughter": 97.75,
+        "gain_loss": 0.758039,
+        "labor_loss": 73.939514,
+        "knowledge": 0.158333,
+        "trade": 0.2375,
+        "food": 67.321662,
+        "people": 155.041667,
+        "animals": 29.583333
+      },
+      "closed": {
+        "local": 379.860045,
+        "value": 1.543547,
+        "received": 0.0,
+        "paid": 0.0,
+        "slaughter": 0.0,
+        "gain_loss": 1.078326,
+        "labor_loss": 94.61862,
+        "knowledge": 0.141667,
+        "trade": 0.0,
+        "food": -238.482085,
+        "people": 153.375,
+        "animals": 33.291667
+      },
+      "farm_high": {
+        "local": 378.652384,
+        "value": 0.251818,
+        "received": 3.924074,
+        "paid": 5.564697,
+        "slaughter": 0.0,
+        "gain_loss": 1.141172,
+        "labor_loss": 96.254239,
+        "knowledge": 0.133333,
+        "trade": 0.291667,
+        "food": -222.155031,
+        "people": 153.25,
+        "animals": 33.291667
+      },
+      "herd_high": {
+        "local": 399.809925,
+        "value": 0.236048,
+        "received": 3.947952,
+        "paid": 5.604344,
+        "slaughter": 0.0,
+        "gain_loss": 1.146576,
+        "labor_loss": 104.502793,
+        "knowledge": 0.141667,
+        "trade": 0.3,
+        "food": -233.142573,
+        "people": 155.25,
+        "animals": 33.208333
+      },
+      "fish_high": {
+        "local": 402.95045,
+        "value": 0.235279,
+        "received": 3.947638,
+        "paid": 5.604799,
+        "slaughter": 0.0,
+        "gain_loss": 1.15598,
+        "labor_loss": 51.226572,
+        "knowledge": 0.141667,
+        "trade": 0.3,
+        "food": -224.564895,
+        "people": 155.083333,
+        "animals": 33.291667
+      },
+      "gather_high": {
+        "local": 362.535095,
+        "value": 0.25378,
+        "received": 3.925784,
+        "paid": 5.564444,
+        "slaughter": 0.0,
+        "gain_loss": 1.146106,
+        "labor_loss": 117.295727,
+        "knowledge": 0.133333,
+        "trade": 0.291667,
+        "food": -161.97402,
+        "people": 155.0,
+        "animals": 33.291667
+      },
+      "mean": {
+        "local": 379.860045,
+        "value": 2.003969,
+        "received": 1.889603,
+        "paid": 1.611541,
+        "slaughter": 0.0,
+        "gain_loss": 0.229474,
+        "labor_loss": 94.61862,
+        "knowledge": 0.141667,
+        "trade": 0.166667,
+        "food": -229.68801,
+        "people": 153.375,
+        "animals": 33.291667
+      },
+      "nearest": {
+        "local": 399.076588,
+        "value": 1.062246,
+        "received": 2.439139,
+        "paid": 3.187809,
+        "slaughter": 178.25,
+        "gain_loss": 0.87289,
+        "labor_loss": 66.568361,
+        "knowledge": 0.175,
+        "trade": 0.241667,
+        "food": 461.384429,
+        "people": 156.041667,
+        "animals": 26.354167
+      },
+      "ridge": {
+        "local": 411.479309,
+        "value": 1.863974,
+        "received": 1.682586,
+        "paid": 1.443762,
+        "slaughter": 61.25,
+        "gain_loss": 0.223649,
+        "labor_loss": 48.485533,
+        "knowledge": 0.158333,
+        "trade": 0.15,
+        "food": 75.197945,
+        "people": 156.083333,
+        "animals": 31.25
+      },
+      "interaction": {
+        "local": 435.802497,
+        "value": 1.977728,
+        "received": 1.736739,
+        "paid": 1.477843,
+        "slaughter": 36.0,
+        "gain_loss": 0.227463,
+        "labor_loss": 7.577992,
+        "knowledge": 0.15,
+        "trade": 0.170833,
+        "food": 75.40474,
+        "people": 155.583333,
+        "animals": 31.041667
+      },
+      "trees": {
+        "local": 448.44592,
+        "value": 1.12908,
+        "received": 3.238647,
+        "paid": 3.938103,
+        "slaughter": 0.0,
+        "gain_loss": 0.679642,
+        "labor_loss": 13.912869,
+        "knowledge": 0.133333,
+        "trade": 0.229167,
+        "food": -72.292763,
+        "people": 156.041667,
+        "animals": 33.416667
+      },
+      "graph_shared": {
+        "local": 399.136023,
+        "value": 0.473297,
+        "received": 3.378841,
+        "paid": 4.644868,
+        "slaughter": 76.75,
+        "gain_loss": 0.871342,
+        "labor_loss": 116.244244,
+        "knowledge": 0.1625,
+        "trade": 0.335417,
+        "food": 45.222217,
+        "people": 155.46875,
+        "animals": 30.604167
+      },
+      "flat_shared": {
+        "local": 421.554885,
+        "value": 0.308283,
+        "received": 3.913689,
+        "paid": 5.56926,
+        "slaughter": 92.375,
+        "gain_loss": 1.144366,
+        "labor_loss": 55.946574,
+        "knowledge": 0.164583,
+        "trade": 0.379166,
+        "food": 184.203888,
+        "people": 155.645833,
+        "animals": 30.229166
+      },
+      "combined_shared": {
+        "local": 400.514543,
+        "value": 0.487623,
+        "received": 4.022448,
+        "paid": 5.490465,
+        "slaughter": 204.5,
+        "gain_loss": 1.038524,
+        "labor_loss": 58.59167,
+        "knowledge": 0.154166,
+        "trade": 0.383333,
+        "food": 490.219386,
+        "people": 156.541667,
+        "animals": 26.5625
+      },
+      "graph_joint": {
+        "local": 418.258018,
+        "value": 1.748493,
+        "received": 1.773131,
+        "paid": 1.678722,
+        "slaughter": 40.375,
+        "gain_loss": 0.297465,
+        "labor_loss": 34.137569,
+        "knowledge": 0.141667,
+        "trade": 0.18125,
+        "food": 47.279387,
+        "people": 155.239583,
+        "animals": 31.5625
+      },
+      "flat_joint": {
+        "local": 441.182952,
+        "value": 1.735925,
+        "received": 1.437762,
+        "paid": 1.405129,
+        "slaughter": 68.625,
+        "gain_loss": 0.456859,
+        "labor_loss": 17.244192,
+        "knowledge": 0.158333,
+        "trade": 0.11875,
+        "food": 226.645344,
+        "people": 156.270833,
+        "animals": 31.145833
+      },
+      "combined_joint": {
+        "local": 439.421938,
+        "value": 1.8847,
+        "received": 1.42223,
+        "paid": 1.194192,
+        "slaughter": 80.875,
+        "gain_loss": 0.311389,
+        "labor_loss": 20.372084,
+        "knowledge": 0.154166,
+        "trade": 0.133333,
+        "food": 342.371185,
+        "people": 155.8125,
+        "animals": 30.458334
+      },
+      "graph_omit": {
+        "local": 419.852066,
+        "value": 1.753555,
+        "received": 1.78705,
+        "paid": 1.688595,
+        "slaughter": 40.375,
+        "gain_loss": 0.295405,
+        "labor_loss": 32.789932,
+        "knowledge": 0.141667,
+        "trade": 0.183333,
+        "food": 55.783103,
+        "people": 155.270833,
+        "animals": 31.5625
+      },
+      "flat_omit": {
+        "local": 441.605938,
+        "value": 1.894112,
+        "received": 1.290299,
+        "paid": 1.069483,
+        "slaughter": 68.625,
+        "gain_loss": 0.395357,
+        "labor_loss": 16.394447,
+        "knowledge": 0.158333,
+        "trade": 0.110417,
+        "food": 249.220413,
+        "people": 156.25,
+        "animals": 31.041666
+      },
+      "combined_omit": {
+        "local": 439.500525,
+        "value": 1.890745,
+        "received": 1.416395,
+        "paid": 1.184462,
+        "slaughter": 65.875,
+        "gain_loss": 0.313222,
+        "labor_loss": 19.560493,
+        "knowledge": 0.15,
+        "trade": 0.13125,
+        "food": 267.330373,
+        "people": 155.791667,
+        "animals": 30.979166
+      }
+    },
+    "cloth": {
+      "native": {
+        "local": 473.50242,
+        "value": 0.207329,
+        "received": 0.0,
+        "paid": 0.0,
+        "slaughter": 310.75,
+        "gain_loss": null,
+        "labor_loss": null,
+        "knowledge": 0.266667,
+        "trade": 0.0,
+        "food": 1679.183771,
+        "people": 192.25,
+        "animals": 28.208333
+      },
+      "uniform": {
+        "local": 452.237456,
+        "value": 1.726561,
+        "received": 2.585737,
+        "paid": 2.967118,
+        "slaughter": 117.25,
+        "gain_loss": 0.442213,
+        "labor_loss": null,
+        "knowledge": 0.141667,
+        "trade": 0.241667,
+        "food": 365.48478,
+        "people": 182.520833,
+        "animals": 37.291667
+      },
+      "closed": {
+        "local": 432.735583,
+        "value": 1.869733,
+        "received": 0.0,
+        "paid": 0.0,
+        "slaughter": 0.0,
+        "gain_loss": 1.0381,
+        "labor_loss": null,
+        "knowledge": 0.125,
+        "trade": 0.0,
+        "food": -180.751285,
+        "people": 179.833333,
+        "animals": 44.5
+      },
+      "farm_high": {
+        "local": 432.592185,
+        "value": 0.858659,
+        "received": 3.761543,
+        "paid": 5.144793,
+        "slaughter": 0.0,
+        "gain_loss": 0.925581,
+        "labor_loss": null,
+        "knowledge": 0.125,
+        "trade": 0.308333,
+        "food": -184.071498,
+        "people": 180.75,
+        "animals": 44.5
+      },
+      "herd_high": {
+        "local": 479.529059,
+        "value": 0.858659,
+        "received": 3.761543,
+        "paid": 5.144793,
+        "slaughter": 0.0,
+        "gain_loss": 0.925581,
+        "labor_loss": null,
+        "knowledge": 0.133333,
+        "trade": 0.308333,
+        "food": -53.793725,
+        "people": 182.208333,
+        "animals": 44.458333
+      },
+      "fish_high": {
+        "local": 479.022347,
+        "value": 0.858659,
+        "received": 3.761543,
+        "paid": 5.144793,
+        "slaughter": 0.0,
+        "gain_loss": 0.925581,
+        "labor_loss": null,
+        "knowledge": 0.125,
+        "trade": 0.308333,
+        "food": -30.018781,
+        "people": 182.25,
+        "animals": 44.5
+      },
+      "gather_high": {
+        "local": 414.310761,
+        "value": 0.858659,
+        "received": 3.761543,
+        "paid": 5.144793,
+        "slaughter": 0.0,
+        "gain_loss": 0.925581,
+        "labor_loss": null,
+        "knowledge": 0.125,
+        "trade": 0.308333,
+        "food": -34.045288,
+        "people": 182.458333,
+        "animals": 44.5
+      },
+      "mean": {
+        "local": 432.948284,
+        "value": 2.302422,
+        "received": 1.989428,
+        "paid": 1.698619,
+        "slaughter": 0.0,
+        "gain_loss": 0.323512,
+        "labor_loss": null,
+        "knowledge": 0.125,
+        "trade": 0.1875,
+        "food": -180.818739,
+        "people": 180.270833,
+        "animals": 44.5
+      },
+      "nearest": {
+        "local": 477.79853,
+        "value": 1.449553,
+        "received": 2.456723,
+        "paid": 3.058768,
+        "slaughter": 145.5,
+        "gain_loss": 0.878792,
+        "labor_loss": null,
+        "knowledge": 0.141667,
+        "trade": 0.229167,
+        "food": 516.382685,
+        "people": 183.208333,
+        "animals": 38.520833
+      },
+      "ridge": {
+        "local": 495.370066,
+        "value": 2.163249,
+        "received": 1.729564,
+        "paid": 1.500611,
+        "slaughter": 51.25,
+        "gain_loss": 0.319331,
+        "labor_loss": null,
+        "knowledge": 0.133333,
+        "trade": 0.175,
+        "food": 154.987632,
+        "people": 181.666667,
+        "animals": 42.041667
+      },
+      "interaction": {
+        "local": 567.234903,
+        "value": 1.966453,
+        "received": 1.691825,
+        "paid": 1.623997,
+        "slaughter": 47.0,
+        "gain_loss": 0.35694,
+        "labor_loss": null,
+        "knowledge": 0.141667,
+        "trade": 0.191667,
+        "food": 353.403499,
+        "people": 182.9375,
+        "animals": 44.041667
+      },
+      "trees": {
+        "local": 536.299558,
+        "value": 1.684178,
+        "received": 2.696977,
+        "paid": 3.110381,
+        "slaughter": 0.0,
+        "gain_loss": 0.530109,
+        "labor_loss": null,
+        "knowledge": 0.133333,
+        "trade": 0.241667,
+        "food": 274.434899,
+        "people": 182.5625,
+        "animals": 43.958333
+      },
+      "graph_shared": {
+        "local": 474.146279,
+        "value": 0.976415,
+        "received": 3.403196,
+        "paid": 4.563746,
+        "slaughter": 64.625,
+        "gain_loss": 0.795065,
+        "labor_loss": null,
+        "knowledge": 0.15625,
+        "trade": 0.335417,
+        "food": 284.794056,
+        "people": 182.40625,
+        "animals": 39.989583
+      },
+      "flat_shared": {
+        "local": 485.297431,
+        "value": 0.894899,
+        "received": 3.573526,
+        "paid": 4.851758,
+        "slaughter": 107.625,
+        "gain_loss": 0.854243,
+        "labor_loss": null,
+        "knowledge": 0.139583,
+        "trade": 0.358333,
+        "food": 348.681192,
+        "people": 182.635417,
+        "animals": 39.625
+      },
+      "combined_shared": {
+        "local": 487.229215,
+        "value": 0.885155,
+        "received": 3.58705,
+        "paid": 4.910169,
+        "slaughter": 71.25,
+        "gain_loss": 0.88363,
+        "labor_loss": null,
+        "knowledge": 0.147917,
+        "trade": 0.38125,
+        "food": 160.855299,
+        "people": 183.260417,
+        "animals": 41.770833
+      },
+      "graph_joint": {
+        "local": 509.141345,
+        "value": 1.669849,
+        "received": 2.792711,
+        "paid": 3.228521,
+        "slaughter": 43.25,
+        "gain_loss": 0.451048,
+        "labor_loss": null,
+        "knowledge": 0.141667,
+        "trade": 0.24375,
+        "food": 275.339117,
+        "people": 182.729167,
+        "animals": 42.1875
+      },
+      "flat_joint": {
+        "local": 558.621433,
+        "value": 1.754639,
+        "received": 1.569635,
+        "paid": 1.789602,
+        "slaughter": 27.375,
+        "gain_loss": 0.555146,
+        "labor_loss": null,
+        "knowledge": 0.1375,
+        "trade": 0.160417,
+        "food": 367.398595,
+        "people": 182.864583,
+        "animals": 42.895833
+      },
+      "combined_joint": {
+        "local": 569.525322,
+        "value": 1.595524,
+        "received": 1.952984,
+        "paid": 2.337751,
+        "slaughter": 42.375,
+        "gain_loss": 0.589172,
+        "labor_loss": null,
+        "knowledge": 0.145834,
+        "trade": 0.2125,
+        "food": 470.402675,
+        "people": 182.229167,
+        "animals": 42.6875
+      },
+      "graph_omit": {
+        "local": 509.498056,
+        "value": 1.669796,
+        "received": 2.795131,
+        "paid": 3.231961,
+        "slaughter": 43.25,
+        "gain_loss": 0.452068,
+        "labor_loss": null,
+        "knowledge": 0.141667,
+        "trade": 0.247917,
+        "food": 277.496177,
+        "people": 182.75,
+        "animals": 42.1875
+      },
+      "flat_omit": {
+        "local": 557.094061,
+        "value": 1.714553,
+        "received": 1.532487,
+        "paid": 1.784576,
+        "slaughter": 27.5,
+        "gain_loss": 0.602695,
+        "labor_loss": null,
+        "knowledge": 0.133333,
+        "trade": 0.166666,
+        "food": 359.733572,
+        "people": 182.947917,
+        "animals": 42.9375
+      },
+      "combined_omit": {
+        "local": 567.964156,
+        "value": 1.59577,
+        "received": 1.98312,
+        "paid": 2.366081,
+        "slaughter": 37.375,
+        "gain_loss": 0.580462,
+        "labor_loss": null,
+        "knowledge": 0.145834,
+        "trade": 0.210417,
+        "food": 435.392868,
+        "people": 182.34375,
+        "animals": 42.854167
+      }
+    }
+  },
+  "individual": {
+    "native": {
+      "both": {
+        "local": 425.237893,
+        "value": 0.171189,
+        "received": 0.0,
+        "paid": 0.0,
+        "slaughter": 313.625,
+        "gain_loss": null,
+        "labor_loss": null,
+        "knowledge": 0.2875,
+        "trade": 0.0,
+        "food": 1402.446369,
+        "people": 179.041667,
+        "animals": 24.4375
+      },
+      "food": {
+        "local": 376.973365,
+        "value": 0.13505,
+        "received": 0.0,
+        "paid": 0.0,
+        "slaughter": 316.5,
+        "gain_loss": null,
+        "labor_loss": null,
+        "knowledge": 0.308333,
+        "trade": 0.0,
+        "food": 1125.708968,
+        "people": 165.833333,
+        "animals": 20.666667
+      },
+      "cloth": {
+        "local": 473.50242,
+        "value": 0.207329,
+        "received": 0.0,
+        "paid": 0.0,
+        "slaughter": 310.75,
+        "gain_loss": null,
+        "labor_loss": null,
+        "knowledge": 0.266667,
+        "trade": 0.0,
+        "food": 1679.183771,
+        "people": 192.25,
+        "animals": 28.208333
+      },
+      "periods": {
+        "local": [
+          399.033205,
+          407.021787,
+          420.098438,
+          437.777268,
+          462.258765
+        ],
+        "value": [
+          0.097766,
+          0.130688,
+          0.162418,
+          0.200933,
+          0.264143
+        ],
+        "gain_loss": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "paid": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "trade": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "uniform": {
+      "both": {
+        "local": 416.567678,
+        "value": 1.370579,
+        "received": 2.549528,
+        "paid": 3.035495,
+        "slaughter": 107.5,
+        "gain_loss": 0.600126,
+        "labor_loss": 73.939514,
+        "knowledge": 0.15,
+        "trade": 0.239583,
+        "food": 216.403221,
+        "people": 168.78125,
+        "animals": 33.4375,
+        "bid_open": 0.620833,
+        "mixed": 0.4625
+      },
+      "food": {
+        "local": 380.897899,
+        "value": 1.014598,
+        "received": 2.513319,
+        "paid": 3.103872,
+        "slaughter": 97.75,
+        "gain_loss": 0.758039,
+        "labor_loss": 73.939514,
+        "knowledge": 0.158333,
+        "trade": 0.2375,
+        "food": 67.321662,
+        "people": 155.041667,
+        "animals": 29.583333,
+        "bid_open": 0.633333,
+        "mixed": 0.441667
+      },
+      "cloth": {
+        "local": 452.237456,
+        "value": 1.726561,
+        "received": 2.585737,
+        "paid": 2.967118,
+        "slaughter": 117.25,
+        "gain_loss": 0.442213,
+        "labor_loss": null,
+        "knowledge": 0.141667,
+        "trade": 0.241667,
+        "food": 365.48478,
+        "people": 182.520833,
+        "animals": 37.291667,
+        "bid_open": 0.608333,
+        "mixed": 0.483333
+      },
+      "periods": {
+        "local": [
+          418.133056,
+          423.696244,
+          402.490864,
+          425.986535,
+          412.53169
+        ],
+        "value": [
+          3.312471,
+          2.168147,
+          1.009181,
+          0.768918,
+          0.325285
+        ],
+        "gain_loss": [
+          1.577555,
+          0.524276,
+          0.746321,
+          0.253931,
+          0.05199
+        ],
+        "paid": [
+          8.084528,
+          2.678805,
+          3.082983,
+          2.059961,
+          1.023744
+        ],
+        "trade": [
+          0.416667,
+          0.1875,
+          0.25,
+          0.3125,
+          0.145833
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "closed": {
+      "both": {
+        "local": 406.297814,
+        "value": 1.70664,
+        "received": 0.0,
+        "paid": 0.0,
+        "slaughter": 0.0,
+        "gain_loss": 1.058213,
+        "labor_loss": 94.61862,
+        "knowledge": 0.133333,
+        "trade": 0.0,
+        "food": -209.616685,
+        "people": 166.604167,
+        "animals": 38.895833,
+        "bid_open": 0.0,
+        "mixed": 0.0
+      },
+      "food": {
+        "local": 379.860045,
+        "value": 1.543547,
+        "received": 0.0,
+        "paid": 0.0,
+        "slaughter": 0.0,
+        "gain_loss": 1.078326,
+        "labor_loss": 94.61862,
+        "knowledge": 0.141667,
+        "trade": 0.0,
+        "food": -238.482085,
+        "people": 153.375,
+        "animals": 33.291667,
+        "bid_open": 0.0,
+        "mixed": 0.0
+      },
+      "cloth": {
+        "local": 432.735583,
+        "value": 1.869733,
+        "received": 0.0,
+        "paid": 0.0,
+        "slaughter": 0.0,
+        "gain_loss": 1.0381,
+        "labor_loss": null,
+        "knowledge": 0.125,
+        "trade": 0.0,
+        "food": -180.751285,
+        "people": 179.833333,
+        "animals": 44.5,
+        "bid_open": 0.0,
+        "mixed": 0.0
+      },
+      "periods": {
+        "local": [
+          418.944952,
+          399.889186,
+          400.624364,
+          406.572551,
+          405.458017
+        ],
+        "value": [
+          3.787259,
+          2.587505,
+          1.081899,
+          0.635202,
+          0.441335
+        ],
+        "gain_loss": [
+          1.559712,
+          1.247747,
+          1.178068,
+          0.997894,
+          0.964929
+        ],
+        "paid": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "trade": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "farm_high": {
+      "both": {
+        "local": 405.622285,
+        "value": 0.555238,
+        "received": 3.842809,
+        "paid": 5.354745,
+        "slaughter": 0.0,
+        "gain_loss": 1.033377,
+        "labor_loss": 96.254239,
+        "knowledge": 0.129167,
+        "trade": 0.3,
+        "food": -203.113264,
+        "people": 167.0,
+        "animals": 38.895833,
+        "bid_open": 1.0,
+        "mixed": 0.0
+      },
+      "food": {
+        "local": 378.652384,
+        "value": 0.251818,
+        "received": 3.924074,
+        "paid": 5.564697,
+        "slaughter": 0.0,
+        "gain_loss": 1.141172,
+        "labor_loss": 96.254239,
+        "knowledge": 0.133333,
+        "trade": 0.291667,
+        "food": -222.155031,
+        "people": 153.25,
+        "animals": 33.291667,
+        "bid_open": 1.0,
+        "mixed": 0.0
+      },
+      "cloth": {
+        "local": 432.592185,
+        "value": 0.858659,
+        "received": 3.761543,
+        "paid": 5.144793,
+        "slaughter": 0.0,
+        "gain_loss": 0.925581,
+        "labor_loss": null,
+        "knowledge": 0.125,
+        "trade": 0.308333,
+        "food": -184.071498,
+        "people": 180.75,
+        "animals": 44.5,
+        "bid_open": 1.0,
+        "mixed": 0.0
+      },
+      "periods": {
+        "local": [
+          418.944952,
+          399.208496,
+          399.968963,
+          405.657124,
+          404.40763
+        ],
+        "value": [
+          2.102182,
+          0.456834,
+          0.443701,
+          0.149117,
+          0.023292
+        ],
+        "gain_loss": [
+          3.244788,
+          1.630319,
+          0.11581,
+          0.0,
+          0.0
+        ],
+        "paid": [
+          18.562665,
+          6.482302,
+          1.865301,
+          0.510349,
+          0.0
+        ],
+        "trade": [
+          0.916667,
+          0.458333,
+          0.125,
+          0.020833,
+          0.0
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "herd_high": {
+      "both": {
+        "local": 439.669492,
+        "value": 0.547353,
+        "received": 3.854748,
+        "paid": 5.374569,
+        "slaughter": 0.0,
+        "gain_loss": 1.036078,
+        "labor_loss": 104.502793,
+        "knowledge": 0.1375,
+        "trade": 0.304167,
+        "food": -143.468149,
+        "people": 168.729167,
+        "animals": 38.833333,
+        "bid_open": 1.0,
+        "mixed": 0.0
+      },
+      "food": {
+        "local": 399.809925,
+        "value": 0.236048,
+        "received": 3.947952,
+        "paid": 5.604344,
+        "slaughter": 0.0,
+        "gain_loss": 1.146576,
+        "labor_loss": 104.502793,
+        "knowledge": 0.141667,
+        "trade": 0.3,
+        "food": -233.142573,
+        "people": 155.25,
+        "animals": 33.208333,
+        "bid_open": 1.0,
+        "mixed": 0.0
+      },
+      "cloth": {
+        "local": 479.529059,
+        "value": 0.858659,
+        "received": 3.761543,
+        "paid": 5.144793,
+        "slaughter": 0.0,
+        "gain_loss": 0.925581,
+        "labor_loss": null,
+        "knowledge": 0.133333,
+        "trade": 0.308333,
+        "food": -53.793725,
+        "people": 182.208333,
+        "animals": 44.458333,
+        "bid_open": 1.0,
+        "mixed": 0.0
+      },
+      "periods": {
+        "local": [
+          446.177815,
+          434.681036,
+          432.979303,
+          440.786728,
+          443.722577
+        ],
+        "value": [
+          2.097638,
+          0.428712,
+          0.445523,
+          0.149117,
+          0.023292
+        ],
+        "gain_loss": [
+          3.236459,
+          1.640592,
+          0.123361,
+          0.0,
+          0.0
+        ],
+        "paid": [
+          18.586625,
+          6.535864,
+          1.881292,
+          0.510349,
+          0.0
+        ],
+        "trade": [
+          0.916667,
+          0.479167,
+          0.125,
+          0.020833,
+          0.0
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "fish_high": {
+      "both": {
+        "local": 440.986398,
+        "value": 0.546969,
+        "received": 3.85459,
+        "paid": 5.374796,
+        "slaughter": 0.0,
+        "gain_loss": 1.040781,
+        "labor_loss": 51.226572,
+        "knowledge": 0.133333,
+        "trade": 0.304167,
+        "food": -127.291838,
+        "people": 168.666667,
+        "animals": 38.895833,
+        "bid_open": 1.0,
+        "mixed": 0.0
+      },
+      "food": {
+        "local": 402.95045,
+        "value": 0.235279,
+        "received": 3.947638,
+        "paid": 5.604799,
+        "slaughter": 0.0,
+        "gain_loss": 1.15598,
+        "labor_loss": 51.226572,
+        "knowledge": 0.141667,
+        "trade": 0.3,
+        "food": -224.564895,
+        "people": 155.083333,
+        "animals": 33.291667,
+        "bid_open": 1.0,
+        "mixed": 0.0
+      },
+      "cloth": {
+        "local": 479.022347,
+        "value": 0.858659,
+        "received": 3.761543,
+        "paid": 5.144793,
+        "slaughter": 0.0,
+        "gain_loss": 0.925581,
+        "labor_loss": null,
+        "knowledge": 0.125,
+        "trade": 0.308333,
+        "food": -30.018781,
+        "people": 182.25,
+        "animals": 44.5,
+        "bid_open": 1.0,
+        "mixed": 0.0
+      },
+      "periods": {
+        "local": [
+          462.093013,
+          438.966714,
+          432.549492,
+          433.267708,
+          438.055065
+        ],
+        "value": [
+          2.100939,
+          0.416735,
+          0.443875,
+          0.149117,
+          0.023292
+        ],
+        "gain_loss": [
+          3.240942,
+          1.669099,
+          0.119582,
+          0.0,
+          0.0
+        ],
+        "paid": [
+          18.564848,
+          6.579618,
+          1.86606,
+          0.510349,
+          0.0
+        ],
+        "trade": [
+          0.916667,
+          0.479167,
+          0.125,
+          0.020833,
+          0.0
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "gather_high": {
+      "both": {
+        "local": 388.422928,
+        "value": 0.556219,
+        "received": 3.843663,
+        "paid": 5.354618,
+        "slaughter": 0.0,
+        "gain_loss": 1.035843,
+        "labor_loss": 117.295727,
+        "knowledge": 0.129167,
+        "trade": 0.3,
+        "food": -98.009654,
+        "people": 168.729167,
+        "animals": 38.895833,
+        "bid_open": 1.0,
+        "mixed": 0.0
+      },
+      "food": {
+        "local": 362.535095,
+        "value": 0.25378,
+        "received": 3.925784,
+        "paid": 5.564444,
+        "slaughter": 0.0,
+        "gain_loss": 1.146106,
+        "labor_loss": 117.295727,
+        "knowledge": 0.133333,
+        "trade": 0.291667,
+        "food": -161.97402,
+        "people": 155.0,
+        "animals": 33.291667,
+        "bid_open": 1.0,
+        "mixed": 0.0
+      },
+      "cloth": {
+        "local": 414.310761,
+        "value": 0.858659,
+        "received": 3.761543,
+        "paid": 5.144793,
+        "slaughter": 0.0,
+        "gain_loss": 0.925581,
+        "labor_loss": null,
+        "knowledge": 0.125,
+        "trade": 0.308333,
+        "food": -34.045288,
+        "people": 182.458333,
+        "animals": 44.5,
+        "bid_open": 1.0,
+        "mixed": 0.0
+      },
+      "periods": {
+        "local": [
+          393.859653,
+          381.265701,
+          383.106687,
+          392.422786,
+          391.459815
+        ],
+        "value": [
+          2.106392,
+          0.457513,
+          0.443934,
+          0.149117,
+          0.023292
+        ],
+        "gain_loss": [
+          3.238733,
+          1.645648,
+          0.121514,
+          0.0,
+          0.0
+        ],
+        "paid": [
+          18.536987,
+          6.506427,
+          1.866238,
+          0.510349,
+          0.0
+        ],
+        "trade": [
+          0.916667,
+          0.458333,
+          0.125,
+          0.020833,
+          0.0
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "mean": {
+      "both": {
+        "local": 406.404165,
+        "value": 2.153196,
+        "received": 1.939516,
+        "paid": 1.65508,
+        "slaughter": 0.0,
+        "gain_loss": 0.276493,
+        "labor_loss": 94.61862,
+        "knowledge": 0.133333,
+        "trade": 0.177083,
+        "food": -205.253374,
+        "people": 166.822917,
+        "animals": 38.895833,
+        "bid_open": 1.0,
+        "mixed": 0.0
+      },
+      "food": {
+        "local": 379.860045,
+        "value": 2.003969,
+        "received": 1.889603,
+        "paid": 1.611541,
+        "slaughter": 0.0,
+        "gain_loss": 0.229474,
+        "labor_loss": 94.61862,
+        "knowledge": 0.141667,
+        "trade": 0.166667,
+        "food": -229.68801,
+        "people": 153.375,
+        "animals": 33.291667,
+        "bid_open": 1.0,
+        "mixed": 0.0
+      },
+      "cloth": {
+        "local": 432.948284,
+        "value": 2.302422,
+        "received": 1.989428,
+        "paid": 1.698619,
+        "slaughter": 0.0,
+        "gain_loss": 0.323512,
+        "labor_loss": null,
+        "knowledge": 0.125,
+        "trade": 0.1875,
+        "food": -180.818739,
+        "people": 180.270833,
+        "animals": 44.5,
+        "bid_open": 1.0,
+        "mixed": 0.0
+      },
+      "periods": {
+        "local": [
+          418.944952,
+          399.997223,
+          400.832007,
+          406.680587,
+          405.566054
+        ],
+        "value": [
+          4.825965,
+          3.061645,
+          1.636453,
+          0.851912,
+          0.745211
+        ],
+        "gain_loss": [
+          0.521006,
+          0.305986,
+          0.298676,
+          0.317877,
+          0.102904
+        ],
+        "paid": [
+          2.833496,
+          2.149284,
+          1.900759,
+          0.987683,
+          1.480609
+        ],
+        "trade": [
+          0.291667,
+          0.229167,
+          0.1875,
+          0.166667,
+          0.125
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "nearest": {
+      "both": {
+        "local": 438.437559,
+        "value": 1.2559,
+        "received": 2.447931,
+        "paid": 3.123289,
+        "slaughter": 161.875,
+        "gain_loss": 0.875841,
+        "labor_loss": 66.568361,
+        "knowledge": 0.158333,
+        "trade": 0.235417,
+        "food": 488.883557,
+        "people": 169.625,
+        "animals": 32.4375,
+        "bid_open": 0.741667,
+        "mixed": 0.454167
+      },
+      "food": {
+        "local": 399.076588,
+        "value": 1.062246,
+        "received": 2.439139,
+        "paid": 3.187809,
+        "slaughter": 178.25,
+        "gain_loss": 0.87289,
+        "labor_loss": 66.568361,
+        "knowledge": 0.175,
+        "trade": 0.241667,
+        "food": 461.384429,
+        "people": 156.041667,
+        "animals": 26.354167,
+        "bid_open": 0.766667,
+        "mixed": 0.508333
+      },
+      "cloth": {
+        "local": 477.79853,
+        "value": 1.449553,
+        "received": 2.456723,
+        "paid": 3.058768,
+        "slaughter": 145.5,
+        "gain_loss": 0.878792,
+        "labor_loss": null,
+        "knowledge": 0.141667,
+        "trade": 0.229167,
+        "food": 516.382685,
+        "people": 183.208333,
+        "animals": 38.520833,
+        "bid_open": 0.716667,
+        "mixed": 0.4
+      },
+      "periods": {
+        "local": [
+          450.920766,
+          452.21792,
+          425.541544,
+          432.913537,
+          432.499627
+        ],
+        "value": [
+          2.943047,
+          1.477251,
+          1.147176,
+          0.541768,
+          0.289222
+        ],
+        "gain_loss": [
+          2.231145,
+          1.550841,
+          0.088565,
+          0.2599,
+          0.083021
+        ],
+        "paid": [
+          8.109675,
+          4.701831,
+          2.118535,
+          0.838154,
+          0.360838
+        ],
+        "trade": [
+          0.416667,
+          0.375,
+          0.166667,
+          0.166667,
+          0.104167
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0625,
+        0.0625
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.145833,
+        0.125
+      ]
+    },
+    "ridge": {
+      "both": {
+        "local": 453.424688,
+        "value": 2.013612,
+        "received": 1.706075,
+        "paid": 1.472187,
+        "slaughter": 56.25,
+        "gain_loss": 0.27149,
+        "labor_loss": 48.485533,
+        "knowledge": 0.145833,
+        "trade": 0.1625,
+        "food": 115.092789,
+        "people": 168.875,
+        "animals": 36.645833,
+        "bid_open": 1.0,
+        "mixed": 0.3125
+      },
+      "food": {
+        "local": 411.479309,
+        "value": 1.863974,
+        "received": 1.682586,
+        "paid": 1.443762,
+        "slaughter": 61.25,
+        "gain_loss": 0.223649,
+        "labor_loss": 48.485533,
+        "knowledge": 0.158333,
+        "trade": 0.15,
+        "food": 75.197945,
+        "people": 156.083333,
+        "animals": 31.25,
+        "bid_open": 1.0,
+        "mixed": 0.283333
+      },
+      "cloth": {
+        "local": 495.370066,
+        "value": 2.163249,
+        "received": 1.729564,
+        "paid": 1.500611,
+        "slaughter": 51.25,
+        "gain_loss": 0.319331,
+        "labor_loss": null,
+        "knowledge": 0.133333,
+        "trade": 0.175,
+        "food": 154.987632,
+        "people": 181.666667,
+        "animals": 42.041667,
+        "bid_open": 1.0,
+        "mixed": 0.341667
+      },
+      "periods": {
+        "local": [
+          464.09227,
+          452.673154,
+          439.831008,
+          440.72939,
+          470.815553
+        ],
+        "value": [
+          4.712675,
+          2.588333,
+          1.50307,
+          0.987424,
+          0.583367
+        ],
+        "gain_loss": [
+          0.522933,
+          0.30811,
+          0.313683,
+          0.310757,
+          0.044353
+        ],
+        "paid": [
+          2.803098,
+          1.535703,
+          1.695244,
+          1.180734,
+          1.107677
+        ],
+        "trade": [
+          0.270833,
+          0.166667,
+          0.166667,
+          0.145833,
+          0.166667
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "interaction": {
+      "both": {
+        "local": 501.5187,
+        "value": 1.972091,
+        "received": 1.714282,
+        "paid": 1.55092,
+        "slaughter": 41.5,
+        "gain_loss": 0.292201,
+        "labor_loss": 7.577992,
+        "knowledge": 0.145833,
+        "trade": 0.18125,
+        "food": 214.404119,
+        "people": 169.260417,
+        "animals": 37.541667,
+        "bid_open": 0.789583,
+        "mixed": 0.483333
+      },
+      "food": {
+        "local": 435.802497,
+        "value": 1.977728,
+        "received": 1.736739,
+        "paid": 1.477843,
+        "slaughter": 36.0,
+        "gain_loss": 0.227463,
+        "labor_loss": 7.577992,
+        "knowledge": 0.15,
+        "trade": 0.170833,
+        "food": 75.40474,
+        "people": 155.583333,
+        "animals": 31.041667,
+        "bid_open": 0.929167,
+        "mixed": 0.391667
+      },
+      "cloth": {
+        "local": 567.234903,
+        "value": 1.966453,
+        "received": 1.691825,
+        "paid": 1.623997,
+        "slaughter": 47.0,
+        "gain_loss": 0.35694,
+        "labor_loss": null,
+        "knowledge": 0.141667,
+        "trade": 0.191667,
+        "food": 353.403499,
+        "people": 182.9375,
+        "animals": 44.041667,
+        "bid_open": 0.65,
+        "mixed": 0.575
+      },
+      "periods": {
+        "local": [
+          504.551987,
+          499.290769,
+          501.691421,
+          496.613264,
+          506.505274
+        ],
+        "value": [
+          4.412446,
+          2.634927,
+          1.645872,
+          0.750617,
+          0.648798
+        ],
+        "gain_loss": [
+          0.493268,
+          0.43709,
+          0.242229,
+          0.247725,
+          0.023577
+        ],
+        "paid": [
+          2.313542,
+          2.351607,
+          1.867073,
+          0.59959,
+          1.143021
+        ],
+        "trade": [
+          0.270833,
+          0.208333,
+          0.25,
+          0.104167,
+          0.104167
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.020833,
+        0.145833
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "trees": {
+      "both": {
+        "local": 492.372739,
+        "value": 1.406629,
+        "received": 2.967812,
+        "paid": 3.524242,
+        "slaughter": 0.0,
+        "gain_loss": 0.604875,
+        "labor_loss": 13.912869,
+        "knowledge": 0.133333,
+        "trade": 0.235417,
+        "food": 101.071068,
+        "people": 169.302083,
+        "animals": 38.6875,
+        "bid_open": 1.0,
+        "mixed": 0.075
+      },
+      "food": {
+        "local": 448.44592,
+        "value": 1.12908,
+        "received": 3.238647,
+        "paid": 3.938103,
+        "slaughter": 0.0,
+        "gain_loss": 0.679642,
+        "labor_loss": 13.912869,
+        "knowledge": 0.133333,
+        "trade": 0.229167,
+        "food": -72.292763,
+        "people": 156.041667,
+        "animals": 33.416667,
+        "bid_open": 1.0,
+        "mixed": 0.066667
+      },
+      "cloth": {
+        "local": 536.299558,
+        "value": 1.684178,
+        "received": 2.696977,
+        "paid": 3.110381,
+        "slaughter": 0.0,
+        "gain_loss": 0.530109,
+        "labor_loss": null,
+        "knowledge": 0.133333,
+        "trade": 0.241667,
+        "food": 274.434899,
+        "people": 182.5625,
+        "animals": 43.958333,
+        "bid_open": 1.0,
+        "mixed": 0.083333
+      },
+      "periods": {
+        "local": [
+          501.512117,
+          487.996552,
+          483.652378,
+          494.091438,
+          494.61121
+        ],
+        "value": [
+          3.497117,
+          1.996161,
+          1.269897,
+          0.707375,
+          0.143687
+        ],
+        "gain_loss": [
+          1.805893,
+          0.806261,
+          0.035474,
+          0.058289,
+          0.101918
+        ],
+        "paid": [
+          11.16994,
+          3.806979,
+          1.552135,
+          1.452539,
+          0.352278
+        ],
+        "trade": [
+          0.604167,
+          0.25,
+          0.166667,
+          0.125,
+          0.0625
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.020833,
+        0.041667
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "graph_shared_73": {
+      "both": {
+        "local": 440.305232,
+        "value": 0.650214,
+        "received": 3.487241,
+        "paid": 4.782657,
+        "slaughter": 53.75,
+        "gain_loss": 0.816494,
+        "labor_loss": 117.865333,
+        "knowledge": 0.152083,
+        "trade": 0.325,
+        "food": 57.021263,
+        "people": 168.9375,
+        "animals": 36.708333,
+        "bid_open": 0.99375,
+        "mixed": 0.179167
+      },
+      "food": {
+        "local": 405.435009,
+        "value": 0.396222,
+        "received": 3.388734,
+        "paid": 4.697451,
+        "slaughter": 46.25,
+        "gain_loss": 0.848413,
+        "labor_loss": 117.865333,
+        "knowledge": 0.170833,
+        "trade": 0.3375,
+        "food": -144.819567,
+        "people": 155.625,
+        "animals": 32.541667,
+        "bid_open": 0.991667,
+        "mixed": 0.216667
+      },
+      "cloth": {
+        "local": 475.175455,
+        "value": 0.904205,
+        "received": 3.585749,
+        "paid": 4.867864,
+        "slaughter": 61.25,
+        "gain_loss": 0.784575,
+        "labor_loss": null,
+        "knowledge": 0.133333,
+        "trade": 0.3125,
+        "food": 258.862093,
+        "people": 182.25,
+        "animals": 40.875,
+        "bid_open": 0.995833,
+        "mixed": 0.141667
+      },
+      "periods": {
+        "local": [
+          446.700452,
+          434.656222,
+          432.858744,
+          437.209302,
+          450.10355
+        ],
+        "value": [
+          2.663669,
+          0.317501,
+          0.445566,
+          0.167639,
+          0.018834
+        ],
+        "gain_loss": [
+          2.458564,
+          1.3418,
+          0.115776,
+          0.0,
+          0.0
+        ],
+        "paid": [
+          16.437282,
+          5.696567,
+          1.770978,
+          0.580878,
+          0.054809
+        ],
+        "trade": [
+          0.895833,
+          0.5,
+          0.145833,
+          0.020833,
+          0.041667
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.020833
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "graph_shared_79": {
+      "both": {
+        "local": 432.977071,
+        "value": 0.799498,
+        "received": 3.294796,
+        "paid": 4.425956,
+        "slaughter": 87.625,
+        "gain_loss": 0.849914,
+        "labor_loss": 114.623154,
+        "knowledge": 0.166667,
+        "trade": 0.345833,
+        "food": 272.995009,
+        "people": 168.9375,
+        "animals": 33.885417,
+        "bid_open": 0.970833,
+        "mixed": 0.491667
+      },
+      "food": {
+        "local": 392.837038,
+        "value": 0.550371,
+        "received": 3.368948,
+        "paid": 4.592285,
+        "slaughter": 107.25,
+        "gain_loss": 0.894271,
+        "labor_loss": 114.623154,
+        "knowledge": 0.154167,
+        "trade": 0.333333,
+        "food": 235.264,
+        "people": 155.3125,
+        "animals": 28.666667,
+        "bid_open": 0.966667,
+        "mixed": 0.55
+      },
+      "cloth": {
+        "local": 473.117104,
+        "value": 1.048625,
+        "received": 3.220644,
+        "paid": 4.259628,
+        "slaughter": 68.0,
+        "gain_loss": 0.805556,
+        "labor_loss": null,
+        "knowledge": 0.179167,
+        "trade": 0.358333,
+        "food": 310.726018,
+        "people": 182.5625,
+        "animals": 39.104167,
+        "bid_open": 0.975,
+        "mixed": 0.433333
+      },
+      "periods": {
+        "local": [
+          428.984899,
+          419.135364,
+          426.366271,
+          435.933035,
+          455.069028
+        ],
+        "value": [
+          3.104866,
+          0.567446,
+          0.268364,
+          0.102929,
+          0.017537
+        ],
+        "gain_loss": [
+          2.432422,
+          1.389917,
+          0.471491,
+          0.115752,
+          0.005791
+        ],
+        "paid": [
+          14.139975,
+          5.797813,
+          2.285207,
+          0.825561,
+          0.016338
+        ],
+        "trade": [
+          0.791667,
+          0.520833,
+          0.25,
+          0.166667,
+          0.041667
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.020833,
+        0.041667
+      ]
+    },
+    "flat_shared_73": {
+      "both": {
+        "local": 457.592889,
+        "value": 0.694016,
+        "received": 3.813591,
+        "paid": 5.199974,
+        "slaughter": 81.0,
+        "gain_loss": 0.952823,
+        "labor_loss": 49.386132,
+        "knowledge": 0.15625,
+        "trade": 0.397917,
+        "food": 244.743887,
+        "people": 170.052083,
+        "animals": 35.166667,
+        "bid_open": 0.995833,
+        "mixed": 0.4625
+      },
+      "food": {
+        "local": 432.367312,
+        "value": 0.420993,
+        "received": 3.969489,
+        "paid": 5.525408,
+        "slaughter": 70.75,
+        "gain_loss": 1.07377,
+        "labor_loss": 49.386132,
+        "knowledge": 0.166667,
+        "trade": 0.4125,
+        "food": 205.256721,
+        "people": 155.833333,
+        "animals": 30.708333,
+        "bid_open": 1.0,
+        "mixed": 0.508333
+      },
+      "cloth": {
+        "local": 482.818466,
+        "value": 0.967039,
+        "received": 3.657693,
+        "paid": 4.874541,
+        "slaughter": 91.25,
+        "gain_loss": 0.831875,
+        "labor_loss": null,
+        "knowledge": 0.145833,
+        "trade": 0.383333,
+        "food": 284.231053,
+        "people": 184.270833,
+        "animals": 39.625,
+        "bid_open": 0.991667,
+        "mixed": 0.416667
+      },
+      "periods": {
+        "local": [
+          462.444074,
+          460.862904,
+          452.23309,
+          451.471951,
+          461.017939
+        ],
+        "value": [
+          2.648686,
+          0.529003,
+          0.464224,
+          0.249549,
+          0.032201
+        ],
+        "gain_loss": [
+          2.658725,
+          1.690861,
+          0.149993,
+          0.019348,
+          0.031086
+        ],
+        "paid": [
+          16.684734,
+          6.929817,
+          2.021839,
+          0.853687,
+          0.203271
+        ],
+        "trade": [
+          0.875,
+          0.520833,
+          0.3125,
+          0.166667,
+          0.125
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "flat_shared_79": {
+      "both": {
+        "local": 449.259427,
+        "value": 0.509166,
+        "received": 3.673625,
+        "paid": 5.221044,
+        "slaughter": 119.0,
+        "gain_loss": 1.045786,
+        "labor_loss": 62.507016,
+        "knowledge": 0.147917,
+        "trade": 0.339583,
+        "food": 288.141194,
+        "people": 168.229167,
+        "animals": 34.6875,
+        "bid_open": 0.983333,
+        "mixed": 0.433333
+      },
+      "food": {
+        "local": 410.742458,
+        "value": 0.195572,
+        "received": 3.85789,
+        "paid": 5.613112,
+        "slaughter": 114.0,
+        "gain_loss": 1.214962,
+        "labor_loss": 62.507016,
+        "knowledge": 0.1625,
+        "trade": 0.345833,
+        "food": 163.151055,
+        "people": 155.458333,
+        "animals": 29.75,
+        "bid_open": 1.0,
+        "mixed": 0.425
+      },
+      "cloth": {
+        "local": 487.776396,
+        "value": 0.82276,
+        "received": 3.48936,
+        "paid": 4.828976,
+        "slaughter": 124.0,
+        "gain_loss": 0.87661,
+        "labor_loss": null,
+        "knowledge": 0.133333,
+        "trade": 0.333333,
+        "food": 413.131332,
+        "people": 181.0,
+        "animals": 39.625,
+        "bid_open": 0.966667,
+        "mixed": 0.441667
+      },
+      "periods": {
+        "local": [
+          465.856254,
+          450.633765,
+          438.546715,
+          442.394453,
+          448.205937
+        ],
+        "value": [
+          1.981463,
+          0.265722,
+          0.440724,
+          0.197488,
+          0.046626
+        ],
+        "gain_loss": [
+          3.186921,
+          1.704581,
+          0.131556,
+          0.011258,
+          0.023639
+        ],
+        "paid": [
+          17.947812,
+          6.191576,
+          1.831819,
+          0.584195,
+          0.133356
+        ],
+        "trade": [
+          0.854167,
+          0.479167,
+          0.1875,
+          0.0625,
+          0.104167
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.020833
+      ]
+    },
+    "combined_shared_73": {
+      "both": {
+        "local": 443.095201,
+        "value": 0.742353,
+        "received": 3.845278,
+        "paid": 5.181763,
+        "slaughter": 115.25,
+        "gain_loss": 0.934072,
+        "labor_loss": 79.286506,
+        "knowledge": 0.160417,
+        "trade": 0.410417,
+        "food": 122.793882,
+        "people": 169.90625,
+        "animals": 35.145833,
+        "bid_open": 0.841667,
+        "mixed": 0.6625
+      },
+      "food": {
+        "local": 398.193581,
+        "value": 0.60111,
+        "received": 4.174631,
+        "paid": 5.507797,
+        "slaughter": 170.25,
+        "gain_loss": 0.994793,
+        "labor_loss": 79.286506,
+        "knowledge": 0.175,
+        "trade": 0.391667,
+        "food": 202.273786,
+        "people": 157.083333,
+        "animals": 27.5,
+        "bid_open": 0.916667,
+        "mixed": 0.675
+      },
+      "cloth": {
+        "local": 487.99682,
+        "value": 0.883596,
+        "received": 3.515925,
+        "paid": 4.855729,
+        "slaughter": 60.25,
+        "gain_loss": 0.873351,
+        "labor_loss": null,
+        "knowledge": 0.145833,
+        "trade": 0.429167,
+        "food": 43.313977,
+        "people": 182.729167,
+        "animals": 42.791667,
+        "bid_open": 0.766667,
+        "mixed": 0.65
+      },
+      "periods": {
+        "local": [
+          458.760067,
+          432.814097,
+          434.379932,
+          439.888325,
+          449.51077
+        ],
+        "value": [
+          2.691073,
+          0.462352,
+          0.638434,
+          0.28476,
+          0.009019
+        ],
+        "gain_loss": [
+          2.446632,
+          1.583511,
+          0.39351,
+          0.044665,
+          0.125605
+        ],
+        "paid": [
+          16.719839,
+          5.943466,
+          2.858447,
+          1.068506,
+          0.360842
+        ],
+        "trade": [
+          0.833333,
+          0.541667,
+          0.291667,
+          0.229167,
+          0.166667
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "combined_shared_79": {
+      "both": {
+        "local": 444.648556,
+        "value": 0.630426,
+        "received": 3.76422,
+        "paid": 5.218871,
+        "slaughter": 160.5,
+        "gain_loss": 0.988082,
+        "labor_loss": 37.896834,
+        "knowledge": 0.141667,
+        "trade": 0.354167,
+        "food": 528.280803,
+        "people": 169.895833,
+        "animals": 33.1875,
+        "bid_open": 0.9875,
+        "mixed": 0.416667
+      },
+      "food": {
+        "local": 402.835504,
+        "value": 0.374137,
+        "received": 3.870265,
+        "paid": 5.473133,
+        "slaughter": 238.75,
+        "gain_loss": 1.082254,
+        "labor_loss": 37.896834,
+        "knowledge": 0.133333,
+        "trade": 0.375,
+        "food": 778.164986,
+        "people": 156.0,
+        "animals": 25.625,
+        "bid_open": 0.991667,
+        "mixed": 0.408333
+      },
+      "cloth": {
+        "local": 486.461609,
+        "value": 0.886715,
+        "received": 3.658175,
+        "paid": 4.964609,
+        "slaughter": 82.25,
+        "gain_loss": 0.893909,
+        "labor_loss": null,
+        "knowledge": 0.15,
+        "trade": 0.333333,
+        "food": 278.39662,
+        "people": 183.791667,
+        "animals": 40.75,
+        "bid_open": 0.983333,
+        "mixed": 0.425
+      },
+      "periods": {
+        "local": [
+          456.3616,
+          436.34857,
+          443.626741,
+          440.925725,
+          445.978502
+        ],
+        "value": [
+          2.435757,
+          0.428185,
+          0.465595,
+          0.172331,
+          0.029756
+        ],
+        "gain_loss": [
+          2.998617,
+          1.623176,
+          0.157565,
+          0.0,
+          0.025608
+        ],
+        "paid": [
+          17.866593,
+          6.385317,
+          1.889864,
+          0.572543,
+          0.036316
+        ],
+        "trade": [
+          0.895833,
+          0.541667,
+          0.208333,
+          0.083333,
+          0.041667
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "graph_joint_73": {
+      "both": {
+        "local": 474.528245,
+        "value": 1.861061,
+        "received": 2.012189,
+        "paid": 2.005445,
+        "slaughter": 22.375,
+        "gain_loss": 0.311972,
+        "labor_loss": 11.212632,
+        "knowledge": 0.133333,
+        "trade": 0.164583,
+        "food": 145.485174,
+        "people": 168.927083,
+        "animals": 37.4375,
+        "bid_open": 0.725,
+        "mixed": 0.189583
+      },
+      "food": {
+        "local": 427.584753,
+        "value": 1.833662,
+        "received": 1.709535,
+        "paid": 1.532229,
+        "slaughter": 0.0,
+        "gain_loss": 0.294079,
+        "labor_loss": 11.212632,
+        "knowledge": 0.133333,
+        "trade": 0.158333,
+        "food": -76.875787,
+        "people": 155.125,
+        "animals": 33.0,
+        "bid_open": 0.679167,
+        "mixed": 0.104167
+      },
+      "cloth": {
+        "local": 521.471737,
+        "value": 1.88846,
+        "received": 2.314843,
+        "paid": 2.478661,
+        "slaughter": 44.75,
+        "gain_loss": 0.329865,
+        "labor_loss": null,
+        "knowledge": 0.133333,
+        "trade": 0.170833,
+        "food": 367.846136,
+        "people": 182.729167,
+        "animals": 41.875,
+        "bid_open": 0.770833,
+        "mixed": 0.275
+      },
+      "periods": {
+        "local": [
+          477.545532,
+          474.014253,
+          470.538607,
+          471.96144,
+          478.758849
+        ],
+        "value": [
+          4.283748,
+          2.696981,
+          1.4533,
+          0.753746,
+          0.45603
+        ],
+        "gain_loss": [
+          0.705712,
+          0.460103,
+          0.232402,
+          0.245395,
+          0.019212
+        ],
+        "paid": [
+          4.16477,
+          3.197647,
+          1.898948,
+          1.188657,
+          0.91998
+        ],
+        "trade": [
+          0.3125,
+          0.229167,
+          0.1875,
+          0.125,
+          0.083333
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0625,
+        0.104167
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.020833,
+        0.041667
+      ]
+    },
+    "graph_joint_79": {
+      "both": {
+        "local": 452.871118,
+        "value": 1.557281,
+        "received": 2.553653,
+        "paid": 2.901797,
+        "slaughter": 61.25,
+        "gain_loss": 0.43654,
+        "labor_loss": 57.062505,
+        "knowledge": 0.15,
+        "trade": 0.260417,
+        "food": 177.133331,
+        "people": 169.041667,
+        "animals": 36.3125,
+        "bid_open": 0.989583,
+        "mixed": 0.252083
+      },
+      "food": {
+        "local": 408.931283,
+        "value": 1.663325,
+        "received": 1.836727,
+        "paid": 1.825215,
+        "slaughter": 80.75,
+        "gain_loss": 0.30085,
+        "labor_loss": 57.062505,
+        "knowledge": 0.15,
+        "trade": 0.204167,
+        "food": 171.434562,
+        "people": 155.354167,
+        "animals": 30.125,
+        "bid_open": 0.979167,
+        "mixed": 0.245833
+      },
+      "cloth": {
+        "local": 496.810953,
+        "value": 1.451237,
+        "received": 3.270579,
+        "paid": 3.97838,
+        "slaughter": 41.75,
+        "gain_loss": 0.572231,
+        "labor_loss": null,
+        "knowledge": 0.15,
+        "trade": 0.316667,
+        "food": 182.832099,
+        "people": 182.729167,
+        "animals": 42.5,
+        "bid_open": 1.0,
+        "mixed": 0.258333
+      },
+      "periods": {
+        "local": [
+          465.786229,
+          445.246742,
+          450.677738,
+          448.904183,
+          454.350804
+        ],
+        "value": [
+          3.963067,
+          2.190867,
+          1.204563,
+          0.738978,
+          0.087617
+        ],
+        "gain_loss": [
+          1.222205,
+          0.584223,
+          0.198314,
+          0.184259,
+          0.020039
+        ],
+        "paid": [
+          8.149247,
+          3.678042,
+          1.88218,
+          1.80501,
+          0.103903
+        ],
+        "trade": [
+          0.479167,
+          0.291667,
+          0.333333,
+          0.166667,
+          0.083333
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.041667,
+        0.0625
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.020833
+      ]
+    },
+    "flat_joint_73": {
+      "both": {
+        "local": 500.42009,
+        "value": 1.779468,
+        "received": 1.712386,
+        "paid": 1.800488,
+        "slaughter": 51.25,
+        "gain_loss": 0.445807,
+        "labor_loss": 12.82686,
+        "knowledge": 0.15,
+        "trade": 0.152083,
+        "food": 293.090342,
+        "people": 169.625,
+        "animals": 37.104167,
+        "bid_open": 0.6375,
+        "mixed": 0.379167
+      },
+      "food": {
+        "local": 444.645266,
+        "value": 1.684631,
+        "received": 1.455029,
+        "paid": 1.479394,
+        "slaughter": 71.75,
+        "gain_loss": 0.499965,
+        "labor_loss": 12.82686,
+        "knowledge": 0.158333,
+        "trade": 0.116667,
+        "food": 218.105072,
+        "people": 156.416667,
+        "animals": 31.333333,
+        "bid_open": 0.529167,
+        "mixed": 0.308333
+      },
+      "cloth": {
+        "local": 556.194914,
+        "value": 1.874304,
+        "received": 1.969743,
+        "paid": 2.121583,
+        "slaughter": 30.75,
+        "gain_loss": 0.391649,
+        "labor_loss": null,
+        "knowledge": 0.141667,
+        "trade": 0.1875,
+        "food": 368.075613,
+        "people": 182.833333,
+        "animals": 42.875,
+        "bid_open": 0.745833,
+        "mixed": 0.45
+      },
+      "periods": {
+        "local": [
+          503.07927,
+          491.070298,
+          494.462361,
+          499.157194,
+          514.074871
+        ],
+        "value": [
+          4.103118,
+          2.33121,
+          1.493567,
+          0.752486,
+          0.529889
+        ],
+        "gain_loss": [
+          0.89746,
+          0.778484,
+          0.308955,
+          0.235589,
+          0.031201
+        ],
+        "paid": [
+          2.50317,
+          3.333363,
+          1.991892,
+          1.113761,
+          0.741181
+        ],
+        "trade": [
+          0.25,
+          0.1875,
+          0.145833,
+          0.083333,
+          0.104167
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.083333,
+        0.041667
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.020833
+      ]
+    },
+    "flat_joint_79": {
+      "both": {
+        "local": 499.384295,
+        "value": 1.711097,
+        "received": 1.295011,
+        "paid": 1.394241,
+        "slaughter": 44.75,
+        "gain_loss": 0.566198,
+        "labor_loss": 21.661524,
+        "knowledge": 0.145833,
+        "trade": 0.127083,
+        "food": 300.953596,
+        "people": 169.510417,
+        "animals": 36.9375,
+        "bid_open": 0.452083,
+        "mixed": 0.408333
+      },
+      "food": {
+        "local": 437.720639,
+        "value": 1.787219,
+        "received": 1.420495,
+        "paid": 1.330863,
+        "slaughter": 65.5,
+        "gain_loss": 0.413754,
+        "labor_loss": 21.661524,
+        "knowledge": 0.158333,
+        "trade": 0.120833,
+        "food": 235.185615,
+        "people": 156.125,
+        "animals": 30.958333,
+        "bid_open": 0.408333,
+        "mixed": 0.320833
+      },
+      "cloth": {
+        "local": 561.047952,
+        "value": 1.634974,
+        "received": 1.169527,
+        "paid": 1.45762,
+        "slaughter": 24.0,
+        "gain_loss": 0.718643,
+        "labor_loss": null,
+        "knowledge": 0.133333,
+        "trade": 0.133333,
+        "food": 366.721576,
+        "people": 182.895833,
+        "animals": 42.916667,
+        "bid_open": 0.495833,
+        "mixed": 0.495833
+      },
+      "periods": {
+        "local": [
+          506.534059,
+          496.249354,
+          497.535641,
+          494.868335,
+          501.943119
+        ],
+        "value": [
+          3.826299,
+          2.066441,
+          1.474371,
+          0.778484,
+          0.52756
+        ],
+        "gain_loss": [
+          1.108087,
+          0.952426,
+          0.421291,
+          0.310757,
+          0.1376
+        ],
+        "paid": [
+          3.574858,
+          1.248268,
+          0.889011,
+          0.649779,
+          0.691236
+        ],
+        "trade": [
+          0.3125,
+          0.083333,
+          0.104167,
+          0.083333,
+          0.083333
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.020833,
+        0.0625
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.020833,
+        0.020833
+      ]
+    },
+    "combined_joint_73": {
+      "both": {
+        "local": 504.929696,
+        "value": 1.72347,
+        "received": 1.734907,
+        "paid": 1.837807,
+        "slaughter": 57.875,
+        "gain_loss": 0.431065,
+        "labor_loss": 10.495614,
+        "knowledge": 0.154167,
+        "trade": 0.183333,
+        "food": 368.047831,
+        "people": 169.708333,
+        "animals": 36.6875,
+        "bid_open": 0.7,
+        "mixed": 0.333333
+      },
+      "food": {
+        "local": 442.168438,
+        "value": 1.894671,
+        "received": 1.421774,
+        "paid": 1.197512,
+        "slaughter": 65.5,
+        "gain_loss": 0.278251,
+        "labor_loss": 10.495614,
+        "knowledge": 0.158333,
+        "trade": 0.1375,
+        "food": 268.860359,
+        "people": 156.666667,
+        "animals": 30.791667,
+        "bid_open": 0.616667,
+        "mixed": 0.25
+      },
+      "cloth": {
+        "local": 567.690955,
+        "value": 1.552268,
+        "received": 2.04804,
+        "paid": 2.478101,
+        "slaughter": 50.25,
+        "gain_loss": 0.583879,
+        "labor_loss": null,
+        "knowledge": 0.15,
+        "trade": 0.229167,
+        "food": 467.235303,
+        "people": 182.75,
+        "animals": 42.583333,
+        "bid_open": 0.783333,
+        "mixed": 0.416667
+      },
+      "periods": {
+        "local": [
+          510.426804,
+          499.112142,
+          500.62583,
+          501.891449,
+          514.518038
+        ],
+        "value": [
+          3.992065,
+          2.26343,
+          1.400444,
+          0.667574,
+          0.407258
+        ],
+        "gain_loss": [
+          1.02223,
+          0.60343,
+          0.277749,
+          0.286082,
+          0.163105
+        ],
+        "paid": [
+          3.621453,
+          2.172995,
+          2.124485,
+          0.546645,
+          1.232904
+        ],
+        "trade": [
+          0.333333,
+          0.208333,
+          0.208333,
+          0.104167,
+          0.125
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0625,
+        0.083333
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.020833,
+        0.041667
+      ]
+    },
+    "combined_joint_79": {
+      "both": {
+        "local": 504.017563,
+        "value": 1.756754,
+        "received": 1.640307,
+        "paid": 1.694136,
+        "slaughter": 65.375,
+        "gain_loss": 0.469495,
+        "labor_loss": 30.248553,
+        "knowledge": 0.145833,
+        "trade": 0.1625,
+        "food": 444.726029,
+        "people": 168.333333,
+        "animals": 36.458333,
+        "bid_open": 0.679167,
+        "mixed": 0.291667
+      },
+      "food": {
+        "local": 436.675438,
+        "value": 1.874729,
+        "received": 1.422685,
+        "paid": 1.190871,
+        "slaughter": 96.25,
+        "gain_loss": 0.344526,
+        "labor_loss": 30.248553,
+        "knowledge": 0.15,
+        "trade": 0.129167,
+        "food": 415.88201,
+        "people": 154.958333,
+        "animals": 30.125,
+        "bid_open": 0.641667,
+        "mixed": 0.225
+      },
+      "cloth": {
+        "local": 571.359688,
+        "value": 1.638779,
+        "received": 1.857928,
+        "paid": 2.1974,
+        "slaughter": 34.5,
+        "gain_loss": 0.594465,
+        "labor_loss": null,
+        "knowledge": 0.141667,
+        "trade": 0.195833,
+        "food": 473.570047,
+        "people": 181.708333,
+        "animals": 42.791667,
+        "bid_open": 0.716667,
+        "mixed": 0.358333
+      },
+      "periods": {
+        "local": [
+          499.341619,
+          495.341838,
+          502.281752,
+          509.371986,
+          514.627973
+        ],
+        "value": [
+          3.954195,
+          2.331055,
+          1.29762,
+          0.620694,
+          0.538212
+        ],
+        "gain_loss": [
+          1.028255,
+          0.612581,
+          0.473036,
+          0.484202,
+          0.071727
+        ],
+        "paid": [
+          3.466432,
+          1.724747,
+          1.416116,
+          0.837812,
+          1.550641
+        ],
+        "trade": [
+          0.333333,
+          0.166667,
+          0.145833,
+          0.104167,
+          0.104167
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.020833,
+        0.125
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.020833
+      ]
+    },
+    "graph_omit_73": {
+      "both": {
+        "local": 476.561634,
+        "value": 1.864462,
+        "received": 2.022542,
+        "paid": 2.012922,
+        "slaughter": 22.375,
+        "gain_loss": 0.310933,
+        "labor_loss": 8.51736,
+        "knowledge": 0.133333,
+        "trade": 0.170833,
+        "food": 156.727544,
+        "people": 168.947917,
+        "animals": 37.4375,
+        "bid_open": 0.739583,
+        "mixed": 0.183333
+      },
+      "food": {
+        "local": 430.938109,
+        "value": 1.840568,
+        "received": 1.725401,
+        "paid": 1.540301,
+        "slaughter": 0.0,
+        "gain_loss": 0.28996,
+        "labor_loss": 8.51736,
+        "knowledge": 0.133333,
+        "trade": 0.1625,
+        "food": -58.705168,
+        "people": 155.125,
+        "animals": 33.0,
+        "bid_open": 0.691667,
+        "mixed": 0.091667
+      },
+      "cloth": {
+        "local": 522.185159,
+        "value": 1.888356,
+        "received": 2.319683,
+        "paid": 2.485542,
+        "slaughter": 44.75,
+        "gain_loss": 0.331906,
+        "labor_loss": null,
+        "knowledge": 0.133333,
+        "trade": 0.179167,
+        "food": 372.160256,
+        "people": 182.770833,
+        "animals": 41.875,
+        "bid_open": 0.7875,
+        "mixed": 0.275
+      },
+      "periods": {
+        "local": [
+          477.545532,
+          474.014253,
+          473.57913,
+          476.749707,
+          482.085107
+        ],
+        "value": [
+          4.283748,
+          2.696981,
+          1.447939,
+          0.753746,
+          0.453811
+        ],
+        "gain_loss": [
+          0.705712,
+          0.460103,
+          0.242603,
+          0.245395,
+          0.019212
+        ],
+        "paid": [
+          4.16477,
+          3.197647,
+          1.913989,
+          1.188657,
+          0.91998
+        ],
+        "trade": [
+          0.3125,
+          0.229167,
+          0.208333,
+          0.125,
+          0.083333
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.083333,
+        0.083333
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "graph_omit_79": {
+      "both": {
+        "local": 452.788488,
+        "value": 1.558889,
+        "received": 2.559639,
+        "paid": 2.907634,
+        "slaughter": 61.25,
+        "gain_loss": 0.43654,
+        "labor_loss": 57.062505,
+        "knowledge": 0.15,
+        "trade": 0.260417,
+        "food": 176.551737,
+        "people": 169.072917,
+        "animals": 36.3125,
+        "bid_open": 0.989583,
+        "mixed": 0.254167
+      },
+      "food": {
+        "local": 408.766023,
+        "value": 1.666542,
+        "received": 1.848699,
+        "paid": 1.836889,
+        "slaughter": 80.75,
+        "gain_loss": 0.30085,
+        "labor_loss": 57.062505,
+        "knowledge": 0.15,
+        "trade": 0.204167,
+        "food": 170.271374,
+        "people": 155.416667,
+        "animals": 30.125,
+        "bid_open": 0.979167,
+        "mixed": 0.25
+      },
+      "cloth": {
+        "local": 496.810953,
+        "value": 1.451237,
+        "received": 3.270579,
+        "paid": 3.97838,
+        "slaughter": 41.75,
+        "gain_loss": 0.572231,
+        "labor_loss": null,
+        "knowledge": 0.15,
+        "trade": 0.316667,
+        "food": 182.832099,
+        "people": 182.729167,
+        "animals": 42.5,
+        "bid_open": 1.0,
+        "mixed": 0.258333
+      },
+      "periods": {
+        "local": [
+          465.786229,
+          445.246742,
+          450.874697,
+          448.904183,
+          453.130588
+        ],
+        "value": [
+          3.963067,
+          2.190867,
+          1.204563,
+          0.738978,
+          0.102209
+        ],
+        "gain_loss": [
+          1.222205,
+          0.584223,
+          0.198314,
+          0.184259,
+          0.020039
+        ],
+        "paid": [
+          8.149247,
+          3.678042,
+          1.88218,
+          1.80501,
+          0.162273
+        ],
+        "trade": [
+          0.479167,
+          0.291667,
+          0.333333,
+          0.166667,
+          0.083333
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.041667,
+        0.0625
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "flat_omit_73": {
+      "both": {
+        "local": 499.349407,
+        "value": 1.881289,
+        "received": 1.566525,
+        "paid": 1.53959,
+        "slaughter": 59.875,
+        "gain_loss": 0.420538,
+        "labor_loss": 11.968806,
+        "knowledge": 0.15,
+        "trade": 0.15,
+        "food": 300.113773,
+        "people": 169.625,
+        "animals": 36.604167,
+        "bid_open": 0.65625,
+        "mixed": 0.375
+      },
+      "food": {
+        "local": 444.926038,
+        "value": 1.909032,
+        "received": 1.255744,
+        "paid": 1.034801,
+        "slaughter": 71.75,
+        "gain_loss": 0.411444,
+        "labor_loss": 11.968806,
+        "knowledge": 0.158333,
+        "trade": 0.1125,
+        "food": 219.117708,
+        "people": 156.375,
+        "animals": 31.333333,
+        "bid_open": 0.5375,
+        "mixed": 0.291667
+      },
+      "cloth": {
+        "local": 553.772775,
+        "value": 1.853546,
+        "received": 1.877306,
+        "paid": 2.044379,
+        "slaughter": 48.0,
+        "gain_loss": 0.429633,
+        "labor_loss": null,
+        "knowledge": 0.141667,
+        "trade": 0.1875,
+        "food": 381.109837,
+        "people": 182.875,
+        "animals": 41.875,
+        "bid_open": 0.775,
+        "mixed": 0.458333
+      },
+      "periods": {
+        "local": [
+          503.07927,
+          488.397317,
+          495.678113,
+          495.711253,
+          513.62464
+        ],
+        "value": [
+          4.103118,
+          2.672619,
+          1.461966,
+          0.896364,
+          0.6955
+        ],
+        "gain_loss": [
+          0.89746,
+          0.501534,
+          0.434954,
+          0.321824,
+          0.038386
+        ],
+        "paid": [
+          2.50317,
+          1.833684,
+          1.807097,
+          1.226759,
+          1.042845
+        ],
+        "trade": [
+          0.25,
+          0.145833,
+          0.166667,
+          0.104167,
+          0.104167
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0625,
+        0.104167
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.020833
+      ]
+    },
+    "flat_omit_79": {
+      "both": {
+        "local": 499.350592,
+        "value": 1.727376,
+        "received": 1.25626,
+        "paid": 1.314469,
+        "slaughter": 36.25,
+        "gain_loss": 0.577513,
+        "labor_loss": 20.820087,
+        "knowledge": 0.141667,
+        "trade": 0.127083,
+        "food": 308.840211,
+        "people": 169.572917,
+        "animals": 37.375,
+        "bid_open": 0.491667,
+        "mixed": 0.36875
+      },
+      "food": {
+        "local": 438.285839,
+        "value": 1.879193,
+        "received": 1.324853,
+        "paid": 1.104165,
+        "slaughter": 65.5,
+        "gain_loss": 0.37927,
+        "labor_loss": 20.820087,
+        "knowledge": 0.158333,
+        "trade": 0.108333,
+        "food": 279.323117,
+        "people": 156.125,
+        "animals": 30.75,
+        "bid_open": 0.441667,
+        "mixed": 0.308333
+      },
+      "cloth": {
+        "local": 560.415346,
+        "value": 1.57556,
+        "received": 1.187667,
+        "paid": 1.524772,
+        "slaughter": 7.0,
+        "gain_loss": 0.775756,
+        "labor_loss": null,
+        "knowledge": 0.125,
+        "trade": 0.145833,
+        "food": 338.357306,
+        "people": 183.020833,
+        "animals": 44.0,
+        "bid_open": 0.541667,
+        "mixed": 0.429167
+      },
+      "periods": {
+        "local": [
+          506.534059,
+          497.21803,
+          496.968101,
+          497.118561,
+          500.042671
+        ],
+        "value": [
+          3.826299,
+          2.084827,
+          1.419506,
+          0.806707,
+          0.599706
+        ],
+        "gain_loss": [
+          1.108087,
+          0.944585,
+          0.459257,
+          0.400743,
+          0.174156
+        ],
+        "paid": [
+          3.574858,
+          0.680114,
+          0.786602,
+          0.649779,
+          0.965418
+        ],
+        "trade": [
+          0.3125,
+          0.0625,
+          0.083333,
+          0.083333,
+          0.125
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.041667,
+        0.0625
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.041667
+      ]
+    },
+    "combined_omit_73": {
+      "both": {
+        "local": 504.810841,
+        "value": 1.726294,
+        "received": 1.732258,
+        "paid": 1.830537,
+        "slaughter": 53.5,
+        "gain_loss": 0.42929,
+        "labor_loss": 8.872433,
+        "knowledge": 0.15,
+        "trade": 0.177083,
+        "food": 343.811334,
+        "people": 169.802083,
+        "animals": 36.854167,
+        "bid_open": 0.710417,
+        "mixed": 0.308333
+      },
+      "food": {
+        "local": 442.516366,
+        "value": 1.911073,
+        "received": 1.410104,
+        "paid": 1.178052,
+        "slaughter": 65.5,
+        "gain_loss": 0.278524,
+        "labor_loss": 8.872433,
+        "knowledge": 0.15,
+        "trade": 0.133333,
+        "food": 269.236981,
+        "people": 156.625,
+        "animals": 30.833333,
+        "bid_open": 0.6125,
+        "mixed": 0.233333
+      },
+      "cloth": {
+        "local": 567.105317,
+        "value": 1.541515,
+        "received": 2.054411,
+        "paid": 2.483023,
+        "slaughter": 41.5,
+        "gain_loss": 0.580057,
+        "labor_loss": null,
+        "knowledge": 0.15,
+        "trade": 0.220833,
+        "food": 418.385687,
+        "people": 182.979167,
+        "animals": 42.875,
+        "bid_open": 0.808333,
+        "mixed": 0.383333
+      },
+      "periods": {
+        "local": [
+          510.426804,
+          500.374696,
+          501.316695,
+          501.358605,
+          511.618916
+        ],
+        "value": [
+          3.992065,
+          2.257511,
+          1.377611,
+          0.698573,
+          0.405294
+        ],
+        "gain_loss": [
+          1.02223,
+          0.60343,
+          0.298792,
+          0.286082,
+          0.158691
+        ],
+        "paid": [
+          3.621453,
+          2.172995,
+          1.963567,
+          0.670639,
+          1.278932
+        ],
+        "trade": [
+          0.333333,
+          0.208333,
+          0.166667,
+          0.125,
+          0.125
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0625,
+        0.104167
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "combined_omit_79": {
+      "both": {
+        "local": 502.653839,
+        "value": 1.760221,
+        "received": 1.667257,
+        "paid": 1.720005,
+        "slaughter": 49.75,
+        "gain_loss": 0.464394,
+        "labor_loss": 30.248553,
+        "knowledge": 0.145833,
+        "trade": 0.164583,
+        "food": 358.911907,
+        "people": 168.333333,
+        "animals": 36.979167,
+        "bid_open": 0.691667,
+        "mixed": 0.289583
+      },
+      "food": {
+        "local": 436.484684,
+        "value": 1.870417,
+        "received": 1.422685,
+        "paid": 1.190871,
+        "slaughter": 66.25,
+        "gain_loss": 0.34792,
+        "labor_loss": 30.248553,
+        "knowledge": 0.15,
+        "trade": 0.129167,
+        "food": 265.423765,
+        "people": 154.958333,
+        "animals": 31.125,
+        "bid_open": 0.641667,
+        "mixed": 0.220833
+      },
+      "cloth": {
+        "local": 568.822994,
+        "value": 1.650025,
+        "received": 1.911829,
+        "paid": 2.249139,
+        "slaughter": 33.25,
+        "gain_loss": 0.580867,
+        "labor_loss": null,
+        "knowledge": 0.141667,
+        "trade": 0.2,
+        "food": 452.400049,
+        "people": 181.708333,
+        "animals": 42.833333,
+        "bid_open": 0.741667,
+        "mixed": 0.358333
+      },
+      "periods": {
+        "local": [
+          499.341619,
+          495.341838,
+          496.977858,
+          508.978226,
+          513.983892
+        ],
+        "value": [
+          3.954195,
+          2.331055,
+          1.29762,
+          0.620694,
+          0.537027
+        ],
+        "gain_loss": [
+          1.028255,
+          0.612581,
+          0.473036,
+          0.491883,
+          0.054683
+        ],
+        "paid": [
+          3.466432,
+          1.724747,
+          1.416116,
+          0.837812,
+          1.550641
+        ],
+        "trade": [
+          0.333333,
+          0.166667,
+          0.145833,
+          0.104167,
+          0.104167
+        ]
+      },
+      "bid_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.041667,
+        0.041667
+      ],
+      "job_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0625
+      ]
+    }
+  }
+}
