@@ -158,7 +158,7 @@ def archive(dct):
     )
 
 
-def reports(raw, key, out):
+def choices_report(raw, key, out):
     """Recompute results from numerical evidence only, including the earlier held labels."""
     reference = r.arrays(out / f"transfer-{key}.npz")
     if not np.array_equal(raw["aided"], reference["aided"]):
@@ -170,11 +170,6 @@ def reports(raw, key, out):
     def select(prefix):
         return {k[len(prefix) :]: v for k, v in raw.items() if k.startswith(prefix)}
 
-    states = rp.report(select("state_"))
-    if key == "public":
-        for state in states.values():
-            for metrics in state.values():
-                del metrics["capacity"]
     cross = {}
     start = 0
     q = select("cross_")
@@ -186,6 +181,16 @@ def reports(raw, key, out):
         start = end
     if start != q["shifts"].shape[1]:
         raise ValueError("extra choices")
+    return c, cross
+
+
+def reports(raw, key, out):
+    c, cross = choices_report(raw, key, out)
+    states = rp.report({k[6:]: v for k, v in raw.items() if k.startswith("state_")})
+    if key == "public":
+        for state in states.values():
+            for metrics in state.values():
+                del metrics["capacity"]
     return dict(cube=c, states=states, cross=cross)
 
 

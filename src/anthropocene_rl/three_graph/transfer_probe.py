@@ -78,14 +78,14 @@ def restore(path, aided, arm, variant, seed):
     return model.eval(), save
 
 
-def fit(path, seed, prepared):
+def fit(path, seed, prepared, *, variants=VARIANTS, network=Forecast):
     batches, spec, order = prepared
-    for variant in VARIANTS:
+    for variant in variants:
         for arm in p.ARMS:
             tag = name(spec["aided"], arm, variant, seed)
             start = time.time()
             torch.manual_seed(seed)
-            m = Forecast(arm, variant, spec)
+            m = network(arm, variant, spec)
             opt = torch.optim.AdamW(m.parameters(), lr=0.003)
             shared, other = [], []
             for key, param in m.named_parameters():
