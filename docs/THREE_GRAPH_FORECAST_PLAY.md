@@ -112,3 +112,95 @@ Verify that both generators use the same public continuation,
 horizon and native opening. A changed program can have a different
 categorical draw because the random key includes the public program.
 Separate maximum and sampled choices for this reason as well.
+
+## What can change at the first decision?
+
+All policies face one of two fixed sets of alternatives per owner
+before their first submission. The [archive of 8,994 proposals and
+projections](../evidence/three-graph-elder/opportunity/forecast-openings.json.gz)
+is paired with the [84 scores per proposal](../evidence/three-graph-elder/opportunity/forecast-openings.npz).
+Replaying the original draw uses the complete program as the key.
+Equal row numbers on different menus need not denote the same
+action.
+
+### Who can ask for a workforce forecast?
+
+| Prior decisions | Owners | With an economy option | Linked people | People under owners without this option |
+|---|---:|---:|---:|---:|
+| 6 | 48 | 15 | 3,919 | 2,664 |
+| 21 | 70 | 70 | 65,010 | 0 |
+| 51 | 75 | 75 | 162,839 | 0 |
+
+The [public access audit](../evidence/three-graph-elder/opportunity/forecast-access.json)
+checks every owned settlement against the [native condition](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/ElderObservation.cs#L362-L368).
+All 33 owners lacking an option had both residents and parties.
+Their camps lacked access to agriculture, husbandry or fishing.
+A missing plan never suffices to infer the absence of residents.
+Roughly 68% of the people at the earliest starts belonged to these
+owners. The [test of destinations and parties](THREE_GRAPH_MOVEMENT_RETURNS.md)
+addresses this coverage gap. An owner with a plan at one camp can
+still have others outside its scope.
+
+### The same proposal names cover very different labor changes
+
+Both sources offered 4,497 distinct submissions across openings,
+of which 2,937 were common to both. All 33 unserved owners had
+identical menus, and every other owner saw at least one change.
+For one actual economic plan, let $b_r$ be the public opening
+count for occupation $r$ with the residual assigned to gathering.
+Let $a_r$ be the submitted count. We check $\sum_r a_r=\sum_r b_r$
+per camp. The share below is the minimum fraction of assignments
+that must change, $\sum_{c,r}\max(a_{cr}-b_{cr},0)/\sum_{c,r}a_{cr}$,
+pooled across plans. Large populations have more weight. Absence
+of a plan adds neither people nor zeros. The first row counts the
+deduplicated initial templates once, before the extra edits.
+All other rows use the first selected program at each opening.
+
+| Requests | Original profiles | Pretraining profiles |
+|---|---:|---:|
+| Templates offered | 67.97% | 13.92% |
+| Uniform from the whole menu | 31.87% | 8.54% |
+| Mean | 16.82% | 13.34% |
+| Nearest | 9.98% | 7.96% |
+| Ridge | 49.90% | 10.49% |
+| Interaction ridge | 69.84% | 10.79% |
+| Trees | 7.43% | 7.02% |
+| Graph, linked sample | 17.83% | 9.12% |
+| Flat, linked sample | 12.77% | 9.36% |
+| Combined, linked sample | 14.77% | 9.05% |
+| All six linked fits sampled | 15.12% | 9.18% |
+| Same six sampled with connection muted | 27.17% | 10.25% |
+| Independent preview fits sampled | 16.45% | 9.20% |
+| Linked maximum | 16.77% | 9.85% |
+| Linked advantage maximum | 14.62% | 9.37% |
+
+The public proposals explain much of the difference between
+staffing patterns. On the original proposals a sampled linked
+controller made 203,077 net role changes across 1,342,906 planned
+assignments. The same controllers under the pretraining generator
+made 123,462 across 1,345,539. A low value alone does not establish
+that the village needed to preserve its workforce.
+
+### Did the estimate reach the action?
+
+The [choice comparisons](../evidence/three-graph-elder/opportunity/forecast-switches.json)
+give counts across all 193 owners times six fits. The denominator
+is 1,158 paired choices per row. Each cell counts **different full
+programs / different staffing requests**. A staffing change includes
+the addition or removal of a plan. A change in prices or party
+instructions alone leaves this count unchanged.
+
+| Linked compared with | Original samples | Pretraining samples | Original maxima | Pretraining maxima |
+|---|---:|---:|---:|---:|
+| Same weights, muted | 278 / 221 | 249 / 193 | 350 / 237 | 314 / 208 |
+| Separately fitted preview | 236 / 191 | 221 / 177 | 290 / 211 | 288 / 209 |
+| Plain | 583 / 520 | 591 / 535 | 800 / 631 | 831 / 660 |
+
+Changing only the generator changed 319 of the linked samples
+and 329 of the maxima. Of those, 317 and 316 changed requested
+staffing. Conversely, among the 198 paired choices without plan
+access, muting the connection changed 45 samples and 89 maxima.
+All these changes involved ordinary orders or hunting directives.
+The model still predicts outcomes from its other public inputs
+when no economic projection is present. Changes in these choices
+cannot be credited to information in a settlement projection.
