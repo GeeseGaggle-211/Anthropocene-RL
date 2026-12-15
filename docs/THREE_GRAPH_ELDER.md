@@ -102,3 +102,15 @@ The [construction competition probe](THREE_GRAPH_CAPITAL_PROBE.md) follows up on
 The [recipe transfer and sparse union probe](THREE_GRAPH_DEPENDENCY_PROBE.md) compares the graph-only, flat and combined forecasts on unseen recipe pairs, substitutions and larger action sets.
 
 The [farming and herding probe](THREE_GRAPH_FARM_HERD.md) measures the opportunity cost of reallocating workers over 30 years and tests when two public views conceal opposite choices.
+
+## Pretraining beyond imitation
+
+These are separate local diagnostics with frozen evaluation weights. No diagnostic updates the
+production actor. Each link includes native receipts or held outcomes and replay instructions.
+
+* [Full workforce](THREE_GRAPH_WORKFORCE.md) compares imitated orders, physical forecasts
+  and live performance over three decisions.
+* [Civic strategies](THREE_GRAPH_CIVIC.md) tests state changes, inverse action retrieval and
+  two attempts at a target under withheld institutional and labor combinations.
+* [Trade heads](THREE_GRAPH_TRADE.md) crosses civic strategies with actual bilateral exchange,
+  including hidden partner inventory, learned reserve floors and fresh native execution.

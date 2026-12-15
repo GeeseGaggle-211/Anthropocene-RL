@@ -10,6 +10,13 @@ internal static class CapitalProbe
 {
     public static int Main(string[] args)
     {
+        if (args.Length == 2 && (args[0] == "--trade-data" || args[0] == "--trade-execute"))
+            return TradeCases.Emit(int.Parse(args[1], CultureInfo.InvariantCulture), args[0] == "--trade-execute");
+        if (args.Length == 2 && (args[0] == "--civic-data" || args[0] == "--civic-cross"))
+            return CivicCases.Emit(int.Parse(args[1], CultureInfo.InvariantCulture), args[0] == "--civic-cross");
+        if (args.Length == 2 && (args[0] == "--workforce-data" || args[0] == "--workforce-roll"))
+            return FarmHerdCases.Emit(int.Parse(args[1], CultureInfo.InvariantCulture), transfer: true,
+                workforce: new WorkforceCases(args[0] == "--workforce-roll"));
         if (args.Length == 2 && args[0] == "--farm-transfer")
             return FarmHerdCases.Emit(int.Parse(args[1], CultureInfo.InvariantCulture), transfer: true);
         if (args.Length == 1 && args[0] == "--farm-sweep")

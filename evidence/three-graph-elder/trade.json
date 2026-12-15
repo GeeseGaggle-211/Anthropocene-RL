@@ -1,0 +1,271 @@
+{
+  "roots": 32,
+  "queries": 288,
+  "native": {
+    "hits": 60,
+    "mae": 0.369416,
+    "by_goal": [
+      0,
+      36,
+      24
+    ]
+  },
+  "retain": {
+    "hits": 96,
+    "mae": 0.35,
+    "by_goal": [
+      96,
+      0,
+      0
+    ]
+  },
+  "reserve": {
+    "hits": 36,
+    "mae": 0.301636,
+    "by_goal": [
+      0,
+      36,
+      0
+    ]
+  },
+  "open": {
+    "hits": 54,
+    "mae": 0.448236,
+    "by_goal": [
+      0,
+      24,
+      30
+    ]
+  },
+  "direct_reserve": {
+    "hits": 246,
+    "mae": 0.072354,
+    "by_goal": [
+      96,
+      96,
+      54
+    ]
+  },
+  "selector": {
+    "hits": 162,
+    "mae": 0.113833,
+    "by_goal": [
+      96,
+      36,
+      30
+    ]
+  },
+  "best_script": {
+    "hits": 180,
+    "mae": 0.104355,
+    "by_goal": [
+      96,
+      48,
+      36
+    ]
+  },
+  "graph": {
+    "own_forecast_mae": {
+      "cloth_net": 59.75989532470703,
+      "material_net": 64.47244262695312,
+      "cloth_end": 50.4453239440918,
+      "material_end": 58.36258316040039
+    },
+    "forecast_mae": {
+      "cloth_net": 40.269981384277344,
+      "material_net": 42.67892837524414,
+      "cloth_end": 44.98667907714844,
+      "material_end": 47.01395797729492,
+      "stratification_change": 0.009309443645179272,
+      "coverage": 0.10460556298494339,
+      "population": 3.8980178833007812
+    },
+    "published": 576,
+    "traded": 216,
+    "no_floor": {
+      "hits": 48,
+      "mae": 0.451837,
+      "by_goal": [
+        0,
+        24,
+        24
+      ]
+    },
+    "equal_prices": {
+      "hits": 114,
+      "mae": 0.21279,
+      "by_goal": [
+        48,
+        48,
+        18
+      ]
+    },
+    "changed": [
+      156,
+      40
+    ],
+    "single": {
+      "hits": 120,
+      "mae": 0.188457,
+      "by_goal": [
+        48,
+        48,
+        24
+      ]
+    },
+    "fixed": {
+      "hits": 120,
+      "mae": 0.188457,
+      "by_goal": [
+        48,
+        48,
+        24
+      ]
+    },
+    "adaptive": {
+      "hits": 138,
+      "mae": 0.16025,
+      "by_goal": [
+        48,
+        60,
+        30
+      ]
+    }
+  },
+  "flat": {
+    "own_forecast_mae": {
+      "cloth_net": 44.72480010986328,
+      "material_net": 43.80668640136719,
+      "cloth_end": 33.24214172363281,
+      "material_end": 50.53261184692383
+    },
+    "forecast_mae": {
+      "cloth_net": 31.134180068969727,
+      "material_net": 32.70988845825195,
+      "cloth_end": 33.309444427490234,
+      "material_end": 37.97211837768555,
+      "stratification_change": 0.014441370964050293,
+      "coverage": 0.13001124560832977,
+      "population": 4.590192794799805
+    },
+    "published": 576,
+    "traded": 270,
+    "no_floor": {
+      "hits": 53,
+      "mae": 0.453623,
+      "by_goal": [
+        0,
+        24,
+        29
+      ]
+    },
+    "equal_prices": {
+      "hits": 69,
+      "mae": 0.290924,
+      "by_goal": [
+        20,
+        46,
+        3
+      ]
+    },
+    "changed": [
+      211,
+      30
+    ],
+    "single": {
+      "hits": 75,
+      "mae": 0.289207,
+      "by_goal": [
+        20,
+        46,
+        9
+      ]
+    },
+    "fixed": {
+      "hits": 87,
+      "mae": 0.282504,
+      "by_goal": [
+        20,
+        58,
+        9
+      ]
+    },
+    "adaptive": {
+      "hits": 103,
+      "mae": 0.252042,
+      "by_goal": [
+        20,
+        70,
+        13
+      ]
+    }
+  },
+  "combined": {
+    "own_forecast_mae": {
+      "cloth_net": 73.58487701416016,
+      "material_net": 73.88729858398438,
+      "cloth_end": 66.60590362548828,
+      "material_end": 65.1246566772461
+    },
+    "forecast_mae": {
+      "cloth_net": 38.06464767456055,
+      "material_net": 38.73784255981445,
+      "cloth_end": 43.02750778198242,
+      "material_end": 47.75242614746094,
+      "stratification_change": 0.006475213449448347,
+      "coverage": 0.1055145263671875,
+      "population": 8.533232688903809
+    },
+    "published": 576,
+    "traded": 278,
+    "no_floor": {
+      "hits": 57,
+      "mae": 0.445369,
+      "by_goal": [
+        0,
+        24,
+        33
+      ]
+    },
+    "equal_prices": {
+      "hits": 72,
+      "mae": 0.296467,
+      "by_goal": [
+        18,
+        36,
+        18
+      ]
+    },
+    "changed": [
+      116,
+      52
+    ],
+    "single": {
+      "hits": 87,
+      "mae": 0.270577,
+      "by_goal": [
+        18,
+        36,
+        33
+      ]
+    },
+    "fixed": {
+      "hits": 88,
+      "mae": 0.269478,
+      "by_goal": [
+        18,
+        36,
+        34
+      ]
+    },
+    "adaptive": {
+      "hits": 108,
+      "mae": 0.242317,
+      "by_goal": [
+        18,
+        57,
+        33
+      ]
+    }
+  }
+}

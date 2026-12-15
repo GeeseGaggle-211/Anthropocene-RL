@@ -16,7 +16,7 @@ internal static class FarmHerdCases
         }
     }
 
-    private static WorldState Village(int seed, double q, int land, int animals, Random rng, out int[] sites, out int lush)
+    internal static WorldState Village(int seed, double q, int land, int animals, Random rng, out int[] sites, out int lush)
     {
         var w = Scenarios.Village(seed);
         var c = w.Camps.Single();
@@ -154,7 +154,8 @@ internal static class FarmHerdCases
         return food;
     }
 
-    public static int Emit(int seed, bool sweep = false, bool transfer = false)
+    public static int Emit(int seed, bool sweep = false, bool transfer = false,
+        WorkforceCases workforce = null)
     {
         if (seed != 73 && seed != 79 && seed != 83) return 2;
         var rng = new Random(seed);
@@ -177,6 +178,11 @@ internal static class FarmHerdCases
                 Branch(w, 0, 0, 0, sites[0], prior);
                 Branch(w, 12, 0, 0, -1, prior);
                 w.Config.TurnDays = 10 * w.Config.DaysPerYear;
+            }
+            if (workforce != null)
+            {
+                workforce.Add(w, seed);
+                continue;
             }
             // Post-hoc sensitivity check anchored on held root 23. Change only
             // the capacity and opening biomass of its seven existing fields.
@@ -206,6 +212,7 @@ internal static class FarmHerdCases
                         sites, lush, view, branches }, json));
             }
         }
+        workforce?.Finish();
         return 0;
     }
 }
