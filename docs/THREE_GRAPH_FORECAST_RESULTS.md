@@ -16,6 +16,13 @@ Each neural comparison uses paired initializations 73 and 79. Stream
 or policy updates from realized rewards here. No encoder has cleared a
 selection gate.
 
+Start with [choosing among complete orders](#does-passing-predictions-to-the-actor-improve-the-decision)
+for the closest test of providing forecasted returns to an actor.
+The [workforce comparison](#learning-which-occupation-to-staff)
+shows where adding examples of competing jobs helped. The
+[longer deployments](#repeating-the-decision-over-a-century) used
+earlier controllers. They establish the scale of the problem.
+
 ## What changed in the experiment
 
 1. **Public state.** Expose the existing stocks, occupations, service
@@ -40,6 +47,54 @@ The actor retains control over workforce allocation. A query does not
 reserve any labor or repair an order. A selected program uses a
 different distribution from that of the original sample. Crediting
 selection to the original likelihood would be invalid for PPO.
+
+## Does passing predictions to the actor improve the decision?
+
+The [forecast experiment](THREE_GRAPH_PREVIEW.md#results) used 17,534
+programs at 640 fitting openings. At inspection, all three models
+chose from the same programs at 384 other openings. Each program
+included a complete legal order. The actor could use public economic
+quantities and coarse native forecasts. We also tested a direct path
+from the predicted levels of 43 outcomes and their advantages over
+the alternatives to the actor's choice probabilities.
+
+On proposals from 20, 68 and 116 sources, muting this path reduced
+the expected result in **all six fits on all four questions**.
+Each question has its own choice. The table uses 116 sources and
+13,175 distinct programs summed across openings. It gives the
+**gain from using the connection** against each control, in first
+decision residents per 100 starting residents. We average the
+native results using the actor's exact probabilities for each menu.
+
+| Comparison for first population | Graph | Flat | Combined | Mean |
+|---|---:|---:|---:|---:|
+| Mute the connection after fitting | 1.44 | 1.83 | 2.05 | 1.77 |
+| Train without it on the same inputs | .76 | .36 | .50 | .54 |
+| Train on the original representation | .06 | -.27 | .02 | -.06 |
+
+The first row measures reliance. The second is the better comparison
+for deciding whether to add the connection. The last tests the
+whole change to representation and prediction. Relative to the
+original representation the clearest improvements were in the
+number of project types receiving work and the number of trades.
+Neither measure assigns economic value to that activity.
+
+When choosing the **highest score** on the same menus, trees beat
+the three neural policies on all four outcomes. Count only shortfalls
+relative to native at each opening. For every 100 residents the
+population deficits were 7.11 graph, 7.25 flat, 6.61 combined and
+5.41 trees. Even selecting with hindsight left 3.11. That is
+[43–47% of the neural deficit](THREE_GRAPH_SHORTFALL.md#first-population-on-the-widest-set)
+that a better scorer cannot recover with these orders.
+
+**The question changes the outcome.** On generated maps, asking
+the dedicated advantage head to minimize predicted missing food
+instead of maximizing food received reduced the deficit from 44.37%
+to 32.27% of initial need. Trees reached 31.27% and native 29.64%.
+In all six neural fits the new choice also left fewer people by the
+second decision. The requirement includes food budgeted for growth.
+Keep [production, intake, unmet need and residents](THREE_GRAPH_PREVIEW.md#same-programs-four-physical-questions)
+separate until the objective is settled.
 
 ## Which visibility changes helped?
 
@@ -159,6 +214,34 @@ including an extra capacity estimate and a second output scale, lost
 to zero. The [paired practice test](THREE_GRAPH_INPUT_PRACTICE.md)
 adds explicit examples of canceling the upstream order and checks
 transfer to a new edit that retains a quarter of the tools.
+With a public capacity estimate, all six fits trained to predict
+the change directly with absolute loss beat zero on both edits.
+On removal the errors were 3.51, 3.36 and 3.25 points for graph,
+flat and combined. The public midpoint still did better on average.
+
+### Learning which occupation to staff
+
+The [crew comparison](THREE_GRAPH_WORK_OUTLOOK.md#what-changed-the-choice-of-occupation)
+offers 3,386 staffing alternatives across 315 openings. Change the
+order of the same jobs and choose an occupation again. Loss sums
+the fractions of requested jobs missed compared to the best choice,
+with credit for each job capped at one. Lower is better. The first
+three rows train on complete and empty lists. The fourth adds
+permuted and partial lists, doubling the examples per update.
+
+| Training for job priorities | Graph | Flat | Combined | Trees |
+|---|---:|---:|---:|---:|
+| Requested quantities | .2937 | .2652 | .2778 | .2430 |
+| Add public estimates | .1255 | .1305 | .1243 | .1555 |
+| Predict a correction to those estimates | .0987 | .0989 | .1012 | .0811 |
+| Add practice with changed lists | .0674 | .0698 | .0721 | .0655 |
+| Correct on both sides of a reversal | 40.6% | 40.6% | 39.4% | 48.2% |
+
+The last row scores the fourth treatment on the 85 cases where
+the better assignment changed. The public midpoint alone missed
+.1099 but got both sides right 46.2% of the time. All three models
+learned to avoid more costly errors while still missing many of
+the switches. The earlier numbers below use different inputs.
 
 ## Where the forecasts still fail
 
@@ -344,7 +427,12 @@ management and the quality of subsequent plans deserve testing.
 
 * [Which outcomes can the actor steer?](THREE_GRAPH_PRIORITIES.md)
   Change the requested objective while keeping the opening and
-  sampling keys fixed.
+  sampling keys fixed. Across [59,136 fishing comparisons](THREE_GRAPH_PRIORITIES.md#what-actually-changed-the-fishing-return),
+  we exchanged settlement, existing party and civic orders. For
+  the conditional graph, 83% of the extra catch in towns came from
+  choosing a different destination when both orders moved the
+  settlement. On maps, existing parties accounted for 73%. This
+  provides little evidence of improved staffing.
 * [Changing the occupation](THREE_GRAPH_CREW.md) and [changing the
   work list](THREE_GRAPH_WORK_ORDERS.md) separate the person moved
   from the orders that could use their work.

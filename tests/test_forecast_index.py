@@ -257,3 +257,67 @@ def test_transfer_over_the_same_field_scores():
             for src, improves in (("uneven", False), ("nearby", True)):
                 menu = raw[src]["menu"]["mean"]
                 assert (menu[k + "_both_far"]["gap"] < menu[name]["gap"]) == improves
+
+
+def test_what_the_link_changes_relative_to_each_control():
+    data = read("forecast-decisions")
+    for menu in ("pooled", "common", "wide"):
+        gains = data["menus"][menu]["all"]["gain"]
+        assert len(gains) == 6
+        assert all(len(t) == 4 and min(t) > 0 for t in gains)
+
+    def loss(arm, mode, seed):
+        idx = data["modes"].index(f"{arm}_{mode}_policy_{seed}")
+        return data["menus"]["wide"]["all"]["sampled"][idx][0]
+
+    for mode, title in (
+        ("muted", "Mute the connection"),
+        ("preview", "Train without it"),
+        ("plain", "Train on the original"),
+    ):
+        delta = [
+            100 * mean(loss(arm, mode, s) - loss(arm, "linked", s) for s in (73, 79))
+            for arm in ARMS
+        ]
+        for text, value in zip(columns(title), [*delta, mean(delta)], strict=True):
+            printed(text, value)
+
+
+def test_the_best_submitted_population_still_falls_short():
+    data = read("shortfall-nested")
+    idx = data["fields"].index("first_people")
+    records = data["records"]
+    controls = records["wide/trees_preview"]["all"][idx]
+    assert controls[data["columns"].index("deficit")] == pytest.approx(0.0541, abs=0.00005)
+    floor = controls[data["columns"].index("floor")]
+    assert floor == pytest.approx(0.0311, abs=0.00005)
+    for arm, expected in zip(ARMS, (7.11, 7.25, 6.61), strict=True):
+        selected = [records[f"wide/{arm}_linked_policy_{s}"]["all"][idx] for s in (73, 79)]
+        assert all(row[data["columns"].index("floor")] == floor for row in selected)
+        deficit = mean(row[data["columns"].index("deficit")] for row in selected)
+        assert 100 * deficit == pytest.approx(expected, abs=0.005)
+        assert 43 <= round(100 * floor / deficit) <= 47
+
+
+def test_changed_lists_and_forecasts_on_the_same_occupation_comparisons():
+    page = read("work-outlook")
+    panel = page["comparisons"]["priority"]["all"]["equivalent"]
+    assert panel["reversals"] == 85
+    for i, arm in enumerate((*ARMS, "trees")):
+        for title, regime, mode in (
+            ("Requested quantities", "fit", "request"),
+            ("Add public estimates", "fit", "bands"),
+            ("Predict a correction", "fit", "correction"),
+            ("Add practice", "expanded", "correction"),
+        ):
+            pos = page["rankers"].index(f"{regime}_{arm}_{mode}")
+            printed(columns(title)[i], panel["loss"][pos])
+        pos = page["rankers"].index(f"expanded_{arm}_correction")
+        printed(columns("Correct on both sides")[i], 100 * panel["hit"][pos])
+    for task in ("priority", "substitution"):
+        rows = page["per_fit"][task]
+        for arm in ARMS:
+            for s in (73, 79):
+                for view in ("none", "request", "bands", "correction"):
+                    suffix = f"{arm}_{view}_{s}"
+                    assert rows[f"expanded_{suffix}"] < rows[f"fit_{suffix}"]
