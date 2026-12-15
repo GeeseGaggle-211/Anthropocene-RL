@@ -176,6 +176,19 @@ def test_missing_continuation_cannot_be_scored_as_zero_or_replace_real_play():
         o.paired_paths([r, r], p, 2, 2)
 
 
+def test_common_starts_require_every_controller_with_both_proposal_generators():
+    left = dict(
+        starts=[["A", 6], ["B", 6], ["C", 6]],
+        methods=["m", "n"],
+        complete_starts=[True, False, True],
+    )
+    right = dict(left, complete_starts=[False, True, True])
+    assert o.intersection(left, right) == [["C", 6]]
+    for field in ("starts", "methods"):
+        with pytest.raises(ValueError, match="different proposal"):
+            o.intersection(left, dict(right, **{field: left[field][::-1]}))
+
+
 def test_only_known_rejections_after_the_initial_dispatch_can_be_recorded(monkeypatch):
     from types import SimpleNamespace
 

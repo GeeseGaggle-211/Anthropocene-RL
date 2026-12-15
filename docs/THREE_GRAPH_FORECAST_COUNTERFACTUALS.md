@@ -520,7 +520,9 @@ that objective.
 On Continents after 21 decisions, the mean predictor with
 original proposals selected a legal joint order. One component
 set pasture destination 2597 for camp 20, owner 6, with 56% away
-time. The submission digest is
+time. A keyed draw broke a tie among 15 of this owner's 23
+programs. The selection reveals no preference among those 15.
+The submission digest is
 `e7b46297d44583619d2f5d40afbae0cd14ab015a19bedf1857b729261037ba2b`.
 Both continued play and the one-order experiment accepted it.
 When all players returned to native control the next **two**
@@ -544,15 +546,28 @@ The replay reproduced the full prefix and last good checkpoint
 fingerprint. The fully native reference from the same start
 completed all six decisions.
 
+A separate replay for `sample_flat_outlook-79` with the original
+proposals confirmed the same failure at the same turn. Camp 20's
+accepted pasture receipt matched every requested field. Four
+other camps also requested specific destinations. All four still
+had visible routes at turn 25. Only camp 20 had lost its route.
+The camp had 795 residents then in this branch. Different
+joint submissions can expose the same failure.
+
 **Implication for visibility.** The [public institution](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/ElderObservation.cs#L621-L637)
 lists the mode, time away, willingness to pay and bid. It omits
 the chosen destination. A pasture agreement has its own location
 and does not necessarily identify the intended destination.
 [Current offers](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/ElderObservation.cs#L517-L518)
-also cannot recover a choice that is no longer visible. Include
-the owner's last requested destination and whether it remains
-eligible in any future commitment history. Reveal no new facts
-about a hidden tile. The simulator needs a decision about whether
+alone cannot recover a choice that is no longer visible. An
+owner can already retain its order or the [accepted intent](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/ElderDecision.cs#L201-L209),
+which [copies the pasture instruction](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/EconomicIntents.cs#L57-L58).
+Use that history and check eligibility against fresh public
+offers. A stateless actor would benefit from seeing its own
+prior instruction in the current view. Reveal no new facts about
+a hidden tile. In this replay the native planner had the prior
+instruction. Changing the learned encoder cannot fix the planner's
+handling of it. The simulator needs a decision about whether
 an inaccessible standing order suspends or expires, with a receipt
 either way. These experiments leave the standing order and the
 reachability rule untouched.

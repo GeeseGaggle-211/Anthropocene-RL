@@ -110,6 +110,18 @@ def paired_paths(handed, repeated, nstarts, nmethods):
     )
 
 
+def intersection(left, right):
+    if left["starts"] != right["starts"] or left["methods"] != right["methods"]:
+        raise ValueError("different proposal panels")
+    return [
+        start
+        for start, a, b in zip(
+            left["starts"], left["complete_starts"], right["complete_starts"], strict=True
+        )
+        if a and b
+    ]
+
+
 def report(links, reference, branches, runs):
     seen = set()
     failures = []
@@ -167,6 +179,8 @@ def report(links, reference, branches, runs):
         components=["native_minus_handback", "handback_minus_repeated", "native_minus_repeated"],
         comparisons=len(links),
         distinct=len(seen),
+        distinct_failed=sum(branch.get("failure") is not None for branch in branches.values()),
+        complete_general=intersection(*(panels[s] for s in op.TREATMENTS)),
         failures=failures,
         panels=panels,
     )
