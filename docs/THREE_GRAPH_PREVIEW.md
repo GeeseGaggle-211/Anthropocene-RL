@@ -228,3 +228,40 @@ the ranking comparison. Cover the inspection edits and every
 nested fresh menu. Only the focal decision varies within an
 opening. This does not estimate the long-run value of repeatedly
 sampling a program.
+
+## Follow-up specified after measuring probability changes
+
+Turning on the forecast link improved the expected outcome for
+each requested goal on the fresh menus, on average for each
+initialization. What actually entered that calculation? A single
+linear layer can use any of the predicted physical quantities
+when deciding which order is more likely to deserve selection.
+
+Hold the trained weights fixed. For each question split the learned
+addition to its logit into four terms.
+
+1. The predicted level of the requested outcome.
+2. Its predicted difference from the opening's mean.
+3. Levels of all other measured outcomes.
+4. Predicted differences for all other outcomes.
+
+Reconstruct all four terms from the trained layer applied to the
+same unscaled network outputs used for scoring. Check the physical
+predictions, direct logits and total against the existing archives.
+For each subset of these terms, calculate the exact expected
+outcome of a single draw on the given menu. Average the effect of
+adding each term over the 24 possible sequences of additions.
+Also show results using only the two predictions corresponding to
+the requested outcome, or only the remaining predictions.
+Predictions share their upstream layers and can be correlated.
+Removing a link cannot erase training effects in the shared layers.
+
+As a negative control, rotate the whole learned addition among
+the distinct orders at the same opening in a reproducibly shuffled
+order. Average over all nonzero offsets with the same mapping for
+every scorer. This keeps the joint distribution of additions in
+the menu intact and gives every proposal every other proposal's
+addition once. It samples a subset of permutations. It is neither
+an independently fitted policy nor an expectation over all possible
+mismatches. Keep singletons unchanged. Use the same local arms,
+starts, openings and forecasts without fitting any new parameters.
