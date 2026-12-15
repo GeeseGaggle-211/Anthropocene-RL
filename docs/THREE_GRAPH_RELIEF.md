@@ -116,3 +116,113 @@ the lake switch, and the complex panels have extra technology. Report
 single and mixed herds separately. Differences between these groups
 cannot isolate causal transfer to a new species or a new technology.
 The paired changes of target and reserves share those conditions.
+
+## Controlled tradeoffs
+
+At continuing staffing, averaged over the 48 low-reserve inspection
+villages, changing only the herd target moved actual outcomes as
+follows. Normalize food by the opening need estimate and animals by
+the opening number. The two-turn gap includes both turns with the
+same opening denominator. New trade terms take effect too late to
+affect the first meal.
+
+| Target | First unmet food | Gross carcass food | Animals after one | Two-turn unmet food | Animals after two |
+|---|---:|---:|---:|---:|---:|
+| Off | .1477 | 0 | 1.000 | .1519 | .585 |
+| Opening count | .1477 | 0 | 1.000 | .1519 | .585 |
+| Three quarters | .0054 | 6.08 | .735 | .0084 | .436 |
+| Half | .0032 | 11.77 | .492 | .0082 | .287 |
+| Zero | .0032 | 23.26 | .000 | .0228 | .022 |
+| Unrestricted native | .0023 | 4.50 | .763 | .0087 | .507 |
+
+All five targets had the same official food bands at fixed staffing.
+The additional gross production from moving below half did nothing
+for the average first meal. With six reserve units the first gap
+was .0032 for every target. A universal pressure to reduce a herd
+would destroy live capital in that situation. The first two rows
+expose another limit of the proxy. There are 576 zero-change cases
+among the 2,304 target contrasts. It predicted a nonzero change on
+all 576. Absolute errors fell from 10.28 to 1.85 need units for
+gross carcass and .443 to .079 opening herds for the animal count,
+versus predicting no effect. Calibration of gross production cannot
+substitute for measuring actual food coverage.
+
+## Choice results
+
+The middle sensitivity awards .25 additional need units for retaining
+one opening herd. The first four columns report average foregone
+score over all 144 inspection situations for the relative head,
+including ample, middle and low reserves. The four inputs are
+cumulative. The last three columns show the behavior with all
+forecast inputs on the **low-reserve** subset. Food and animals
+are measured before any reward conversion.
+
+| Method | Plain loss | With ledger | With outlook | With rough estimate | Low first gap | Low animals | Low two-turn gap |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Graph | .03855 | .03497 | .01730 | .01247 | .0410 | .901 | .0442 |
+| Flat | .03833 | .03319 | .02191 | .01826 | .0617 | .915 | .0652 |
+| Combined | .03874 | .03272 | .02520 | .02339 | .0816 | .933 | .0854 |
+| Trees | .0358 | .0276 | .0126 | .00669 | .0147 | .866 | .0207 |
+| Rough rule | — | — | — | .00754 | .0115 | .843 | .0146 |
+| Equal random choice | — | — | — | .09560 | .0617 | .662 | .0684 |
+
+The nearest, ridge and interaction controls with all inputs lost
+.0351, .0363 and .0358. The mean forecast lost .0957. Using official
+bands alone as a rule lost .0951. A model could use those bands to
+recognize scarcity even though they never changed with the target.
+The combined reduction in loss from all the additional inputs was
+68%, 52% and 40% for graph, flat and combined. In the same order the
+two individual losses with the new features were .0112 and .0137,
+.0117 and .0248, .0108 and .0360. All six improved compared with
+their respective plain baselines. The combined estimate has substantial
+initialization sensitivity.
+
+The following compares the same 144 situations. The last column
+restricts scoring to targets within each workforce, with the
+dedicated relative readout and all inputs. It has a different menu.
+
+| Encoder | Choice only | Physical levels | Relative estimate | Linked choice | Same weights with link muted | Relative within staffing |
+|---|---:|---:|---:|---:|---:|---:|
+| Graph | .0107 | .0122 | .0125 | .0139 | .0333 | .0120 |
+| Flat | .0131 | .0173 | .0183 | .0310 | .0369 | .0174 |
+| Combined | .0211 | .0231 | .0234 | .0224 | .0370 | .0211 |
+
+Muting the physical link impaired choices within the same network.
+Direct supervision of choice with the same public features was
+competitive. A causal benefit of the richer inputs is more credible
+here than a claim about the relative merits of the neural families.
+In the mixed-herd, low-reserve subset the three relative losses were
+.0227, .0234 and .0520, against .0211 for trees. The earlier table's
+.25 charge is a diagnostic convention. At .05 and 1, all-input losses
+were .0080 and .0209 for graph, .0059 and .0209 for flat, .0120 and
+.0220 for combined, and .0039 and .0195 for trees.
+
+The unrestricted native reference lost .0500 relative to this menu's
+best on the .25 convention, driven in part by lower animal retention
+even with ample supplies. Its average first unmet food at low reserves
+was substantially lower than any of these learned selectors. Success
+on this score **does not demonstrate better village management**.
+The [transfer check](THREE_GRAPH_TARGET_TRANSFER.md) tests how the
+forecasts behave on actual sampled actor orders.
+
+## Reproduction
+
+The [summary](../evidence/three-graph-elder/opportunity/relief.json)
+and [receipt archive](../evidence/three-graph-elder/opportunity/relief.npz)
+include both immediate and continuing outcomes, distinct-program
+mappings, the native reference, actual public projection bands,
+calibration, fitted coefficient matrices and per-initialization scores.
+Use a fresh output folder and the original pooled actor fits and
+[reserve study](THREE_GRAPH_RESERVES.md) inputs.
+
+```bash
+p="$lab/returns"
+mkdir -p "$p"
+python -m anthropocene_rl.three_graph.relief_collect "$p" --probe "$probe"
+python -m anthropocene_rl.three_graph.relief_data "$p"
+for seed in 73 79
+do
+  python -m anthropocene_rl.three_graph.relief_probe "$p" --seed "$seed"
+done
+python -m anthropocene_rl.three_graph.relief_report "$p" --out "$out"
+```

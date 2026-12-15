@@ -100,3 +100,45 @@ def test_native_herd_targets_are_absent_from_bands_and_staff_is_paired(tmp_path)
         > o["labels"][first["slots"]["continue/half"]]["first"]["starvation"]
     )
     assert len(json.dumps(first, allow_nan=False)) > 0
+
+
+def test_continuation_baseline_cannot_import_a_different_village():
+    rows = dict(
+        sizes=np.array([1, 2]),
+        off=np.array([0, 1, 1]),
+        model=np.zeros((3, 128), np.float32),
+        ledger=np.ones((3, 2)),
+        cells=np.ones((3, 8)),
+        preview=np.ones((3, 2)),
+        hints=np.ones((3, 2)),
+    )
+    rows["model"][1:, 0] = 4
+    rows["model"][2, 64] = 2
+    a = p.encode(rows, "model", "preview")[0]
+    rows["continuation"] = {
+        k: rows[k][:2].copy() for k in ("model", "ledger", "cells", "preview", "hints")
+    }
+    b = p.encode(rows, "model", "preview")[0]
+    torch.testing.assert_close(a, b)
+    rows["continuation"]["model"][:, 64] = 9
+    other = p.encode(rows, "model", "preview")[0]
+    assert (a != other).sum() == 3
+    rows["continuation"]["model"][0, 0] = 4
+    with pytest.raises(ValueError, match="different actor"):
+        p.encode(rows, "model", "preview")
+
+
+def test_archived_returns_keep_programs_receipts_and_predictions_together():
+    from pathlib import Path
+
+    out = Path(__file__).resolve().parents[1] / "evidence" / "three-graph-elder" / "opportunity"
+    raw = analysis.r.arrays(out / "relief.npz")
+    table = json.loads((out / "relief.json").read_text())
+    assert {k: v for k, v in table.items() if k not in ("sha256", "history")} == analysis.report(
+        raw
+    )
+    assert len(table["history"]) == 36
+    assert table["panels"]["all"]["full"]["count"] == 144
+    raw["scores"][list(raw["names"]).index(raw["physical"][0]), 0, 0] += 1
+    with pytest.raises(ValueError, match="physical predictions"):
+        analysis.report(raw)
