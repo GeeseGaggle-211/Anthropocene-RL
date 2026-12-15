@@ -145,3 +145,48 @@ in the final column use up much of this opportunity. Changing the
 evaluation weight can reverse the comparison. No wood charge is a
 measured exchange rate or a training target. The [supplier swap](THREE_GRAPH_GOODS.md)
 checks how these decisions respond to the original good distribution.
+
+## Can repricing rescue a freely drawn order?
+
+[Fresh orders](../evidence/three-graph-elder/opportunity/inventory-fresh.json)
+use the same 144 towns and 68 proposers. Across 9,792 positions, four
+interpretations produced 15,774 distinct submissions. Imported food
+totaled 0, 753.19, 32.38 and 2,747.83 in table order. Total trades
+in any good went down with the fourth rule, from 1,452 positions
+trading to 1,332. The curve changed consumption above the comparison
+tolerance at 570 positions and population at 47. Average consumption
+went from 560.182 to 560.179. An import alone says little about need.
+
+Consider only the 18 food suppliers. Combine the two starts to give
+36 new draws per method. Count the presence of an explicit price at
+least once in a draw, before changing its interpretation. Food under
+the fourth rule is summed over alternative worlds. The native policy
+imported 12.17 over its single pass through the 18 openings.
+
+| Pooled proposal | Any price | Food price | Food and wood | Food received with both changes |
+|---|---:|---:|---:|---:|
+| Graph | 9 | 8 | 5 | 0 |
+| Flat | 11 | 9 | 6 | 0 |
+| Combined | 11 | 9 | 6 | 0 |
+| Mean | 36 | 29 | 25 | 127.10 |
+| Neighbors | 35 | 28 | 24 | 139.44 |
+| Ridge | 30 | 25 | 23 | 116.90 |
+| Interaction | 28 | 23 | 20 | 92.16 |
+| Trees | 28 | 22 | 19 | 99.44 |
+| Repeat staffing | 35 | 28 | 24 | 122.79 |
+| Equal staffing | 35 | 28 | 24 | 129.78 |
+
+None of these three neural proposals received food under **any**
+of the four rules. They rarely submitted both schedules. Omission
+can leave provisional trading available, and even publishing both
+schedules cannot guarantee a counterparty. This points to the
+[choice to run the economy](THREE_GRAPH_GATE_WEIGHT.md) as another
+place to investigate. These runs do not identify the causal effect
+of the earlier choice. The simple controls use a different proposal
+mechanism. Recreate the counts with `goods == "Food"` from the
+[fresh arrays](../evidence/three-graph-elder/opportunity/inventory-fresh.npz),
+matching `drafts` to each method and both starts. In `details`, column
+zero counts schedules and columns two and three indicate food and
+wood. Reproduce after the mixed drafts with `price_collect` using
+`--seeds 83 --direct` and the probe path, then `inventory_report`
+using `--direct` in the same units directory.

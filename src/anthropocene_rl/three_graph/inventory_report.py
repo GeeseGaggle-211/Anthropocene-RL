@@ -27,20 +27,23 @@ def cases(rows, direct):
         drafts = p.c.u.c.PROFILES
     truth = []
     support = []
+    details = []
     for market in rows:
         if len(market.ids) != len(drafts) or set(market.ids) != set(range(len(market.metadata))):
             raise ValueError("missing program")
         truth.append(market.row.y.numpy().reshape(-1, len(MODES), len(Y))[market.ids])
         support.append(np.array(market.metadata)[market.ids])
+        details.append((market.goods, market.panel, market.species, market.native, market.unique))
+    goods, panels, species, native, unique = zip(*details, strict=True)
     return dict(
         drafts=np.asarray(drafts),
-        goods=np.array([x.goods for x in rows]),
-        panels=np.array([x.panel for x in rows]),
-        species=np.array([x.species for x in rows]),
+        goods=np.array(goods),
+        panels=np.array(panels),
+        species=np.array(species),
         truth=np.stack(truth),
-        native=np.array([x.native for x in rows], dtype=np.float32),
+        native=np.array(native, dtype=np.float32),
         details=np.stack(support),
-        unique=np.array([x.unique for x in rows]),
+        unique=np.array(unique),
     )
 
 
@@ -295,7 +298,11 @@ def run(path, out, direct):
         train, spec, _ = p.setup([v.row for v in inputs])
         del inputs
     with torch.inference_mode():
-        rows = list(p.read(path, 83, direct=direct))
+        # Direct probes only tabulate observed outcomes. Release each
+        # bound catalog after use rather than retaining all action programs.
+        rows = p.read(path, 83, direct=direct)
+        if not direct:
+            rows = list(rows)
         raw = cases(rows, direct)
         if not direct:
             device, training = score(path, train, spec, rows)
