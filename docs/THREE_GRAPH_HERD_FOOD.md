@@ -151,7 +151,8 @@ so differences between sets cannot be attributed to curriculum alone.
 Random bidding missed 1.39. Some effective food selectors transferred
 poorly to this price decision. The planner's own automation exceeded
 the best offered program in 166 settings on complete production and
-853 on receipts. Native averaged 478.54 production, 2,112.20 from
+853 on receipts. Native in the
+[reserved slot](THREE_GRAPH_PARTICIPATION.md) averaged 478.54 production, 2,112.20 from
 slaughter, 485.20 consumed and 23.89 remaining animals. Its bids
 and livestock policy are outside the evaluation menu.
 

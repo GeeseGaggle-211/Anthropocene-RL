@@ -21,6 +21,11 @@ Sum all three food accounts and share the position for the two clothing
 substitutes. No partner information or future inventory enters this
 calculation.
 
+A skipped price leaves the provisional curve builder available to
+the simulator. References to opening a price below describe the actor's
+gate for submitting a schedule. See the [explicit closure control](THREE_GRAPH_FOOD_RISK.md)
+for the distinction between omission and a request declining barter.
+
 | Interpretation | Published scale | Published value at zero |
 |---|---:|---:|
 | Original | $N$ | $V$ |

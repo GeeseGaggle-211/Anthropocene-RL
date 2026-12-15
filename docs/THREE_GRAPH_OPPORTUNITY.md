@@ -317,12 +317,16 @@ terms. Equal prior probability implies a minimum gap of
 rates and paired openings. The floors were 0.048, 0.061 and 0.071.
 These bounds apply to the paired subset only.
 
-**Native comparison.** On Fusion the native two-turn economy made 429.12
+**Native comparison.** On Fusion the native two-turn economy made 429.35
 local food by this definition. The best program across the full offered
 menu made 630.36. The graph, flat and combined joint choices made 568.60,
 600.47 and 604.78. But the native economy also took 837.46 food through
-slaughter on average. It gained 767.92 in food inventory. Its player-zero
-trade rule produced no receipts in this experiment. A gain in non-slaughter
+slaughter on average. It gained 769.09 in food inventory. These figures
+use the [ordinary trading slot](THREE_GRAPH_PARTICIPATION.md), with
+deliveries in 25 of 224 openings. The original reserved slot had
+429.12 local food, a 767.92 increase in inventory and no deliveries.
+Every direct outcome on all three panels matched after reassignment.
+A gain in non-slaughter
 production establishes neither higher total utility nor a stronger free
 policy. The [generated maps](THREE_GRAPH_LANDSCAPE.md) expose the resulting
 difference between short-run harvest and population outcomes.
@@ -406,7 +410,8 @@ alternative deliveries.
 
 | Choice rule | Local food | Bid loss | Crew loss on six | Ending people | Ending animals | Slaughter food | Delivery rate |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Native automation | 425.2 | — | — | 179.0 | 24.4 | 313.6 | 0% |
+| Native automation, ordinary slot | 425.3 | — | — | 179.0 | 24.4 | 313.6 | 15.4% |
+| Native automation, original reserved slot | 425.2 | — | — | 179.0 | 24.4 | 313.6 | 0% |
 | Random | 416.6 | .600 | 73.9 | 168.8 | 33.4 | 107.5 | 24% |
 | Shift to fishing and high bid | 441.0 | 1.041 | 51.2 | 168.7 | 38.9 | 0 | 30% |
 | Training mean | 406.4 | .276 | 94.6 | 166.8 | 38.9 | 0 | 18% |
@@ -425,8 +430,10 @@ Food, slaughter, delivery and losses are per two-turn period. Bid loss
 uses all periods on stable and switching paths. It compares the three
 bids at each policy's chosen staff in its own resulting world. Crew loss fixes the
 chosen bid and compares eight actual allocations. The native comparator
-preserves its own bids, trading exemption and herd liquidation strategy.
-It reached the largest mean final population. Higher output on the
+preserves its own bids and herd liquidation strategy. The ordinary
+slot row comes from a [separate replay](THREE_GRAPH_PARTICIPATION.md)
+of all 480 automatic decisions. The original archive retains the reserved
+slot. Both reached the largest mean final population. Higher output on the
 narrow local-food measure did not establish better survival.
 
 The switch occurred at publication three. In every opening all 30 rules

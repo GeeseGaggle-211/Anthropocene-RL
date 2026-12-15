@@ -53,3 +53,21 @@ exchange. Compare both arms and state which one supplied training data.
    status, UI use or economic authority belongs in simulator review.
    No checkpoint should be promoted on an incomparable market
    baseline.
+
+## Extra controls for herd investment and physical time
+
+The 672 two-town comparisons reproduced the direct alternative
+results exactly across controller slots. The native side did change.
+Extend the check to the [six-year study](THREE_GRAPH_HORIZONS.md),
+the [full herd menu](THREE_GRAPH_HERD_FOOD.md) and the
+[intermediate field experiment](THREE_GRAPH_CROSSOVER.md).
+
+For every inspection state, reassign on a copy and run native.
+Retain the automated six-year trajectory and both prescribed
+continuations after an automated first turn. Also re-resolve one
+direct proposal per state, chosen cyclically in a fixed order before
+inspecting results. Demand public equality and replay the original
+slot's measured physical outcomes from the existing source archives.
+This includes 4,096 short decisions and 32 six-year openings. These are
+checks on slot sensitivity. Sampling one direct proposal per decision
+cannot prove equality for all direct programs.

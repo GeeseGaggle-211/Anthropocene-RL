@@ -176,6 +176,14 @@ accuracy on all orders can conceal these errors.
 
 ### Where the comparison with native breaks down
 
+The [controller audit](THREE_GRAPH_PARTICIPATION.md) found that the
+reserved player cannot normally trade goods on automated decisions.
+The experiment below used that player. A direct continuation can
+settle its opening bid while full automation excludes the player from
+barter. The policy and market access therefore vary together in that
+comparison. Comparisons among proposals with the same continuation
+keep settlement eligibility fixed.
+
 Unbroken automation achieved 1.201 closing people per opening person
 and 24.51 cumulative consumption per person. Even choosing the best
 of the 22 orders for each of those objectives under the fixed follow-ups

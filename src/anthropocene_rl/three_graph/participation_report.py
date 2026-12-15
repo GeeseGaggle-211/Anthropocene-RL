@@ -72,6 +72,9 @@ def validate(x, rolling):
         or tuple(x["tally"]) != p.TALLY
         or len(x["town_counts"]) != sum(p.u.COUNT.values())
         or len(x["market_native"]) != sum(p.d.PARTITIONS.values())
+        or any((x["panel"] == key).sum() != n for key, n in p.d.PARTITIONS.items())
+        or any((x["town_seed"] == seed).sum() != n for seed, n in p.u.COUNT.items())
+        or len(x["town_aux"]) != x["town_counts"].sum()
         or x["market_size"].sum() != len(x["market_direct"])
         or (x["market_unchanged"] > x["market_size"]).any()
         or not np.isfinite(x["town_aux"]).all()
@@ -98,6 +101,10 @@ def validate(x, rolling):
     np.testing.assert_array_equal(outcomes[:, 0, Q["deliveries"]], 0)
     if len(set(map(tuple, x["map_origins"]))) != len(x["map_counts"]):
         raise ValueError("duplicate origin")
+    if set(map(tuple, x["map_origins"][:, :2])) != {
+        (s, p.ld.SHAPES.index(shape)) for s, shape in (*p.ld.FIT, *p.ld.HELD)
+    }:
+        raise ValueError("missing map")
 
 
 def report(raw, rolling):
@@ -116,12 +123,26 @@ def report(raw, rolling):
     z = raw["history"][-1]
     markets["final_population"] = z[..., V["people"]].sum((0, 1)).tolist()
     markets["periods_trading"] = (raw["history"][..., V["received"]] > 1e-6).sum((0, 1, 2)).tolist()
+    markets["by_panel"] = {}
+    for tag in p.d.PARTITIONS:
+        keep = raw["panel"] == tag
+        n = raw["market_native"][keep]
+        markets["by_panel"][tag] = dict(
+            native=compare(n, p.MARKET),
+            published=int(raw["market_size"][keep].sum()),
+            same_direct=int(raw["market_unchanged"][keep].sum()),
+            trading=(n[..., V["received"]] > 1e-6).sum(0).tolist(),
+        )
+    markets["ending"] = compare(z.reshape(-1, 2, len(V)), p.MARKET)
     towns = dict(
         native=compare(x[auto], p.TOWN),
         direct=compare(x[~auto], p.TOWN),
         automatic_deliveries=deliveries(x[auto]),
         direct_deliveries=deliveries(x[~auto]),
         by_good={k: deliveries(x[(grouped == k) & ~auto]) for k in np.unique(grouped)},
+        physical_by_good={
+            k: compare(x[(grouped == k) & ~auto], p.TOWN) for k in np.unique(grouped)
+        },
         companion=compare(raw["town_aux"][~auto], [f"{t}_{s}" for t in (1, 2) for s in p.TALLY]),
     )
     info = raw["map_origins"]
