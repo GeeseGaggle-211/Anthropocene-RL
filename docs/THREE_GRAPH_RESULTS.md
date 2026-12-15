@@ -64,6 +64,10 @@ family and draw an order.
 
 ## Coverage and limits
 
+See the [coverage ledger](THREE_GRAPH_COVERAGE.md) for every skill
+and the difference between offering an action, binding it to a proposal,
+and producing something in the game.
+
 The [main study](THREE_GRAPH_OPPORTUNITY.md#what-was-exercised) uses
 [simulator #70](https://github.com/GeeseGaggle-211/Anthropocene/commit/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2).
 It exercises the labor budget directly across 14 professions, 20 work
