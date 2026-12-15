@@ -15,6 +15,7 @@ from anthropocene_rl.decision_interface import Observation
 from anthropocene_rl.three_graph import continuity_probe as live
 from anthropocene_rl.three_graph import service_probe as p
 from anthropocene_rl.three_graph import service_report as r
+from anthropocene_rl.three_graph import service_returns as sr
 
 OUT = Path(__file__).resolve().parents[1] / "evidence" / "three-graph-elder" / "opportunity"
 
@@ -79,6 +80,29 @@ def test_public_orders_outlook_masks_and_demography():
     assert not torch.equal(row.y, altered.y)
     assert altered.services == row.services and altered.estimates == row.estimates
     assert altered.flat == row.flat and altered.public == row.public
+
+    def revised(response):
+        gen = torch.Generator().manual_seed(73)
+
+        def describe(v, qs, bands):
+            return sr.features(v, qs, bands, gen)
+
+        return p.bind(ref, response, 83, "Pangaea", summarize=describe)
+
+    expanded = revised(var)
+    assert expanded.estimates == revised(changed).estimates
+    assert expanded.services == row.services
+    all_channels = p.setup([expanded])
+    for source in sr.SOURCES:
+        ((b, y),), local_spec, _ = sr.dedicated(all_channels, source)
+        assert torch.isfinite(b.estimates).all()
+        assert b.estimates.shape == (len(qs), sr.WIDTH)
+        assert torch.equal(y, row.y)
+        if source == "both":
+            assert torch.equal(b.estimates, torch.tensor(row.estimates))
+        for arm in p.net.base.ARMS:
+            policy = p.Network(arm, "both", local_spec)
+            assert all(torch.isfinite(loss) for loss in policy.objective(b, y))
     fit, spec, _ = p.setup([row])
     b, _ = fit[0]
     query = live.menu(v, "Pangaea", ref["t"], ref["owner"])

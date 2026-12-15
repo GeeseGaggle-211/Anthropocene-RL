@@ -201,7 +201,7 @@ def features(v, proposals, projected):
     return first, second, totals
 
 
-def bind(ref, raw, seed, shape):
+def bind(ref, raw, seed, shape, *, summarize=features):
     if (ref["t"], ref["owner"]) != (raw["t"], raw["owner"]):
         raise ValueError("foreign service record")
     qs, slots = c.prepare(ref, seed, shape)
@@ -209,7 +209,7 @@ def bind(ref, raw, seed, shape):
         raise ValueError("changed service proposals")
     c.verify(ref, raw, qs)
     row = ld.decode(dict(raw, requests=qs, view=ref["view"]))
-    data = features(row.view, qs, raw["outlook"])
+    data = summarize(row.view, qs, raw["outlook"])
     z = torch.tensor([rates(y, a) for y, a in zip(raw["labels"], raw["observations"], strict=True)])
     row.y = torch.cat([row.y, z], 1)
     row.native = torch.cat([row.native, torch.tensor(rates(raw["native"], raw["benchmark"]))])
@@ -226,12 +226,12 @@ def bind(ref, raw, seed, shape):
     )
 
 
-def panel(path, pairs):
+def panel(path, pairs, *, summarize=features):
     examples = []
     for seed, shape in pairs:
         with gzip.open(path / f"services-{seed}-{shape}.gz", "rt") as f:
             for ref, raw in zip(ld.read(path, seed, shape), map(json.loads, f), strict=True):
-                examples.append(bind(ref, raw, seed, shape))
+                examples.append(bind(ref, raw, seed, shape, summarize=summarize))
     return examples
 
 
