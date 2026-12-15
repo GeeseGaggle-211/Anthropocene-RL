@@ -112,7 +112,7 @@ def terms(traces, raw, cases):
                 achieved=attained,
                 native=raw["native"][cell.opening, list(c.INDEX)],
                 utility=chosen,
-                switch=np.abs(a - b).sum(1) / 2,
+                top_variation=np.abs(a - b).sum(1) / 2,
             )
         )
         offset = end
@@ -152,7 +152,7 @@ def report(traces, raw):
                 changing=(stats["spread"][idx] > 1e-7).sum(0).tolist(),
             )
             for k, val in stats.items():
-                if tag != "all" and k in ("switch", "utility"):
+                if tag != "all" and k in ("top_variation", "utility"):
                     continue
                 output[k] = np.tensordot(weight, val[idx], axes=1).round(8).tolist()
             sections[task][tag] = output

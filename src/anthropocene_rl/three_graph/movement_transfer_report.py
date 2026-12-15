@@ -47,7 +47,7 @@ def forecast(z, y):
     optimum /= optimum.sum(1, keepdims=True)
     prob = np.exp(advantage[x.POLICY])
     prob /= prob.sum(1, keepdims=True)
-    return dict(actual=optimum.transpose(0, 2, 1) @ y, expected=prob.transpose(0, 2, 1) @ y)
+    return dict(top=optimum.transpose(0, 2, 1) @ y, expected=prob.transpose(0, 2, 1) @ y)
 
 
 def decisions(rows, table, traces):
@@ -105,9 +105,7 @@ def replay(out):
     for source, regions in groups.items():
         for name, items in regions.items():
             if any(
-                base[source][name][k] != v
-                for k, v in items.items()
-                if k not in ("actual", "expected")
+                base[source][name][k] != v for k, v in items.items() if k not in ("top", "expected")
             ):
                 raise ValueError("different physical outcomes or offered orders")
     files = (

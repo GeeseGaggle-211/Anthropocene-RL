@@ -32,7 +32,7 @@ PAIRS = (
 MEASURES = (
     "first_relative",
     "relative_population",
-    "relative_exposure",
+    "relative_person_years",
     "coverage",
     "welfare",
     "deaths_per_k",
@@ -120,7 +120,7 @@ def outcomes(row, native):
     totals.update(
         first_relative=float(ratios[0]),
         relative_population=float(ratios[-1]),
-        relative_exposure=totals["person_years"] / wr.totals(native)["person_years"],
+        relative_person_years=totals["person_years"] / wr.totals(native)["person_years"],
         **production.investments(row),
         **{f"step_{i}": float(v) for i, v in enumerate(ratios, 1)},
     )
@@ -135,6 +135,16 @@ def summarize(rows, source, base):
     result = wr.summary(
         [*base, *rows], methods=["native", *f.POLICIES], menus=f.POLICIES, max_choices=f.LIMIT
     )
+    # Historical deployment summaries normalize by realized years. Preserve
+    # the statistic under a distinct label from the cumulative paired metric.
+    for section in (
+        result["individual"],
+        result["mean"],
+        *result["age"].values(),
+        *result["shape"].values(),
+    ):
+        for record in section.values():
+            record["relative_mean_population"] = record.pop("relative_exposure")
     activity = defaultdict(Counter)
     for row in rows:
         activity[wr.controller(row["name"])].update(metadata(row, source))

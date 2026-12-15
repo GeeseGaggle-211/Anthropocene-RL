@@ -56,3 +56,18 @@ sources, with trade and investment still active. Look for any
 deterioration in other questions. Outcomes after the second decision
 include a common native handback and measure a short intervention.
 This diagnostic cannot choose a posttraining objective or controller.
+
+### Scope of the extra supervision
+
+In the fitting set none of the restricted decisions changed
+first capital or the two-decision trade count, including in camps
+that could assign a workforce. The extra loss gives no direct
+guidance on these two questions. Any change in their predictions
+comes through shared parameters. Both full-menu losses continue to
+use the trade and investment examples.
+
+In both movement reports, `top_variation` is half the sum of absolute
+differences between two distributions uniform over the maximizing
+sets. It is the smallest possible probability of disagreement over
+all ways of pairing these ties. It does not measure the number of
+changes in submitted orders.

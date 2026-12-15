@@ -222,7 +222,7 @@ def contributions(raw, members, top):
                 indistinguishable=(unique[:, None] == 1) & (np.ptp(truth, axis=0) > 1e-7),
                 ties=(support.sum(1) > 1).astype(float),
                 hit=(weights * best).sum(1),
-                switch=changes(weights),
+                top_variation=changes(weights),
             )
         )
         offset = end
@@ -265,7 +265,7 @@ def aggregate(cases, terms, index, *, full=False):
         },
     )
     if full:
-        result.update({k: average(terms[k]) for k in ("ties", "hit", "switch", "effects")})
+        result.update({k: average(terms[k]) for k in ("ties", "hit", "top_variation", "effects")})
         result["indistinguishable"] = terms["indistinguishable"][index].sum(0).tolist()
         active = []
         for q, mask in enumerate(coverage.T):

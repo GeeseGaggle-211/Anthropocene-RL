@@ -125,7 +125,8 @@ def replay(out):
     return dict(
         methods=list(gap.f.POLICIES),
         fields=list(FIELDS),
-        questions=list(gap.QUESTIONS[:2]),
+        selected_for="firstPeople",
+        outcomes=list(gap.QUESTIONS[:2]),
         starts=joint["matched"],
         panels=aligned,
         source={q: gap.f.r.checksum(out / q) for q in linked_files(out)},

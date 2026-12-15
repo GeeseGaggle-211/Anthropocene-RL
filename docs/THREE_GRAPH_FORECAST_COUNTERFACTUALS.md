@@ -62,3 +62,29 @@ practice sets, the policy and difference predictions and the simple
 controls. This is an inspection on a reused world stream, not a
 training or model selection procedure. The current check cannot
 explain a breakdown that only develops later in the trajectory.
+
+### Reading the archived comparisons
+
+Use the sum of each physical quantity divided by its native
+counterpart for the same owners. Average those ratios over matched
+starts. Within a start, a small camp therefore contributes less
+population to the result than a large village. The only second
+decision comparison uses the same explicit economic handback on both
+sides. Check the second native population separately from leaving the
+original native planner in control, since the two continuations can
+differ.
+
+For the original 84 controllers, `actual` is a realized submission
+using the original public draw. Its food outcome is a consequence of
+choosing for population. A difference from the highest possible food
+there includes the choice of objective. `expected` integrates the
+actual categorical distribution or the uniform tie over maxima.
+
+For the movement fits, `top` is a uniform average over maximizing
+scores. `expected` is the exact categorical expectation of the
+learned choice head. Each has separate first population and first
+food questions. Compare the old sampled policies in expectation with
+the new expected population choices. Compare the older maxima in
+expectation with the new population top choices. The movement fits
+are tested on recorded alternatives. Their later joint trajectories
+are not observed.

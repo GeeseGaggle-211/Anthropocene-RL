@@ -82,7 +82,7 @@ def test_population_and_food_guidance_choose_different_actual_programs():
     z[:, 0, 0] = 1.0
     z[:, 1, 1] = 1.0
     val = moved.forecast(z, y)
-    np.testing.assert_allclose(val["actual"][1], y)
+    np.testing.assert_allclose(val["top"][1], y)
     assert val["expected"][0, 0, 0] < 9.0
     assert val["expected"][0, 1, 2] < 7.0
     with pytest.raises(ValueError, match="movement score"):
