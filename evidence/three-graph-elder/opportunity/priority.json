@@ -1,0 +1,480 @@
+{
+  "cases": 163,
+  "greater": 49,
+  "worse": 0,
+  "zero": 112,
+  "both": 45,
+  "actual": 0.214831,
+  "mean": {
+    "no_effect": {
+      "mae": 0.2148307,
+      "large_mae": 0.713362,
+      "sign": 0.0,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "auc": 0.5,
+      "mean_estimate": 0.0
+    },
+    "full_effect": {
+      "mae": 0.7851693,
+      "large_mae": 0.286638,
+      "sign": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 0.0,
+      "auc": 0.5,
+      "mean_estimate": 1.0
+    },
+    "shared_material": {
+      "mae": 0.0227567,
+      "large_mae": 0.0281579,
+      "sign": 0.8571429,
+      "sensitivity": 0.8571429,
+      "specificity": 0.9736842,
+      "auc": 0.9157716,
+      "mean_estimate": 0.2198892
+    },
+    "mean": {
+      "mae": 0.2148307,
+      "large_mae": 0.713362,
+      "sign": 0.0,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "auc": 0.5,
+      "mean_estimate": 0.0
+    },
+    "nearest": {
+      "mae": 0.2148307,
+      "large_mae": 0.713362,
+      "sign": 0.0,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "auc": 0.5,
+      "mean_estimate": 0.0
+    },
+    "ridge": {
+      "mae": 0.2612381,
+      "large_mae": 0.7156368,
+      "sign": 0.5102041,
+      "sensitivity": 0.1020408,
+      "specificity": 0.7631579,
+      "auc": 0.7044397,
+      "mean_estimate": -0.0225365
+    },
+    "interaction": {
+      "mae": 0.2615603,
+      "large_mae": 0.7158369,
+      "sign": 0.5102041,
+      "sensitivity": 0.1020408,
+      "specificity": 0.7631579,
+      "auc": 0.712406,
+      "mean_estimate": -0.0228609
+    },
+    "trees": {
+      "mae": 0.2210499,
+      "large_mae": 0.713285,
+      "sign": 0.3673469,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "auc": 0.5123523,
+      "mean_estimate": 0.0003992
+    },
+    "graph_shared": {
+      "mae": 0.2157978,
+      "large_mae": 0.7136426,
+      "sign": 0.0612245,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "auc": 0.6872986,
+      "mean_estimate": -0.0004099
+    },
+    "graph_detached": {
+      "mae": 0.2156768,
+      "large_mae": 0.7136096,
+      "sign": 0.0612245,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "auc": 0.6828231,
+      "mean_estimate": -0.0003629
+    },
+    "flat_shared": {
+      "mae": 0.2532946,
+      "large_mae": 0.7156287,
+      "sign": 0.5,
+      "sensitivity": 0.0204082,
+      "specificity": 0.8114035,
+      "auc": 0.6977265,
+      "mean_estimate": -0.0167705
+    },
+    "flat_detached": {
+      "mae": 0.2569223,
+      "large_mae": 0.7155751,
+      "sign": 0.4897959,
+      "sensitivity": 0.0204082,
+      "specificity": 0.7982456,
+      "auc": 0.6928034,
+      "mean_estimate": -0.0179274
+    },
+    "combined_shared": {
+      "mae": 0.258473,
+      "large_mae": 0.7165953,
+      "sign": 0.5102041,
+      "sensitivity": 0.0204082,
+      "specificity": 0.8070175,
+      "auc": 0.7141067,
+      "mean_estimate": -0.0211297
+    },
+    "combined_detached": {
+      "mae": 0.2579906,
+      "large_mae": 0.7166438,
+      "sign": 0.5102041,
+      "sensitivity": 0.0204082,
+      "specificity": 0.8070175,
+      "auc": 0.7138382,
+      "mean_estimate": -0.0203639
+    },
+    "graph_aux": {
+      "mae": 0.2158617,
+      "large_mae": 0.7135186,
+      "sign": 0.1428571,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "auc": 0.702381,
+      "mean_estimate": -0.0004701
+    },
+    "graph_joint": {
+      "mae": 0.2158319,
+      "large_mae": 0.7135177,
+      "sign": 0.1428571,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "auc": 0.6996062,
+      "mean_estimate": -0.0004694
+    },
+    "flat_aux": {
+      "mae": 0.2574923,
+      "large_mae": 0.7164187,
+      "sign": 0.5102041,
+      "sensitivity": 0.0204082,
+      "specificity": 0.8026316,
+      "auc": 0.7033656,
+      "mean_estimate": -0.0193052
+    },
+    "flat_joint": {
+      "mae": 0.2610498,
+      "large_mae": 0.7166356,
+      "sign": 0.5102041,
+      "sensitivity": 0.0204082,
+      "specificity": 0.7938596,
+      "auc": 0.6996957,
+      "mean_estimate": -0.0210978
+    },
+    "combined_aux": {
+      "mae": 0.2556678,
+      "large_mae": 0.7156228,
+      "sign": 0.4795918,
+      "sensitivity": 0.0204082,
+      "specificity": 0.8114035,
+      "auc": 0.7011278,
+      "mean_estimate": -0.0191204
+    },
+    "combined_joint": {
+      "mae": 0.2571709,
+      "large_mae": 0.7161175,
+      "sign": 0.4693878,
+      "sensitivity": 0.0204082,
+      "specificity": 0.8070175,
+      "auc": 0.6988901,
+      "mean_estimate": -0.0195531
+    }
+  },
+  "individual": {
+    "no_effect": {
+      "mae": 0.2148307,
+      "large_mae": 0.713362,
+      "sign": 0.0,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "auc": 0.5,
+      "mean_estimate": 0.0
+    },
+    "full_effect": {
+      "mae": 0.7851693,
+      "large_mae": 0.286638,
+      "sign": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 0.0,
+      "auc": 0.5,
+      "mean_estimate": 1.0
+    },
+    "shared_material": {
+      "mae": 0.0227567,
+      "large_mae": 0.0281579,
+      "sign": 0.8571429,
+      "sensitivity": 0.8571429,
+      "specificity": 0.9736842,
+      "auc": 0.9157716,
+      "mean_estimate": 0.2198892
+    },
+    "mean": {
+      "mae": 0.2148307,
+      "large_mae": 0.713362,
+      "sign": 0.0,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "auc": 0.5,
+      "mean_estimate": 0.0
+    },
+    "nearest": {
+      "mae": 0.2148307,
+      "large_mae": 0.713362,
+      "sign": 0.0,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "auc": 0.5,
+      "mean_estimate": 0.0
+    },
+    "ridge": {
+      "mae": 0.2612381,
+      "large_mae": 0.7156368,
+      "sign": 0.5102041,
+      "sensitivity": 0.1020408,
+      "specificity": 0.7631579,
+      "auc": 0.7044397,
+      "mean_estimate": -0.0225365
+    },
+    "interaction": {
+      "mae": 0.2615603,
+      "large_mae": 0.7158369,
+      "sign": 0.5102041,
+      "sensitivity": 0.1020408,
+      "specificity": 0.7631579,
+      "auc": 0.712406,
+      "mean_estimate": -0.0228609
+    },
+    "trees": {
+      "mae": 0.2210499,
+      "large_mae": 0.713285,
+      "sign": 0.3673469,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "auc": 0.5123523,
+      "mean_estimate": 0.0003992
+    },
+    "graph_shared_73": {
+      "mae": 0.2166819,
+      "large_mae": 0.7139056,
+      "sign": 0.0204082,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "auc": 0.6942356,
+      "mean_estimate": -0.000761
+    },
+    "graph_detached_73": {
+      "mae": 0.2164472,
+      "large_mae": 0.7138397,
+      "sign": 0.0204082,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "auc": 0.679377,
+      "mean_estimate": -0.0006697
+    },
+    "graph_shared_79": {
+      "mae": 0.2149138,
+      "large_mae": 0.7133795,
+      "sign": 0.1020408,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "auc": 0.6803616,
+      "mean_estimate": -5.87e-05
+    },
+    "graph_detached_79": {
+      "mae": 0.2149065,
+      "large_mae": 0.7133795,
+      "sign": 0.1020408,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "auc": 0.6862692,
+      "mean_estimate": -5.61e-05
+    },
+    "flat_shared_73": {
+      "mae": 0.2544614,
+      "large_mae": 0.7163422,
+      "sign": 0.5102041,
+      "sensitivity": 0.0204082,
+      "specificity": 0.8070175,
+      "auc": 0.7012173,
+      "mean_estimate": -0.0171871
+    },
+    "flat_detached_73": {
+      "mae": 0.2600524,
+      "large_mae": 0.7165634,
+      "sign": 0.5102041,
+      "sensitivity": 0.0204082,
+      "specificity": 0.7894737,
+      "auc": 0.6970999,
+      "mean_estimate": -0.0190301
+    },
+    "flat_shared_79": {
+      "mae": 0.2521279,
+      "large_mae": 0.7149152,
+      "sign": 0.4897959,
+      "sensitivity": 0.0204082,
+      "specificity": 0.8157895,
+      "auc": 0.6942356,
+      "mean_estimate": -0.0163539
+    },
+    "flat_detached_79": {
+      "mae": 0.2537921,
+      "large_mae": 0.7145869,
+      "sign": 0.4693878,
+      "sensitivity": 0.0204082,
+      "specificity": 0.8070175,
+      "auc": 0.688507,
+      "mean_estimate": -0.0168247
+    },
+    "combined_shared_73": {
+      "mae": 0.2580876,
+      "large_mae": 0.7164448,
+      "sign": 0.5102041,
+      "sensitivity": 0.0204082,
+      "specificity": 0.7982456,
+      "auc": 0.7108844,
+      "mean_estimate": -0.0209047
+    },
+    "combined_detached_73": {
+      "mae": 0.2554633,
+      "large_mae": 0.7167571,
+      "sign": 0.5102041,
+      "sensitivity": 0.0204082,
+      "specificity": 0.8245614,
+      "auc": 0.7090942,
+      "mean_estimate": -0.0191455
+    },
+    "combined_shared_79": {
+      "mae": 0.2588585,
+      "large_mae": 0.7167458,
+      "sign": 0.5102041,
+      "sensitivity": 0.0204082,
+      "specificity": 0.8157895,
+      "auc": 0.717329,
+      "mean_estimate": -0.0213546
+    },
+    "combined_detached_79": {
+      "mae": 0.2605178,
+      "large_mae": 0.7165304,
+      "sign": 0.5102041,
+      "sensitivity": 0.0204082,
+      "specificity": 0.7894737,
+      "auc": 0.7185822,
+      "mean_estimate": -0.0215822
+    },
+    "graph_aux_73": {
+      "mae": 0.2156781,
+      "large_mae": 0.7135022,
+      "sign": 0.1632653,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "auc": 0.7005013,
+      "mean_estimate": -0.0004556
+    },
+    "graph_joint_73": {
+      "mae": 0.2155743,
+      "large_mae": 0.7134937,
+      "sign": 0.1632653,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "auc": 0.697816,
+      "mean_estimate": -0.0004125
+    },
+    "graph_aux_79": {
+      "mae": 0.2160452,
+      "large_mae": 0.713535,
+      "sign": 0.122449,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "auc": 0.7042607,
+      "mean_estimate": -0.0004846
+    },
+    "graph_joint_79": {
+      "mae": 0.2160895,
+      "large_mae": 0.7135418,
+      "sign": 0.122449,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "auc": 0.7013963,
+      "mean_estimate": -0.0005263
+    },
+    "flat_aux_73": {
+      "mae": 0.2591327,
+      "large_mae": 0.7181161,
+      "sign": 0.5102041,
+      "sensitivity": 0.0204082,
+      "specificity": 0.7982456,
+      "auc": 0.7047977,
+      "mean_estimate": -0.0204831
+    },
+    "flat_joint_73": {
+      "mae": 0.2631587,
+      "large_mae": 0.7183793,
+      "sign": 0.5102041,
+      "sensitivity": 0.0204082,
+      "specificity": 0.7894737,
+      "auc": 0.6999642,
+      "mean_estimate": -0.0221241
+    },
+    "flat_aux_79": {
+      "mae": 0.255852,
+      "large_mae": 0.7147212,
+      "sign": 0.5102041,
+      "sensitivity": 0.0204082,
+      "specificity": 0.8070175,
+      "auc": 0.7019334,
+      "mean_estimate": -0.0181273
+    },
+    "flat_joint_79": {
+      "mae": 0.2589408,
+      "large_mae": 0.7148919,
+      "sign": 0.5102041,
+      "sensitivity": 0.0204082,
+      "specificity": 0.7982456,
+      "auc": 0.6994271,
+      "mean_estimate": -0.0200715
+    },
+    "combined_aux_73": {
+      "mae": 0.2519463,
+      "large_mae": 0.7144767,
+      "sign": 0.4693878,
+      "sensitivity": 0.0204082,
+      "specificity": 0.8245614,
+      "auc": 0.6929825,
+      "mean_estimate": -0.0169711
+    },
+    "combined_joint_73": {
+      "mae": 0.2529635,
+      "large_mae": 0.7153791,
+      "sign": 0.4693878,
+      "sensitivity": 0.0204082,
+      "specificity": 0.8157895,
+      "auc": 0.6933405,
+      "mean_estimate": -0.0173967
+    },
+    "combined_aux_79": {
+      "mae": 0.2593893,
+      "large_mae": 0.7167689,
+      "sign": 0.4897959,
+      "sensitivity": 0.0204082,
+      "specificity": 0.7982456,
+      "auc": 0.7092732,
+      "mean_estimate": -0.0212697
+    },
+    "combined_joint_79": {
+      "mae": 0.2613783,
+      "large_mae": 0.716856,
+      "sign": 0.4693878,
+      "sensitivity": 0.0204082,
+      "specificity": 0.7982456,
+      "auc": 0.7044397,
+      "mean_estimate": -0.0217096
+    }
+  }
+}

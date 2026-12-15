@@ -1,0 +1,510 @@
+{
+  "cases": [
+    {
+      "time": 18,
+      "owner": 7,
+      "routes": 313,
+      "intake_target_pairs": 40,
+      "targets": 7,
+      "admitted": 58,
+      "positive": 58,
+      "full": 58,
+      "original": 0.0,
+      "maximum": 1.0,
+      "ceilings": 0.185304,
+      "uniform": 0.185304,
+      "reasons": {
+        "occupied": 0,
+        "conflict": 0,
+        "noFlow": 0,
+        "wet": 255,
+        "fallow": 0
+      }
+    },
+    {
+      "time": 42,
+      "owner": 5,
+      "routes": 276,
+      "intake_target_pairs": 16,
+      "targets": 6,
+      "admitted": 0,
+      "positive": 0,
+      "full": 0,
+      "original": 0.0,
+      "maximum": 0.0,
+      "ceilings": 0.0,
+      "uniform": 0.0,
+      "reasons": {
+        "occupied": 0,
+        "conflict": 0,
+        "noFlow": 0,
+        "wet": 276,
+        "fallow": 0
+      }
+    },
+    {
+      "time": 62,
+      "owner": 5,
+      "routes": 276,
+      "intake_target_pairs": 16,
+      "targets": 6,
+      "admitted": 0,
+      "positive": 0,
+      "full": 0,
+      "original": 0.0,
+      "maximum": 0.0,
+      "ceilings": 0.0,
+      "uniform": 0.0,
+      "reasons": {
+        "occupied": 0,
+        "conflict": 0,
+        "noFlow": 0,
+        "wet": 276,
+        "fallow": 0
+      }
+    },
+    {
+      "time": 62,
+      "owner": 7,
+      "routes": 250,
+      "intake_target_pairs": 34,
+      "targets": 6,
+      "admitted": 0,
+      "positive": 0,
+      "full": 0,
+      "original": 0.0,
+      "maximum": 0.0,
+      "ceilings": 0.0,
+      "uniform": 0.0,
+      "reasons": {
+        "occupied": 0,
+        "conflict": 0,
+        "noFlow": 0,
+        "wet": 250,
+        "fallow": 0
+      }
+    }
+  ],
+  "conditions": {
+    "occupied": 0,
+    "conflict": 0,
+    "noFlow": 0,
+    "wet": 1057,
+    "fallow": 0
+  },
+  "unblocked": 58,
+  "routes": 1115,
+  "admission": 58,
+  "positive": 58,
+  "full": 58,
+  "mean": {
+    "uniform": {
+      "fill": 0.0463259,
+      "admission": 0.0463259,
+      "ties": 278.75,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 1.0
+    },
+    "visible": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 4.75,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 21.0
+    },
+    "mean": {
+      "fill": 0.0463259,
+      "admission": 0.0463259,
+      "ties": 278.75,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 1.0
+    },
+    "nearest": {
+      "fill": 0.0463259,
+      "admission": 0.0463259,
+      "ties": 278.75,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 1.0
+    },
+    "ridge": {
+      "fill": 0.25,
+      "admission": 0.25,
+      "ties": 2.25,
+      "top3": 0.25,
+      "first": 0.25,
+      "scores": 19.75
+    },
+    "interaction": {
+      "fill": 0.25,
+      "admission": 0.25,
+      "ties": 5.25,
+      "top3": 0.25,
+      "first": 0.25,
+      "scores": 17.25
+    },
+    "trees": {
+      "fill": 0.0463259,
+      "admission": 0.0463259,
+      "ties": 278.75,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 1.0
+    },
+    "graph_shared": {
+      "fill": 0.125,
+      "admission": 0.125,
+      "ties": 1.0,
+      "top3": 0.125,
+      "first": 0.125,
+      "scores": 269.5
+    },
+    "graph_detached": {
+      "fill": 0.125,
+      "admission": 0.125,
+      "ties": 1.0,
+      "top3": 0.125,
+      "first": 0.125,
+      "scores": 274.625
+    },
+    "flat_shared": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 5.5,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 17.25
+    },
+    "flat_detached": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 5.5,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 17.25
+    },
+    "combined_shared": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 1.25,
+      "top3": 0.125,
+      "first": 0.0,
+      "scores": 176.5
+    },
+    "combined_detached": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 1.125,
+      "top3": 0.125,
+      "first": 0.0,
+      "scores": 201.5
+    },
+    "graph_aux": {
+      "fill": 0.125,
+      "admission": 0.125,
+      "ties": 1.0,
+      "top3": 0.125,
+      "first": 0.125,
+      "scores": 272.125
+    },
+    "graph_joint": {
+      "fill": 0.125,
+      "admission": 0.125,
+      "ties": 1.0,
+      "top3": 0.125,
+      "first": 0.125,
+      "scores": 274.125
+    },
+    "flat_aux": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 5.5,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 17.25
+    },
+    "flat_joint": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 5.5,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 17.25
+    },
+    "combined_aux": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 1.125,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 183.25
+    },
+    "combined_joint": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 1.125,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 197.875
+    }
+  },
+  "individual": {
+    "uniform": {
+      "fill": 0.0463259,
+      "admission": 0.0463259,
+      "ties": 278.75,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 1.0
+    },
+    "visible": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 4.75,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 21.0
+    },
+    "mean": {
+      "fill": 0.0463259,
+      "admission": 0.0463259,
+      "ties": 278.75,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 1.0
+    },
+    "nearest": {
+      "fill": 0.0463259,
+      "admission": 0.0463259,
+      "ties": 278.75,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 1.0
+    },
+    "ridge": {
+      "fill": 0.25,
+      "admission": 0.25,
+      "ties": 2.25,
+      "top3": 0.25,
+      "first": 0.25,
+      "scores": 19.75
+    },
+    "interaction": {
+      "fill": 0.25,
+      "admission": 0.25,
+      "ties": 5.25,
+      "top3": 0.25,
+      "first": 0.25,
+      "scores": 17.25
+    },
+    "trees": {
+      "fill": 0.0463259,
+      "admission": 0.0463259,
+      "ties": 278.75,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 1.0
+    },
+    "graph_shared_73": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 1.0,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 273.75
+    },
+    "graph_detached_73": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 1.0,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 275.0
+    },
+    "graph_shared_79": {
+      "fill": 0.25,
+      "admission": 0.25,
+      "ties": 1.0,
+      "top3": 0.25,
+      "first": 0.25,
+      "scores": 265.25
+    },
+    "graph_detached_79": {
+      "fill": 0.25,
+      "admission": 0.25,
+      "ties": 1.0,
+      "top3": 0.25,
+      "first": 0.25,
+      "scores": 274.25
+    },
+    "flat_shared_73": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 5.5,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 17.25
+    },
+    "flat_detached_73": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 5.5,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 17.25
+    },
+    "flat_shared_79": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 5.5,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 17.25
+    },
+    "flat_detached_79": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 5.5,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 17.25
+    },
+    "combined_shared_73": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 1.5,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 176.75
+    },
+    "combined_detached_73": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 1.25,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 198.75
+    },
+    "combined_shared_79": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 1.0,
+      "top3": 0.25,
+      "first": 0.0,
+      "scores": 176.25
+    },
+    "combined_detached_79": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 1.0,
+      "top3": 0.25,
+      "first": 0.0,
+      "scores": 204.25
+    },
+    "graph_aux_73": {
+      "fill": 0.25,
+      "admission": 0.25,
+      "ties": 1.0,
+      "top3": 0.25,
+      "first": 0.25,
+      "scores": 271.5
+    },
+    "graph_joint_73": {
+      "fill": 0.25,
+      "admission": 0.25,
+      "ties": 1.0,
+      "top3": 0.25,
+      "first": 0.25,
+      "scores": 272.75
+    },
+    "graph_aux_79": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 1.0,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 272.75
+    },
+    "graph_joint_79": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 1.0,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 275.5
+    },
+    "flat_aux_73": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 5.5,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 17.25
+    },
+    "flat_joint_73": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 5.5,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 17.25
+    },
+    "flat_aux_79": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 5.5,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 17.25
+    },
+    "flat_joint_79": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 5.5,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 17.25
+    },
+    "combined_aux_73": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 1.0,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 200.75
+    },
+    "combined_joint_73": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 1.0,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 213.25
+    },
+    "combined_aux_79": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 1.25,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 165.75
+    },
+    "combined_joint_79": {
+      "fill": 0.0,
+      "admission": 0.0,
+      "ties": 1.25,
+      "top3": 0.0,
+      "first": 0.0,
+      "scores": 182.5
+    }
+  },
+  "sha256": {
+    "routes-18-7.gz": "79a69e6688b478834845d745ee78c534487a446ee17bfbe748f72235b46fe779",
+    "routes-42-5.gz": "28ea248c37780832ce187832782d66a07819a282c8d977e5d0a41d2b27c9b161",
+    "routes-62-5.gz": "f713ec62ee4b4ecca6e2672518cd8220e0315598538175b18c1cdaf60126b63b",
+    "routes-62-7.gz": "5ca75095bffe4aecea530cc55ea87f2c1245fb7b118c82e4165425c1ccdf1e0b"
+  }
+}
