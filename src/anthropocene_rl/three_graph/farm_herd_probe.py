@@ -63,7 +63,11 @@ def encode(view, extra, sites):
     fields = [
         e.target for e in view.edges if e.kind == R.AT and view.entities[e.source].kind == K.FIELD
     ]
-    tiles = sorted(k for k, n in view.entities.items() if n.kind == K.TILE)
+    # Remembered tiles have no current biomass or productivity measurements.
+    # Keep those nodes in the graph, and align the flat slots on visible tiles.
+    tiles = sorted(
+        k for k, n in view.entities.items() if n.kind == K.TILE and n.provenance == "visible"
+    )
     # Same fixed board across all cases. These row numbers address the model only.
     slots = {(c.family, c.target): i for i, c in enumerate(view.candidates)}
     if len(view.candidates) != SLOTS or len(tiles) != 19 or len(fields) != 7:

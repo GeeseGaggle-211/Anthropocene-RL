@@ -60,18 +60,19 @@ def prepare(rows, registry, treatment):
     # Keep the same public view, routes and existing end-of-turn flows in
     # every arm. Only the incremental history/projection channels vary.
     g, ids, actions, cmd, flat = batch(rows, registry)
-    history = torch.stack([
-        extra_inputs(r.trace["prior"], c, treatment)
-        for r, c in zip(rows, cmd, strict=True)
-    ])
+    history = torch.stack(
+        [extra_inputs(r.trace["prior"], c, treatment) for r, c in zip(rows, cmd, strict=True)]
+    )
     return g, ids, actions, torch.cat([cmd, history], -1), flat
 
 
 def outcomes(rows):
     pop = torch.tensor([r.trace["branches"][0][0]["n"] for r in rows])
-    if any(len(r.trace["branches"]) != len(PLANS) or
-           any(len(b) != 3 or b[0]["n"] != int(n) for b in r.trace["branches"])
-           for r, n in zip(rows, pop, strict=True)):
+    if any(
+        len(r.trace["branches"]) != len(PLANS)
+        or any(len(b) != 3 or b[0]["n"] != int(n) for b in r.trace["branches"])
+        for r, n in zip(rows, pop, strict=True)
+    ):
         raise ValueError("incomplete or unmatched fork")
     return (totals(rows) / pop[:, None]).float(), pop
 
@@ -119,6 +120,49 @@ def report(model, batches, rows):
     }
 
 
+def export_panel(rows, results, folder):
+    """Archive predictions and held receipts separately from the learner inputs."""
+    folder.mkdir(parents=True, exist_ok=True)
+    summary = {
+        name: {
+            stage: {k: v for k, v in values.items() if k != "scores"}
+            for stage, values in stages.items()
+        }
+        for name, stages in results.items()
+    }
+    food, pop = outcomes(rows)
+    automatic = torch.tensor([r.trace["automatic"] for r in rows]) / pop
+    report_data = {
+        "plans": PLANS,
+        "train": TRAIN,
+        "held": TEST,
+        "optimizer_seed": 73,
+        "roots": len(rows),
+        "automatic": float(automatic.mean()),
+        "menu_best": float(food.amax(1).mean()),
+        "runs": summary,
+    }
+    with (folder / "farm-herd-native.json").open("x") as f:
+        json.dump(report_data, f, indent=2, allow_nan=False)
+        f.write("\n")
+    with (folder / "farm-herd-native.jsonl").open("x") as f:
+        for i, r in enumerate(rows):
+            scores = {
+                name: {stage: values["scores"][i] for stage, values in stages.items()}
+                for name, stages in results.items()
+            }
+            record = {
+                "index": i,
+                "crew": r.extra,
+                "prior": r.trace["prior"],
+                "population": int(pop[i]),
+                "audit": r.trace["audit"],
+                "food": totals([r])[0].tolist(),
+                "scores": scores,
+            }
+            f.write(json.dumps(record, allow_nan=False, separators=(",", ":")) + "\n")
+
+
 def run(path, out):
     if out.exists():
         raise FileExistsError(out)
@@ -131,6 +175,7 @@ def run(path, out):
     train = [train[i] for i in torch.randperm(len(train), generator=gen).tolist()]
     food, _ = outcomes(train)
     results = {}
+
     def inputs(rows, variant):
         return [prepare(rows[i : i + 10], reg, variant) for i in range(0, len(rows), 10)]
 
@@ -158,5 +203,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("path", type=Path)
     parser.add_argument("out", type=Path)
+    parser.add_argument("--export", type=Path, help="Archive an existing run without fitting")
     args = parser.parse_args()
-    run(args.path, args.out)
+    if args.export:
+        export_panel(read(args.path, TEST), json.loads(args.out.read_text()), args.export)
+    else:
+        run(args.path, args.out)

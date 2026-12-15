@@ -124,7 +124,7 @@ internal static class FarmHerdCases
 
     // Unrestricted automatic planner. Its action set can exceed the eight
     // scored plans, so compare absolute returns separately from menu regret.
-    private static double Automatic(WorldState w)
+    private static double Automatic(WorldState w, List<object> audit)
     {
         double food = 0;
         for (int i = 0; i < 3; i++)
@@ -132,7 +132,21 @@ internal static class FarmHerdCases
             var c = w.Camps.SingleOrDefault();
             if (c == null || c.Population <= 0) break;
             c.EconomyAutomationTurns = -1;
-            var record = new TurnResolver().Resolve(w, new Dictionary<int, List<Order>>());
+            int population = c.Population;
+            var execution = new PhaseExecution();
+            var plan = TurnPlanner.Prepare(w, new Dictionary<int, List<Order>>(), null, execution);
+            if (!plan.AutomatedCamps.Contains(c.Id))
+                throw new InvalidOperationException("Expected the native automatic planner");
+            var intent = plan.Orders.Single(o => o.Kind == OrderKind.Economy && o.Entity == c.Id).Economy;
+            int Workers(string role) => intent.Assignments.Where(a => a.Role == role).Sum(a => a.Population);
+            var record = new TurnResolver(execution).Resolve(w, plan);
+            var d = record.Demographics.Single();
+            audit.Add(new {
+                population, farmers = Workers(WorkforceRoles.Farmer), herders = Workers(WorkforceRoles.Herder),
+                expansion = intent.Labor?.ExpansionFarmers ?? 0,
+                terrestrial = d.TerrestrialFood, products = d.AnimalFood,
+                slaughter = d.SlaughterFood, received = d.FoodReceived
+            });
             if (record.Duration != w.Config.TurnDays)
                 throw new InvalidOperationException("Automatic horizon changed");
             food += record.Demographics.Sum(d => d.FoodReceived);
@@ -181,8 +195,12 @@ internal static class FarmHerdCases
                 };
                 var view = ElderObservation.Build(SaveCodec.Load(save), 0);
                 if (transfer)
+                {
+                    var audit = new List<object>();
+                    double automatic = Automatic(SaveCodec.Load(save), audit);
                     Console.WriteLine(JsonSerializer.Serialize(new { extra, sites, view, prior,
-                        branches, automatic = Automatic(SaveCodec.Load(save)) }, json));
+                        branches, automatic, audit }, json));
+                }
                 else
                     Console.WriteLine(JsonSerializer.Serialize(new { q, land = capacity, animals, extra,
                         sites, lush, view, branches }, json));
