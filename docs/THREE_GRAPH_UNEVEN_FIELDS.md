@@ -61,7 +61,9 @@ Report harvest foregone using the paired relative head. Average
 the two initializations of each architecture. The first three
 columns refer to additions to the same summary. The last column
 counts correct choices on both sides of a switch among 184 clear
-reversals when using products alone.
+reversals when using products alone. For a **clear prediction**
+we also require a predicted margin above one unit on both sides.
+The switch columns in both tables apply this stricter test.
 
 | Encoder | Counts | Products | Both | Products, correct switch |
 |---|---:|---:|---:|---:|
@@ -80,7 +82,8 @@ There are 576 states, including 572 distinct public queries. Each
 of 16 starts contributes two species panels, two dairy conditions,
 three land layouts and three potentials. Of 384 adjacent comparisons
 of potential within a layout, 84 on ten starts changed the better
-job by margins of more than one unit on both sides. Another 273
+job by margins of more than one unit on both sides. As potential
+increased, all 84 went from herding away to farming at home. Another 273
 retained the better job at those margins. The others were close.
 Loss uses all 576 states. Correct and false switches use those
 two decisive subsets. Fields includes both groups of features.
@@ -91,15 +94,24 @@ two decisive subsets. Fields includes both groups of features.
 | Flat | 10.84 | 12.78 | 11.15 | 11.01 | 4.17% | 4.4% |
 | Combined | 10.82 | 12.84 | 10.34 | 11.24 | 4.17% | 7.7% |
 
-Plain trees lost 4.57 and caught 9.52% of the switches. Trees with
-Fields lost 4.13 and caught 7.14%. The edible-band rule and always
+Plain trees lost 4.57 and clearly caught 9.52% of the switches. Trees
+with Fields lost 4.13 and clearly caught 7.14%. Requiring only the
+correct signs on those 84 pairs, the rates were 5.95%, 5.36%, 4.76%,
+19.05% and 9.52% for graph, flat, combined, plain trees and Fields
+trees. The edible-band rule and always
 moving to distant pasture each missed 14.20. Always farming missed
 39.55. Adding the native outlook to Fields yielded 6.41, 9.80 and
 7.47 lost units. Even on the uniform subset, the Fields models
-caught only 2.5, 2.5 and zero of 23 switches on average. These
+clearly caught only 2.5, 2.5 and zero of 23 switches on average. These
 starts, spacing between potentials, trade access and pasture mix
 also differ from the earlier grid. The whole drop cannot be
 attributed to varying terrain.
+
+Holding the pasture destination fixed isolates the workforce change.
+Both destinations gave 83 clear true reversals. With the home claim
+the rates of clear correct switches were 6.02%, 6.63% and 7.23%
+respectively. With the distant claim they were 6.63%, 6.63% and
+4.22%. Most switches were missed even with the claim fixed.
 
 ### Moving productivity between fields
 

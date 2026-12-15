@@ -79,9 +79,10 @@ increased some output. In 70 a different good lost output. In 590
 the number of filled items rose and in five it fell. Total request
 equivalents rose in 887 and fell in eight. All eight losses and
 all five decreases in filled count occurred on generated maps.
-Of the 1,435 transfers with more production labor **over two
-decisions**, 576 had identical first-turn output. Measuring the
-later assignments as well can give an entirely different answer.
+Of the 1,435 transfers with more production labor **across the
+owner's settlements over two decisions**, 576 had identical
+first-turn output in the focal settlement. The accounting scope
+and the duration both differ between those two measurements.
 
 ### Learning where the next worker helps
 

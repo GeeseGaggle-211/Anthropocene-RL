@@ -112,7 +112,7 @@ def summary(data, prior):
     return graded(data, FIELDS)
 
 
-def graded(data, fields):
+def graded(data, fields, *, detail=False):
     rows = []
     j = 0
     for n in data["sizes"]:
@@ -157,7 +157,7 @@ def graded(data, fields):
         }
         parts = {}
         for group, keep in panels.items():
-            scope = fields if group in ("all", "maps", d.mix.u.TOWN) else fields[:3]
+            scope = fields if detail or group in ("all", "maps", d.mix.u.TOWN) else fields[:3]
             entry = {"n": int(keep.sum()), "two_or_more": int((keep & (data["work"] >= 2)).sum())}
             for i, k in enumerate(scope):
                 flips = refs["switch"][:, i] & keep

@@ -114,7 +114,7 @@ def summary(data):
             )
     # Numerical scores for rankers defined only up to an additive
     # constant. Compare centered effects, splitting predicted ties.
-    score = report.graded(data, d.FIELDS)
+    score = report.graded(data, d.FIELDS, detail=True)
     score.update(ledger=panels(data), columns=list(d.VALUES), measures=list(d.MEASURES))
     return score
 

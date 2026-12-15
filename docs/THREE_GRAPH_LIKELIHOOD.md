@@ -46,9 +46,9 @@ selection follows from the reused inspection panel.
 
 ## Observed result
 
-**The imitation loss identified a real bias. Changing the objective
-fixed a probability error while reducing the population supported by
-the resulting plans.** The direction held at each paired initialization
+**Changing the imitation objective lowered log loss on the teacher's
+mode choices while reducing the population supported by the
+resulting plans.** The direction held at each paired initialization
 of all three architectures under both alternative objectives. All
 twelve refits reduced the average negative log likelihood of the
 ordinary choice, increased settled transactions, raised unmet food
@@ -84,7 +84,9 @@ No rescoring or selection followed the draw.
 The probabilities exceed the teacher's mean after refitting. Lower
 log loss alone does not guarantee calibration. Price terms count
 entries submitted, moves count opening orders and trades count
-observed external exchanges across two resolutions. Imports in units
+observed external exchanges across two resolutions. The fraction of
+orders with any exchange rose from 6.77–7.68% to 10.81–12.50%
+across the paired means. Food imports in units
 of opening demand scaled for the elapsed time were below .0003
 on the original neural draws and .0007–.0009 on the refits.
 Infrastructure work divides actual worker intervals by that same
@@ -118,9 +120,10 @@ Second. These controls choose or draw a proposal differently from
 a fully conditional actor. The full group tables include both runs
 and splits by town endowment and map shape.
 
-The overall increase in food per opening demand hides a shift in
-source. On maps, the original three actors had 1.249, 1.244 and 1.241
-over two turns. The refits had 1.178–1.197. In towns, slaughter alone
+The overall increase in `FoodReceived` per unit of opening demand,
+scaled to elapsed time, hides a shift in source. On maps, the original
+three actors had 1.249, 1.244 and 1.241 over two turns. The refits
+had 1.178–1.198. In towns, slaughter alone
 rose from 2.963, 2.653 and 3.027 to 3.529–3.843. For the graph,
 town harvest excluding slaughter fell from .772 to .701 and .700.
 The effects on population were concentrated on maps. All eleven
