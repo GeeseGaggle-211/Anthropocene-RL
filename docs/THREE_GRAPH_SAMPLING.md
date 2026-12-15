@@ -164,7 +164,8 @@ and has a small opening denominator in some villages. More draws
 cannot be evaluated by this measure alone. The best infrastructure
 work across four was .00495, .00482 and .00529 vs native .00646.
 These results motivate measuring missed opportunities before fitting
-a stronger ranker.
+a stronger ranker. The [shortfall audit](THREE_GRAPH_SHORTFALL.md)
+computes how much of the gap to native lies outside the four orders.
 
 The difference in the food comparison was concentrated in the
 towns. Changing from people then food to food alone gave 1.158 →

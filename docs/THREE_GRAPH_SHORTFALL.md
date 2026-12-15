@@ -46,3 +46,64 @@ resident-weighted results, paired runs, the 144 ordinary trading towns,
 240 map openings, map openings with a nonzero focal owner, and the
 unfamiliar Archipelagos shape. Use original controller slots. Choices
 made at different dates in the same world share a history.
+
+## Four fresh draws
+
+Use each actor's own cost readout for the first three rows. Previous
+and Equal use trees to select. All figures except the last column
+are **missing residents per opening resident** at first resolution,
+averaged over paired initializations and openings. First and Chosen
+are deficits on the first draw and after scoring all four. Floor is
+the deficit with hindsight. The next two columns explain the
+recoverable part of Chosen. The last column divides mean Floor by
+mean Chosen. Lower deficits are preferable. A high fraction can
+result from either good selection or poor proposals.
+
+| Proposer | First | Chosen | Floor | All four below native, avoidable | Native reachable, avoidable | Floor / Chosen |
+|---|---:|---:|---:|---:|---:|---:|
+| Graph | .0827 | .0602 | .0445 | .0088 | .0070 | 73.9% |
+| Flat | .0845 | .0622 | .0443 | .0124 | .0056 | 71.1% |
+| Combined | .0853 | .0607 | .0451 | .0102 | .0054 | 74.4% |
+| Trees | .0678 | .0510 | .0407 | .0072 | .0031 | 79.8% |
+| Mean | .0897 | .0859 | .0475 | .0210 | .0173 | 55.4% |
+| Nearest | .0796 | .0671 | .0418 | .0147 | .0106 | 62.3% |
+| Ridge | .0823 | .0597 | .0492 | .0074 | .0030 | 82.5% |
+| Interaction ridge | .0921 | .0682 | .0541 | .0100 | .0041 | 79.3% |
+| Previous | .1008 | .0639 | .0516 | .0085 | .0038 | 80.7% |
+| Equal | .1604 | .1401 | .1214 | .0168 | .0020 | 86.6% |
+
+The graph's signed difference against native is .0602 in shortfalls
+less .0110 in surpluses, giving .0492. Avoiding .0158 of shortfalls
+with a perfect scorer would still leave .0445 in losses. The actor
+would need to propose different orders to remove the rest. A different
+proposer could also be harder to score. The measured bound applies
+only to these sampled programs and this physical question.
+
+* The shares at 73 and 79 respectively were 68.9% and 79.3% graph,
+  73.5% and 69.0% flat, 72.9% and 75.9% combined. Weighting by
+  residents gave 77.7%, 71.7% and 81.4%. Excluding the 11 focal
+  reserved slots and all towns gave 72.8%, 70.4% and 73.8%.
+* On the three map shapes together Chosen was .0952, .0985 and
+  .0961. In the 144 trading towns it was .0019, .0018 and .0017.
+  Population and food have different distributions across the two
+  domains.
+* Proposing one draw each from graph, flat, combined and trees on
+  disjoint keys reduced the floor to .0385. The three neural cost
+  heads left .0588, .0558 and .0547 respectively. Trees left .0546
+  on those proposals and .0510 on its own four. A simple union of
+  previous, trees, interaction ridge and nearest reached a floor of
+  .0391, with .0524 left after tree selection.
+* Scoring exclusively for food excluding slaughter over two decisions
+  produced deficits of .0760, .1065 and .0834 per opening need.
+  Perfect selection could bring them down to .0440, .0511 and .0436.
+  The corresponding trading deficits were .0404, .0365 and .0365
+  transactions, with floors .0365, .0326 and .0326 when selecting
+  for trades. Opening priorities cannot achieve all these optima
+  simultaneously.
+
+The [numeric comparisons](../evidence/three-graph-elder/opportunity/shortfall-four.json)
+index each proposer, selector and run separately. Reconstruct with
+`python -m anthropocene_rl.three_graph.proposal_shortfall four` from
+the learner root, passing `--out` to a directory containing
+`redraw.npz` and `union.npz` without an existing result. To verify
+the published result in place use `tests/test_proposal_shortfall.py`.
