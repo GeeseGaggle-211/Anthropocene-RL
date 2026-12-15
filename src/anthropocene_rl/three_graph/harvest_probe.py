@@ -97,7 +97,7 @@ def read(path: Path, seed, panel):
     return rows
 
 
-def setup(rows):
+def setup(rows, *, fields=FIELDS):
     registry = d.Registry.fit(q.view for q in rows)
     columns = tuple(sorted({key for row in rows for key in row.public}))
     rng = torch.Generator().manual_seed(73)
@@ -115,7 +115,7 @@ def setup(rows):
         columns=columns,
         registry=registry.names,
         labels=tuple(d.LABELS),
-        fields=FIELDS,
+        fields=fields,
         action=tuple(d.ACTION_NAMES),
         common=batches[0][0].common.size(1),
         aided=False,
