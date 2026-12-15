@@ -147,3 +147,146 @@ performance on each map and on unfamiliar high-skill and scarce
 conditions. Distinguish a learned marginal ranking from whether
 conditioning the action on it changes allocation or realized welfare.
 No posttraining, reward fitting or choice of production architecture.
+
+## Results on specified transfers
+
+**The occupation readout found useful transfers for food. The original
+full-program forecasters often missed those opportunities.** This
+comparison changes both the examples used to train the predictor and
+the information it receives. A separate experiment below turns the
+learned connection on and off with identical weights.
+
+Of 640 fitting decisions, 552 allowed the transfer. Of 384 inspection
+decisions, 315 did, all with work present. The latter covered 3,386
+occupation alternatives with 14 named roles across the sample.
+There were 6,841 complete submissions including 69 references where
+a transfer was unavailable. The following numbers are conditional
+on a transfer menu existing. A case is sensitive if varying the
+occupation moves the outcome under either condition. A switch means
+the two work conditions have no best occupation in common, allowing
+$10^{-7}$ for ties.
+
+| Physical outcome | Best available | Loss choosing uniformly | Minimum loss unaware of work | Sensitive | Switches |
+|---|---:|---:|---:|---:|---:|
+| First food | 1.29695 | 0.12231 | 0.00000 | 289 | 0 |
+| First people | 0.99333 | 0.01964 | 0.00011 | 130 | 6 |
+| People | 1.12568 | 0.02743 | 0.00107 | 169 | 21 |
+| Food | 2.40332 | 0.12403 | 0.00114 | 314 | 39 |
+| Non slaughter | 0.96230 | 0.06540 | 0.00067 | 314 | 39 |
+| Industry | 0.17994 | 0.02113 | 0.00144 | 289 | 198 |
+| Sites | 0.01219 | 0.00639 | 0.00010 | 231 | 158 |
+| Fish | 0.08679 | 0.01517 | 0.00012 | 184 | 7 |
+| Gather | 0.14279 | 0.02543 | 0.00007 | 251 | 24 |
+| Products | 0.10524 | 0.01158 | 0.00004 | 125 | 1 |
+| Land | 0.65278 | 0.04338 | 0.00037 | 309 | 30 |
+| Innovation | 0.46349 | 0.07709 | 0.00159 | 43 | 1 |
+| Trades | 0.25238 | 0.01595 | 0.00159 | 20 | 1 |
+
+The two food and population horizons use [the original units](../src/anthropocene_rl/three_graph/landscape_data.py#L60-L92).
+First food divides food by the opening population's consumption
+requirement. First and second population divide by opening residents.
+Industry and sites sum production and infrastructure worker intervals
+respectively over the two decisions and divide by opening consumption
+over the elapsed time. Sites is a subset of industry. Fish measures
+active production, products the animal products account, land the
+crop and land gathering account, and gather combines party forage
+and aquatic gathering. See the [eight priority comparison](THREE_GRAPH_PRIORITIES.md)
+for disaggregated sources. Innovation uses the mastery measure and
+trades counts settled deliveries. Each outcome has its own optimizer
+in the table. The maxima generally cannot be achieved together.
+
+### Choosing an occupation
+
+Each row records average loss against the best eligible transfer.
+For each work list choose the highest predicted score for the stated
+quantity, splitting ties equally, then average the two losses for
+each opening. Job readouts choose the same role under both conditions.
+Program predictors see each complete request individually. The job
+regressions use the fitting transfers. The old program predictors
+use the original pooled curriculum. The no-signal job estimate
+is the uniform reference.
+
+| Predictor | First population | Closing population | First food | Industry | Fish | Products | Trades |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Job zero | 0.0196 | 0.0274 | 0.1223 | 0.0211 | 0.0152 | 0.0116 | 0.0160 |
+| Job role | 0.0092 | 0.0199 | 0.0349 | 0.0145 | 0.0027 | 0.0004 | 0.0127 |
+| Job ridge | 0.0082 | 0.0156 | 0.0167 | 0.0128 | 0.0034 | 0.0005 | 0.0222 |
+| Job ridge local | 0.0055 | 0.0147 | 0.0169 | 0.0129 | 0.0035 | 0.0005 | 0.0270 |
+| Job trees | 0.0060 | 0.0170 | 0.0103 | 0.0120 | 0.0030 | 0.0004 | 0.0127 |
+| Job graph separate | 0.0057 | 0.0197 | 0.0207 | 0.0131 | 0.0027 | 0.0008 | 0.0190 |
+| Job flat separate | 0.0065 | 0.0168 | 0.0198 | 0.0132 | 0.0027 | 0.0006 | 0.0159 |
+| Job combined separate | 0.0071 | 0.0168 | 0.0179 | 0.0130 | 0.0028 | 0.0005 | 0.0198 |
+| Job graph linked | 0.0061 | 0.0178 | 0.0235 | 0.0133 | 0.0028 | 0.0008 | 0.0206 |
+| Job flat linked | 0.0063 | 0.0168 | 0.0199 | 0.0132 | 0.0027 | 0.0006 | 0.0167 |
+| Job combined linked | 0.0074 | 0.0163 | 0.0184 | 0.0129 | 0.0028 | 0.0006 | 0.0206 |
+| Job graph averaged | 0.0093 | 0.0221 | 0.0365 | 0.0139 | 0.0034 | 0.0008 | 0.0135 |
+| Job flat averaged | 0.0068 | 0.0191 | 0.0171 | 0.0135 | 0.0027 | 0.0004 | 0.0183 |
+| Job combined averaged | 0.0073 | 0.0204 | 0.0214 | 0.0139 | 0.0029 | 0.0007 | 0.0167 |
+| Program mean | 0.0193 | 0.0212 | 0.0944 | 0.0218 | 0.0153 | 0.0113 | 0.0155 |
+| Program nearest | 0.0201 | 0.0268 | 0.1295 | 0.0189 | 0.0151 | 0.0119 | 0.0153 |
+| Program ridge | 0.0192 | 0.0230 | 0.1187 | 0.0175 | 0.0155 | 0.0100 | 0.0206 |
+| Program interaction | 0.0185 | 0.0222 | 0.1113 | 0.0132 | 0.0149 | 0.0049 | 0.0159 |
+| Program trees | 0.0093 | 0.0159 | 0.0827 | 0.0094 | 0.0140 | 0.0053 | 0.0113 |
+| Program graph absolute | 0.0169 | 0.0205 | 0.1139 | 0.0166 | 0.0148 | 0.0122 | 0.0143 |
+| Program graph cost | 0.0182 | 0.0190 | 0.1076 | 0.0130 | 0.0152 | 0.0123 | 0.0159 |
+| Program flat absolute | 0.0150 | 0.0130 | 0.0937 | 0.0104 | 0.0065 | 0.0036 | 0.0127 |
+| Program flat cost | 0.0120 | 0.0148 | 0.0955 | 0.0104 | 0.0101 | 0.0028 | 0.0198 |
+| Program combined absolute | 0.0162 | 0.0146 | 0.1061 | 0.0101 | 0.0058 | 0.0059 | 0.0198 |
+| Program combined cost | 0.0160 | 0.0157 | 0.1091 | 0.0101 | 0.0097 | 0.0036 | 0.0190 |
+
+For example, the graph job readout from the linked actor missed
+.0235 first food, compared with .1076 for the earlier program cost
+head. No work list information was necessary to choose among these
+first food transfers in hindsight. For industry the optimum changed
+at 198 of 315 openings. Its cost of incomplete information was still
+only .00144. A frequent reversal can be economically small.
+
+### Where the forecast transferred
+
+The first four outcome columns give first food loss for the linked
+job readouts and the corresponding tree predictor. The next four give
+first population loss. The lower rows divide the town cases by
+economic regime or the entire sample by the nominal transfer size.
+Groups overlap. Actual transfers respect the available crew.
+
+| Group | Decisions | Graph food | Flat food | Combined food | Tree food | Graph population | Flat population | Combined population | Tree population |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Towns | 144 | 0.0364 | 0.0286 | 0.0262 | 0.0140 | 0.0009 | 0.0007 | 0.0008 | 0.0001 |
+| maps | 171 | 0.0126 | 0.0126 | 0.0119 | 0.0071 | 0.0105 | 0.0110 | 0.0129 | 0.0110 |
+| Archipelagos | 56 | 0.0275 | 0.0147 | 0.0202 | 0.0125 | 0.0128 | 0.0127 | 0.0153 | 0.0157 |
+| mix | 48 | 0.0356 | 0.0283 | 0.0317 | 0.0199 | 0.0007 | 0.0006 | 0.0008 | 0.0000 |
+| fusion | 48 | 0.0419 | 0.0318 | 0.0219 | 0.0130 | 0.0005 | 0.0004 | 0.0004 | 0.0000 |
+| frontier | 48 | 0.0317 | 0.0258 | 0.0248 | 0.0091 | 0.0014 | 0.0012 | 0.0012 | 0.0002 |
+| 0.05 | 147 | 0.0093 | 0.0081 | 0.0082 | 0.0064 | 0.0041 | 0.0038 | 0.0039 | 0.0038 |
+| 0.2 | 168 | 0.0359 | 0.0303 | 0.0273 | 0.0136 | 0.0078 | 0.0084 | 0.0104 | 0.0079 |
+
+Keeping the occupation-specific measurements lowered first food
+loss relative to averaging them in the graph and combined fits.
+Flat moved the other way. All three linked averages lost less
+closing population than their averaged-feature counterparts.
+Role information also flows through the unmodified representation.
+This is an intervention on one path. The flat readout also has
+role identity and public local measurements.
+
+### Replaying the estimates
+
+Use the [mixed data and pooled actors](THREE_GRAPH_UNION.md).
+The input folders are siblings under `$lab`. Keep the original
+union and anchor directories. Start with an empty crew directory.
+
+```bash
+tg=anthropocene_rl.three_graph
+mkdir -p "$lab/crew"
+python -m "$tg.crew_collect" "$lab/crew" --probe "$probe"
+for s in 73 79
+do
+    python -m "$tg.crew_probe" "$lab/crew" --seed "$s"
+done
+python -m "$tg.crew_score" "$lab/crew" --out "$out"
+```
+
+The [report](../evidence/three-graph-elder/opportunity/crew.json)
+and [estimates](../evidence/three-graph-elder/opportunity/crew.npz)
+include opening counts, losses, occupation-specific errors, training
+traces and input checksums. The [work order test](THREE_GRAPH_WORK_ORDERS.md)
+checks whether providing the proposed jobs changes these results.
