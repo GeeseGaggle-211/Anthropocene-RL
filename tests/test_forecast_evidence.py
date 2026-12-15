@@ -7,6 +7,7 @@ import numpy as np
 import pytest
 
 from anthropocene_rl.three_graph import conditional_report as conditional
+from anthropocene_rl.three_graph import dispatch_outcomes as dispatch
 from anthropocene_rl.three_graph import fishing_outcomes as fish
 
 move = conditional.prior
@@ -17,7 +18,7 @@ def stored(module):
     return json.loads((OUT / (module.KEY + ".json")).read_text())
 
 
-@pytest.mark.parametrize("module", [move, conditional, fish], ids=lambda m: m.KEY)
+@pytest.mark.parametrize("module", [move, conditional, fish, dispatch], ids=lambda m: m.KEY)
 def test_reconstructs_each_report_without_native_queries_or_checkpoint_files(module):
     assert json.loads(json.dumps(module.replay(OUT), allow_nan=False)) == stored(module)
 
@@ -147,3 +148,38 @@ def test_amounts_and_targets_with_no_duplicate_current_tile():
     assert np.all(practice[:, [0, 1]] > 0)
     assert 100 * practice[:, 1].mean() == pytest.approx(1.891, abs=0.0005)
     assert 100 * gains[:, 7].mean() == pytest.approx(2.013, abs=0.0005)
+
+
+def test_changes_in_required_food_do_not_measure_coverage_or_growth():
+    case = stored(dispatch)
+    i = case["fields"].index
+    sample = np.array(case["attained"])
+    assert case["openings"] == 90
+    assert case["larger_down"][i("first_missing")] == 68
+    assert case["larger_up"][i("covered")] == 0
+    assert case["larger_down"][i("first_food")] == 90
+    assert case["larger_down"][i("people")] == 55
+    np.testing.assert_allclose(
+        sample[..., i("requirement")],
+        sample[..., i("covered")] + sample[..., i("first_missing")],
+        atol=2e-8,
+        rtol=0,
+    )
+    np.testing.assert_allclose(
+        sample[..., i("first_people")],
+        1 + sample[..., i("births")] - sample[..., i("deaths")],
+        atol=2e-8,
+        rtol=0,
+    )
+    actors = [
+        j
+        for j, name in enumerate(case["methods"])
+        if name.startswith("subject/") and "_policy_" in name
+    ]
+    assert len(actors) == 6
+    first = sample[actors, case["questions"].index("first_people")]
+    gap = sample[actors, case["questions"].index("first_missing")]
+    assert np.all(first[:, i("first_missing")] > gap[:, i("first_missing")])
+    assert np.all(first[:, i("covered")] > gap[:, i("covered")])
+    assert np.all(first[:, i("people")] > gap[:, i("people")])
+    assert 100 * gap[:, i("people")].mean() == pytest.approx(103.55, abs=0.005)
