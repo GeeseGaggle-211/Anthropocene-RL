@@ -34,8 +34,22 @@ commerce, construction, movement, expeditions and other plans intact.
 Every branch must pass the native validation and replay checks.
 No change in Elder authority, no automatic repair and no backpropagation
 through the simulation. Original counts outside the fitting range are
-a transfer case, never clipped. A reference with the target unset uses
+a transfer case and the requests keep the full count. The rough proxy
+uses a nonnegative estimate of stock above the target. A target higher
+than the opening herd therefore receives the same rough hint as a
+target equal to that herd, while the explicit ledger retains the
+requested count. A reference with the target unset uses
 the exact same program in every other respect.
+
+Centering on the submitted workforce instead of the continuing
+workforce also changes an input to the neural readout. Independent
+review identified this while collection was still running. Score a
+second copy of every neural readout with the original public
+continuation as the reference, marked `common_`. Match the full public
+view and the frozen encoder state, and change only the baseline used
+for the differences. Keep the same priced proposals in both menus.
+Simple controls receive no reference vector. Report above-herd,
+unset and in-range original targets separately.
 
 ### Predict before scoring
 
@@ -61,3 +75,14 @@ separately. Treat losses as physical sensitivity checks. The opening
 states were used for other diagnostic comparisons, and the original
 draws and proposals share their training histories. This cannot
 establish a welfare function, long-term viability or a model ranking.
+
+The tables use the exact tie average for each decision. Better and
+worse count the sign of that average change compared with the submitted
+order, with a 1e-7 tolerance. A meeting of the tie average with the
+baseline may conceal opposite changes among individual tied actions.
+The unconditional native comparison gives each opening equal weight.
+The active-only comparison weights its native reference by the number
+of proposals choosing economic management there. Per-proposer averages
+match the model start of each predictor to that of the proposer.
+The `total_missing` measure includes both turns. The one-turn and
+two-turn animal counts use end-of-turn stock.

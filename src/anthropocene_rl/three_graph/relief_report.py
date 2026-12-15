@@ -69,7 +69,7 @@ def rules(raw):
 
 
 @torch.inference_mode()
-def forecasts(path, fit, held, spec):
+def predictions(path, fit, held, spec):
     scores = rules(held)
     physical = {}
     curves = {}
@@ -79,6 +79,17 @@ def forecasts(path, fit, held, spec):
             scores[k] = score(v)
             physical[k] = v[:, 0:2]
         print("controls", mode, flush=True)
+    neural(path, held, scores, physical, curves)
+    return dict(
+        names=np.array(list(scores)),
+        scores=np.stack(list(scores.values())),
+        physical=np.array(list(physical)),
+        components=np.stack(list(physical.values())),
+    ), curves
+
+
+@torch.inference_mode()
+def neural(path, held, scores, physical, curves):
     for name, (arm, mode, seed) in p.p.METHODS.items():
         model, raw = p.restore(path, name, held["source"])
         x, *_ = p.encode(held, p.p.key(arm, seed), mode)
@@ -94,13 +105,11 @@ def forecasts(path, fit, held, spec):
             z = response.numpy()
             physical[tag] = z[:, :2]
             scores[tag] = score(z)
-    return dict(
-        **{k: held[k] for k in KEPT},
-        names=np.array(list(scores)),
-        scores=np.stack(list(scores.values())),
-        physical=np.array(list(physical)),
-        components=np.stack(list(physical.values())),
-    ), curves
+
+
+def forecasts(path, fit, held, spec):
+    results, curves = predictions(path, fit, held, spec)
+    return {**{k: held[k] for k in KEPT}, **results}, curves
 
 
 def achieved(y, scores, sizes):

@@ -75,7 +75,7 @@ def physical(record, n, need, animals, wood):
     ]
 
 
-def public(v, proposals, outlook):
+def public(v, proposals, outlook, *, external=False):
     rate, pop, linked = d.measure(v)
     (n,) = pop.values()
     if linked != n:
@@ -92,7 +92,7 @@ def public(v, proposals, outlook):
         free = {a["Role"]: a["Population"] for a in intent["Assignments"]}
         chosen = float(intent.get("HerdTargetSet", False))
         target = intent.get("HerdTarget", 0)
-        if target < 0 or target > h or (not chosen and target):
+        if target < 0 or (not external and target > h) or (not chosen and target):
             raise ValueError("unexpected herd target")
         herd = free.get("Herder", 0)
         fraction = max(0, h - target) * chosen / h

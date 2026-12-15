@@ -40,12 +40,39 @@ def extra(rows, variant):
 def encode(rows, actor, variant):
     sizes = torch.as_tensor(rows["sizes"])
     owner = torch.as_tensor(d.owner(rows))
-    ref = torch.as_tensor(d.lookup(rows)[:, d.REFERENCE])
+    if "off" in rows:
+        ref = torch.as_tensor(rows["off"])
+        if (
+            ref.shape != owner.shape
+            or (ref < 0).any()
+            or (ref >= len(owner)).any()
+            or not torch.equal(owner[ref], owner)
+            or not torch.equal(ref[ref], ref)
+        ):
+            raise ValueError("different opening or reference")
+    else:
+        ref = torch.as_tensor(d.lookup(rows)[:, d.REFERENCE])[owner]
     x = torch.tensor(rows[actor], dtype=torch.float32)
     a = torch.cat(
         [x[:, 64:], *(torch.tensor(z, dtype=torch.float32) for z in extra(rows, variant))], 1
     )
-    public = torch.cat([x[:, :64], a, a - a[ref[owner]]], 1)
+    if "continuation" in rows:
+        reference = rows["continuation"]
+        rec = torch.tensor(reference[actor], dtype=torch.float32)
+        if len(rec) != len(sizes) or not torch.allclose(
+            rec[owner, :64], x[:, :64], rtol=2e-4, atol=2e-5
+        ):
+            raise ValueError("continuation represents a different actor state")
+        baseline = torch.cat(
+            [
+                rec[:, 64:],
+                *(torch.tensor(z, dtype=torch.float32) for z in extra(reference, variant)),
+            ],
+            1,
+        )[owner]
+    else:
+        baseline = a[ref]
+    public = torch.cat([x[:, :64], a, a - baseline], 1)
     if not torch.isfinite(public).all():
         raise ValueError("nonfinite public features")
     return public, sizes, owner
