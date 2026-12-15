@@ -152,10 +152,13 @@ def compare(values, names, mask, *, forecast):
         arm = key.split("_")[0]
         peer = arm + "_" + key.split("_")[-1] if forecast else "pooled_" + arm + "_joint"
         effect = values[k][:, mask] - values[names.index(peer)][:, mask]
-        if forecast:
-            effect = -effect
+        # Positive means higher on the quantity being tabulated. For
+        # forecasts this is regret, so a decrease is an improvement.
         better.append(
-            dict(wins=(effect > 1e-7).sum(1).tolist(), losses=(effect < -1e-7).sum(1).tolist())
+            dict(
+                increases=(effect > 1e-7).sum(1).tolist(),
+                decreases=(effect < -1e-7).sum(1).tolist(),
+            )
         )
     result["paired"] = better
     return result

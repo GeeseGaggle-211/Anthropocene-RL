@@ -130,8 +130,8 @@ def test_same_scores_and_matched_references():
         np.ones(2, dtype=bool),
         forecast=True,
     )
-    assert info["paired"][1]["losses"] == [[2], [2]]
-    assert info["paired"][2]["wins"] == [[0], [0]]
+    assert info["paired"][1]["increases"] == [[2], [2]]
+    assert info["paired"][2]["decreases"] == [[0], [0]]
 
 
 def test_published_scope_results():
