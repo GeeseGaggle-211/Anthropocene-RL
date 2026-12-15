@@ -57,6 +57,34 @@ def test_visibility_table_matches_archived_decisions():
                 printed(shown, measured)
 
 
+def test_capacity_prediction_and_the_two_different_decisions():
+    raw = read("service-returns")
+    people = raw["panels"]["all"]["people"]
+    withdrawal = raw["pairs"]["withdraw_stewards"]
+    assert withdrawal["n"] == 86 and (withdrawal["positive"], withdrawal["negative"]) == (0, 74)
+    wins = [0, 0, 0]
+    for i, arm in enumerate((*ARMS, "trees")):
+        idx = [
+            [
+                raw["methods"].index(f"{arm}_{view}{suffix}")
+                for suffix in (("_cost_73", "_cost_79") if arm in ARMS else ("",))
+            ]
+            for view in ("shuffled", "projected")
+        ]
+        for k, (title, measure) in enumerate(
+            [
+                ("Withdrawal effect", withdrawal["mae"]),
+                ("Staff and maintenance", raw["restricted"]["people"]),
+                ("Whole program", [row[0] for row in people["regret"]]),
+            ]
+        ):
+            for shown, indices in zip(columns(title)[i].split(" → "), idx, strict=True):
+                printed(shown, 100 * mean(measure[j] for j in indices))
+            if arm in ARMS:
+                wins[k] += sum(measure[b] < measure[a] for a, b in zip(*idx, strict=True))
+    assert wins == [6, 4, 3]
+
+
 def test_direct_choice_table_uses_separate_init_and_opening_averages():
     original = read("redraw")
     clipped = read("shortfall-four")

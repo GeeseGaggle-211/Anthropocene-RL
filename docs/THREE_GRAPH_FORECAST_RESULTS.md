@@ -79,6 +79,31 @@ the same choices.
   These charges are sensitivity probes. They imply no choice of a
   posttraining reward.
 
+### Estimating the price of lost services
+
+The [service study](THREE_GRAPH_SERVICE_RETURNS.md) computes a
+different estimate from the same public information. Given proposed
+staff and projected maintenance, how much more crowding and disease
+pressure could residents face? Compare a forecast shuffled among
+proposals at the same opening with the correctly paired forecast.
+Each row gives **shuffled → paired** in population percentage
+points. Neural columns use dedicated cost predictions. Lower is
+better.
+
+| Paired forecast test | Graph | Flat | Combined | Trees |
+|---|---:|---:|---:|---:|
+| Withdrawal effect, absolute error | 8.056 → 5.798 | 6.939 → 5.668 | 7.626 → 5.843 | 4.271 → 4.034 |
+| Staff and maintenance, missed population | .186 → .296 | .147 → .113 | .281 → .186 | .206 → .152 |
+| Whole program, missed population | 1.525 → 1.672 | 1.436 → 1.377 | 2.119 → 1.266 | 1.273 → 1.049 |
+
+All six neural fits improved at estimating what happens when all
+stewards return to farming. Of those six, four improved on staffing
+and maintenance, and three improved on the complete menu. The first
+row averages 86 changed requests equally. The last two rows weight
+240 openings by their current population. Withdrawing stewards hurt
+on every material case. That makes learning *how much* the village
+loses a more revealing test than guessing which direction it goes.
+
 ## Where the forecasts still fail
 
 The most revealing cases hold almost everything fixed and change
