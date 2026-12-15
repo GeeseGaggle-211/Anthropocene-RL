@@ -60,3 +60,16 @@ bindings. Run no posttraining or neural architecture selection.
 The search over sampled proposals is sparse. No sample count exhausts
 the continuous action space, and the divergent sailing engine requires
 its own controls. Do not pool its outcomes here.
+
+### Dependency found in review
+
+The towns are separate scenarios from one structured generator.
+In `tools/CapitalProbe/UnionCases.cs`, the held `mix` panel takes
+indices divisible by three. In `OpportunityWorld.Make` this gives
+every such settlement all first-tier technologies. Water access,
+species and the unannounced good use other overlapping functions of
+the index. Neither index nor supplier instructions are actor features.
+Visible economic quantities can nevertheless predict the supplier
+by correlation. Inspect counts jointly and keep the three held
+regimes separate. The [supplier intervention](THREE_GRAPH_GOODS.md)
+uses the identical opening with several hidden supplier orders.

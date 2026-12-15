@@ -53,7 +53,7 @@ engine does not implement this direct order schema.
    with the original common native continuation.
 4. For the work condition and its cancellation, measure the consequences
    of the transfer in all 26 original physical outcomes. Include food
-   and people at each horizon, industrial production, investment, trade,
+   and people at each horizon, production and infrastructure labor, trade,
    discovery and services where available. Keep public observations and
    opening labels separate. No physical effect is imputed from the name
    of the job. Report how often the better assignment changes when
@@ -113,6 +113,10 @@ receive both gradients. Preserve the existing hold gate, log scales,
 support, conditional sampling, apportionment and replay. A job value
 does not command any workers. Also sample the linked fit with its
 projection zeroed at inspection, without updating the weights.
+The projection shares the gradient clipping budget with the core
+network. Its presence during fitting can change how far the other
+weights move. Muting it in the same frozen fit gives the cleanest
+estimate of how much the decoder uses this link immediately.
 
 ### Controls and measurements
 

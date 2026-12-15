@@ -105,7 +105,7 @@ Player zero was the focal owner on 25 of the 560 original procedural
 openings, including 11 of the 240 reserved for inspection. Its public
 view agreed after remapping in all 25. Six direct orders differed in
 at least one physical statistic by over $10^{-6}$. The number receiving
-at least one delivery changed from three to four and imports fell
+at least one delivery changed from three to four and food imports fell
 by 2.10 units per order, averaged over the 298 orders. Equal aggregate
 delivery counts hide a change of terms or recipients. This means
 player remapping is a useful sensitivity test, not a guarantee of

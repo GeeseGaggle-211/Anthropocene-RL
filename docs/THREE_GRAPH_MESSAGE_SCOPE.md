@@ -57,8 +57,10 @@ as the two targets. Set a common integer hidden width for the flat
 state and candidate MLPs nearest the count of each actor path, then
 set the hidden width of its plan encoder nearest the remaining target.
 Compute these widths from tensor dimensions alone. Use a positive
-width. Report target and actual counts. All weights must participate
-in a computation. The comparisons do not equalize operation counts
+width. Report target and actual counts. These are nominal counts.
+One-step semantic encoders apply the GRU with an all-zero prior state.
+Its 12,288 hidden-to-hidden weights have zero effect on that pass.
+The comparisons do not equalize effective capacity or operation counts
 or preserve information that has already been lost in flattening.
 
 ## Measures
@@ -71,7 +73,7 @@ or preserve information that has already been lost in flattening.
 2. At each of the same 384 openings submit one new direct draw per fit
    and initialization with the original shared key. Compare with
    earlier pooled direct policies, all simple policies and native.
-   Check actual population, coverage of need, industry, technology,
+   Check actual population, coverage of need, production labor, technology,
    trade, changed employment and movement. This part observes the
    result of changing the representation during training and use.
 3. Report gains, ties and losses including the spread across starts.

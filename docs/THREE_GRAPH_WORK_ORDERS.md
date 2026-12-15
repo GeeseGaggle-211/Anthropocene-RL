@@ -6,7 +6,7 @@ In the [crew experiment](THREE_GRAPH_CREW.md) a preliminary check of
 the 144 held trading towns found a striking asymmetry. Moving the
 same workers between occupations changed first food in 143 towns.
 Removing the work list left at least one common best food assignment
-in all 144. For industrial output, 142 towns needed a different best
+in all 144. For production labor over two turns, 142 towns needed a different best
 assignment after cancellation. An estimator could detect that work
 was present without understanding any particular request. The
 following additional test was specified after that observation and
@@ -74,10 +74,16 @@ where transfers do nothing in overall costs. Measure each treatment's
 mean absolute error in centered responses, realized loss when choosing
 a job, success on priority and task reversals and false reversals on
 stable preferences. Report the size and frequency of the effect,
-especially for industrial production, investment, food, fish, animal
+especially for production and infrastructure labor, food, fish, animal
 products, trade and people.
 
 Treat the paired new alternatives as a test of a change in the
 distribution of proposed actions. The worlds have been inspected
 before. Do not infer a policy gain, select an architecture or tune on
 these examples.
+
+The original `industry` and `sites` fields sum worker intervals
+over both turns. Infrastructure labor is a subset of production labor.
+These totals include follow-up work by the common continuation.
+The [production receipt study](THREE_GRAPH_DELIVERY.md) asks which
+submitted goods, construction and repairs workers actually delivered.
