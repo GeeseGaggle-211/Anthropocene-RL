@@ -98,3 +98,25 @@ every productivity-only pair. It frequently changed its estimate by
 the wrong amount or crossed at the wrong place. The herd target also
 omitted some food sources. Changing the target, the forecast inputs
 and the contrast supervision are separate interventions below.
+
+## Interpretation checks before fitting the full panels
+
+The frozen representation comes from the encoder of the original
+traits checkpoint. Its explicit species and numerical inputs reached
+the old opportunity readout **after** the encoder. They are absent
+in the new plain mode. The direct ledger restores numerical traits,
+equipment, activity fractions, technology and summarized terrain,
+plus the distribution of observed productivity and food and its
+interactions with staffing. On independent review, add a fifth
+matched mode, `summary`, that restores those same named values
+and work shares while omitting only the histogram and its products.
+That comparison separates this addition from the rest of the bundle.
+Do not interpret the gap between plain and ledger as purely due to
+field measurements.
+
+The native outlook approximates plant extraction, animal products and
+active fishing. Compare it both to the corresponding first-turn sum
+and to the broader harvest objective that includes hunting, foraging,
+lake and marine gathering. The latter includes a difference in the
+definition of the target. Report first-turn and cumulative two-turn
+outcomes separately.
