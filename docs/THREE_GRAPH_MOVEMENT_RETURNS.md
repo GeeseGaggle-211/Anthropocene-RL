@@ -336,3 +336,288 @@ but it gets no such contrast in the matching fitting subset.
 Differences among the full choices of action can still be large.
 The [paired supervision study](THREE_GRAPH_CONDITIONAL_RETURNS.md)
 directly tests whether exposing those smaller comparisons helps.
+
+## What helped the Elder choose?
+
+**More information about the destination and more practice with
+individual orders helped all six neural fits choose food-producing
+orders for existing parties.** The two changes worked differently.
+When we held the public forecasts fixed, extra examples improved
+both catch and total food on fishing orders. Adding only the
+estimated returns to the original location features reduced catch
+in all six fits. Their objective was all food received. A party
+can forage while fishing.
+
+Use the [decision report](../evidence/three-graph-elder/opportunity/movement-returns.json)
+and its [input classes and outcomes](../evidence/three-graph-elder/opportunity/movement-returns.npz).
+The next four tables give **first food missed per 100 units of
+opening need** unless noted. Lower is better. Each opening has
+equal weight. Where several parties contributed, they share the
+opening's weight. The same question is asked of every program
+within a row. The last two rows of the first table include the
+144 trading towns and all 240 map openings. A town can produce
+many times its own requirement, including by slaughtering animals.
+
+### Separate information from practice
+
+Here the policy chooses its highest logit. Each column averages
+the three architectures and two initializations. Prior includes
+the original public plan projection. Local adds subject and
+location features. Projected adds estimated food and gaps.
+The first three columns use the original fitting examples. The
+last three include individual orders.
+
+| Question | Prior | Local | Projected | Extra, prior | Extra, local | Extra, projected |
+|---|---:|---:|---:|---:|---:|---:|
+| Settlement | 1.529 | 1.217 | 0.598 | 1.770 | 1.207 | 0.835 |
+| Move destination | 1.704 | 1.145 | 0.372 | 1.825 | 1.097 | 0.615 |
+| Dispatch size | 0.136 | 0.163 | 0.000 | 0.333 | 0.267 | 1.239 |
+| Existing party | 14.807 | 13.682 | 13.378 | 14.674 | 11.911 | 10.837 |
+| Fish order | 4.543 | 4.165 | 3.998 | 4.326 | 2.682 | 1.977 |
+| Hunt order | 24.577 | 17.160 | 17.278 | 23.275 | 15.574 | 13.944 |
+| Travel without hunting | 3.076 | 1.225 | 0.350 | 3.018 | 1.860 | 0.687 |
+| Original orders | 138.651 | 134.422 | 137.624 | 129.866 | 119.598 | 130.918 |
+| 116 sources | 120.826 | 120.891 | 125.203 | 117.857 | 121.236 | 116.899 |
+
+* With expanded practice, adding projections to local inputs
+  improved all six fits for existing parties, Fish, Hunt and
+  travel. With projections fixed, adding practice improved all
+  six fits for existing parties, Fish and Hunt. It helped just
+  one of six on travel and one of six on where to move home.
+  Some dispatch choices got worse.
+* On the unfamiliar Archipelagos map shape, the full change
+  reduced loss on existing parties from 13.08 to 8.19 and on
+  Fish from 4.58 to .68. All six paired fits improved on both.
+  These are **17 openings** on a single path. Among the 37
+  openings with fishing choices but no workforce plan across
+  all three shapes, loss fell from 3.96 to 1.35.
+* With the full view and practice, the interaction regression
+  did better on all actions for the same party than any one
+  neural average. On Hunt all three neural averages beat trees.
+  On Fish all three lost to trees. The simple calculation made
+  no error on dispatch here. None of these comparisons holds
+  fixed the amount of food the best program could produce
+  across different questions.
+
+| Question | Graph | Flat | Combined | Uniform | Calculation | Mean | Nearest | Ridge | Interaction | Trees |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Settlement | 0.908 | 0.928 | 0.670 | 21.228 | 0.641 | 1.102 | 1.090 | 0.872 | 1.252 | 0.639 |
+| Move destination | 0.374 | 0.949 | 0.524 | 1.819 | 0.609 | 1.819 | 1.103 | 0.710 | 0.492 | 0.545 |
+| Dispatch size | 2.843 | 0.875 | 0.000 | 48.082 | 0.000 | 5.017 | 3.169 | 0.000 | 0.000 | 0.000 |
+| Existing party | 11.215 | 10.745 | 10.551 | 35.209 | 11.907 | 34.562 | 13.206 | 10.198 | 10.033 | 11.522 |
+| Fish order | 2.104 | 1.803 | 2.024 | 5.877 | 2.277 | 5.877 | 3.403 | 1.743 | 2.271 | 1.708 |
+| Hunt order | 13.678 | 14.312 | 13.843 | 25.143 | 22.360 | 25.143 | 18.655 | 23.384 | 17.179 | 15.331 |
+| Travel without hunting | 0.566 | 0.865 | 0.629 | 3.291 | 0.081 | 3.291 | 0.153 | 0.073 | 0.006 | 0.091 |
+
+### Telling the orders apart
+
+The flat encoder gave only 24.6 distinct input vectors per 100
+alternative Fish orders on average within a choice, rising to
+73.5 with the local information. The minimum corresponding loss
+from identical inputs fell from 2.68 to .24. On Hunt the same
+bound fell from 23.28 to .31. Projecting the local quantities
+did not further separate these inputs. On both tasks the graph
+and combined embeddings distinguished all rows numerically under
+both views. **The graph still missed 6.25 on Fish with the
+original view**, compared with 3.34 flat. Preserving a difference
+between sites does not show that its economic importance was
+learned. A small numerical difference may itself be noise.
+
+One such effect arose in scoring. For two Pangaea Hunt orders,
+identical inputs led to food logits of 3.42715549 and 3.42715573.
+An evaluation of the two rows one at a time gave identical
+scores. We traced the first discrepancy to the final linear
+map from predicted returns to action logits. Small differences
+also occurred in some of the simpler controls. Treating these as
+preferences produced **120 policy maxima above the equal-input
+bound**, counting each decision, fit and question separately.
+59 were on Hunt and 30 on Fish. The restricted choices overlap.
+
+For the two offline studies, [pool the scores](../src/anthropocene_rl/three_graph/score_precision.py)
+by exact input before finding maxima or calculating probabilities.
+Use the normalized and clipped input for each neural fit and the
+corresponding public covariates for the simple regressors. Average
+in double precision. Reject larger discrepancies. Never pool
+different inputs because their scores are close. The public
+formula already ties equal inputs. Keep the actual maxima and
+categorical expectations alongside the adjusted ones.
+
+* No adjusted maximum exceeded the bound. Across 1,391 choice
+  sets, the largest score adjustment was below .000001. The
+  largest change in a policy expectation was below .00000003
+  in the target's units. A maximum could change substantially.
+  The original food gain on Fish was 2.581 and became 2.566.
+  The [tests](../tests/test_forecast_evidence.py) check the
+  bound, changes in expectation and cross-study menus.
+* We left deployed orders and the earlier archived studies
+  intact. A sensitivity check on the prior 8,994 joint-opening
+  proposals found no changed maxima among the 84 controllers.
+  It found no change to the linked policies' or trees' greedy
+  first-population outcomes in the earlier widest-menu comparison.
+  A few other maxima on those menus were sensitive. Exact
+  probabilities and actual requests should be preserved in a
+  learner's replay. A post hoc tie correction cannot supply the
+  likelihood of the order originally submitted.
+
+### Forecast error and acting on a forecast
+
+Here each pair compares the prior inputs and practice with the
+expanded projected treatment. The error is mean absolute error
+in predicting food relative to the mean of this decision's
+options, from the dedicated advantage output. The other three
+pairs measure missed food. Margin picks the highest predicted
+advantage, policy picks the highest logit and sample integrates
+all choices using the categorical probabilities.
+
+| Question | Error before | After | Margin before | After | Policy before | After | Sample before | After |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Settlement | 18.754 | 21.668 | 7.195 | 5.992 | 1.529 | 0.835 | 4.180 | 2.615 |
+| Move destination | 5.191 | 11.903 | 1.481 | 1.017 | 1.704 | 0.615 | 1.846 | 1.319 |
+| Dispatch size | 23.466 | 18.808 | 15.174 | 10.086 | 0.136 | 1.239 | 13.825 | 8.293 |
+| Existing party | 14.672 | 16.052 | 16.778 | 14.736 | 14.807 | 10.837 | 17.507 | 15.257 |
+| Fish order | 6.128 | 6.870 | 4.355 | 2.893 | 4.543 | 1.977 | 5.754 | 4.466 |
+| Hunt order | 8.250 | 9.756 | 24.379 | 18.736 | 24.577 | 13.944 | 25.054 | 21.603 |
+| Travel without hunting | 2.306 | 4.616 | 3.284 | 1.289 | 3.076 | 0.687 | 3.287 | 1.496 |
+
+On Fish, the top choice improved while the numerical error
+worsened. Sampling captured only 1.29 of the 2.57 improvement
+in the top choice. The minimum probability of different top
+choices between the two fits, using the most favorable possible
+pairing of ties, was 78.0% for Fish and 81.7% for all party
+decisions. Even a good ordering can spread too much probability
+over inferior actions.
+
+### Did choosing better fishing orders improve the catch?
+
+This is an **exploratory breakdown** motivated by the small change
+in recorded catch. A [Fish instruction](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/ActionContract.cs#L104-L112)
+can specify both a party destination and a water target. The
+[food ledger](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/GenerationalEconomy.cs#L1785-L1792)
+counts fishing and resident fishery output together. Foraging
+includes food collected by [disconnected parties](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/GenerationalEconomy.cs#L422-L427).
+Gathering here sums the three separate terrestrial, lake and
+marine accounts. These are totals for the owner. They can
+include responses elsewhere in the village to a changed claim.
+
+On 1,160 orders from 79 party decisions at 49 openings, all changes
+in first food reconcile to these sources. No hunting, slaughter,
+crop, animal products or harvest overflow contributed to the
+difference. The estimates below are **gains** per 100 units of
+need. The first four columns use maximum logits. The last two
+integrate the actual range of possible policy choices.
+
+| Intervention | Food | Fishing | Foraging | Gathering | Sample food | Sample fishing |
+|---|---:|---:|---:|---:|---:|---:|
+| Add locations to original examples | 0.378 | -0.109 | 0.289 | 0.197 | 0.284 | 0.191 |
+| Add projections to original locations | 0.167 | -1.751 | 1.742 | 0.177 | 0.200 | -0.297 |
+| Add practice with projections fixed | 2.021 | 1.891 | -0.017 | 0.147 | 0.805 | 0.107 |
+| Add locations to expanded examples | 1.644 | 0.241 | 0.987 | 0.416 | 0.742 | 0.323 |
+| Add projections to expanded locations | 0.705 | -0.378 | 1.015 | 0.067 | 0.362 | -0.461 |
+| All three changes | 2.566 | 0.031 | 2.013 | 0.521 | 1.288 | 0.002 |
+
+With projections fixed, added practice increased catch **in all
+six fits**. With both inputs and examples changed, the increase
+in catch survived only in the two graph fits. Party foraging
+accounted for **78.5%** of the average combined food gain. It
+changed in ten of the 79 decisions. The four largest contributing
+openings supplied 1.93 of the 2.01 units of foraging gain. This
+concentration matters when extrapolating to other maps.
+
+The table separates the combined change by architecture and by
+the component that can vary. Hold the exact destination instruction
+fixed and compare water targets, or hold the water target fixed
+and compare destination instructions. Retain only groups with
+alternatives. Average groups within parties, then parties within
+openings. The first two numbers are food missed, followed by gains.
+
+| Choice | Model | Missed before | Missed after | Food gain | Fishing | Gathering | Foraging |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Both | Graph | 6.253 | 2.104 | 4.149 | 1.664 | 0.558 | 1.928 |
+| Both | Flat | 3.335 | 1.803 | 1.532 | -0.987 | 0.439 | 2.081 |
+| Both | Combined | 4.040 | 2.024 | 2.015 | -0.583 | 0.567 | 2.032 |
+| Both | Mean | 4.543 | 1.977 | 2.566 | 0.031 | 0.521 | 2.013 |
+| Water only | Graph | 2.624 | 1.192 | 1.432 | 1.323 | 0.109 | 0.000 |
+| Water only | Flat | 1.269 | 0.987 | 0.282 | 0.186 | 0.096 | 0.000 |
+| Water only | Combined | 1.598 | 0.959 | 0.639 | 0.456 | 0.183 | 0.000 |
+| Water only | Mean | 1.830 | 1.046 | 0.784 | 0.655 | 0.129 | 0.000 |
+| Destination only | Graph | 0.923 | 0.658 | 0.265 | -0.161 | 0.007 | 0.419 |
+| Destination only | Flat | 0.700 | 0.641 | 0.060 | -0.435 | 0.021 | 0.474 |
+| Destination only | Combined | 0.967 | 0.599 | 0.367 | -0.098 | 0.007 | 0.459 |
+| Destination only | Mean | 0.863 | 0.633 | 0.231 | -0.232 | 0.012 | 0.450 |
+
+There are 297 groups comparing water targets and 371 comparing
+destination instructions. These are conditional comparisons with
+different options. Their effects do not sum to the original one.
+All three architecture averages increased catch with the destination
+held fixed. Allowing the destination to change reversed the catch
+effect for two of them.
+
+#### Omitted destination versus staying on the current tile
+
+An order with no destination and one naming the current tile
+can describe the same physical position. The engine can still
+[use the presence of a movement request](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/Logistics.cs#L56-L70).
+We found 254 such pairs with the same water target across 67
+parties. All 43 recorded outcomes agreed to within $10^{-7}$ here.
+Do not make them interchangeable in the simulator on this basis.
+
+Restricting the comparison to one instruction per physical pair
+leaves 906 alternatives, 237 sets that change water and 259 that
+change position. In the last group only 13 sets changed food.
+When the omitted destination is retained, the food gain is
+2.451, including 1.859 foraging and .082 fishing. Keeping the
+explicit form instead gives 2.557, 2.013 and .021 respectively.
+The main result survives this check. Both forms remained legal
+throughout fitting, inspection and play.
+
+The [breakdown](../evidence/three-graph-elder/opportunity/fishing-outcomes.json)
+and [source-level data](../evidence/three-graph-elder/opportunity/fishing-outcomes.npz)
+can be regenerated after the movement report with
+`python -m "$tg.fishing_outcomes" "$lab/mobile" --out "$out"`.
+The [analysis](../src/anthropocene_rl/three_graph/fishing_outcomes.py)
+checks the request identities, the harvest balance and the
+original decision probabilities' expected food. None of these
+extra outcomes enters an observation.
+
+### Transfer to complete economic orders
+
+The following table switches to **actual quantities, higher is
+better for the stated question**. The Elder chooses separately
+for each row. Count first people per 100 initial people, first
+food per 100 units of need, project types receiving first work
+per 100 openings and trades over two decisions per 100 openings.
+Native can choose outside the test menu. Best is the highest
+available outcome for that one question in hindsight. Before
+and after are the same two treatments as above. The architecture
+and tree columns use the expanded projected inputs. Sample is
+the six-fit mean for the latter treatment.
+
+| Menu and goal | Native | Best | Before | After | Graph | Flat | Combined | Trees | Sample |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Original · Population | 109.25 | 109.63 | 107.98 | 107.84 | 107.92 | 107.71 | 107.89 | 107.96 | 106.97 |
+| Original · Food | 215.00 | 353.49 | 214.84 | 222.57 | 240.05 | 212.95 | 214.72 | 337.75 | 217.22 |
+| Original · Capital | 113.02 | 96.88 | 83.07 | 83.46 | 82.55 | 83.72 | 84.11 | 84.38 | 72.95 |
+| Original · Trades | 7.03 | 66.15 | 49.18 | 50.26 | 51.04 | 50.65 | 49.09 | 49.48 | 40.56 |
+| 116 sources · Population | 109.25 | 108.43 | 103.58 | 104.39 | 104.41 | 104.33 | 104.44 | 105.19 | 103.58 |
+| 116 sources · Food | 215.00 | 378.00 | 257.17 | 261.10 | 268.98 | 260.21 | 254.10 | 356.49 | 252.26 |
+| 116 sources · Capital | 113.02 | 78.65 | 58.94 | 56.99 | 58.85 | 55.60 | 56.51 | 62.24 | 44.42 |
+| 116 sources · Trades | 7.03 | 42.19 | 26.02 | 27.73 | 27.60 | 27.08 | 28.52 | 27.86 | 24.55 |
+
+The larger set has different sources and omits the compulsory
+reference for computing differences when it was not proposed.
+It need not contain every original order. On this menu every
+paired fit improved its trade count and none improved its capital
+count. The average population gain over the prior was .81 per 100.
+The best available capital outcome was still far below native.
+More project types or more trades do not necessarily improve welfare.
+
+Food performance also depends on the economy. On the 240 map
+openings, food missed fell from 7.35 to 5.45 on original orders,
+against 6.59 for trees. On orders from 116 sources the corresponding
+figures were 14.06 to 12.31 against 10.84. In the 144 towns, the
+latter loss went from 298.78 to 291.22 against 39.27. The higher
+averages in towns deserve separate attention. On the original
+orders, slaughter accounted for 7.23 of the 7.73 average food gain
+across all openings. Read [consumption and reserves](THREE_GRAPH_PREVIEW.md#same-programs-four-physical-questions)
+alongside any objective that can increase production by drawing
+down a herd.
