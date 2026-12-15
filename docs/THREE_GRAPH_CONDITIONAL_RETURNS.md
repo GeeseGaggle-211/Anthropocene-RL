@@ -143,3 +143,37 @@ test of transfer across continuations. Three correlated dates are
 not available in the early subset. There is just one date per
 shape, one world stream and one keyed sample per decision. The
 three starts cannot choose a controller or establish readiness.
+
+### How the early trajectories are checked
+
+Run after preparing the [joint starts](THREE_GRAPH_FORECAST_PLAY.md#reproduction-and-version-checks),
+`movement_transfer` and all movement and conditional fits. Use the
+same probe with its own saves as in the repeated test. Finish the
+movement reports, conditional report and three anchored uniform
+runs before the second command.
+
+```bash
+python -m "$tg.early_play" "$lab/wego" --probe "$probe" --out "$out"
+python -m "$tg.early_report" "$lab/wego" --out "$out"
+```
+
+The [deployment](../src/anthropocene_rl/three_graph/early_play.py)
+loads each checkpoint once for all its questions. The five simple
+estimators use the corresponding fitting labels. Their choice rule
+maximizes predicted value, with the sign reversed for unmet demand.
+The policy logits for this question already favor a lower gap.
+Applying the sign again would choose in the wrong direction. The
+[tests](../tests/test_early_play.py) check both conventions. Run the
+two controller groups separately with `--kinds control` and
+`--kinds neural` if needed.
+
+Before playing, compute the first scores from the previously stored
+public orders and observations. Use the same batch boundaries as
+live play. Different batch sizes can change a few low bits of an
+estimate and affect ties. The [report](../src/anthropocene_rl/three_graph/early_report.py)
+matches the encoder and fit hashes, reconstructs each submitted
+program and menu from these scores and checks the complete first
+request and probability record. The 48 early owners have 729
+anchored options. The 408 new deployments and three reused uniform
+runs give 411 opening checks. The three fully native trajectories
+are separate references.

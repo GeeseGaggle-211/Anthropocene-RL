@@ -288,3 +288,51 @@ recomputes the realized top choices, bounds and aggregates without
 a model or simulator. To independently regenerate numerical errors
 and probability expectations from raw scores, retain the local fit
 directory or repeat the fitting commands.
+
+## How much signal was available?
+
+The additional 120 fitting openings are part of the original
+640. Across them the collector submitted 9,823 orders including
+controls. Pooling two equivalent controls left 9,821. Another
+185 were already present in the earlier menus, including 18
+matches after ordering simultaneous instructions by subject.
+The union contains **27,170 programs**, up from 17,534. The
+expanded fitting set adds 9,636 choices without adding a world.
+Every adapter sees 1,830 inputs and has 272,210 trainable
+parameters. The 36 adapters vary the two practice sets, three
+public views, three frozen encoders and two initializations.
+
+At inspection, 5,636 submissions reduced to 5,632 after combining
+equivalent controls. Of those, 137 matched earlier orders including
+16 reordered ones. The union has **15,919 programs** including
+5,495 new ones. We score the 10,424 original programs separately.
+The 13,175 options in the broad transfer test are a third menu.
+
+The table counts single-subject decisions with more than
+$10^{-7}$ spread in the specified physical outcome. A row counts
+each decision once. The subsets of an order overlap. A settlement
+decision includes its moves and dispatches, and a party decision
+can include several fishing sites. The last column uses one more
+decision under the common native handback.
+
+| Inspection decision | Cases | First population differs | First food differs | First unmet demand differs | Second population differs |
+|---|---:|---:|---:|---:|---:|
+| Settlement | 90 | 43 | 90 | 88 | 56 |
+| Move destination | 90 | 6 | 19 | 9 | 18 |
+| Dispatch size | 90 | 43 | 90 | 88 | 56 |
+| Existing party | 92 | 26 | 90 | 59 | 52 |
+| Fishing site | 79 | 7 | 56 | 27 | 22 |
+| Hunt | 90 | 25 | 85 | 58 | 49 |
+| Travel without hunting | 92 | 8 | 22 | 22 | 39 |
+
+Among owners without an economic plan, changing the fishing site
+affected food in 37 of 56 cases, immediate population in two and
+second population in 11. On this same set of owners, choosing
+where to move the camp affected food in 14 of 69 cases and
+immediate population in three. None of the corresponding 88
+fitting comparisons varied immediate population. A model could
+learn a preference on those three inspection cases by transfer,
+but it gets no such contrast in the matching fitting subset.
+Differences among the full choices of action can still be large.
+The [paired supervision study](THREE_GRAPH_CONDITIONAL_RETURNS.md)
+directly tests whether exposing those smaller comparisons helps.
