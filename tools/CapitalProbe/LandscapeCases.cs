@@ -113,7 +113,8 @@ internal static class LandscapeCases
         e.closingFood = w.Camps.Where(c => camps.Contains(c.Id)).Sum(c => c.Food);
     }
 
-    private static Effects Run(byte[] frozen, int owner, PlanningResult ai, Proposal proposed, LandscapeAudit audit = null)
+    internal static Effects Run(byte[] frozen, int owner, PlanningResult ai, Proposal proposed, LandscapeAudit audit = null,
+        Action<TurnRecord, HashSet<int>> first = null)
     {
         var w = SaveCodec.Load(frozen);
         var own = w.Camps.Where(c => c.Player == owner).ToArray();
@@ -169,6 +170,7 @@ internal static class LandscapeCases
                 result.delivered += r.Work.Count(x => x.Output > 0);
             }
         }
+        first?.Invoke(record, camps);
         Observe(result, camps, record, w);
         // A common native continuation after the intervention, with its
         // physical consequences and standing schedules still in force.
@@ -221,6 +223,11 @@ internal static class LandscapeCases
             var view = ElderObservation.Build(frozen, owner);
             Console.WriteLine(JsonSerializer.Serialize(new { t, owner, view }, Json));
             var proposals = JsonSerializer.Deserialize<Proposal[]>(Console.ReadLine(), options);
+            if (mode == "--landscape-services")
+            {
+                Console.WriteLine(JsonSerializer.Serialize(ServiceCases.Resolve(raw, frozen, owner, ai, proposals), Json));
+                continue;
+            }
             var native = Run(raw, owner, ai, null);
             var labels = new List<Effects>();
             var execution = new List<Dictionary<string, int>>();

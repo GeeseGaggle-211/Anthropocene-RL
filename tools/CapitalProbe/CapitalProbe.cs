@@ -17,7 +17,8 @@ internal static class CapitalProbe
         if (args.Length > 0 && args[0] == "--transfer") return SkillTransfer.Emit(args);
         if (args.Length > 0 && args[0] == "--rolling") return RollingMarket.Emit(args);
         if (args.Length > 0 && args[0] == "--skill-pairs") return SkillPairs.Emit(args);
-        if (args.Length > 0 && args[0] is "--landscape" or "--landscape-audit" or "--landscape-supplies" or "--landscape-routes") return LandscapeCases.Emit(args);
+        if (args.Length > 0 && args[0] is "--landscape" or "--landscape-audit" or "--landscape-supplies"
+            or "--landscape-routes" or "--landscape-services") return LandscapeCases.Emit(args);
         if (args.Length > 0 && args[0] == "--opportunity") return OpportunityCases.Emit(args);
         if (args.Length == 2 && (args[0] == "--history" || args[0] == "--history-delay" || args[0] == "--history-reverse"))
             return HistoryCases.Emit(int.Parse(args[1], CultureInfo.InvariantCulture), args[0]);
