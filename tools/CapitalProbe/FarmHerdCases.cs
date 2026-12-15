@@ -67,10 +67,11 @@ internal static class FarmHerdCases
         return w;
     }
 
-    private static object Branch(WorldState w, int extra, int expansion, int herding, int site)
+    private static object Branch(WorldState w, int extra, int expansion, int herding, int site,
+        List<object> prior = null)
     {
         var trace = new List<object>();
-        for (int step = 0; step < 3; step++)
+        for (int step = 0; step < (prior == null ? 3 : 1); step++)
         {
             var c = w.Camps.Single();
             int n = c.Population;
@@ -103,6 +104,15 @@ internal static class FarmHerdCases
             if (Math.Abs(d.FoodReceived - d.TerrestrialFood - d.AnimalFood) > 1e-6 ||
                 record.Transfers.Any(t => t.Kind == "Gathering" && t.Food > 0))
                 throw new InvalidOperationException("Unexpected food channel");
+            // Experimental owner-only receipt from a completed warmup year.
+            // This list is never passed to a scored continuation.
+            prior?.Add(new {
+                farmers = operating + extra - herding - expansion,
+                herders = baseCrew + herding, crop = d.TerrestrialFood, animal = d.AnimalFood,
+                nutrition = record.ManagedHerds.Single().Nutrition,
+                forage = record.Transfers.Where(t => t.Kind == "Herd" &&
+                    w.Map.Distance(c.Tile, t.Tile) > 1).Sum(t => t.PotentialFood)
+            });
             trace.Add(new { n, crop = d.TerrestrialFood, animal = d.AnimalFood, food = d.FoodReceived,
                 q = CultivationEconomy.Footprint(w, c).Average(i => w.Tiles[i].Cultivation),
                 herd = w.Herds.Sum(h => h.Animals),
@@ -112,10 +122,29 @@ internal static class FarmHerdCases
         return trace;
     }
 
-    public static int Emit(int seed, bool sweep = false)
+    // Unrestricted automatic planner. Its action set can exceed the eight
+    // scored plans, so compare absolute returns separately from menu regret.
+    private static double Automatic(WorldState w)
+    {
+        double food = 0;
+        for (int i = 0; i < 3; i++)
+        {
+            var c = w.Camps.SingleOrDefault();
+            if (c == null || c.Population <= 0) break;
+            c.EconomyAutomationTurns = -1;
+            var record = new TurnResolver().Resolve(w, new Dictionary<int, List<Order>>());
+            if (record.Duration != w.Config.TurnDays)
+                throw new InvalidOperationException("Automatic horizon changed");
+            food += record.Demographics.Sum(d => d.FoodReceived);
+        }
+        return food;
+    }
+
+    public static int Emit(int seed, bool sweep = false, bool transfer = false)
     {
         if (seed != 73 && seed != 79 && seed != 83) return 2;
         var rng = new Random(seed);
+        if (transfer) rng.Next(); // Offset the draws from the earlier panel.
         int index = 0;
         var json = new JsonSerializerOptions { IncludeFields = true };
         foreach (double q in seed == 83 ? new[] { .28, .4, .4, .45 } : new[] { .24, .32, .38, .43 })
@@ -125,6 +154,16 @@ internal static class FarmHerdCases
             int land = rng.Next(low, high);
             int extra = rng.Next(2) == 0 ? 8 : 12;
             var w = Village(seed, q, land, animals, rng, out int[] sites, out int lush);
+            var prior = new List<object>();
+            if (transfer)
+            {
+                // Two realized years precede every decision, including the
+                // automatic baseline. First request A, then return home.
+                w.Config.TurnDays = w.Config.DaysPerYear;
+                Branch(w, 0, 0, 0, sites[0], prior);
+                Branch(w, 12, 0, 0, -1, prior);
+                w.Config.TurnDays = 10 * w.Config.DaysPerYear;
+            }
             // Post-hoc sensitivity check anchored on held root 23. Change only
             // the capacity and opening biomass of its seven existing fields.
             if (sweep && index++ != 23) continue;
@@ -140,8 +179,13 @@ internal static class FarmHerdCases
                     Run(0, extra, sites[0]), Run(0, extra, sites[1]),
                     Run(extra, 0, sites[0]), Run(extra, 0, sites[1])
                 };
-                Console.WriteLine(JsonSerializer.Serialize(new { q, land = capacity, animals, extra, sites, lush,
-                    view = ElderObservation.Build(SaveCodec.Load(save), 0), branches }, json));
+                var view = ElderObservation.Build(SaveCodec.Load(save), 0);
+                if (transfer)
+                    Console.WriteLine(JsonSerializer.Serialize(new { extra, sites, view, prior,
+                        branches, automatic = Automatic(SaveCodec.Load(save)) }, json));
+                else
+                    Console.WriteLine(JsonSerializer.Serialize(new { q, land = capacity, animals, extra,
+                        sites, lush, view, branches }, json));
             }
         }
         return 0;

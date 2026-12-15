@@ -116,3 +116,5 @@ python -m pytest tests/test_farm_herd_probe.py
 ```
 
 See [aggregate metrics](../evidence/three-graph-elder/farm-herd.json), [held traces and centered estimates](../evidence/three-graph-elder/farm-herd.jsonl) and [matched sweep](../evidence/three-graph-elder/farm-herd-sweep.jsonl). Native food columns are raw totals. Scores are centered food per initial resident, so subtract two scores to estimate a change. The JSON plan order maps both arrays.
+
+The [policy transfer diagnostic](THREE_GRAPH_FARM_HERD_TRANSFER.md) reuses these traces to test how policy updates affect forecast accuracy and plan choice.

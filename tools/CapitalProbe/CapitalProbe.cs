@@ -10,6 +10,8 @@ internal static class CapitalProbe
 {
     public static int Main(string[] args)
     {
+        if (args.Length == 2 && args[0] == "--farm-transfer")
+            return FarmHerdCases.Emit(int.Parse(args[1], CultureInfo.InvariantCulture), transfer: true);
         if (args.Length == 1 && args[0] == "--farm-sweep")
             return FarmHerdCases.Emit(83, sweep: true);
         if (args.Length == 2 && args[0] == "--farm-herd")
