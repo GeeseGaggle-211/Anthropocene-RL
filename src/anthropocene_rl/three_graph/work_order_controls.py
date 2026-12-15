@@ -36,7 +36,7 @@ def regressors(raw):
     )
 
 
-def predictors(a, b):
+def predictors(a, b, *, variants=("averaged", "local")):
     from sklearn.ensemble import ExtraTreesRegressor
 
     y = a["y"].flatten(0, 1)
@@ -48,7 +48,7 @@ def predictors(a, b):
     means = (role.T @ (a["y"].mean(1) * total_weight[:, None])) / denom[:, None]
     out["role"] = (b["role"] @ means)[:, None].expand_as(b["y"]).numpy()
     scale = y.std(0, correction=0).clamp_min(0.005)
-    for variant in ("averaged", "local"):
+    for variant in variants:
 
         def vector(x, variant=variant):
             return torch.cat([x["base"], x[variant]], 2).flatten(0, 1)

@@ -70,7 +70,7 @@ own maximum. A single assignment need not achieve all four.
 
 | First-turn production with the full list | Worker intervals | Positive items | Filled items | Request equivalents |
 |---|---:|---:|---:|---:|
-| Keep the donor | 744.00 | 2.71 | .64 | 1.20 |
+| Keep the donor | 744.01 | 2.70 | .64 | 1.20 |
 | Choose most first-turn production labor | 1,367.53 | 3.68 | 1.18 | 1.92 |
 | Best in each column separately | 1,367.53 | 4.16 | 1.70 | 2.38 |
 
@@ -101,7 +101,7 @@ both sides of a reversal. Neural values average two initializations.
 | Information and predictor | Priority loss | Correct | Replaced jobs loss | Correct |
 |---|---:|---:|---:|---:|
 | Uniform | .924 | 0% | .591 | 0% |
-| Occupation | .390 | 0% | .284 | 0% |
+| Occupation | .390 | 0% | .285 | 0% |
 | Workload | .609 | 1.18% | .282 | 5.98% |
 | Ridge with links | .323 | 4.71% | .244 | 9.40% |
 | Trees with links | .239 | 1.18% | .149 | 27.35% |

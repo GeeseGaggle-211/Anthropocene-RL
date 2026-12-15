@@ -58,9 +58,11 @@ as paired observations within one experiment.
 
 ### From likely decisions to actual orders
 
-Of the 315 decisions with a choice between the economy and another
-mode, 245 teacher decisions (77.8%) selected the economy. Weighting
-by reciprocal program length reduced that frequency to 15.6%. The
+Of the 315 inspection settlement decisions with a choice between
+the economy and another mode, 245 teacher decisions (77.8%) selected
+the economy. Weighting by reciprocal program length reduced that
+frequency to 15.6%. On the [fitting streams](THREE_GRAPH_GATE_WEIGHT.md)
+it was 448 of 552 (81.2%), or 19.9% after weighting. The
 remaining columns measure actual direct orders on **all** 384
 openings, with the 144 price-setting towns and 240 map decisions
 weighted equally per opening. There were 4,608 new submissions and
@@ -72,7 +74,7 @@ No rescoring or selection followed the draw.
 | Graph original | 1.1215 | .301 | .249 | 2.07 | .525 | .096 | .0029 | .1496 |
 | Graph constant | .6643 | .890 | .706 | 5.95 | .169 | .180 | .0038 | .1702 |
 | Graph separate | .6362 | .875 | .693 | 5.73 | .171 | .185 | .0038 | .1638 |
-| Flat original | 1.1830 | .301 | .248 | 2.05 | .509 | .106 | .0027 | .1578 |
+| Flat original | 1.1830 | .301 | .248 | 2.05 | .509 | .105 | .0027 | .1578 |
 | Flat constant | .6613 | .882 | .699 | 5.74 | .198 | .182 | .0035 | .1709 |
 | Flat separate | .6524 | .901 | .708 | 5.93 | .164 | .177 | .0035 | .1666 |
 | Combined original | .9848 | .359 | .293 | 2.34 | .464 | .112 | .0030 | .1568 |
@@ -92,6 +94,9 @@ on the original neural draws and .0007–.0009 on the refits.
 Infrastructure work divides actual worker intervals by that same
 measure of demand. Counting work does not establish completion or
 benefit. The food shortfall uses each history's actual requirement.
+The native comparison takes the AI opening followed by a fresh
+automatic economy order for eligible focal settlements, the same
+continuation rule used for the submitted openings.
 
 ### Population by domain and time
 

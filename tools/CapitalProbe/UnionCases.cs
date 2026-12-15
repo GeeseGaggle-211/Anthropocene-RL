@@ -51,7 +51,7 @@ internal static class UnionCases
         if (left != 0) throw new InvalidOperationException("Bad workforce endowment.");
     }
 
-    private static void Sample(int seed, int index, Random rng, bool zero, bool cross, bool preview)
+    private static void Sample(int seed, int index, Random rng, bool zero, bool cross, bool preview, bool outlook)
     {
         bool held = seed == 83;
         string panel = !held || index % 3 == 0 ? "mix" : index % 3 == 1 ? "fusion" : "frontier";
@@ -61,12 +61,12 @@ internal static class UnionCases
         var good = Goods[(index / 3 + index % 3 + (seed == 79 ? 4 : 0)) % Goods.Length];
         double ask = .4 + 2 * rng.NextDouble();
         int owner = zero ? 0 : TradeParticipation.OrdinarySlot(source);
-        Query(source, owner, index, panel, species, good, new[] { ask }, cross: cross, preview: preview);
+        Query(source, owner, index, panel, species, good, new[] { ask }, cross: cross, preview: preview, outlook: outlook);
     }
 
     internal static void Query(WorldState world, int owner, int index, string panel, string species, TradeGood good,
         double[] asks, bool viewsOnly = false, bool cross = false, bool reserves = false, bool preview = false,
-        bool relief = false)
+        bool relief = false, bool outlook = false)
     {
         var raw = SaveCodec.Save(world);
         var view = ElderObservation.Build(SaveCodec.Load(raw), owner);
@@ -74,6 +74,11 @@ internal static class UnionCases
         if (viewsOnly) return;
         var proposals = JsonSerializer.Deserialize<LandscapeCases.Proposal[]>(Console.ReadLine(), Request);
         if (proposals == null || proposals.Length == 0) throw new InvalidOperationException("Missing catalog");
+        if (outlook)
+        {
+            PreviewCases.Project(raw, owner, proposals);
+            return;
+        }
         if (relief)
         {
             PreviewCases.Project(raw, owner, proposals);
@@ -180,7 +185,7 @@ internal static class UnionCases
         bool cross = args[0] == "--union-offers";
         if (cross && seed != 83) return 2;
         for (int i = 0; i < count; i++)
-            Sample(seed, i, rng, args[0] == "--union-zero", cross, args[0] == "--union-preview");
+            Sample(seed, i, rng, args[0] == "--union-zero", cross, args[0] == "--union-preview", args[0] == "--union-outlook");
         return 0;
     }
 }

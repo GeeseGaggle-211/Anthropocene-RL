@@ -15,7 +15,7 @@ internal static class CapitalProbe
         if (args.Length > 0 && args[0] == "--participation") return TradeParticipation.Emit(args);
         LandscapeCases.DetailedFood = args.Length > 0 && args[0] is "--union-food" or "--landscape-food"
             or "--union-preview" or "--landscape-preview";
-        if (args.Length > 0 && args[0] == "--union-preview") return UnionCases.Emit(args);
+        if (args.Length > 0 && args[0] is "--union-preview" or "--union-outlook") return UnionCases.Emit(args);
         if (args.Length > 0 && args[0] is "--landscape-preview" or "--landscape-outlook")
             return LandscapeCases.Emit(args);
         if (args.Length > 0 && args[0] is "--union" or "--union-zero" or "--union-supplies" or "--union-offers" or "--union-food") return UnionCases.Emit(args);

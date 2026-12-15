@@ -66,3 +66,15 @@ Require the same frequency of genuine reversals across conditions.
 The last pair has very few unambiguous changes on maps. Keep the
 town and map breakdown visible. None of these tests updates the
 shared action sampler or specifies the utility of an order.
+
+### Review before fitting these heads
+
+Include a fourth condition between zero and forecast. Reveal
+the active request flag, log requested quantity and total requested
+on the account for each good, leaving all projected quantities
+zero. This isolates the value of the forecast from the value of
+restating the order. The two endpoints of a produced band and of
+a shortfall band are divided by the total ordered on that account
+and clipped to [0, 1]. Shortfall also considers underlying demand.
+It can differ from the part of the specific order left unfilled.
+Only the produced midpoint enters the arithmetic baseline.

@@ -68,7 +68,7 @@ The switch columns in both tables apply this stricter test.
 | Encoder | Counts | Products | Both | Products, correct switch |
 |---|---:|---:|---:|---:|
 | Graph | 4.26 | 2.00 | 1.77 | 35.3% |
-| Flat | 4.57 | 3.02 | 2.77 | 32.6% |
+| Flat | 4.56 | 3.02 | 2.77 | 32.6% |
 | Combined | 5.25 | 2.69 | 2.64 | 35.3% |
 
 In all six paired fits explicit multiplication beat counts alone.
@@ -91,7 +91,7 @@ two decisive subsets. Fields includes both groups of features.
 | Model | Summary loss | Counts | Products | Fields | Fields, correct switch | Fields, false switch |
 |---|---:|---:|---:|---:|---:|---:|
 | Graph | 4.71 | 6.09 | 4.73 | 4.68 | 5.95% | 3.3% |
-| Flat | 10.84 | 12.78 | 11.15 | 11.01 | 4.17% | 4.4% |
+| Flat | 10.84 | 12.77 | 11.14 | 11.01 | 4.17% | 4.4% |
 | Combined | 10.82 | 12.84 | 10.34 | 11.24 | 4.17% | 7.7% |
 
 Plain trees lost 4.57 and clearly caught 9.52% of the switches. Trees
@@ -157,7 +157,10 @@ The last four columns average the chosen program over its prices.
 | Native, common second action | 933.45 | — | — | 550.54 | 2.16 | 3.42 | 39.60 |
 | Native both decisions | 783.36 | — | — | 550.80 | 1.91 | 13.11 | 39.51 |
 
-Automation can choose orders outside the menu. A larger harvest
+Here native means economy automation. AI movement and policy orders
+are absent from this fixture. The shared second decision script uses
+the resulting state, including traction, so the actual second orders
+can differ. Automation can choose orders outside the menu. A larger harvest
 and fewer missed meals can favor different orders. No posttraining
 value or inference about survival follows from this criterion.
 
