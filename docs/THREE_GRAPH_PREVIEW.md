@@ -282,3 +282,19 @@ on the remaining features. It cannot uniquely allocate credit
 among redundant forecasts or identify the effect of retraining.
 The sum of these differences need not equal the gain of the link.
 No ranking from this comparison will determine training settings.
+
+### Disentangling food supply from intake
+
+A further inspection of the raw distribution found large food
+returns in the constructed towns. Even on the fresh proposals,
+39 of 144 towns had an order returning more than ten times opening
+need. No map did. The [earlier likelihood study](THREE_GRAPH_LIKELIHOOD.md)
+identified unusually large amounts of meat in the same economy.
+We therefore add a descriptive accounting check. Retain every
+observation, forecast, rank, probability and submission. For the
+same decision show first food received, gross production excluding
+slaughter, slaughter, harvest overflow, unmet need and the effects
+on residents. Also compare the population and food instructions.
+Verify the accounting and report the distribution by domain.
+Do not reinterpret a receipt as consumption or a sustainable flow.
+Do not train on any of these observations or infer a reward.
