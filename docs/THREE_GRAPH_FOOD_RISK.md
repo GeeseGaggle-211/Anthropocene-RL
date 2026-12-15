@@ -90,3 +90,69 @@ proposals and training starts within the economic opening. Never
 treat different stocks, hidden asks or branches as independent evidence.
 These local diagnostics do not select models, transforms or a welfare
 objective.
+
+## Results on the exploratory orders
+
+**Paying for food rarely changed consumption soon enough.** The
+strong bid produced 1,797 settlements with a delivery across
+3,456 proposal and supplier combinations. In 1,714 of those the
+difference in food eaten from withholding exchange was at most
+$10^{-6}$. More was eaten in 39 and less in 44. The closing
+population was higher in three and lower in none. The two asks,
+12 proposals and three reserve levels per root share a history.
+A delivery count here counts a branch with a delivery once.
+
+| Initial plant food | Native unmet need | Withhold exchange | Strong bid | Strong deliveries | More eaten | More residents |
+|---|---:|---:|---:|---:|---:|---:|
+| .15 times first need | 2.51 | 71.011 | 71.008 | 605 | 4 | 2 |
+| 1.25 times first need | 1.08 | 1.645 | 1.645 | 627 | 35 | 1 |
+| Six times first need | 1.06 | 1.646 | 1.646 | 565 | 0 | 0 |
+
+The first three numeric columns give mean unmet food over both
+resolutions per focal opening. The remaining columns count events
+among 1,152 branch outcomes in each row. Original prices averaged
+9.59 food received at 10.81 wood paid across the full comparison.
+The two changes to curve interpretation together gave 15.26 at
+16.49. The modest bid gave 18.49 at 10.17 and the strong bid 20.76
+at 21.80. The provisional treatment settled no trades here.
+
+The low-stock households make the distinction especially clear.
+Against a mean 379.840 consumed with trade withheld and 379.844
+with the strong bid, even perfect selection of the best of six
+publications for each submitted workforce could deliver only 379.844.
+Choosing both program and publication could reach 424.321.
+Native reached 453.203. Exchange first clears during the continuation.
+That timing, native continuation policy, large slaughter flows and
+inherited shortages limit the interpretation. These figures leave
+open the value of deliveries in later decisions.
+
+### Transfer from ordinary towns
+
+Use only the [inventory fits](THREE_GRAPH_PRICE_UNITS.md) with their
+original scaling. Rank by predicted food eaten or by food eaten
+less .25 times the payment. Average tied maximizers before averaging
+starts. Loss is relative to the best action averaged over the two
+supplier responses on the same opening. The column for price alone
+holds each non-price order fixed. The last two columns permit the
+forecaster to choose the entire program in the proposed menu.
+
+| Current inventory features | Net loss, price alone | Net loss, full menu | Consumption loss, full menu |
+|---|---:|---:|---:|
+| Mean | 2.469 | 23.035 | 13.234 |
+| Nearest | 2.153 | 14.415 | 14.388 |
+| Ridge | .201 | 12.892 | 13.375 |
+| Interaction | .247 | 11.845 | 13.486 |
+| Trees | .063 | 15.874 | 13.083 |
+| Graph, ordinary / cost | .000 / .305 | 10.687 / 12.882 | 10.643 / 11.826 |
+| Flat, ordinary / cost | 1.204 / .458 | 16.855 / 14.662 | 15.604 / 13.219 |
+| Combined, ordinary / cost | 1.504 / .263 | 14.852 / 13.955 | 13.484 / 13.043 |
+
+The net price-only objective is nearly degenerate. Always withholding
+exchange attains zero loss to displayed precision. No hidden-ask
+advantage appeared on that metric. The full-menu reference is 444.300
+for both quantities after rounding. The unrestricted native plan
+averaged 454.214 eaten. Interpreting a low price loss as general
+negotiating skill would be a mistake. The
+[exploratory archive](../evidence/three-graph-elder/opportunity/risk.npz)
+and [tables](../evidence/three-graph-elder/opportunity/risk.json) also
+retain the ordinary observation treatments and the separate asks.
