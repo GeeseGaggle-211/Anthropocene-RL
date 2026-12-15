@@ -101,3 +101,45 @@ scores the original and wider menus independently, then each
 of the single-subject decisions. Only the questions supervised by
 this experiment enter these comparisons. Absolute optimizer losses
 from different question sets are not comparable.
+
+## Early deployment protocol
+
+The [joint starts](THREE_GRAPH_FORECAST_PLAY.md#who-can-ask-for-a-workforce-forecast)
+after six decisions include 33 owners who cannot allocate workers.
+The six later starts have none in this condition. Fix a small
+repeated test on **all three early starts** before inspecting the
+new scores. Retain the existing nine-start experiment for the earlier
+policies. This test asks where supervision on ordinary orders can
+help most directly. It cannot establish the effect at later dates.
+
+* Use the pretraining generator, the same public edits, original
+  random keys, saved worlds, all owners and six new simultaneous
+  decisions per start. Turn on the usual economic choices as they
+  become available. Run without any further neural training.
+* On each of the three public views and both practice sets in
+  the [movement experiment](THREE_GRAPH_MOVEMENT_RETURNS.md),
+  sample each of six linked policies for first population. Take
+  the highest population score from each of the five corresponding
+  simple predictors. This gives 66 controllers.
+* For each of the 12 additional fits in the paired supervision
+  test, sample separately for first population, first food, second
+  population and minimum first unmet demand. Include all five
+  predictors fitted to that same set of targets for each question.
+  This adds 68 controllers. Try the public calculation on its
+  two questions, food and unmet demand. No posttraining objective
+  is chosen by this comparison.
+* This gives 136 controllers and 408 trajectories. Reuse the
+  corresponding uniform and native worlds as references. Check
+  the first submissions against the stored openings and public
+  scores. Keep the audited population, staffing, food, trade,
+  construction and time accounts. Keep paired comparisons on
+  complete starts only. Report individual maps and both neural
+  initializations alongside their means. Differences include the
+  effects of all owners' responses and can reverse after one step.
+
+The second population target used one common handback. In these
+branches the same policy continues choosing every turn. This is a
+test of transfer across continuations. Three correlated dates are
+not available in the early subset. There is just one date per
+shape, one world stream and one keyed sample per decision. The
+three starts cannot choose a controller or establish readiness.
