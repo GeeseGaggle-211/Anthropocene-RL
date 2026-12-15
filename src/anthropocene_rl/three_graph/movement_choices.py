@@ -10,6 +10,7 @@ from typing import NamedTuple
 import numpy as np
 
 from . import movement_probe as p
+from . import score_precision as precision
 
 data, d = p.data, p.d
 r = p.r
@@ -178,6 +179,28 @@ def summarize(scores, truth):
     return opt, expected, mae
 
 
+def control_classes(test):
+    # The state is fixed within each opening. Controls can also see the
+    # explicit ledger and forecasts even if their role strata ignore them.
+    return np.stack(
+        [
+            p.partitions(r.covariates(data.inputs(test, view), "preview").x, test["sizes"])
+            for view in data.VIEWS
+        ]
+    )
+
+
+def layout(raw):
+    sizes = np.concatenate([raw[k + "_sizes"] for k in p.SPLITS])
+    neural = dict(zip(np.array(NAMES)[POLICY], raw["classes"], strict=True))
+    controls = {
+        f"{practice}/{view}/{tag}": raw["control_classes"][data.VIEWS.index(view)]
+        for practice, view in p.CELLS
+        for tag in p.SIMPLE
+    }
+    return sizes, precision.identities(NAMES, sizes, neural, controls)
+
+
 def attach(raw, scores):
     truth = np.vstack([raw[key + "_truth"][:, p.INDEX] for key in p.SPLITS])
     if scores.shape != (len(NAMES), len(truth), Q) or not np.isfinite(scores).all():
@@ -249,7 +272,13 @@ def publish(path, out):
         ]
     }
     info = dict(coverage=facts, models=details, source=hashes)
-    raw = attach(dict(**base(tests), classes=np.hstack(classes)), scores)
+    source = dict(
+        **base(tests),
+        classes=np.hstack(classes),
+        control_classes=np.hstack([control_classes(tests[k]) for k in p.SPLITS]),
+    )
+    sizes, groups = layout(source)
+    raw = precision.paired(scores, groups, sizes, lambda z: attach(source, z))
     data.save(
         out, KEY, dict(**raw, manifest=np.array(json.dumps(info, allow_nan=False, sort_keys=True)))
     )

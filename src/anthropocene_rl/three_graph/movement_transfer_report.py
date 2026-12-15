@@ -18,7 +18,29 @@ KEY = transfer.KEY
 
 def extract(path, out):
     test = x.data.read(path, "opening")
-    scores, _ = x.stack(path, "opening", test)
+    scores, partitions = x.stack(path, "opening", test)
+    # An unchanged tie rule must also preserve every opening maximum and
+    # policy distribution used for transfer. There are no economic labels here.
+    sizes = test["sizes"]
+    _, groups = x.layout(
+        dict(
+            held_sizes=sizes,
+            wide_sizes=np.array([], int),
+            classes=partitions,
+            control_classes=x.control_classes(test),
+        )
+    )
+    paired = scores[:, :, :2]
+    same, _ = x.precision.pool(paired, groups, sizes)
+    starts = sizes.cumsum() - sizes
+
+    def maxima(v):
+        return v == np.repeat(np.maximum.reduceat(v, starts, axis=1), sizes, axis=1)
+
+    if not np.array_equal(paired[x.POLICY], same[x.POLICY]) or not np.array_equal(
+        maxima(paired), maxima(same)
+    ):
+        raise ValueError("choice changed for identical opening inputs")
     fixed = x.data.read(out, x.KEY)
     run = json.loads(str(fixed["manifest"]))
     paths = [x.p.folder(path, *key) for key in x.p.CELLS]

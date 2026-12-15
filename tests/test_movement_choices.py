@@ -94,3 +94,47 @@ def test_holdout_reference_influences_features_but_cannot_win():
     assert [(q.task, q.rows.tolist()) for q in menus] == [("original", [0, 1, 2]), ("wide", [3, 4])]
     with pytest.raises(ValueError, match="multiple"):
         list(x.cases(dict(test, wide_sizes=[5])))
+
+
+def test_equal_features_have_one_score_without_rounding_distinct_features():
+    # Same input in adjacent rows, next representable value, then a new
+    # opening with the same local class numbers but unrelated scores.
+    next_score = float(np.nextafter(np.float32(3.0), np.float32(5.0)))
+    z = np.array([[[3.0], [next_score], [3.0], [7.0], [6.0]]])
+    ids = np.array([[0, 0, 1, 0, 1]])
+    sizes = np.array([3, 2])
+    fair, delta = x.precision.pool(z, ids, sizes)
+    assert fair[0, 0, 0] == fair[0, 1, 0] == (next_score + 3.0) / 2
+    assert 0 < delta[0, 0] < 1e-6
+    np.testing.assert_array_equal(z[:, 2:], fair[:, 2:])
+    order = np.array([2, 0, 1, 4, 3])
+    observed, _ = x.precision.pool(z[:, order], ids[:, order], sizes)
+    np.testing.assert_array_equal(observed, fair[:, order])
+    with pytest.raises(ValueError, match="incompatible"):
+        x.precision.pool(z, np.array([[0, 0, 1, 0, 0]]), sizes)
+    with pytest.raises(ValueError, match="same-input"):
+        x.precision.pool(z, np.array([[0, 0, 1, 0, 2]]), sizes)
+
+
+def test_stored_movement_ties_cannot_split_an_indistinguishable_choice():
+    selected = np.ones((3, 2, 1), dtype=np.uint8)
+    selected[2, 0, 0] = 0
+    masks = np.packbits(selected, axis=1)
+    trace = dict(
+        actual_top=masks,
+        top=masks.copy(),
+        expected=np.array([[[1.0]]]),
+        actual_expected=np.array([[[1.0]]]),
+        score_adjustment=np.zeros((3, 1)),
+    )
+    cases = [x.Case("fish", 17, "party:2", np.arange(2))]
+    groups = x.precision.identities(
+        ["uniform", "rule", "flat_policy_73"], np.array([2]), {"flat_policy_73": [0, 0]}, {}
+    )
+    args = (cases, np.array([[0.0], [2.0]]), groups, np.array([False, False, True]), np.array([1]))
+    with pytest.raises(ValueError, match="split"):
+        x.precision.check(trace, *args)
+    trace["top"][2] = trace["top"][0]
+    audit = x.precision.check(trace, *args)["tasks"]["fish"]
+    assert audit["max_delta"] == 1 and audit["lost"] == [[1], [0]]
+    assert audit["gained"] == [[0], [0]]

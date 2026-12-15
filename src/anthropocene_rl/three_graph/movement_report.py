@@ -21,6 +21,10 @@ AUX = (
     "first_lake",
     "first_marine",
     "first_fishing",
+    "first_gross",
+    "first_non_slaughter",
+    "first_crop",
+    "first_products",
 )
 AUX_ID = tuple(d.FIELDS.index(k) for k in AUX)
 COST = np.array(["_cost_" in k for k in x.NAMES])
@@ -280,7 +284,21 @@ def aggregate(cases, terms, index, *, full=False):
 
 def report(raw):
     cases, bits = check(raw)
+    truth = np.vstack([raw[k + "_truth"][:, p.INDEX] for k in p.SPLITS])
+    precision = x.precision.check(raw, cases, truth, x.layout(raw)[1], x.POLICY, x.SIGN)
     terms = contributions(raw, cases, bits)
+    # Measure the contradiction which prompted the precision audit, using
+    # the original scores' maximizing sets in the same restricted menus.
+    uncoupled = np.unpackbits(raw["actual_top"][x.POLICY, :, :4], axis=1)
+    offset = 0
+    for row, bound in zip(cases, terms["ceiling"], strict=True):
+        end = offset + len(row.rows)
+        outcome, _ = selected(uncoupled[:, offset:end], truth[row.rows, :4])
+        section = precision["tasks"][row.task]
+        section["original_above_bound"] = section.get("original_above_bound", 0) + int(
+            (outcome > bound[:, :4] + 1e-6).sum()
+        )
+        offset = end
     labels = np.array([row.task for row in cases])
     idx = np.array([row.opening for row in cases])
     keys = np.array([int(json.loads(v).get("economy", -1)) for v in raw["groups"]])
@@ -313,6 +331,7 @@ def report(raw):
         versus=[list(t) for t in VERSUS],
         paired_methods=list(p.names()),
         coverage=json.loads(str(raw["manifest"]))["coverage"],
+        precision=precision,
         groups=groups,
     )
 

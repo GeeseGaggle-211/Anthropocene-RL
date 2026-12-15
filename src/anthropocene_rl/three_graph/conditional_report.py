@@ -38,6 +38,33 @@ def outcomes(raw):
     return np.vstack([raw[k + "_truth"][:, c.INDEX] for k in c.x.SPLITS])
 
 
+def layout(raw):
+    sizes, original = m.layout(raw)
+    neural = {
+        k: original[m.NAMES.index("extra/projected/" + k.split("/")[1])]
+        for k in np.asarray(NAMES)[POLICY]
+    }
+    controls = {k: original[m.NAMES.index("extra/projected/" + k)] for k in c.x.SIMPLE}
+    return sizes, m.precision.identities(NAMES, sizes, neural, controls)
+
+
+def verify_inputs(path, raw):
+    # The additional two questions can change the output scales. They
+    # must not change the feature normalization used to detect ties.
+    for arm in c.p.ARMS:
+        for seed in c.p.SEEDS:
+            tag = f"{arm}_linked_{seed}"
+            before = c.p.restore(c.x.folder(path, "extra", "projected"), tag, raw["source"])[0]
+            for mode in c.PATHS:
+                after = c.p.restore(
+                    path / KEY / mode, tag, raw["source"], goals=c.QUESTIONS, targets=c.targets
+                )[0]
+                if any(
+                    not np.array_equal(getattr(before, k), getattr(after, k)) for k in ("avg", "sd")
+                ):
+                    raise ValueError("different normalized actor inputs")
+
+
 def compress(raw, score):
     y = outcomes(raw)
     if score.shape != (len(NAMES), len(y), len(c.INDEX)) or not np.isfinite(score).all():
@@ -126,6 +153,7 @@ def terms(traces, raw, cases):
 def report(traces, raw):
     cases = list(m.cases(raw))
     stats = terms(traces, raw, cases)
+    precision = m.precision.check(traces, cases, outcomes(raw), layout(raw)[1], POLICY, m.SIGN)
     roles = np.array([z.task for z in cases])
     seen = np.array([z.opening for z in cases])
     enabled = np.array([int(json.loads(q).get("economy", -1)) for q in raw["groups"]])[seen]
@@ -162,6 +190,7 @@ def report(traces, raw):
         policies=np.array(NAMES)[POLICY].tolist(),
         forecasters=np.array(NAMES)[~POLICY].tolist(),
         fitting=json.loads(str(traces["manifest"]))["fitting"],
+        precision=precision,
         groups=sections,
     )
 
@@ -179,7 +208,9 @@ def replay(out):
 
 def publish(path, out):
     raw = m.data.read(out, m.KEY)
-    traces = compress(raw, matrices(path, raw))
+    verify_inputs(path, raw)
+    sizes, groups = layout(raw)
+    traces = m.precision.paired(matrices(path, raw), groups, sizes, lambda z: compress(raw, z))
     manifest = (path / KEY / "fit.json").read_text()
     for key, z in json.loads(manifest)["fits"].items():
         if c.x.r.checksum(path / KEY / (key + ".pt")) != z["sha256"]:
