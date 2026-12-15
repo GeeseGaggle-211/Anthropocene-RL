@@ -24,7 +24,7 @@ internal static class OpportunityCases
         public double[] practice;
     }
 
-    private static ElderPlan Standing(WorldState w, Camp c, TradeGood good, double price, bool peer, bool close)
+    internal static ElderPlan Standing(WorldState w, Camp c, TradeGood good, double price, bool peer, bool close)
     {
         var intent = new EconomicIntent
         {
@@ -70,7 +70,7 @@ internal static class OpportunityCases
         };
     }
 
-    private static void Verify(ElderPlan p, ElderReceipt r)
+    internal static void Verify(ElderPlan p, ElderReceipt r)
     {
         var original = p.Intent;
         var got = r.Accepted;

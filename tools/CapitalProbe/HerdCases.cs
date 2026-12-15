@@ -93,11 +93,11 @@ internal sealed partial class OpportunityMenu
 internal static class HerdCases
 {
     private static readonly JsonSerializerOptions Json = new() { IncludeFields = true };
-    private static readonly string[] Kinds =
+    internal static readonly string[] Kinds =
         { "goat", "antelope", "cattle", "bison", "camel", "horse", "cattle+bison", "goat+antelope" };
 
     private static string Key(ElderCandidate c) => JsonSerializer.Serialize(c, Json);
-    private static void Bind(WorldState w, string name, int animals)
+    internal static void Bind(WorldState w, string name, int animals)
     {
         var home = Home(w);
         var herd = w.Herds.Single(z => z.DomesticCamp == home.Id);
@@ -120,7 +120,7 @@ internal static class HerdCases
         if (split.Any(s => !w.Config.GetSpecies(s).Domesticable)) throw new InvalidOperationException("Unsupported herd");
     }
 
-    private static void SetLand(WorldState w, double intensity, float field, float grass)
+    internal static void SetLand(WorldState w, double intensity, float field, float grass)
     {
         var h = Home(w);
         var crop = CultivationEconomy.Footprint(w, h).ToHashSet();
