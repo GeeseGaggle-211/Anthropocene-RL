@@ -1,0 +1,62 @@
+# Can one direct Elder work across both kinds of economy?
+
+## Protocol before generating the additional decisions
+
+The [coverage audit](THREE_GRAPH_COVERAGE.md) showed an important
+limitation. Different forecasters encountered different parts of the
+game. A price or livestock score trained in a small economy may tell us
+little about what a complete direct actor will do on a populated map.
+Here use **one fitted model per comparison**, with the full direct
+action grammar on every opening. It must recognize which opportunities
+exist from the current public catalog.
+
+Use the [workforce experiment](THREE_GRAPH_WORKFORCE_PRIOR.md) for
+the map half of the study. Add independent trading towns on the same
+simulator. Include variable opening crews, tools and material reserves,
+capital, actual species, access to water, public mastery and experience,
+and household and civic needs. Include villages with basic subsistence
+and villages near a technology threshold. Use common and scarce land,
+husbandry, grazing and coastal opportunities. Offer exchange with a
+second village through the ordinary one-turn price handshake. Vary
+what that partner offers. Include mixed demand on generated maps.
+Keep all economic heads active when offered, including labor,
+investment priority, livestock, hunting, moving and dispatching. The
+actor may publish no price or an uncompetitive offer. Measure actual
+trades. Report native use, submitted controls and execution separately.
+
+Use the existing twelve exploratory profiles. Each candidate is a
+full program from the direct decoder, including its exact active
+draws. Execute them with a common follow-up on native forks. Collect
+320 additional fit openings on 73 and 79, plus an inspection stream on
+83. Include joint advanced fishing and husbandry, new combinations of
+economic pressure and the held map at inspection. No private state,
+panel tag, winning action, partner intention, future receipt or
+simulator label can enter the actor. Use one position-independent
+registry fit only on each curriculum's training views.
+
+Test these training distributions, keeping the previous optimizer
+settings and eight passes.
+
+1. Maps only, using the frozen joint checkpoints from the original
+   workforce study.
+2. Towns only, with the same number of fitting decisions.
+3. Half of each source, balanced across the economic draws and
+   procedural ages. This keeps the number of fitting decisions and
+   optimizer updates constant. The sampled roots are different.
+4. Both complete sets. This retains all examples while doubling
+   the number of updates. A gain here alone is confounded by budget.
+
+Use the graph, flat and combined encoders in each curriculum,
+both initialization seeds and simpler controls. Predict physical levels
+and within-decision effects, with likelihood of the first population
+teacher as before. Rank the common programs separately from generating
+a fresh request. Inspect teacher and native performance, what fraction
+of the available gap the models left, food, trade, workforce, discovery,
+capital, population, service and acquisition outcomes where recorded.
+Distinguish the cost of replacing data with a new domain from the
+benefit of adding examples. Check for unknown names and failed catalog
+bindings. Run no posttraining or neural architecture selection.
+
+The search over sampled proposals is sparse. No sample count exhausts
+the continuous action space, and the divergent sailing engine requires
+its own controls. Do not pool its outcomes here.
