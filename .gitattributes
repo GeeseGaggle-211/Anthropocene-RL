@@ -1,0 +1,4 @@
+# Fold generated diagnostic output in review. Keep the reports available for replay.
+evidence/three-graph-elder/opportunity/*.json linguist-generated=true
+evidence/three-graph-elder/opportunity/*.npz linguist-generated=true
+evidence/three-graph-elder/opportunity/*.json.gz linguist-generated=true
