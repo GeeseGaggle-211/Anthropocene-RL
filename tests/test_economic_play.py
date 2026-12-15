@@ -1,11 +1,24 @@
 """A single acting policy yields the same requests as a batch of proposers."""
 
+import json
+from pathlib import Path
+
 import numpy as np
 import pytest
 
 from anthropocene_rl.three_graph import economic_play_report as results
 
 p = results.p
+OUT = Path(__file__).resolve().parents[1] / "evidence" / "three-graph-elder" / "opportunity"
+
+
+def test_economic_deployments_replay_with_unchanged_predecessors():
+    paths = [OUT / f"{n}.json.gz" for n in ("economic-play", "wego", "anchor-play")]
+    doc = json.loads((OUT / "economic-play.json").read_text())
+    assert {f.name: results.checksum(f) for f in paths} == doc.pop("sha256")
+    rows, old, controls = map(results.w.load, paths)
+    assert len(rows) == len(results.w.ORIGINS) * len(p.TAGS)
+    assert json.loads(json.dumps(results.summary(rows, old, controls))) == doc
 
 
 def test_idle_and_material_count_once_within_gatherers():
