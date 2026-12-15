@@ -1,8 +1,11 @@
 # What the Elder learned about competing resources
 
-**The dedicated readouts found real opportunity costs. A lower forecast
-error still failed to predict which controller kept a town alive.** Test
-that gap before choosing an encoder or starting a policy update. This page
+**A perfect short-term food selector can still lose people.** Even
+with the best demographic tie break, maximizing first food in the
+[services menu](THREE_GRAPH_SERVICES.md) retained only .876 residents
+per opening resident. Maximizing first population in that menu could
+reach 1.007. Native reached 1.013. That distinction matters before
+choosing an encoder or starting a policy update. This page
 indexes the experiments on the [direct Elder](THREE_GRAPH_ELDER.md).
 Each linked study includes the protocol and evidence or identifies work
 still in progress.
@@ -27,9 +30,12 @@ opening. It can choose outside any proposed menu.
 | [All gathering sources](THREE_GRAPH_HARVEST.md), irregular food missed, dedicated with aggregate labels → also predict each source | 62.14 → 28.29 | 39.64 → 25.00 | 44.00 → 24.92 | Interaction ridge 24.98 |
 | [All domestic species](THREE_GRAPH_HERDS.md), local food missed, dedicated plain → with explicit links and species traits | 90.37 → 26.75 | 39.67 → 34.40 | 43.28 → 30.54 | Trees 21.77 |
 | [Coastal markets](THREE_GRAPH_COASTAL_MARKETS.md), food missed / resident, novel skill combinations, joint | .439 | .363 | .346 | Trees .260 |
+| [Service choices](THREE_GRAPH_SERVICES.md), first population / opening population, plain cost → service cost | .965 → .991 | .993 → .992 | .994 → .993 | Plain trees .996 |
+| [First discovery](THREE_GRAPH_PRACTICE.md), success on 128 exceptions to a fixed recipe | 37.5% | 38.3% | 33.2% | Linked ridge 56.2% |
+| [Competing project values](THREE_GRAPH_DISPLACEMENT.md), loss in percentage points over price changes, pooled → ordered cost | 15.95 → 1.86 | 14.12 → 3.31 | 15.19 → 3.49 | Count rivals 1.44 |
 
-Higher is better in the two fresh-order rows. Lower is better in all
-other rows. Different studies use different openings, forecasters and
+Higher is better for fresh orders, service choices and first discovery.
+Lower is better for the other rows. Different studies use different openings, forecasters and
 targets. The two-town studies include price decisions. The local
 production target in the first and domestic-species rows excludes
 slaughter and passive aquatic gathering. The map test includes the full
@@ -54,12 +60,21 @@ family and draw an order.
   graph with reconstruction and learned products made the same mean
   absolute weir-effect error as predicting no change. Direct access to
   specific public quantities and their interactions helped in several
-  studies. The [connectivity test](THREE_GRAPH_ROUTING.md) varies which
-  information the additional path can use.
+  studies. The [connectivity test](THREE_GRAPH_ROUTING.md) gave 33.40 food missed
+  with economic links, 64.24 with shuffled links and 38.80 with dense
+  links on graph. Flat and combined also improved with relevant links.
 * **Missing dependencies.** The [project audit](THREE_GRAPH_SUPPLIES.md)
   found just 58 productive alternatives among 1,115 public canal routes
   with fixed labor and input requests. They all led to one target.
   Merely listing an order does not mean it can produce this turn.
+  The [ordered input study](THREE_GRAPH_DEPENDENCIES.md) showed
+  how often work started before receiving its supplies produces
+  nothing and which other projects pay for higher priority.
+* **Easy shortcuts.** A fixed work program per target skill taught
+  it immediately on 930 of 1,058 attainable first acquisitions.
+  A priority rule based only on a large change of preferences
+  solved 295 of 297 apparent switches. Report success on exceptions
+  and the size of losses over the full range of relative prices.
 * **Different goals.** The repeated two-town controllers improved local
   output relative to native in some cases. Native liquidated more animals
   and ended with more people. Report the physical quantities separately
