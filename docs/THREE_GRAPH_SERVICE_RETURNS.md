@@ -92,10 +92,11 @@ This additional analysis uses the [earlier factorial comparison](THREE_GRAPH_RET
 with the same inspections, 1,411 distinct orders and tie rule.
 It asks which of the proposed mixes of stewards, farmers and upkeep
 would leave the most people after one decision. Only 35 of the 240
-openings support all 20 different proposals. At 129, every script
-produces a single distinct submission, including 69 with no
-economic plan. First population varies across the grid at 86
-openings representing 191,657 of the 224,797 opening residents.
+openings support all 20 different proposals. At 111, at least two
+submissions differ. The remaining 129 offer a single distinct
+submission, including 69 with no economic plan. First population
+varies across the grid at 86 openings representing 191,657 of the
+224,797 opening residents (85.3%).
 It varies by over one point at 76 openings. Current service inputs
 remain visible in every column. Ordinary adds the existing native
 output and gap bands. The next three columns fill those slots instead

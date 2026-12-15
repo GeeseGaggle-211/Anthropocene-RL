@@ -101,3 +101,19 @@ realized levels from clipping. Keep the dedicated labor scores
 within one list, since they can have different offsets across
 lists. Check changes that leave the public production band fixed
 separately.
+
+### A check on signed changes before fitting
+
+Keep the original direct answer primary. Test two algebraic checks
+on exactly the same predictions for every model. A signed change
+$D(a,b)$ should vanish for an unchanged order and negate on
+exchanging the two orders. Compare the original estimate with
+$D(a,b)-D(a,a)$ and with $(D(a,b)-D(b,a))/2$. Apply the checks
+before clipping the resulting difference to the feasible range.
+Both use a second forecast call, with no additional observations or
+training. A difference of two level predictions already satisfies
+both identities. A direct model was given no reverse pairs during
+fitting. A second call in that direction could make its answer
+worse. These checks can detect dependence on the order in which
+the proposals are presented, even when a direct head has very low
+average error.

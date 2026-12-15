@@ -32,6 +32,8 @@ METRICS = (
     "antisymmetric",
     "proportional",
     "saturation",
+    "subtract_self",
+    "reverse_average",
 )
 RANKING = ("intact", "removed", "quarter")
 
@@ -73,6 +75,19 @@ def audit(raw, prior):
         not np.isfinite(raw[k]).all() for k in ("levels", "changes", "history")
     ):
         raise ValueError("repeated or invalid forecasts")
+    expected = {k for k in ordered + paired if k.endswith(("_73", "_79"))}
+    if (
+        set(raw["runs"]) != expected
+        or len(raw["runs"]) != len(expected)
+        or raw["history"].shape != (len(expected), p.old.q.BASE.EPOCHS)
+    ):
+        raise ValueError("mismatched training traces")
+    for key in expected:
+        if "_absolute_" in key and "_direct_" not in key:
+            i, j = (
+                raw["runs"].tolist().index(k) for k in (key, key.replace("_absolute_", "_cost_"))
+            )
+            np.testing.assert_array_equal(raw["history"][i], raw["history"][j])
     repeats = []
     methods = prior["methods"].tolist()
     for j, tag in enumerate(ordered):
@@ -157,6 +172,8 @@ def column(difference, actual, quantity, band_moved, w, slot):
         abs(z + clipped[..., slot + 3]) @ w,
         abs(clipped[..., 0] * (1 if slot == 0 else 1 - p.source.t.QUARTER) - y) @ w,
         (abs(difference[..., slot]) > 1) @ w,
+        abs((difference[..., slot] - difference[..., 2]).clip(-1, 1) - y) @ w,
+        abs(((difference[..., slot] - difference[..., slot + 3]) * 0.5).clip(-1, 1) - y) @ w,
     ]
     measures = np.stack(cells, axis=1)
     np.testing.assert_allclose(
@@ -231,7 +248,11 @@ def summary(raw, prior):
 
 def run(path, out):
     train, held = p.source.read(path)
+    checksum = x.d.d.core.checksum
+    sources = {n: checksum(path / (n + ".npz")) for n in ("fit", "held")}
     scores = [r.arrays(path / f"predictions-{tag}.npz") for tag in ("controls", *p.old.q.SEEDS)]
+    if any(v != str(record[k]) for record in scores for k, v in sources.items()):
+        raise ValueError("inconsistent training or inspection sample")
     for name in ("levels", "changes", "levels_names", "changes_names"):
         held[name] = np.concatenate([rec[name] for rec in scores])
     for k in ("runs", "history"):
@@ -248,14 +269,13 @@ def run(path, out):
     )
     with (out / (TAG + ".npz")).open("xb") as file:
         np.savez_compressed(file, **held)
-    checksum = x.d.d.core.checksum
     r.write(
         out / (TAG + ".json"),
         dict(
             **doc,
             fit=fit,
             source=checksum(src),
-            inputs={n: checksum(path / (n + ".npz")) for n in ("fit", "held")},
+            inputs=sources,
         ),
     )
 

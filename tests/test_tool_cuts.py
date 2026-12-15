@@ -167,6 +167,12 @@ def test_same_delta_tie_regret_identity_reversal_and_physical_units():
     np.testing.assert_allclose(d["losses"], [1, 0.5, 0, 1])
     np.testing.assert_array_equal(d["self"], 0)
     np.testing.assert_array_equal(d["antisymmetric"], 0)
+    for name in ("subtract_self", "reverse_average"):
+        np.testing.assert_array_equal(d[name], d["mae"])
+    shifted = r.column(estimates[:1] + 0.125, actual, quantity, np.zeros(3, bool), w, 0)
+    check = dict(zip(r.METRICS, shifted["values"][0], strict=True))
+    assert check["mae"] > 0 and check["self"] == 0.125
+    assert check["subtract_self"] == check["reverse_average"] == 0
     k = r.column(estimates, actual * 0.75, quantity, np.array([1, 0, 0], bool), w, 1)
     assert k["values"][0][r.METRICS.index("proportional")] == 0
     assert k["values"][0][r.METRICS.index("mae")] > 0

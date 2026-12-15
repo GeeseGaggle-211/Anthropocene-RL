@@ -190,6 +190,8 @@ def simple(train, held, view):
 
 
 def fit(path, method):
+    if method not in ("controls", *map(str, old.q.SEEDS)):
+        raise ValueError("unregistered practice run")
     train, held = source.read(path)
     scores = {"levels": {}, "changes": {}}
     traces = {}
@@ -209,6 +211,8 @@ def fit(path, method):
                     traces[tag] = trace
             print(method, view, arm, round(time.monotonic() - start, 2), flush=True)
     batch = dict(runs=np.array(list(traces)), history=np.asarray(list(traces.values())))
+    for split in ("fit", "held"):
+        batch[split] = x.d.d.core.checksum(path / (split + ".npz"))
     for family, record in scores.items():
         batch[family + "_names"] = np.array(list(record))
         batch[family] = np.stack(list(record.values()))
