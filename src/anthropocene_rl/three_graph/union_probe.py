@@ -118,9 +118,13 @@ def publish(group, table, shape, course, spec, models):
 
 @torch.no_grad()
 def generate(path, shapes):
+    return generate_for(path, {s: public(path, s) for s in shapes}, path)
+
+
+@torch.no_grad()
+def generate_for(path, views, destination):
     # A given method uses only its fitted spec. Do not create a test-world
     # vocabulary or include the labels when scoring the fresh requests.
-    views = {s: public(path, s) for s in shapes}
     pending = {
         s: [
             dict(
@@ -148,7 +152,7 @@ def generate(path, shapes):
                 publish(group[i : i + 8], pending[shape][i : i + 8], shape, course, spec, models)
             print(course, shape, len(group), flush=True)
     for shape, items in pending.items():
-        with gzip.open(path / f"drafts-{shape}.gz", "xt", compresslevel=2) as f:
+        with gzip.open(destination / f"drafts-{shape}.gz", "xt", compresslevel=2) as f:
             for v in items:
                 del v["lookup"]
                 if set(v["traces"]) != set(METHODS):

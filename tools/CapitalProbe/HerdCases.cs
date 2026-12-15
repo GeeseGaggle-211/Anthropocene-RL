@@ -149,7 +149,7 @@ internal static class HerdCases
         }
     }
 
-    private static void Sample(int seed, int i, Random rng, bool withFood, bool gradient)
+    private static void Sample(int seed, int i, Random rng, bool withFood, bool gradient, bool audit)
     {
         bool held = seed == 83;
         var world = Make(seed, i, "fusion", rng);
@@ -199,6 +199,7 @@ internal static class HerdCases
             carcass = s.FoodYield,
             growth = s.GrowthRate
         }).ToArray();
+        int cell = 0;
         foreach (float field in fields)
             foreach (float grass in forage)
                 foreach (string species in speciesPanel)
@@ -211,6 +212,29 @@ internal static class HerdCases
                             throw new InvalidOperationException("Missing opening dairying");
                         var checkpoint = SaveCodec.Save(w);
                         var view = ElderObservation.Build(SaveCodec.Load(checkpoint), 0);
+                        if (audit)
+                        {
+                            var copy = SaveCodec.Load(checkpoint);
+                            int owner = TradeParticipation.OrdinarySlot(copy);
+                            var reassigned = SaveCodec.Save(copy);
+                            var current = ElderObservation.Build(SaveCodec.Load(reassigned), owner);
+                            int choice = (i * 7 + cell++ * 13 + 3) % proposals.Length;
+                            object Evaluate(OpportunityAction order)
+                            {
+                                var periods = new List<object>();
+                                var y = Period(SaveCodec.Load(reassigned), good, ask, order, native: order == null,
+                                    observeTurn: (step, r) => periods.Add(HarvestCases.Flows(r, h.Id)), owner: owner);
+                                return new { y, periods };
+                            }
+                            Console.WriteLine(JsonSerializer.Serialize(new
+                            {
+                                index = i, species, dairy, field, grass, q, site, good, choice,
+                                same = JsonSerializer.Serialize(view, Json) == JsonSerializer.Serialize(current, Json),
+                                automatic = Evaluate(null),
+                                direct = Evaluate(proposals[choice])
+                            }, Json));
+                            continue;
+                        }
                         var handles = Enumerable.Range(0, view.Candidates.Length).ToDictionary(j => Key(view.Candidates[j]));
                         // Re-run exactly the same worlds and orders. The extra
                         // accounting is derived from resolved turn records only.
@@ -280,12 +304,13 @@ internal static class HerdCases
         int seed = int.Parse(args[1], CultureInfo.InvariantCulture);
         int n = int.Parse(args[2], CultureInfo.InvariantCulture);
         if (seed is not (73 or 79 or 83) || n < 1 || n > (seed == 83 ? 32 : 64)) return 2;
-        bool gradient = args[0] == "--herd-gradient";
-        if (gradient && seed != 83) return 2;
+        bool gradient = args[0] is "--herd-gradient" or "--gradient-ordinary";
+        bool audit = args[0] is "--herd-ordinary" or "--gradient-ordinary";
+        if ((gradient || audit) && seed != 83) return 2;
         var rng = new Random(seed);
         int skip = gradient ? 8034253 : 6000143;
         for (int k = 0; k < skip; k++) rng.Next();
-        for (int i = 0; i < n; i++) Sample(seed, i, rng, gradient || args[0] == "--herd-food", gradient);
+        for (int i = 0; i < n; i++) Sample(seed, i, rng, gradient || args[0] == "--herd-food", gradient, audit);
         return 0;
     }
 }

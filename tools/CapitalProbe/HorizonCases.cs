@@ -98,9 +98,9 @@ internal static class HorizonCases
     }
 
     private static void Advance(WorldState w, Account a, TradeGood good, double ask,
-        OpportunityAction opening = null, bool aquatic = false, bool native = false)
+        OpportunityAction opening = null, bool aquatic = false, bool native = false, int owner = 0)
     {
-        var h = w.Camps.SingleOrDefault(c => c.Player == 0 && c.Population > 0);
+        var h = w.Camps.SingleOrDefault(c => c.Player == owner && c.Population > 0);
         bool first = a.days == 0;
         a.days += w.Config.TurnDays;
         if (h == null)
@@ -111,10 +111,10 @@ internal static class HorizonCases
         int population = h.Population;
         var s = w.Camps.SingleOrDefault(c => c.Player == 1 && c.Population > 0);
         var plans = new Dictionary<int, ElderPlan[]>();
-        var orders = new Dictionary<int, List<Order>> { [0] = opening?.orders ?? new List<Order>() };
+        var orders = new Dictionary<int, List<Order>> { [owner] = opening?.orders ?? new List<Order>() };
         if (s != null) plans[1] = new[] { Standing(w, s, good, ask, true, !first) };
         if (native) h.EconomyAutomationTurns = -1;
-        else plans[0] = new[] { opening?.plan ?? Follow(w, h, good, aquatic) };
+        else plans[owner] = new[] { opening?.plan ?? Follow(w, h, good, aquatic) };
         var prep = ElderDecision.Prepare(w, orders, plans);
         if (prep.Rejections.Count > 0 || prep.AutomatedCamps.Contains(h.Id) != native ||
             (s != null && prep.AutomatedCamps.Contains(s.Id)))
@@ -183,11 +183,11 @@ internal static class HorizonCases
         a.nets = h.People.HasTech(SubsistenceTechnology.Netmaking) ? 1 : 0;
     }
 
-    private static object Resolve(byte[] state, TradeGood good, double ask, OpportunityAction order)
+    private static object Resolve(byte[] state, TradeGood good, double ask, OpportunityAction order, int owner = 0)
     {
         var w = SaveCodec.Load(state);
         var opening = new Account();
-        Advance(w, opening, good, ask, order, native: order == null);
+        Advance(w, opening, good, ask, order, native: order == null, owner: owner);
         byte[] next = SaveCodec.Save(w);
         Account[] FollowUp(bool aquatic, bool automatic)
         {
@@ -196,7 +196,7 @@ internal static class HorizonCases
             var values = new List<Account>();
             while (a.days < End)
             {
-                Advance(branch, a, good, ask, aquatic: aquatic, native: automatic);
+                Advance(branch, a, good, ask, aquatic: aquatic, native: automatic, owner: owner);
                 if (a.days == 2 * w.Config.TurnDays || a.days == End / 2 || a.days == End)
                     values.Add(a.Copy());
             }
@@ -213,7 +213,7 @@ internal static class HorizonCases
         };
     }
 
-    private static void Sample(int seed, int index, Random rng)
+    private static void Sample(int seed, int index, Random rng, bool audit)
     {
         bool held = seed == 83;
         var w = Make(seed, index, "fusion", rng);
@@ -244,6 +244,22 @@ internal static class HorizonCases
             .Where(id => w.Map.Distance(h.Tile, id) == 2).OrderBy(x => x).ToArray();
         int site = sites[rng.Next(sites.Length)];
         var proposals = new OpportunityMenu(view, good, rng).Longer(h, site, held);
+        if (audit)
+        {
+            var copy = SaveCodec.Load(checkpoint);
+            int owner = TradeParticipation.OrdinarySlot(copy);
+            var reassigned = SaveCodec.Save(copy);
+            var current = ElderObservation.Build(SaveCodec.Load(reassigned), owner);
+            int choice = (13 * index + 7) % proposals.Length;
+            Console.WriteLine(JsonSerializer.Serialize(new
+            {
+                index, species, field, grass, site, q, good, choice,
+                same = JsonSerializer.Serialize(current, Json) == JsonSerializer.Serialize(view, Json),
+                native = Resolve(reassigned, good, ask, null, owner),
+                direct = Resolve(reassigned, good, ask, proposals[choice], owner)
+            }, Json));
+            return;
+        }
         var native = Resolve(checkpoint, good, ask, null);
         var branches = proposals.Select(a => Resolve(checkpoint, good, ask, a)).ToArray();
         Console.WriteLine(JsonSerializer.Serialize(new
@@ -259,12 +275,14 @@ internal static class HorizonCases
         int seed = int.Parse(args[1], CultureInfo.InvariantCulture);
         int count = int.Parse(args[2], CultureInfo.InvariantCulture);
         if (seed is not (73 or 79 or 83) || count < 1 || count > (seed == 83 ? 32 : 48)) return 2;
+        bool audit = args[0] == "--horizon-ordinary";
+        if (audit && seed != 83) return 2;
         var rng = new Random(seed);
         for (int k = 0; k < 11000039; k++) rng.Next();
         for (int i = 0; i < count; i++)
         {
             Console.Error.WriteLine($"horizon {seed} {i}");
-            Sample(seed, i, rng);
+            Sample(seed, i, rng, audit);
         }
         return 0;
     }

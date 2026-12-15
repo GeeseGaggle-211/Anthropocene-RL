@@ -48,7 +48,7 @@ def exposure(program, stock):
         key = schedule["Good"]
         x = stock[home][key]
         V, N = schedule["V"], schedule["N"]
-        if q[key][0] or not V > 0 or not N > 0:
+        if q[key][0] or not V >= 0 or not N > 0:
             raise ValueError("invalid exponential offer")
         slope = x / N
         marginal = V * math.exp(-slope)

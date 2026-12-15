@@ -45,7 +45,7 @@ def cases(rows, direct):
 
 
 @torch.inference_mode()
-def score(path, train, spec, rows):
+def score(path, train, spec, rows, modes=MODES):
     batches = [
         b
         for b, _ in p.net.ldata.batches(
@@ -61,9 +61,9 @@ def score(path, train, spec, rows):
     predictions = {}
 
     def record(k, z):
-        if k in predictions or len(z) != ptr * len(MODES) or not z.isfinite().all():
+        if k in predictions or len(z) != ptr * len(modes) or not z.isfinite().all():
             raise ValueError("invalid price predictions")
-        predictions[k] = z[:, [Y[j] for j in TARGETS]].numpy().reshape(ptr, len(MODES), -1)[take]
+        predictions[k] = z[:, [Y[j] for j in TARGETS]].numpy().reshape(ptr, len(modes), -1)[take]
 
     training = {}
     for view in p.REGIMES:
@@ -100,6 +100,10 @@ def describe(z):
     return dict(
         deals=int(delivered.sum()),
         rate=r.summarize(delivered),
+        volumes={
+            k: round(float(z[..., Y[k]].astype(float).sum()), 6)
+            for k in ("received_Food", "paid", "trades", "consumed")
+        },
         **{
             k: r.summarize(z[..., Y[k]])
             for k in (*TARGETS, "acquired", "traction", "non_slaughter")
@@ -249,6 +253,8 @@ def charge(raw, cost):
 
 def tables(raw):
     result = opening(raw)
+    if "fit_truth" in raw:
+        result["fitting"] = opening({k[4:]: v for k, v in raw.items() if k.startswith("fit_")})
     if "predictions" in raw:
         truth = raw["truth"][..., [Y[k] for k in TARGETS]].astype(float)
         delta = truth - truth[:, :, :1, :]
@@ -272,13 +278,17 @@ def run(path, out, direct):
     }
     training = {}
     if not direct:
-        train, spec, _ = p.fitting(path)
+        inputs = [row for s in p.net.d.TRAINING for row in p.read(path, s)]
+        fitting = cases(inputs, False)
+        train, spec, _ = p.setup([v.row for v in inputs])
+        del inputs
     with torch.inference_mode():
         rows = list(p.read(path, 83, direct=direct))
         raw = cases(rows, direct)
         if not direct:
             device, training = score(path, train, spec, rows)
             raw.update(device)
+            raw.update({"fit_" + k: v for k, v in fitting.items()})
     report = tables(raw)
     report.update(training=training, sha256=hashes)
     with (out / (key + ".npz")).open("xb") as f:

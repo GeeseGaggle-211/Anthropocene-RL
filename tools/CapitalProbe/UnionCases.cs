@@ -22,7 +22,7 @@ internal static class UnionCases
     private static readonly TradeGood[] Goods = Enum.GetValues<TradeGood>()
         .Where(x => x != TradeGood.AnimalFabric && x != TradeGood.Wood).ToArray();
 
-    private static void Endow(WorldState w, string species, Random rng, bool held)
+    internal static void Endow(WorldState w, string species, Random rng, bool held)
     {
         var h = Home(w);
         var s = Peer(w);
@@ -61,15 +61,26 @@ internal static class UnionCases
         var good = Goods[(index / 3 + index % 3 + (seed == 79 ? 4 : 0)) % Goods.Length];
         double ask = .4 + 2 * rng.NextDouble();
         int owner = zero ? 0 : TradeParticipation.OrdinarySlot(source);
-        var raw = SaveCodec.Save(source);
-        var world = SaveCodec.Load(raw);
-        var view = ElderObservation.Build(world, owner);
-        var ai = AiPlanning.Decide(SaveCodec.Load(raw));
-        ElderPlan Partner(WorldState w) => OpportunityCases.Standing(w, Peer(w), good, ask, true, false);
+        Query(source, owner, index, panel, species, good, new[] { ask });
+    }
 
+    internal static void Query(WorldState world, int owner, int index, string panel, string species, TradeGood good,
+        double[] asks, bool viewsOnly = false)
+    {
+        var raw = SaveCodec.Save(world);
+        var view = ElderObservation.Build(SaveCodec.Load(raw), owner);
         Console.WriteLine(JsonSerializer.Serialize(new { t = index, owner, view }, Json));
+        if (viewsOnly) return;
         var proposals = JsonSerializer.Deserialize<LandscapeCases.Proposal[]>(Console.ReadLine(), Request);
         if (proposals == null || proposals.Length == 0) throw new InvalidOperationException("Missing catalog");
+        foreach (var ask in asks) Settle(raw, owner, index, panel, species, good, ask, proposals);
+    }
+
+    private static void Settle(byte[] raw, int owner, int index, string panel, string species, TradeGood good,
+        double ask, LandscapeCases.Proposal[] proposals)
+    {
+        var ai = AiPlanning.Decide(SaveCodec.Load(raw));
+        ElderPlan Partner(WorldState w) => OpportunityCases.Standing(w, Peer(w), good, ask, true, false);
         var outcomes = new List<Dictionary<string,double>>();
         var labels = new List<LandscapeCases.Effects>();
         var execution = new List<Dictionary<string,int>>();
