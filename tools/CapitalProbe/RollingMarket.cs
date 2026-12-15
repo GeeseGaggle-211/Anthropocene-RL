@@ -11,7 +11,7 @@ internal static class RollingMarket
 {
     private static readonly JsonSerializerOptions Json = new() { IncludeFields = true };
     private const int Steps = 5;
-    private sealed record Trial(byte[] start, TradeGood good, double initial, double other, int[] draw);
+    private sealed record Trial(byte[] start, TradeGood good, double initial, double other, int[] draw, int changeAt = 2);
     private sealed record Input(ElderObservation view, OpportunityAction[] options, object payload);
     private sealed class Live
     {
@@ -40,7 +40,7 @@ internal static class RollingMarket
         internal object Select(int step, Input q, int choice, double[][] audit)
         {
             var good = trial.good;
-            double price = change && step >= 2 ? trial.other : trial.initial;
+            double price = change && step >= trial.changeAt ? trial.other : trial.initial;
             bool ai = choice == -1;
             var w = SaveCodec.Load(state);
             var action = ai ? null : q.options[choice];
@@ -108,6 +108,53 @@ internal static class RollingMarket
                 expensive ? high : low, expensive ? low : high, Enumerable.Range(0, Steps).Select(_ => rng.Next()).ToArray()));
         }
         return result.ToArray();
+    }
+
+    internal static int Sequences(string[] args)
+    {
+        if (args.Length != 3) return 2;
+        int seed = int.Parse(args[1], CultureInfo.InvariantCulture);
+        int count = int.Parse(args[2], CultureInfo.InvariantCulture);
+        bool held = seed == 83;
+        if (seed is not (73 or 79 or 83) || count < 1 || count > (held ? 48 : 32)) return 2;
+        const int steps = 8;
+        var rng = new Random(seed);
+        for (int i = 0; i < 9075119; ++i) rng.Next();
+        for (int i = 0; i < count; i++)
+        {
+            string panel = !held || i % 3 == 1 ? "mix" : i % 3 == 0 ? "fusion" : "frontier";
+            var world = Make(seed, i, panel, rng);
+            double low = .4 + .48 * rng.NextDouble(), high = 1.55 + 1.1 * rng.NextDouble();
+            bool expensive = (i / 2) % 2 == 0;
+            int changeAt = held ? (rng.Next(2) == 0 ? 2 : 5) : rng.Next(3, 5);
+            bool pause = (i / 4) % 2 == 0;
+            var trial = new Trial(SaveCodec.Save(world), i % 2 == 0 ? TradeGood.Food : TradeGood.Cloth,
+                expensive ? high : low, expensive ? low : high,
+                Enumerable.Range(0, steps).Select(_ => rng.Next()).ToArray(), changeAt);
+            var paths = new[] { new Live(trial, i, false), new Live(trial, i, true) };
+            for (int t = 0; t < steps; ++t)
+            {
+                int job = rng.Next(8);
+                int bid = pause && t is 2 or 3 ? 0 : t < 2 ? rng.Next(1, 3) : rng.Next(3);
+                int choice = 3 * job + bid;
+                string first = null;
+                for (int side = 0; side < 2; ++side)
+                {
+                    var state = paths[side];
+                    var request = state.Request(t);
+                    // Serialize the immutable public prefix before Select appends a receipt.
+                    var input = JsonSerializer.SerializeToElement(request.payload, Json);
+                    if (side == 0) first = input.GetRawText();
+                    else if (t <= changeAt && input.GetRawText() != first)
+                        throw new InvalidOperationException("Evidence of an unpublished change");
+                    var grid = new double[25][];
+                    var executed = state.Select(t, request, choice, grid);
+                    var labels = new { i, panel, t, side, expensive, changeAt, pause, choice, executed, grid };
+                    Console.WriteLine(JsonSerializer.Serialize(new { input, labels }, Json));
+                }
+            }
+        }
+        return 0;
     }
 
     internal static int Emit(string[] args)

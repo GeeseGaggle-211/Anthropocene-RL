@@ -20,6 +20,7 @@ internal static class CapitalProbe
         if (args.Length > 0 && args[0] == "--grounds") return GroundTrials.Emit(args);
         if (args.Length > 0 && args[0] == "--transfer") return SkillTransfer.Emit(args);
         if (args.Length > 0 && args[0] is "--rolling" or "--rolling-audit") return RollingMarket.Emit(args);
+        if (args.Length > 0 && args[0] == "--supplier-sequence") return RollingMarket.Sequences(args);
         if (args.Length > 0 && args[0] == "--skill-pairs") return SkillPairs.Emit(args);
         if (args.Length > 0 && args[0] is "--landscape" or "--landscape-audit" or "--landscape-supplies"
             or "--landscape-routes" or "--landscape-services") return LandscapeCases.Emit(args);
