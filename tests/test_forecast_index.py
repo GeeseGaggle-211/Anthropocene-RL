@@ -135,3 +135,40 @@ def test_log_likelihood_and_native_outcomes():
             printed(
                 text, (100 if measure == "shortfall" else 1) * stats[raw["fields"].index(measure)]
             )
+
+
+def test_trajectories_keep_the_controller_and_population_denominators_separate():
+    play = read("economic-play")
+    menu = read("continuity")
+    assert play["replayed_controls"] == 36 and len(play["complete"]) == len(menu["complete"]) == 9
+    assert menu["activity"]["ranked"] == 1600440
+    for i, arm in enumerate((*ARMS, "trees")):
+        direct = arm + "_joint" if arm in ARMS else arm
+        outcome = arm + "_cost" if arm in ARMS else arm
+        printed(
+            columns("[Direct sampler, pooled]")[i],
+            100 * play["labor_and_returns"][direct]["relative_population"],
+        )
+        for target in ("food", "people"):
+            tag = "first_" + target + "_services_" + outcome
+            k = "[Menu, first food]" if target == "food" else "[Menu, first population]"
+            printed(columns(k)[i], 100 * menu["mean"][tag]["relative_population"])
+        printed(
+            columns("[Menu, first population at turn 51]")[i],
+            100 * menu["age"]["51"][tag]["relative_population"],
+        )
+    runs = menu["individual"]
+    ids = [k for k in runs if k.startswith("first_people_") and "_cost-" in k]
+    assert len(ids) == 12
+    for source, other, count in (
+        ("first_people_", "first_food_", 12),
+        ("_cost-", "_absolute-", 11),
+    ):
+        assert (
+            sum(
+                runs[k]["relative_population"]
+                > runs[k.replace(source, other)]["relative_population"]
+                for k in ids
+            )
+            == count
+        )

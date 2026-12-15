@@ -192,6 +192,48 @@ the Elder should optimize.
 
 ## Reading the remaining experiments
 
+### Repeating the decision over a century
+
+Each cell is closing population as a percentage of the matched
+native result, averaged across nine starts. Native is 100%. Direct
+actors draw a program including economic management, work, movement
+and trade. Menu selectors choose one of a set of explicit programs
+that also includes preserving service and work commitments.
+
+| Repeated controller | Graph | Flat | Combined | Trees |
+|---|---:|---:|---:|---:|
+| [Direct sampler, pooled](THREE_GRAPH_DEPLOYMENT.md) | 43.76% | 40.61% | 39.48% | 47.90% |
+| [Menu, first food](THREE_GRAPH_CONTINUITY.md) | 55.69% | 50.05% | 51.15% | 53.20% |
+| [Menu, first population](THREE_GRAPH_CONTINUITY.md) | 63.82% | 61.85% | 62.62% | 63.49% |
+| [Menu, first population at turn 51](THREE_GRAPH_CONTINUITY.md#dependence-on-the-starting-economy) | 91.7% | 87.8% | 86.3% | 91.9% |
+
+The final row is the three latest starts only. All rows cover six
+decisions, with about 79 years at turn 51 and 101 years averaged
+over the full sample. For the menu, neural rows use the dedicated
+cost head with service features. The final three rows use the same
+fitted models. The first row instead uses the independently trained
+direct actors. The tree baseline also differs between these two
+settings. Its direct policy chooses a sampling profile, while its
+menu policy predicts the consequence of each proposed order.
+
+Changing the selection target from food to population helped in all
+twelve paired neural cost comparisons, including the plain inputs.
+With population as the target, the cost readout improved on the
+absolute readout in eleven. The same six-decision test with fixed
+workforce, repeated requests and both types of maintenance reached
+56.3% across all starts and 86.5% at turn 51. The ability to retain
+an established economy helps explain the mature-start result.
+This comparison does not isolate the value of any individual input.
+
+In the separate [two-decision intervention](THREE_GRAPH_MODE_CROSS.md)
+the choice to manage the settlement accounted for 70% of the
+population reduction under equal opening weights and 84% under
+starting population weights. That share fell to 44% with equal
+weights and Pangaea removed. Both the frequency of choosing
+management and the quality of subsequent plans deserve testing.
+
+### Other decisions
+
 * [Which outcomes can the actor steer?](THREE_GRAPH_PRIORITIES.md)
   Change the requested objective while keeping the opening and
   sampling keys fixed.
@@ -199,8 +241,12 @@ the Elder should optimize.
   work list](THREE_GRAPH_WORK_ORDERS.md) separate the person moved
   from the orders that could use their work.
 * [Public action forecasts](THREE_GRAPH_PREVIEW.md) cover food,
-  construction and exchange. [Repeated management](THREE_GRAPH_CONTINUITY.md)
-  follows the consequences of work left unfunded.
+  construction and exchange. The [service forecast](THREE_GRAPH_SERVICE_RETURNS.md)
+  estimates how much protection could be lost if a project receives
+  workers who previously kept civic institutions running.
+* The [textile comparison](THREE_GRAPH_TEXTILE_INPUTS.md) tests
+  whether another toolmaker can produce more cloth than another
+  weaver by supplying tools to the existing workforce.
 
 ## Architecture implications
 
