@@ -20,9 +20,11 @@ P = {k: i for i, k in enumerate(TARGETS)}
 EPS = 1.0e-5
 
 
-def cases(rows, direct):
+def cases(rows, direct, methods=None):
     if direct:
-        from .union_probe import METHODS as drafts
+        from .union_probe import METHODS
+
+        drafts = METHODS if methods is None else methods
     else:
         drafts = p.c.u.c.PROFILES
     truth = []

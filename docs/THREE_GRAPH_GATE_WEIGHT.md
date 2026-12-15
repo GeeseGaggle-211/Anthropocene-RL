@@ -155,3 +155,74 @@ modes. Separate price interventions have a cleaner interpretation.
 See [the report](../evidence/three-graph-elder/opportunity/gate-weight.json)
 and [the per-decision predictions](../evidence/three-graph-elder/opportunity/gate-weight.npz).
 Recompute the report from the arrays with `gate_report.summary`.
+
+## Crossing the decision to trade and the inventory units
+
+After examining the first town returns under the literal decoder,
+check every adapted policy on the same four price interpretations
+as the [fresh price study](THREE_GRAPH_PRICE_UNITS.md). The three
+joint policies submitted both wood and food schedules to food sellers
+5, 6 and 6 times out of 36. Equal weighting on the upper choice raised
+the counts to 21, 23 and 19. None of the six policies imported food
+at the original units. Include all 48 adapted policies and the prior
+68 proposers. Use the same 144 openings, two starts per method and all
+originally drawn terms. In particular keep the price gates and floors.
+For each architecture and rule, compare with the original policy and
+a constant frequency gate. Look for changes in schedule availability,
+realized food, wood cost, consumption and population. Check all goods
+and report paired differences. This is follow-up exploration on the
+same towns. Increased spending or more trades alone cannot establish
+better decisions.
+
+### Observed exchanges
+
+[The crossed bids](../evidence/three-graph-elder/opportunity/gate-prices.json)
+keep each sampled program fixed while prices are reinterpreted. “Active”
+counts draws with a trade in any of the 144 towns under the original
+prices, out of 288 after pooling the two starts. The remaining columns
+cover the 18 food suppliers with the wider inventory scale and the
+current marginal value together. The totals here sum separate
+counterfactuals. They do not share a common stock.
+
+| Actor | Active | Food purchases / 36 | Imported on 73 | Imported on 79 | Paid wood |
+|---|---:|---:|---:|---:|---:|
+| Original graph | 20 | 0 | 0 | 0 | 0 |
+| Graph, equal | 40 | 7 | 14.07 | 82.86 | 207.2 |
+| Graph, linked | 47 | 8 | 14.07 | 102.99 | 251.0 |
+| Original flat | 16 | 0 | 0 | 0 | 0 |
+| Flat, equal | 45 | 8 | 14.05 | 87.02 | 209.0 |
+| Flat, linked | 50 | 8 | 14.05 | 87.02 | 209.0 |
+| Original combined | 20 | 0 | 0 | 0 | 0 |
+| Combined, equal | 39 | 7 | 0 | 78.16 | 151.4 |
+| Combined, linked | 44 | 7 | 0 | 78.16 | 151.4 |
+
+Changing only the upper choice kept imports at zero for each row
+under literal pricing. Changing only prices kept the original three
+neural policies at zero too. The combination restored purchases.
+The fixed frequency policies produced **the same imported totals**
+as the linked policies for each architecture and each start with both
+price changes. Exposure to a settlement's economy and the units
+of its prices matter here. Most of the measured quantities came
+from 79. Consumption fell by less than .01 across the 36 food
+positions for each corrected row when repriced, despite spending wood.
+
+Recreate after the town drafts with `price_collect` on the gate
+directory, using `--probe "$probe" --direct --seeds 83 --local-drafts`
+and then `gate_prices` against the [stored original](../evidence/three-graph-elder/opportunity/inventory-fresh.npz).
+Its [arrays](../evidence/three-graph-elder/opportunity/gate-prices.npz)
+keep 6,912 adapted draws, their four paired resolutions, both starts
+and the original gates. Paired interaction estimates subtract the change
+with the original actor from the change with the adapted actor.
+
+### Test before examining the choice corrections in scarcity
+
+Take the 48 [reserve stress cases](THREE_GRAPH_FOOD_RISK.md), the
+same three opening stocks, both new hidden asks and six price
+interpretations. Reuse all the original proposers and add all 48 gate
+adaptations. Hold sampling keys fixed across reserve siblings. Track
+how often the Elder manages the town and publishes food and wood
+together. Compare quantities imported, payment and consumption by
+reserve level. Count switches toward and away from management and
+publication within a matched root. More spending when hungry could
+come from price curvature alone. Check active decisions before changing
+price units. No fit or actor access to the new asks.

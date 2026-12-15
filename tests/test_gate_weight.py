@@ -119,3 +119,23 @@ def test_archived_gate_weights_and_predictions():
     changed["logp"][0, 0, :] = 0
     with pytest.raises(ValueError, match="unnormalized"):
         report.summary(changed)
+
+
+def test_crossed_price_gate_evidence():
+    from anthropocene_rl.three_graph import gate_prices as prices
+
+    out = prices.r.OUTPUT
+    raw = prices.r.arrays(out / "gate-prices.npz")
+    prior = prices.r.arrays(out / "inventory-fresh.npz")
+    published = json.loads((out / "gate-prices.json").read_text())
+    assert prices.inv.opening(raw) == published["audit"]
+    doc = prices.combined(raw, prior)
+    for k, v in doc.items():
+        assert v == published[k]
+    assert doc["panels"]["food"]["count"] == 18
+    for data in doc["panels"]["all"]["methods"].values():
+        if "interaction" in data:
+            assert not np.any(data["interaction"][0])
+    prior["native"][0, 0] += 1
+    with pytest.raises(ValueError, match="unmatched"):
+        prices.combined(raw, prior)

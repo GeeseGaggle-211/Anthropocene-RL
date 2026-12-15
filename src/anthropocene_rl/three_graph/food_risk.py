@@ -117,7 +117,7 @@ def command(probe, start, n):
     return ["dotnet", str(probe), "--food-risk", str(start), str(n)]
 
 
-def draft(path, probe):
+def openings(probe):
     with subprocess.Popen(
         [*command(probe, 0, ROOTS), "views"], text=True, stdout=subprocess.PIPE
     ) as proc:
@@ -128,7 +128,11 @@ def draft(path, probe):
         if v["t"] != i or v["owner"] != 2 or set(v) != {"t", "owner", "view"}:
             raise ValueError("not an ordinary trading town")
         v["t"] = i // len(STOCK)  # couple the random streams of stock siblings
-    mix.generate_for(path.parent / "common", {SHAPE: public}, path)
+    return public
+
+
+def draft(path, probe):
+    mix.generate_for(path.parent / "common", {SHAPE: openings(probe)}, path)
 
 
 def read_drafts(path):
@@ -139,21 +143,21 @@ def read_drafts(path):
     return result
 
 
-def publish(v, decision, direct):
+def publish(v, decision, direct, *, methods=mix.METHODS):
     logical = dict(v, t=v["t"] // len(STOCK))
     if direct:
         if (
             decision["view_hash"] != c.pc.signature(v["view"])
             or decision["t"] != logical["t"]
             or decision["owner"] != v["owner"]
-            or set(decision["traces"]) != set(mix.METHODS)
+            or set(decision["traces"]) != set(methods)
         ):
             raise ValueError("different direct query")
         return {k: decision[k] for k in ("traces", "requests")}
     return c.propose(logical, 83, SHAPE)
 
 
-def collect(path, probe, start, n, direct=False):
+def collect(path, probe, start, n, direct=False, *, methods=mix.METHODS):
     then = time.monotonic()
     draws = read_drafts(path) if direct else None
     with (
@@ -167,7 +171,7 @@ def collect(path, probe, start, n, direct=False):
                 v = json.loads(proc.stdout.readline())
                 if v["t"] != t or v["owner"] != 2 or set(v) != {"t", "owner", "view"}:
                     raise ValueError("missing risk opening")
-                menu = publish(v, draws[t] if direct else None, direct)
+                menu = publish(v, draws[t] if direct else None, direct, methods=methods)
                 programs, index, multiple = expand(
                     c.Observation.decode(v["view"]), menu["requests"]
                 )

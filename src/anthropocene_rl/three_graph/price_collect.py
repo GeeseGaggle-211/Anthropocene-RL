@@ -137,12 +137,12 @@ def source(path, seed, direct):
     return u.filename(path.parent / "common", seed, direct)
 
 
-def emit(path, probe, seed, direct=False, n=None):
+def emit(path, probe, seed, direct=False, n=None, *, drafts=None):
     count = n or u.COUNT[seed]
     start = time.monotonic()
     cmd = ["dotnet", str(probe), "--union", str(seed), str(count)]
     with (
-        gzip.open(source(path, seed, direct), "rt") as f,
+        gzip.open(drafts or source(path, seed, direct), "rt") as f,
         subprocess.Popen(cmd, text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE) as proc,
         gzip.open(file(path, seed, direct), "xt", compresslevel=2) as output,
     ):
@@ -181,9 +181,18 @@ if __name__ == "__main__":
     parser.add_argument("--probe", type=Path, required=True)
     parser.add_argument("--seeds", nargs="+", type=int, choices=u.COUNT, default=list(u.COUNT))
     parser.add_argument("--direct", action="store_true")
+    parser.add_argument("--local-drafts", action="store_true")
     args = parser.parse_args()
     if args.direct and args.seeds != [83]:
         parser.error("fresh orders use --seeds 83")
+    if args.local_drafts and not args.direct:
+        parser.error("local proposals require --direct")
     torch.set_num_threads(1)
     for seed in args.seeds:
-        emit(args.path, args.probe, seed, direct=args.direct)
+        emit(
+            args.path,
+            args.probe,
+            seed,
+            direct=args.direct,
+            drafts=u.filename(args.path, seed, True) if args.local_drafts else None,
+        )

@@ -73,7 +73,7 @@ def observed(record, label):
     ]
 
 
-def decode(raw, item, direct=False):
+def decode(raw, item, direct=False, *, methods=None):
     view = c.u.c.Observation.decode(raw["view"])
     programs, index = c.proposals(view, raw["requests"])
     settled = item["settled"]
@@ -124,7 +124,10 @@ def decode(raw, item, direct=False):
     if direct:
         from .union_probe import METHODS
 
-        groups = [raw["traces"][k]["index"] for k in METHODS]
+        keys = METHODS if methods is None else methods
+        if set(keys) != set(raw["traces"]):
+            raise ValueError("changed proposal identities")
+        groups = [raw["traces"][k]["index"] for k in keys]
     else:
         groups = raw["index"]
     native = [*measured.native.tolist(), *observed(settled["outcomes"][0], settled["native"])]
@@ -133,16 +136,16 @@ def decode(raw, item, direct=False):
     )
 
 
-def read(path, seed, *, direct=False, n=None):
+def read(path, seed, *, direct=False, n=None, drafts=None, methods=None):
     with (
-        gzip.open(c.source(path, seed, direct), "rt") as f,
+        gzip.open(drafts or c.source(path, seed, direct), "rt") as f,
         gzip.open(c.file(path, seed, direct), "rt") as reports,
     ):
         for i in range(n or c.u.COUNT[seed]):
             raw, item = json.loads(next(f)), json.loads(next(reports))
             if raw["t"] != i or raw["owner"] != 2:
                 raise ValueError("unexpected town")
-            yield decode(raw, item, direct=direct)
+            yield decode(raw, item, direct=direct, methods=methods)
         if n is None and (f.readline() or reports.readline()):
             raise ValueError("extra price decisions")
 

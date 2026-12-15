@@ -109,11 +109,11 @@ class Calibrated:
 
 
 @torch.no_grad()
-def draft(path, shapes):
+def draft(path, shapes, *, supplied=None, destination=None):
     controller = Calibrated(path, p.METHODS)
     for shape in shapes:
-        rows = m.public(path.parent / "common", shape)
-        with gzip.open(path / f"drafts-{shape}.gz", "xt", compresslevel=2) as out:
+        rows = m.public(path.parent / "common", shape) if supplied is None else supplied[shape]
+        with gzip.open((destination or path) / f"drafts-{shape}.gz", "xt", compresslevel=2) as out:
             for j in range(0, len(rows), 8):
                 group = rows[j : j + 8]
                 b = d.p.d.compile_batch(

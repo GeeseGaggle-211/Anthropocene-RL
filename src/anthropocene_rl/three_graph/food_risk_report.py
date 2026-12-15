@@ -53,7 +53,7 @@ def value(y, receipt, stock):
     return [get(k) for k in FIELDS]
 
 
-def unpack(record, direct):
+def unpack(record, direct, *, methods=q.mix.METHODS):
     view = q.c.Observation.decode(record["view"])
     orders = record["requests"]
     expanded, groups, multiple = q.expand(view, orders)
@@ -76,9 +76,9 @@ def unpack(record, direct):
         ]
         labels.append(np.array(actual)[np.asarray(groups)])
     if direct:
-        if set(record["traces"]) != set(q.mix.METHODS):
+        if set(record["traces"]) != set(methods):
             raise ValueError("missing policy")
-        ids = [record["traces"][k]["index"] for k in q.mix.METHODS]
+        ids = [record["traces"][k]["index"] for k in methods]
     else:
         ids = record["index"]
         if q.publish(record, None, False) != {"index": ids, "requests": orders}:
@@ -126,7 +126,7 @@ def unpack(record, direct):
     return tagged, p.Market(clean, "Food", "", ids, details, len(expanded), [], "")
 
 
-def pack(path, direct, roots=q.ROOTS):
+def pack(path, direct, roots=q.ROOTS, *, methods=q.mix.METHODS):
     raw = []
     examples = []
     hashes = {}
@@ -142,7 +142,7 @@ def pack(path, direct, roots=q.ROOTS):
                     raise ValueError("misaligned observations")
                 if len(raw) % len(BANDS) == 0:
                     print("root", len(raw) // len(BANDS), flush=True)
-                a, b = unpack(v, direct)
+                a, b = unpack(v, direct, methods=methods)
                 raw.append(a)
                 if b is not None:
                     examples.append(b)
@@ -155,7 +155,7 @@ def pack(path, direct, roots=q.ROOTS):
     for k in raw[0]:
         values = np.stack([x[k] for x in raw])
         z[k] = values.reshape(roots, len(BANDS), *values.shape[1:])
-    names = q.mix.METHODS if direct else q.c.PROFILES
+    names = methods if direct else q.c.PROFILES
     z.update(
         fields=np.array(FIELDS),
         proposers=np.array(names),
