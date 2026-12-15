@@ -217,6 +217,33 @@ across reserves reversed the shortage comparison. All three variants
 missed 36–38 units, compared with 35 for native. Only the first
 decision used the learned intervention.
 
+### Sending forecasted job returns to the workforce decoder
+
+In the [job experiment](THREE_GRAPH_CREW.md#does-a-predicted-return-actually-move-people),
+connect predicted job returns to the amount of labor proposed for
+each eligible occupation. Compare with the same fitted actor and
+sampling keys with this one connection muted. The Elder can still
+hold its workforce, move, or draw new shares. Each row has 768
+paired draws. Active counts decisions reaching the staffing draws,
+and Changed counts differences in actual integer assignments.
+
+| Actor with job forecasts | Active | Changed | First food gain in points of need | Closing population gain in points | Closing people per initial resident |
+|---|---:|---:|---:|---:|---:|
+| Graph workforce | 204 | 195 | .206 | .058 | 1.1582 |
+| Flat workforce | 178 | 168 | .371 | .067 | 1.1623 |
+| Combined workforce | 210 | 204 | .606 | .091 | 1.1644 |
+
+Gains average all openings, including unchanged draws. Both starts
+of each actor improved on first food, first population and population
+after the native continuation. In 351 of 567 changed assignments,
+another instruction also changed, usually extraction or expansion.
+These are effects through the full decoder. Closing population rose
+on 74 of 2,304 comparisons and fell on 26. The tree proposer ended
+at 1.1837 and native at 1.2078. The learned connection reached the
+actions but closed little of that gap. Comparing separately trained
+models with the earlier pooled actors, only combined finished with
+more people.
+
 ## When imitation improves and outcomes deteriorate
 
 The original supervised loss weighted a mode decision less if the

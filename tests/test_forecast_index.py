@@ -218,3 +218,25 @@ def test_cloth_levels_and_effects_use_the_fraction_scale():
             ):
                 target = mean(z["fraction_error"][k][h][0] if h < 2 else errors[k][0] for k in keys)
                 printed(columns(name)[i].split(" → ")[j], 100 * target)
+
+
+def test_job_connection_reaches_the_sampled_distribution_and_matched_outcomes():
+    data = read("crew-direct")["groups"]["all"]
+    assert data["n"] == 384
+    deltas = list(data["link"].values())
+    assert [sum(d[k] for d in deltas) for k in ("active", "changed", "additional_order")] == [
+        592,
+        567,
+        351,
+    ]
+    assert [sum(d["people"][j] for d in deltas) for j in (0, 1)] == [74, 26]
+    assert all(v["delta"][k] > 0 for v in deltas for k in ("first_people", "people", "first_food"))
+    for arm in ARMS:
+        shown = columns(arm.title() + " workforce")
+        rows = [v for k, v in data["link"].items() if k.startswith(arm + "_")]
+        assert len(rows) == 2
+        for k, field in enumerate(("active", "changed")):
+            assert int(shown[k]) == sum(v[field] for v in rows)
+        for k, field in enumerate(("first_food", "people")):
+            printed(shown[2 + k], 100 * mean(v["delta"][field] for v in rows))
+        printed(shown[4], data["direct"][arm + "_linked"]["people"])
