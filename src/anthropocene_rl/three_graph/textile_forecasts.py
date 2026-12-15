@@ -97,7 +97,7 @@ def filename(path, seed, shape):
     return path / f"bands-{seed}-{shape}.gz"
 
 
-def project(path, probe, seed, shape):
+def project(path, probe, seed, shape, *, predictor=predict):
     if (seed, shape) not in (*c.FIT, *c.HELD):
         raise ValueError("unregistered openings")
     towns = shape == c.u.TOWN
@@ -123,7 +123,7 @@ def project(path, probe, seed, shape):
                     raise ValueError("different public state")
                 view = c.c.Observation.decode(v["view"])
                 base = c.propose(view, v, raw, seed, shape)
-                data = predict(view, base, seed == 83, proc)
+                data = predictor(view, base, seed == 83, proc)
                 chosen.append(dict(t=v["t"], owner=v["owner"], view_hash=raw["view_hash"], **data))
                 if (i + 1) % 20 == 0 or i + 1 == count:
                     print(seed, shape, i + 1, round(time.monotonic() - start, 1), flush=True)

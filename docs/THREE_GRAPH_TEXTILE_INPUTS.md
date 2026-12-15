@@ -162,8 +162,8 @@ to favor tools or to cancel them would miss real opportunities.
 
 ## What the models inferred
 
-**Better forecasts of each list still gave worse estimates of the
-difference than predicting zero.** Of the 275 inspection openings,
+**All neural estimates of the difference lost to predicting zero,
+even as the level forecasts improved.** Of the 275 inspection openings,
 78 had any effect. The optimal crews with and without the hand-tool
 order had no overlap at just one opening. Choosing a crew is therefore
 a poor proxy for learning whether to submit this order.
@@ -294,5 +294,6 @@ python -m pytest tests/test_textile_inputs.py
 
 The [predictions and receipts](../evidence/three-graph-elder/opportunity/textile.npz)
 rebuild the [report](../evidence/three-graph-elder/opportunity/textile.json).
-The [follow-up](THREE_GRAPH_INPUT_PRACTICE.md) isolates experience
-of a changed prerequisite from the scoring objective.
+The [follow-up](THREE_GRAPH_INPUT_PRACTICE.md) compares experience
+of a changed prerequisite and direct estimates of its effect. Two
+matched arms isolate the effect of adding a difference loss.

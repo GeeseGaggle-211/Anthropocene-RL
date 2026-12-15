@@ -88,14 +88,18 @@ def crossed(a, flags):
     return torch.cat([a, (a[..., None] * flags[..., None, :]).flatten(-2)], -1)
 
 
-def controls(train, held, view):
+def flags(data):
+    v = np.stack([data["people"][:, 0], *(data["roles"] == k for k in x.t.TARGETS)], -1)
+    return torch.from_numpy(v).float()
+
+
+def regressors(a, b, y, sizes, training_flags, other_flags):
     from sklearn.ensemble import ExtraTreesRegressor
 
-    a, b = scale(inputs(train, view), inputs(held, view))
-    y = targets(train)[:, 0]
-    sizes = torch.from_numpy(train["sizes"])
+    if a.ndim != 2 or b.ndim != 3 or y.ndim != 2 or len(y) != len(a) or len(a) != int(sizes.sum()):
+        raise ValueError("misaligned observations")
     w = weights(sizes)
-    shape = (*b.shape[:2], 2)
+    shape = (*b.shape[:2], y.size(-1))
     mean = (w[:, None] * y).sum(0) / w.sum()
     result = {"mean": mean.expand(shape)}
     # Each training opening can supply at most one neighbor.
@@ -110,22 +114,25 @@ def controls(train, held, view):
     result["nearest"] = torch.cat(rows).reshape(shape)
     result["ridge"] = ridge(a, y, b, w)
 
-    def flags(data):
-        v = np.stack([data["people"][:, 0], *(data["roles"] == k for k in x.t.TARGETS)], -1)
-        return torch.from_numpy(v).float()
-
-    ca, cb = crossed(a, flags(train)), crossed(b, flags(held)[:, None, :])
+    ca, cb = crossed(a, training_flags), crossed(b, other_flags[:, None, :])
     result["interaction"] = ridge(ca, y, cb, w)
     model = ExtraTreesRegressor(
         n_estimators=48, min_samples_leaf=5, max_features=0.35, n_jobs=1, random_state=73
     )
     unit, mu, dev = standardized(y)
-    model.fit(a.numpy(), unit.numpy(), sample_weight=w.numpy())
+    model.fit(a.numpy(), unit.squeeze(-1).numpy(), sample_weight=w.numpy())
     estimate = torch.tensor(model.predict(b.flatten(0, 1).numpy()), dtype=torch.float32).reshape(
         shape
     )
     result["trees"] = estimate * dev + mu
     return result
+
+
+def controls(train, held, view):
+    a, b = scale(inputs(train, view), inputs(held, view))
+    return regressors(
+        a, b, targets(train)[:, 0], torch.from_numpy(train["sizes"]), flags(train), flags(held)
+    )
 
 
 class Predictor(nn.Module):

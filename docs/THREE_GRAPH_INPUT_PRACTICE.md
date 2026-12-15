@@ -69,3 +69,35 @@ active choices. Zero outcomes are informative. A quarter order can
 be sufficient to deliver everything the original order would have
 delivered. No result on this pretraining target determines whether
 the village should give up other resources for cloth.
+
+### Measurement checks before fitting
+
+The quarter order retains its position. Cancellation removes that
+entry, changing some later ranks. The task therefore tests an unseen
+edit type as well as an unseen relative amount. An absolute amount
+can occur elsewhere. The direct training comparisons always present
+the intact order first. Measure spurious changes when comparing each
+intact program with itself, and the absolute sum of scores when
+exchanging the order of a pair. Compare the quarter prediction
+against three quarters of the predicted removal effect for the
+same crew. This control uses only predictions.
+
+The intact heads use the original scaling. For exposed and paired
+use the union of the two fitting lists, with the same scaling and
+labels. The extra pair loss reweights an existing difference since
+the mean of two squared errors equals the squared mean error plus
+one quarter of the squared difference. The direct inputs use the
+fitting distribution of the intact vector and its signed change.
+Use one common scale from fitting fraction changes for both direct
+objectives and anchors. An anchor of the public midpoint always
+provides a projection, including in the request view. Cap each
+public midpoint by its own request before subtraction.
+
+Limit predicted fractions to the interval from zero to one before
+subtracting levels, and direct changes to the interval from minus
+one to one. Report how often the latter clips. Use the resulting
+change consistently for direction, error and choice. Exclude
+realized levels from clipping. Keep the dedicated labor scores
+within one list, since they can have different offsets across
+lists. Check changes that leave the public production band fixed
+separately.

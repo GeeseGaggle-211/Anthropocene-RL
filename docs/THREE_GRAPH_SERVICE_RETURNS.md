@@ -92,7 +92,11 @@ This additional analysis uses the [earlier factorial comparison](THREE_GRAPH_RET
 with the same inspections, 1,411 distinct orders and tie rule.
 It asks which of the proposed mixes of stewards, farmers and upkeep
 would leave the most people after one decision. Only 35 of the 240
-openings support all 20 different proposals. Current service inputs
+openings support all 20 different proposals. At 129, every script
+produces a single distinct submission, including 69 with no
+economic plan. First population varies across the grid at 86
+openings representing 191,657 of the 224,797 opening residents.
+It varies by over one point at 76 openings. Current service inputs
 remain visible in every column. Ordinary adds the existing native
 output and gap bands. The next three columns fill those slots instead
 with the corresponding capacity estimate. Numbers are percentage points
@@ -226,8 +230,13 @@ earlier study. Units are percentage points.
 | Trees | 4.261 | 4.444 | 4.121 | 4.034 | 4.271 |
 | Predict zero change | 23.945 | 23.945 | 23.945 | 23.945 | 23.945 |
 
-All six neural fits improved against the shuffle here. The analogous
-result when paying for upkeep was three of six. Keep the public
+All six neural fits improved against the shuffle here. The shuffle
+breaks alignment with both staff and projected work. Crediting
+requested work instead changes the pressure difference in only
+21 of 86 withdrawal pairs. There is little evidence of added
+value from estimating repairs within this particular comparison.
+For paying upkeep, three of six fits improved over the shuffle.
+Keep the public
 pressure estimate as a testable input and measure errors on each
 margin separately. There is no evidence here for automatically
 retaining stewards, preferring one encoder, or replacing the learned
