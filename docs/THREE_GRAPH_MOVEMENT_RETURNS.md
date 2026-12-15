@@ -209,3 +209,21 @@ embeddings. Serialize and execute the original request unchanged.
 The control may duplicate a group option. Its index cannot
 create an extra training example. See the
 [deduplication and timing tests](../tests/test_movement_returns.py).
+
+### Can the readout tell two orders apart?
+
+Before scoring held choices, add an input check for the shared
+failure hypothesis. For each neural fit, group alternatives with
+**identical** inputs to the first trainable layer, including its
+normalization and clipping. Compare the best observed outcome
+with the largest average outcome of any such group, using the
+smallest for unmet demand. A head treating identical rows equally
+cannot improve on this second quantity in expectation. Also
+count where the entire menu looks identical despite different
+outcomes. Record the partitions independently of any label.
+
+This gives the minimum regret attributable to exact collisions
+under uniform ties. It is optimistic. Two rows separated by one
+floating point bit count as distinguishable. A small bound cannot
+establish that learning is easy. No neural architecture, example,
+checkpoint, input or loss is selected based on this diagnostic.
