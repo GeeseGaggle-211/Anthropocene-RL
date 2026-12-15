@@ -149,7 +149,7 @@ internal static class HerdCases
         }
     }
 
-    private static void Sample(int seed, int i, Random rng, bool withFood)
+    private static void Sample(int seed, int i, Random rng, bool withFood, bool gradient)
     {
         bool held = seed == 83;
         var world = Make(seed, i, "fusion", rng);
@@ -169,6 +169,17 @@ internal static class HerdCases
         double q = held ? .4 : .22 + .30 * rng.NextDouble();
         var fields = held ? new[] { 4f, 540f } : new[] { (float)Math.Exp(rng.NextDouble() * Math.Log(750)) };
         var forage = held ? new[] { 0f, 580f } : new[] { rng.Next(2) == 1 ? 0f : (float)Math.Exp(rng.NextDouble() * Math.Log(720)) };
+        var speciesPanel = Kinds.Take(held ? 8 : 3).ToArray();
+        if (gradient)
+        {
+            if (world.Config.ReferenceIntensity != q)
+                throw new InvalidOperationException("Crossover needs the reference intensity");
+            fields = new[] { 20f, 50f, 90f, 130f, 180f, 240f, 330f, 490f };
+            forage = new[] { 20f, 620f };
+            // Every species panel occurs in eight starts, four per import good.
+            int j = i / 2 % Kinds.Length;
+            speciesPanel = new[] { Kinds[j], Kinds[(j + 3) % Kinds.Length] };
+        }
         TradeGood good = i % 2 == 0 ? TradeGood.Food : TradeGood.Cloth;
         double ask = .4 + 2 * rng.NextDouble();
         var saved = SaveCodec.Save(world);
@@ -190,7 +201,7 @@ internal static class HerdCases
         }).ToArray();
         foreach (float field in fields)
             foreach (float grass in forage)
-                foreach (string species in Kinds.Take(held ? 8 : 3))
+                foreach (string species in speciesPanel)
                     foreach (bool dairy in new[] { false, true })
                     {
                         var w = SaveCodec.Load(saved);
@@ -269,9 +280,12 @@ internal static class HerdCases
         int seed = int.Parse(args[1], CultureInfo.InvariantCulture);
         int n = int.Parse(args[2], CultureInfo.InvariantCulture);
         if (seed is not (73 or 79 or 83) || n < 1 || n > (seed == 83 ? 32 : 64)) return 2;
+        bool gradient = args[0] == "--herd-gradient";
+        if (gradient && seed != 83) return 2;
         var rng = new Random(seed);
-        for (int k = 0; k < 6000143; k++) rng.Next();
-        for (int i = 0; i < n; i++) Sample(seed, i, rng, args[0] == "--herd-food");
+        int skip = gradient ? 8034253 : 6000143;
+        for (int k = 0; k < skip; k++) rng.Next();
+        for (int i = 0; i < n; i++) Sample(seed, i, rng, gradient || args[0] == "--herd-food", gradient);
         return 0;
     }
 }

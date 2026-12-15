@@ -12,7 +12,7 @@ internal static class CapitalProbe
     {
         if (args.Length > 0 && args[0] == "--horizon") return HorizonCases.Emit(args);
         if (args.Length > 0 && args[0] == "--practice") return PracticeCases.Emit(args);
-        if (args.Length > 0 && args[0] is "--herds" or "--herd-food") return HerdCases.Emit(args);
+        if (args.Length > 0 && args[0] is "--herds" or "--herd-food" or "--herd-gradient") return HerdCases.Emit(args);
         if (args.Length > 0 && args[0] == "--harvest") return HarvestCases.Emit(args);
         if (args.Length > 0 && args[0] == "--rivals") return RivalCases.Emit(args);
         if (args.Length > 0 && args[0] == "--wego") return WegoCases.Emit(args);
