@@ -234,6 +234,7 @@ def table(x):
         )
         return np.concatenate([z, s[..., None], interactions], -1)
 
+    checks = {}
     for k, variants in selector_rows.items():
         if len(variants) == 2:
             pair = {name[-2:]: [a, b] for name, a, b in variants}
@@ -246,6 +247,14 @@ def table(x):
         else:
             raise ValueError("incomplete controller")
         z = evaluate(*params)
+        if k.endswith(("_cost", "_policy")) or k in ("rough", "trees_preview"):
+            # Average the charge-.25 gain by founding opening, keeping the
+            # original draws coupled. Separate diagnostics for each start.
+            gain = z[:, 1, len(PHYSICAL)].reshape(-1, 3, len(c.ACTORS))[:, 0]
+            checks[k] = dict(
+                starts=format_stats(gain.reshape(len(gain), -1, 2).mean((0, 1))),
+                roots=[int((gain.mean(1) * sign > 1e-7).sum()) for sign in (1, -1)],
+            )
         for g, mask in masks.items():
             groups[g]["selected"][k] = format_stats(z[mask].mean(0))
         for family, rows in own.items():
@@ -259,12 +268,39 @@ def table(x):
         openings=len(x["sizes"]),
         groups=groups,
         proposers=own,
+        low_gain=checks,
     )
 
 
 def report(x, n=c.f.ROOTS):
     validate(x, n)
     return table(x)
+
+
+def summary(doc):
+    """Archive the main comparisons. report(arrays(...)) expands every conditioning set."""
+    return dict(
+        **{k: doc[k] for k in doc if k not in ("groups", "proposers")},
+        groups={
+            k: v if k in ("low", "all") else {n: r for n, r in v.items() if n != "selected"}
+            for k, v in doc["groups"].items()
+        },
+        proposers={
+            k: dict(
+                low=dict(
+                    **{n: r for n, r in v["low"].items() if n != "selected"},
+                    selected={
+                        n: r
+                        for n, r in v["low"]["selected"].items()
+                        if n in ("rough", "trees_preview")
+                        or (n.endswith(("_preview_cost", "_outlook_cost"))
+                        and not n.startswith("common_"))
+                    },
+                )
+            )
+            for k, v in doc["proposers"].items()
+        },
+    )
 
 
 def run(path, out):
@@ -274,7 +310,7 @@ def run(path, out):
     result = report(a)
     with (out / "target-transfer.npz").open("xb") as f:
         np.savez_compressed(f, **a)
-    r.r.write(out / "target-transfer.json", result)
+    r.r.write(out / "target-transfer.json", summary(result))
 
 
 if __name__ == "__main__":

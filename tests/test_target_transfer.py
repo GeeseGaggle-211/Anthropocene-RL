@@ -119,3 +119,22 @@ def test_native_physical_denominators_stay_matched_to_multiple_proposers():
     x["slots"][0, 0, 0] += 1
     with pytest.raises(ValueError):
         t.report(x, n=1)
+
+
+def test_archived_orders_and_paired_starts():
+    import json
+
+    out = t.r.r.OUTPUT
+    data = t.r.r.arrays(out / "target-transfer.npz")
+    assert str(data["reference"]) == t.checksum(out / "relief.npz")
+    assert len(set(data["inputs"])) == 144
+    assert [a[-2:] for a in data["actors"]] == ["73", "79"] * 13
+    results = t.report(data)
+    assert t.summary(results) == json.loads((out / "target-transfer.json").read_text())
+    for method, row in results["low_gain"].items():
+        mean = results["groups"]["low"]["selected"][method][1][len(t.PHYSICAL)]
+        assert abs(np.mean(row["starts"]) - mean) < 1.1e-7
+        assert sum(row["roots"]) <= 48
+    assert results["groups"]["all"]["draws"] == 144 * 26
+    assert results["groups"]["all"]["active"] == data["taken"][data["slots"][..., 0]].sum()
+    assert results["groups"]["all"]["fixed"]["submitted"][1][8] > 0
