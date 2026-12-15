@@ -2,7 +2,7 @@
 
 This is the direct-control implementation of the [December 2026 Three-Graph Elder design](https://docs.google.com/document/d/1QsAuSzetPFSZBFLgVx0FdfuFrYN9ro7KkARkfy9jfkY/edit). It is opt-in. The paired [simulator PR #70](https://github.com/GeeseGaggle-211/Anthropocene/pull/70) at `0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2` extends [Direct Elder](DECISION_INTERFACE.md). Public schemas 1.0 and 1.1 decode. Use 1.1 for price terms, directed movement attributes and the matching private history extensions.
 
-**No release gate has been cleared by the diagnostic.** The new actor can issue real orders. Its policy heads are untrained. The experiment below tested the public encoder and two prediction tasks only.
+**No release gate has been cleared.** The production policy heads remain untrained. The first experiment below tested the public encoder and two prediction tasks. The [economic pretraining results](THREE_GRAPH_RESULTS.md) cover separate supervised proposal heads, opportunity costs, trade, technology, generated worlds and actual native outcomes.
 
 ## Running the checks
 
@@ -95,7 +95,7 @@ The implementation uses one stream per controlled player, including its parties.
 
 ### Parallel r6 work
 
-[Simulator #69](https://github.com/GeeseGaggle-211/Anthropocene/pull/69) at `36f799d` describes a separate Contract 14, SaveCodec 16 and privileged v2 path including Sailing and Food Preservation. [Learner #15](https://github.com/GeeseGaggle-211/Anthropocene-RL/pull/15) at `9afe86b` describes Option C1 with episodic transformer memory. Their PR descriptions report separate diagnostic results. Neither branch was merged or evaluated here. A fair comparison needs common gameplay content, views, control authority, masks, objectives, timebase and matched continuation budgets. Do not load those saves, action tensors or checkpoints into this interface without an explicit translation and parity tests.
+[Simulator #69](https://github.com/GeeseGaggle-211/Anthropocene/pull/69) at `36f799d` describes a separate Contract 14, SaveCodec 16 and privileged v2 path including Sailing and Food Preservation. [Learner #15](https://github.com/GeeseGaggle-211/Anthropocene-RL/pull/15) at `9afe86b` describes Option C1 with episodic transformer memory. The [coastal test](THREE_GRAPH_LANDSCAPE.md#separate-coastal-study) exercises those simulator mechanics in isolation. The learner architectures have yet to be compared on common gameplay content, views, authority, masks, objectives, timebase and continuation budgets. Do not load saves, action tensors or checkpoints across engines without an explicit translation and parity tests.
 
 The [construction competition probe](THREE_GRAPH_CAPITAL_PROBE.md) follows up on the initial food diagnostic with matched labor, material and tool constraints.
 
