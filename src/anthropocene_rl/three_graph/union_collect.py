@@ -45,7 +45,7 @@ def check(raw):
         raise ValueError("wrong set of proposals")
 
 
-def settle(path, probe, seed, *, direct=False, n=None, zero=False):
+def settle(path, probe, seed, *, direct=False, n=None, zero=False, source=None):
     if zero and direct:
         raise ValueError("the zero-slot control receives only the shared exploratory orders")
     if direct and seed != 83:
@@ -56,7 +56,7 @@ def settle(path, probe, seed, *, direct=False, n=None, zero=False):
     if direct:
         with gzip.open(path / f"drafts-{TOWN}.gz", "rt") as f:
             menus = [json.loads(line) for line in f]
-        with gzip.open(filename(path, seed), "rt") as f:
+        with gzip.open(filename(source or path, seed), "rt") as f:
             original = [json.loads(line) for line in f]
         if len(menus) != len(original) or len(menus) != count:
             raise ValueError("incomplete deployment")
@@ -124,6 +124,7 @@ if __name__ == "__main__":
     parser.add_argument("--seeds", type=int, nargs="+", choices=COUNT, default=list(COUNT))
     parser.add_argument("--direct", action="store_true")
     parser.add_argument("--zero", action="store_true")
+    parser.add_argument("--town-source", type=Path)
     parser.add_argument("--shapes", nargs="+", choices=(TOWN, *ld.SHAPES), default=[TOWN])
     args = parser.parse_args()
     torch.set_num_threads(1)
@@ -131,7 +132,14 @@ if __name__ == "__main__":
     for shape in args.shapes:
         if shape == TOWN:
             for seed in args.seeds:
-                settle(args.path, args.probe, seed, direct=args.direct, zero=args.zero)
+                settle(
+                    args.path,
+                    args.probe,
+                    seed,
+                    direct=args.direct,
+                    zero=args.zero,
+                    source=args.town_source,
+                )
         elif args.direct and args.seeds == [83]:
             c.settle(args.path, args.probe, 83, shape, direct=True)
         else:

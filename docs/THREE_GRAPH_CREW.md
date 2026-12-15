@@ -30,8 +30,10 @@ engine does not implement this direct order schema.
    Count every opening which has no such plan. In particular a mobile
    group without a village cannot make this intervention.
 2. Select the occupation with the most transferable workers. Protect
-   idle residents, material gatherers, expansion farmers and the
-   extraction commitments actually named in the order. Keep extraction
+   idle residents, material gatherers, expansion farmers, a fisher
+   for an explicit fishing ground and the extraction commitments
+   actually named in the order. The [fishing order validation](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/ElderForaging.cs#L108-L116)
+   requires this fisher. Keep extraction
    specialists with outstanding instructions in place as a conservative
    experimental control. This restriction applies only to the donor
    in this test. Any profession offered by the actor interface remains

@@ -42,11 +42,11 @@ def coverage(items):
     )
 
 
-def inspect(path):
+def inspect(path, methods=m.METHODS, source=None):
     rows, meta, policies, outcomes, side, details = [], [], [], [], [], []
     records = {}
     for shape in m.INSPECT:
-        prior = list(m.panel(path, shape))
+        prior = list(m.panel(source or path, shape))
         direct = list(m.panel(path, shape, direct=True))
         records[shape] = dict(explore=coverage(prior), fresh=coverage(direct))
         for (q, menu), (x, chosen) in zip(prior, direct, strict=True):
@@ -58,8 +58,8 @@ def inspect(path):
                 raise ValueError("unequal native state")
             traces = chosen["traces"]
             n = menu["native"]["initial"]
-            indices = [traces[k]["index"] for k in m.METHODS]
-            if set(indices) != set(range(len(x.y))) or set(traces) != set(m.METHODS):
+            indices = [traces[k]["index"] for k in methods]
+            if set(indices) != set(range(len(x.y))) or set(traces) != set(methods):
                 raise ValueError("incomplete alternatives")
             if not all(t["draws"] >= 0 and np.isfinite(t["logp"]) for t in traces.values()):
                 raise ValueError("invalid sampled likelihood")
@@ -88,11 +88,11 @@ def inspect(path):
             )
             policies.append(indices)
             outcomes.append(x.y.numpy())
-            details.append([[traces[k]["logp"], traces[k]["draws"]] for k in m.METHODS])
+            details.append([[traces[k]["logp"], traces[k]["draws"]] for k in methods])
     keys = ("panel", "regime", "time", "owner", "population", "counts", "offered", "species")
     data = {k: np.array(v) for k, v in zip(keys, zip(*meta, strict=True), strict=True)}
     data.update(
-        methods=np.array(m.METHODS),
+        methods=np.array(methods),
         fields=np.array(m.p.ld.FIELDS),
         side=np.array(old.SIDE),
         primary=np.array(PRIMARY),
