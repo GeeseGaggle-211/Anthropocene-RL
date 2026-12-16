@@ -439,7 +439,8 @@ two lessons, three encoders, two initializations and three maps.
 These pairs share worlds. They are not independent trials.
 
 * Both first and cumulative food required, covered and missing
-  were lower in all 36. The coverage **percentage** rose in 32.
+  were lower in all 36. The coverage **percentage** rose in all
+  36 on the first step and in 32 over all six steps.
   With the subject lesson, requirements fell by about 595,000
   units. Of that change, about 396,000 came out of demand met
   and 199,000 out of the gap. Mean closing population dropped from
@@ -482,10 +483,18 @@ person-years within a run.
 | Rule · unmet demand | 1271.49 | 914.54 | 356.94 | 71.93 | 56.24 | 80.80 | 0.10 | 119.47 |
 
 Trees show an even steeper loss of population when asked to
-minimize unmet demand. The arithmetic rule is an important
-exception. It reaches 56.24% of native population on this question
-and 61.92% on first food. Different predictors and selection rules
-can act very differently on the same nominal target.
+minimize unmet demand. The arithmetic rule reaches 56.24% of
+native population on this question. That gives little evidence of
+accurate prediction. Its [calculation](../src/anthropocene_rl/three_graph/movement_features.py#L267-L271)
+subtracts stock, carried food and estimated income from a fixed
+opening need and floors the result at zero. It assigned zero
+shortfall to 629 of 729 opening programs. Every one of the 48
+owners had tied best options. For 28 owners every option tied.
+Over all six decisions the rule broke a top tie with the keyed
+draw in 306 of 320 owner decisions, compared with 5 of 301 for
+trees on the same question. The food rule reached 61.92% of
+native and had 38 top ties in 311 decisions. Different orders
+change the number of owners making later decisions.
 
 ## Do movement forecasts improve six consecutive decisions?
 
