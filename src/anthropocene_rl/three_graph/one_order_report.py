@@ -14,6 +14,7 @@ from . import one_order as trial
 play = trial.early.play
 op, wr = trial.op, trial.wr
 KEY = trial.KEY
+TRACE = KEY + "-rejections.json.gz"
 SOURCES = (*op.TREATMENTS, trial.early.KEY)
 FIELDS = (
     *(f"step_{i + 1}" for i in range(trial.w.STEPS)),
@@ -186,17 +187,65 @@ def report(links, reference, branches, runs):
     )
 
 
-def publish(path, out):
-    orders, _ = trial.catalogue(out, True)
-    reference = trial.solo.reference(out)
-    raw = []
-    for key, group in orders.items():
-        for digest in sorted(group):
-            item = json.loads(trial.address(path, key, digest).read_text())
-            trial.check(item, reference[key], digest)
-            raw.append(item)
+def diagnose(branches, trace):
+    """Check each privileged error against the accepted steps after scoring finishes."""
+    by_nonce = {v["Nonce"]: v for v in trace}
+    if len(by_nonce) != len(trace):
+        raise ValueError("duplicate diagnostic step")
+    findings = []
+    for item in branches:
+        failed = item.get("failure")
+        if failed is None:
+            continue
+        origin, digest = item["origin"], item["log"][0]["requests"]
+        steps = []
+        for i, stamp in enumerate([*item["log"], failed]):
+            row = by_nonce.pop(f"{origin['sha']}/{digest}/{i}", None)
+            if row is None or row["Turn"] != stamp["t"]:
+                raise ValueError("missing or shifted diagnostic step")
+            rejected = i == len(item["log"])
+            if (row["Error"] is not None) != rejected or (row["Message"] is not None) != rejected:
+                raise ValueError("error at wrong step")
+            destinations = {p["Camp"]: p for p in row["Destinations"]}
+            if len(destinations) != len(row["Destinations"]):
+                raise ValueError("duplicate standing destination")
+            steps.append(destinations)
+        stale = []
+        for camp, policy in steps[-1].items():
+            if policy["Husbandry"] and 0 < policy["Steps"] <= policy["Range"]:
+                continue
+            prior = steps[-2].get(camp)
+            stale.append(
+                dict(
+                    camp=camp,
+                    visible=policy["Seen"],
+                    steps=policy["Steps"],
+                    husbandry=policy["Husbandry"],
+                    moved=prior["Home"] != policy["Home"] if prior else None,
+                    same_destination=prior["Destination"] == policy["Destination"]
+                    if prior
+                    else None,
+                )
+            )
+        findings.append(
+            dict(
+                start=list(play.production.origin(item)),
+                requests=digest,
+                decision=failed["decision"],
+                error=row["Error"],
+                message=row["Message"],
+                destinations=len(steps[-1]),
+                stale=stale,
+            )
+        )
+    if by_nonce:
+        raise ValueError("unmatched diagnostic step")
+    return findings
+
+
+def archive(out, filename, raw):
     with (
-        (out / (KEY + ".json.gz")).open("xb") as file,
+        (out / filename).open("xb") as file,
         gzip.GzipFile(filename="", fileobj=file, mode="wb", mtime=0) as stream,
     ):
         for item in raw:
@@ -205,6 +254,22 @@ def publish(path, out):
                     json.dumps(item, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n"
                 ).encode()
             )
+
+
+def publish(path, out, trace_log=None):
+    orders, _ = trial.catalogue(out, True)
+    reference = trial.solo.reference(out)
+    raw = []
+    for key, group in orders.items():
+        for digest in sorted(group):
+            item = json.loads(trial.address(path, key, digest).read_text())
+            trial.check(item, reference[key], digest)
+            raw.append(item)
+    if trace_log is not None:
+        rows = [json.loads(line) for line in trace_log.read_text().splitlines()]
+        diagnose(raw, rows)
+        archive(out, TRACE, sorted(rows, key=lambda r: r["Nonce"]))
+    archive(out, KEY + ".json.gz", raw)
 
 
 def replay(out):
@@ -221,17 +286,22 @@ def replay(out):
         branches[origin, digest] = item
     keys = [s + ".json.gz" for s in ("wego", KEY, op.KEY, *SOURCES)]
     keys.extend([op.KEY + ".npz", trial.early.KEY + ".npz"])
-    return dict(
-        **report(links, ref, branches, runs), source={k: trial.f.r.checksum(out / k) for k in keys}
-    )
+    result = report(links, ref, branches, runs)
+    if (out / TRACE).is_file():
+        result["diagnostics"] = diagnose(branches.values(), wr.load(out / TRACE))
+        keys.append(TRACE)
+    return dict(**result, source={k: trial.f.r.checksum(out / k) for k in keys})
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("path", type=Path)
     parser.add_argument("--out", type=Path, default=wr.r.OUTPUT)
+    parser.add_argument(
+        "--trace-log", type=Path, help="Private JSONL from rechecking failed continuations"
+    )
     parser.add_argument("--replay", action="store_true")
     args = parser.parse_args()
     if not args.replay:
-        publish(args.path, args.out)
+        publish(args.path, args.out, args.trace_log)
     wr.r.write(args.out / (KEY + ".json"), replay(args.out))

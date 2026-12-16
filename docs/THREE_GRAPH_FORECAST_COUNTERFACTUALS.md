@@ -215,8 +215,12 @@ additional profiles.
 
 ```bash
 python -m "$tg.one_order" "$lab/wego" --probe "$probe" --out "$out" --early
-python -m "$tg.one_order_report" "$lab/wego" --out "$out"
 ```
+
+Use the [offline replay](#offline-diagnosis-of-a-rejection) below
+to include the native diagnostics before publishing the report.
+For an analysis of the physical accounts alone, the report command
+also works without the optional `--trace-log`.
 
 For separate workers add `--parts 2 --part 0` and `--parts 2 --part 1`
 to the first command. Partition by the digest of the entire
@@ -554,6 +558,16 @@ had visible routes at turn 25. Only camp 20 had lost its route.
 The camp had 795 residents then in this branch. Different
 joint submissions can expose the same failure.
 
+Visibility of the destination by itself also proved insufficient.
+On early Pangaea with the original proposals, the sampled graph
+policy with linked predictions and initialization 79 requested
+pasture 1171 for camp 9. Before the first native decision the route from
+home 1263 was four steps. At the next decision home had moved to
+1262. The destination was still visible, but the native route
+search returned no path within the four-step limit. The automatic
+plan failed on turn 9. We verified the same accepted prefix and
+last good checkpoint on replay.
+
 **Implication for visibility.** The [public institution](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/ElderObservation.cs#L621-L637)
 lists the mode, time away, willingness to pay and bid. It omits
 the chosen destination. A pasture agreement has its own location
@@ -587,4 +601,16 @@ dotnet build tools/ContinuationTrace -c Release -p:ProbePath="$(realpath "$probe
 trace=tools/ContinuationTrace/bin/Release/net8.0/ContinuationTrace.dll
 python -m "$tg.one_order" "$lab/wego" --probe "$probe" --out "$out" --early \
   --trace-rejections "$trace" 2> "$lab/wego/rejections.jsonl"
+python -m "$tg.one_order_report" "$lab/wego" --out "$out" \
+  --trace-log "$lab/wego/rejections.jsonl"
 ```
+
+The diagnostic archive contains privileged information. Keep it
+out of all features and selection rules. The report matches every
+step by the initial save, complete order digest, step number and
+turn. It checks that the error occurred only at the rejection
+boundary. For each invalid standing destination it also distinguishes
+whether the camp moved since the prior boundary and whether the
+tile was still visible. If several commitments became invalid on
+the same turn, these records do not identify which one the planner
+encountered first.

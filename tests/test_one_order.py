@@ -230,3 +230,38 @@ def test_only_known_rejections_after_the_initial_dispatch_can_be_recorded(monkey
     client.step = protocol_error
     with pytest.raises(u.w.DecisionError, match="invalid_request"):
         attempt()
+
+
+def test_trace_identifies_movement_even_if_the_destination_remains_visible():
+    _, partial = sample()
+    partial["origin"]["sha"] = "A"
+    partial["log"] = partial["log"][:2]
+    partial["failure"] = dict(t=9, decision=3)
+    good = dict(Camp=2, Home=100, Destination=112, Seen=True, Steps=4, Range=4, Husbandry=True)
+    moved = dict(good, Home=99, Steps=-1)
+    other = dict(good, Camp=3)
+    traces = [
+        dict(
+            Nonce=f"A/abc/{i}",
+            Turn=7 + i,
+            Destinations=dest,
+            Error="error" if i == 2 else None,
+            Message="msg" if i == 2 else None,
+        )
+        for i, dest in enumerate([[], [good, other], [moved, other]])
+    ]
+    result = o.diagnose([partial], traces[::-1])
+    assert result[0]["decision"] == 3 and result[0]["destinations"] == 2
+    assert result[0]["stale"] == [
+        dict(camp=2, visible=True, steps=-1, husbandry=True, moved=True, same_destination=True)
+    ]
+    with pytest.raises(ValueError, match="duplicate diagnostic"):
+        o.diagnose([partial], traces + traces)
+    with pytest.raises(ValueError, match="unmatched"):
+        o.diagnose([], traces)
+    with pytest.raises(ValueError, match="wrong step"):
+        o.diagnose([partial], [dict(traces[0], Message="bad"), *traces[1:]])
+    with pytest.raises(ValueError, match="missing or shifted"):
+        o.diagnose([partial], [traces[0], traces[2]])
+    with pytest.raises(ValueError, match="duplicate standing"):
+        o.diagnose([partial], [*traces[:2], dict(traces[2], Destinations=[moved, moved])])
