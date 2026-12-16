@@ -194,6 +194,8 @@ def coverage(panel, mask, alias):
         support[f"{k}-{d.H[h]}"] = dict(
             complete=int(eligible.sum()),
             active=int(active.sum()),
+            onlyAdded=int((eligible & ~opt[:, :7].any(1)).sum()),
+            anyAdded=int((active & opt[:, 7:].any(1)).sum()),
             hits=int((active & opt[ids, first]).sum()),
         )
     tied = winner.sum(1) > 1
