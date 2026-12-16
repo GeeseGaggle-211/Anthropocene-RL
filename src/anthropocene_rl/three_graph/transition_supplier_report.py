@@ -117,6 +117,8 @@ def trade(b, forecast):
                         keepLevel=score.mean(np.abs(baseline - z[i, FIXED])[same]),
                         changeLevel=score.mean(np.abs(full - posted)[same]),
                         buyer=price_effect(full, posted),
+                        buyerStable=price_effect(baseline, z[i, FIXED]),
+                        buyerReversal=price_effect(future, z[k, FIXED]),
                         surprise=change(future - full, z[k, FIXED] - posted),
                         surpriseLowerBound=score.mean(np.abs(future - full)[valid] * 0.5),
                         surpriseMAE=score.mean(error[valid]),
@@ -165,12 +167,22 @@ def rows(results):
                         price_high=prices[1],
                         horizon=distance,
                     )
-                    for label in ("identical", "adaptive", "buyer", "surprise"):
+                    for label in (
+                        "identical",
+                        "adaptive",
+                        "buyer",
+                        "buyerStable",
+                        "buyerReversal",
+                        "surprise",
+                    ):
                         summary.update(
                             {label + "_" + k: v for k, v in combine(groups, h, label).items()}
                         )
-                    for key in ("maps", "towns"):
-                        group = metric.get(key)
+                    for key, group in (
+                        ("maps", metric.get("maps")),
+                        ("pooled_towns", metric.get("towns")),
+                        ("grid_towns", metric["byGrid"][grid] if "byGrid" in metric else None),
+                    ):
                         values = group[h] if group else {}
                         for n in ("state", "effect"):
                             summary[key + "_" + n] = values.get(n)
@@ -190,6 +202,18 @@ def calculate(path, out):
     evidence = {}
     # Assessment of ordinary town choices excludes the extra hidden-future copies.
     keep = b["config"][:, 3] == 0
+
+    def towns(z):
+        def selection(mask):
+            return metrics(b["y"][mask, BASE], b["initial"][mask], units[mask], z[mask, BASE], rms)
+
+        return dict(
+            towns=selection(keep),
+            byGrid=[
+                selection(keep & (b["config"][:, 0] == g)) for g in range(len(study.sup.GRIDS))
+            ],
+        )
+
     for condition in study.CONDITIONS:
         training = study.Panel(out, condition)
         rms = training.reference
@@ -208,9 +232,7 @@ def calculate(path, out):
         for name, z, z0 in paired(condition, path, training, checksum, meta):
             forecast = t.invert(z, b["initial"], units, rms)[:, :, :, IX]
             results[condition][name] = dict(
-                towns=metrics(
-                    b["y"][keep, BASE], b["initial"][keep], units[keep], z[keep, BASE], rms
-                ),
+                **towns(z),
                 maps=metrics(w["y"][i], w["opening"][i], maps.units[i], z0, rms),
                 trade=trade(b, forecast),
             )
@@ -220,9 +242,7 @@ def calculate(path, out):
     empty = np.zeros_like(z)
     results["common"] = {
         "persistence": dict(
-            towns=metrics(
-                b["y"][keep, BASE], b["initial"][keep], units[keep], empty[keep, BASE], rms
-            ),
+            **towns(empty),
             maps=metrics(w["y"][i], w["opening"][i], maps.units[i], np.zeros_like(z0), rms),
             trade=trade(b, np.zeros_like(forecast)),
         )

@@ -742,3 +742,112 @@ def test_alternative_supplier_exposure_pairs_buyer_and_latest_terms():
     assert np.all(grid[mixed[1::2], 1] != grid[mixed[1::2], 2])
     assert not grid[mixed, 3].any()
     assert len(list(study.sup.schedules(True))) == 12
+
+
+def test_crossed_quotes_preserve_blind_rows_and_the_entire_diagonal():
+    from anthropocene_rl.three_graph import transition_cross_report as g
+
+    x = np.zeros((2, g.N, r.N, r.ORDER + r.BANDS))
+    x[:, :, r.IX["market"], 5] = g.Q
+    x[0, :, r.IX["market"], :3] = g.Q[:, None]
+    x[0, :, r.IX[g.r.ITEMS[0]], 6:12] = g.Q[:, None]
+    z = g.mix(x).reshape(2, g.N, g.N, *x.shape[2:])
+    np.testing.assert_equal(z[:, g.Q, g.Q], x)
+    np.testing.assert_equal(z[0, 2, :, r.IX["market"], 1], g.Q)
+    np.testing.assert_equal(z[0, :, 4, r.IX["market"], 5], g.Q)
+    same = g.same_terms(x)
+    np.testing.assert_equal(same[0], np.eye(g.N, dtype=bool))
+    assert same[1].all()
+    historical = np.ones((2, g.N, 2, 3))
+    forecasts = np.full((2, g.N, g.N, 2, 3), 1.00000001)
+    predictions = g.checks(forecasts, historical, same)
+    assert (predictions[same] == 1).all() and (predictions[~same] > 1).all()
+    forecasts[1, 0, 3, 1, 0] += 0.1
+    with pytest.raises(AssertionError):
+        g.checks(forecasts, historical, same)
+
+
+@pytest.mark.parametrize(("free", "staffed", "miners"), [(100, 16, 16), (20, 16, 4), (7, 7, 0)])
+def test_material_sources_compete_with_food_and_eligible_staff(monkeypatch, free, staffed, miners):
+    from types import SimpleNamespace
+
+    from anthropocene_rl.three_graph import transition_crafts as a
+
+    plan = dict(
+        Camp=1,
+        Idle=100 - free,
+        Work=[dict(Good="Cloth", Quantity=1)],
+        Intent=dict(Assignments=[dict(Role="Gatherer", Population=100)], Labor={}),
+        Extraction=[],
+        Ground=None,
+        Grounds=[],
+    )
+    home = a.p.home(1)
+    actors = [
+        ("assign", "craft", "Craftsperson"),
+        ("craft", "recipe", "Cloth"),
+        ("extract", "s/source/Wood/w", "Wood"),
+        ("extract", "s/source/Clay/c", "Clay"),
+        ("extract", "s/source/Clay/d", "Clay"),
+    ]
+    entities = {key: SimpleNamespace(concept=name) for _, key, name in actors}
+    entities["worker"] = SimpleNamespace(concept="Gatherer")
+    candidates = [
+        SimpleNamespace(family=family, subject=home, target=key) for family, key, _ in actors
+    ]
+    edges = [SimpleNamespace(kind=a.p.R.ELIGIBLE, source="craft", target="recipe")]
+    for i, candidate in enumerate(candidates[2:]):
+        k = candidate.target
+        edges.extend(
+            [
+                SimpleNamespace(kind=a.p.R.AT, source=k, target=f"cell:{i}"),
+                SimpleNamespace(kind=a.p.R.ELIGIBLE, source="worker", target=k),
+            ]
+        )
+    v = SimpleNamespace(
+        candidates=candidates, entities=entities, edges=edges, scheduled_days=650, days_per_year=325
+    )
+    reference = {"plans": [plan]}
+    before = copy.deepcopy(reference)
+    monkeypatch.setattr(a.p.q, "funding", lambda *_: 4)
+    choices = a.programs(v, reference, True)
+    fit = a.programs(v, reference, False)
+    assert reference == before == choices["hold"]
+    assert len(fit) == 7 and "all-three" not in fit
+    assert tuple(choices) == a.NAMES and len(a.UNION) == len(set(a.UNION)) == 23
+    for mask, (label, version) in enumerate(choices.items()):
+        if label in fit:
+            assert fit[label] == version
+        q = version["plans"][0]
+        staff = {row["Role"]: row["Population"] for row in q["Intent"]["Assignments"]}
+        assert sum(staff.values()) == 100
+        assert staff.get("Craftsperson", 0) == (staffed if mask & a.STAFF else 0)
+        reserved = miners if mask & a.MATERIALS else 0
+        assert q["Intent"]["Labor"].get("MaterialGatherers", 0) == reserved
+        assert q["Idle"] + reserved <= staff["Gatherer"]
+        assert q["Work"][0]["Quantity"] == (4 if mask & a.WORK else 1)
+        extraction = q["Extraction"]
+        assert sum(z["WorkerYears"] for z in extraction) == pytest.approx(reserved * 2)
+        if reserved:
+            assert len(extraction) == 3
+            assert {x["Source"]: x["WorkerYears"] for x in extraction} == pytest.approx(
+                {"w": reserved, "c": reserved / 2, "d": reserved / 2}
+            )
+        else:
+            assert not extraction
+    choices["all-three"]["plans"][0]["Work"][0]["Quantity"] = 10
+    assert reference == before and choices["work"]["plans"][0]["Work"][0]["Quantity"] == 4
+
+
+def test_missing_investment_changes_conditional_individual_effects():
+    from anthropocene_rl.three_graph import transition_craft_report as study
+
+    # Integer masks denote staff, material workers and production work in that order.
+    table = np.array([[20.0, 19.0, 18.0, 17.0, 20.0, 19.0, 26.0, 30.0]])
+    effects = study.differences(table)
+    assert effects["joint"] == 10
+    assert effects["materials"] == -2 and effects["withWork"] == 6
+    assert effects["interaction"] == 8 and effects["staffedInteraction"] == 13
+    assert effects["addMaterials"] == 11 and effects["addStaff"] == 4 and effects["addWork"] == 13
+    with pytest.raises(ValueError, match="incorrect factorial"):
+        study.differences(table[:, :7])

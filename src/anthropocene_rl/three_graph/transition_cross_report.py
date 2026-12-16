@@ -17,13 +17,18 @@ IX = [t.INDEX[k] for k in FIELDS]
 Q = cross.SLOTS
 
 
-def mix(original):
-    """Lossless reconstruction, checked against actual public previews at every combination."""
+def price_slots(original):
     if original.shape[1:] != (N, r.N, r.ORDER + r.BANDS):
         raise ValueError("wrong panel")
     mask = np.zeros(original.shape[2:], dtype=bool)
     mask[[r.IX[k] for k in r.ITEMS], 6:12] = True
     mask[r.IX["market"], :3] = True
+    return mask
+
+
+def mix(original):
+    """Lossless reconstruction, checked against actual public previews at every combination."""
+    mask = price_slots(original)
     grid = np.where(mask, original[:, None], original[:, :, None])
     return grid.reshape(len(original), N * N, *grid.shape[-2:])
 
@@ -104,10 +109,17 @@ def forecast(model, panel, indices):
     return np.concatenate(result).reshape(len(indices), N, N, H, len(FIELDS))
 
 
-def checks(z, original):
-    np.testing.assert_allclose(z[:, Q, Q], original, rtol=1e-5, atol=3e-5)
-    # Use the exact historical values in case of different CPU matrix blocking.
-    z[:, Q, Q] = original
+def same_terms(original):
+    prices = original[:, :, price_slots(original)]
+    return np.all(prices[:, :, None] == prices[:, None], axis=-1)
+
+
+def checks(z, original, same):
+    # Every copy of the original public order gets its historical forecast.
+    # CPU matrix blocking can otherwise create a tiny effect even for an exact duplicate.
+    previous = np.broadcast_to(original[:, :, None], z.shape)
+    np.testing.assert_allclose(z[same], previous[same], rtol=1e-5, atol=3e-5)
+    z[same] = previous[same]
     return z
 
 
@@ -118,6 +130,7 @@ def predict_all(path, out):
     fit = c.read(out / "decision-fit.json.gz")["sha256"]
     labels = c.read(out / "decision-scores.json.gz")
     j = b["index"]
+    same = same_terms(panel.data["request"][j, :N])
     outputs = {}
     for run, previous, rms in predict.results(path, panel):
         if run.variant != "full":
@@ -136,7 +149,7 @@ def predict_all(path, out):
                 raise ValueError("wrong weights")
             np.testing.assert_equal(frozen.scale, rms)
             z = forecast(frozen, panel, j)
-        outputs[run.name] = checks(z, original)
+        outputs[run.name] = checks(z, original, same)
         print(run.name, flush=True)
     np.savez_compressed(out / "cross-forecasts.npz", source=checksum, scale=rms[:H, IX], **outputs)
 

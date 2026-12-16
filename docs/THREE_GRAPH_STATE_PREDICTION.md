@@ -233,6 +233,68 @@ python -m pytest tests/test_transition_prediction.py
 
 The [table checks](../src/anthropocene_rl/three_graph/transition_tables.py) also bound errors when the supplier changes without warning. If two equally likely futures $y_1,y_2$ have identical public input, a shared estimate must have mean absolute error of at least $|y_1-y_2|/2$. Apply the same calculation to the contrast with continuity. For two vectors of action outcomes the minimum average regret under one common choice is $(\max y_1+\max y_2-\max (y_1+y_2))/2$. This bound uses the actual pair for evaluation only. The two cases receive equal weight by construction. It is not an estimated prevalence of supplier changes in play.
 
+### Additional controls and longer decisions
+
+For the production and supplier controls, generate the primary native records first, including both splits of the fixed quotes. These commands also require the original `matched` folders. Preserve the path to the host binary.
+
+```bash
+python -m "$m.transition_cross" "$TX" --probe "$probe"
+python -m "$m.transition_cross_report" "$TX" --mode materialize --out "$out"
+for split in fit inspection
+do
+    flags=()
+    if [ "$split" = inspection ]
+    then
+        flags+=(--inspection)
+    fi
+    python -m "$m.transition_supplier" "$TX" --probe "$probe" "${flags[@]}"
+    python -m "$m.transition_supplier_data" "$TX" --out "$out" "${flags[@]}"
+    python -m "$m.transition_crafts" "$TX" --probe "$probe" "${flags[@]}"
+    python -m "$m.transition_craft_data" "$TX" --out "$out" "${flags[@]}"
+done
+```
+
+For a refit from archived panels, skip the preceding block. Run the following after the primary fits, predictions and scoring. Both supplemental fits use the original varied map records. They have separate training directories. Prediction checks require the main forecasts on the same inputs.
+
+```bash
+for mode in predict score
+do
+    python -m "$m.transition_cross_report" "$TX" --mode "$mode" --out "$out"
+done
+for study in supplier craft
+do
+    for mode in train predict
+    do
+        python -m "$m.transition_${study}_fit" "$TX" --mode "$mode" --out "$out"
+    done
+    python -m "$m.transition_${study}_report" "$TX" --out "$out"
+done
+```
+
+The following also needs the original native runs, live comparison and both forecast families. The calendar paths settle the chosen intervention under the common continuation. The shorter paths also replan each turn. The production commands replay the primary trajectories and run the seven additional production policies and the menu comparisons.
+
+```bash
+for timing in decisions calendar
+do
+    flags=()
+    if [ "$timing" = calendar ]
+    then
+        flags+=(--calendar)
+    fi
+    python -m "$m.transition_horizon" "$TX" --probe "$probe" --out "$out" "${flags[@]}"
+    python -m "$m.transition_distance" "$TX" --out "$out" "${flags[@]}"
+done
+python -m "$m.transition_production" "$TX" --probe "$probe" --out "$out"
+python -m "$m.transition_craft_ledger" "$TX" --out "$out"
+python -m "$m.transition_production" "$TX" --out "$out" --archive
+```
+
+Run `python -m pytest -q tests/test_transition_prediction.py tests/test_transition_evidence.py` from the learner root to exercise the harness and recalculate results from the published evidence. The latter reads the checked-in evidence directory irrespective of the shell's `out` variable. Set `ANTHROPOCENE_TRANSITION_PROBE` as above for the native tests.
+
+The production collector calls `transition_craft_play` with an observer after settlement. If the primary and expanded trajectories were already collected separately with `transition_craft_play`, the observer reruns them and checks the entire ledger before adding the flows. The `--require-prior` flag enforces this second path on a given group. Checks cover forecasts at the opening, the exact first maximum at every scored decision, work and material receipts, population balance, and linked residents with a visible reading for each service. Track rejections and coverage separately. Native play need not provide intended orders. Production records can miss the last receipts of a settlement that has disappeared. A worker-year requested is different from a worker-year recorded on an extraction receipt.
+
+The two supplemental studies use the sampler and public record code in [learner revision 72070dd](https://github.com/GeeseGaggle-211/Anthropocene-RL/tree/72070dddf3f733412da09894f8b7d432d2b6b699/src/anthropocene_rl/three_graph). The primary model and loss code digest in each fit does not cover these extra modules. For neural comparisons the sampled maps and towns match across conditions at every update. Regression and trees fit all available rows. The [weighting](../src/anthropocene_rl/three_graph/transition_controls.py#L23-L48) preserves the 75% map and 25% town balance before target masking. The number of unique examples, unweighted feature scaling and the effective regularization or leaf counts can change. Treat those comparisons as controls on the available dataset.
+
 ### Transfer outside the new menus
 
 Use the earlier [public preview experiment](THREE_GRAPH_PREVIEW.md) as a separate, retrospective stress test. The 384 prior inspection decisions have different candidate programs, dates, peer policies and continuation semantics. Reproduce the authorized observations and exact 10,424 old requests and forecasts. Feed each frozen first-step predictor its current candidate with the old staffing-continuity proposal as its comparison. Restore the historical order after computing request displacements. Score only the common first-step population endpoint. Keep the original 10–12 programs and the full extended menus separate. Compare both curricula, their simpler controls and the archived linked first-population absolute, cost and policy ranks using expected population under a uniform choice among exactly tied maxima. Include the native first population and actual best candidate for context. No calibration on these labels. This is a different choice set on the already-used inspection seed, not an independent validation world.

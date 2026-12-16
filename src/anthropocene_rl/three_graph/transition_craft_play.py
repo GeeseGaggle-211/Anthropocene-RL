@@ -52,7 +52,7 @@ def locations(path, key, group, policy):
 
 
 def readouts(views):
-    """Availability-weighted public endpoint ratios, including the first turn of new camps."""
+    """Count all residents and weight each field only over camps reporting it."""
     weights = Counter()
     totals = Counter()
     residents = 0
@@ -104,7 +104,7 @@ def models(path, out, policy, group, fit):
     return voters
 
 
-def play(client, path, job, group, policy, voters):
+def play(client, path, job, group, policy, voters, *, observe=None):
     key, initial, addr, arm = job
     root, stamp = c.load_save(client, initial, addr, arm)
     actors = {i: client.observe(root, i) for i in root.players}
@@ -153,6 +153,8 @@ def play(client, path, job, group, policy, voters):
             total.update(ledger)
         if total["people"] != health["residents"]:
             raise ValueError("public population mismatch")
+        if observe is not None:
+            observe(orders, choice, row, actors)
         log.append(
             dict(
                 observed=health,

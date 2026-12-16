@@ -1,4 +1,4 @@
-"""Report public services, issued work, completed work and fully executed program choices."""
+"""Report public services, work audit counts and fully executed program choices."""
 
 from __future__ import annotations
 
