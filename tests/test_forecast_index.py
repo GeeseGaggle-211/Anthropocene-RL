@@ -435,3 +435,50 @@ def test_nine_start_forecasts_match_native_opponents_and_orders():
         values = list(shifts(*args))
         printed(expected, 100 * mean(values))
         assert sum(v > 1e-7 for v in values) == improved
+
+
+def test_repeated_objectives_use_identical_worlds_and_compare_every_encoder():
+    report = read("early-play")
+    assert (report["deployments"], report["replayed"], report["unavailable"]) == (408, 411, 0)
+    metric = "relative_population"
+    for tag, name in (
+        ("first_people", "first population"),
+        ("first_food", "first food"),
+        ("people", "second population"),
+        ("first_missing", "minimum unmet demand"),
+    ):
+        row = columns("Early · " + name)
+        for field, arch in zip(row, (*ARMS, "trees"), strict=True):
+            key = f"sample_subject_{tag}_{arch}" if arch in ARMS else f"conditional_{tag}_trees"
+            printed(field, 100 * report["mean"][key][metric])
+    for variant, shown in (("same_prior", "50.23"), ("extra_projected", "51.38")):
+        printed(
+            shown,
+            100
+            * mean(report["mean"][f"sample_{variant}_first_people_{arm}"][metric] for arm in ARMS),
+        )
+    printed("31.54", 100 * report["mean"]["uniform"][metric])
+
+    def outcomes(field, tag):
+        return [
+            x[f"sample_{lesson}_{tag}_{b}-{s}"][field]
+            for x in report["starts"].values()
+            for b in ARMS
+            for s in (73, 79)
+            for lesson in ("pooled", "subject")
+        ]
+
+    for k, q, higher in (
+        (metric, "first_food", 35),
+        ("welfare", "first_food", 12),
+        ("coverage", "first_missing", 32),
+        ("food_covered", "first_missing", 0),
+        ("relative_person_years", "first_missing", 0),
+        (metric, "first_missing", 0),
+    ):
+        pairs = list(zip(outcomes(k, q), outcomes(k, "first_people"), strict=True))
+        assert (
+            len(pairs) == 36
+            and sum(a > b for a, b in pairs) == higher
+            and all(a != b for a, b in pairs)
+        )

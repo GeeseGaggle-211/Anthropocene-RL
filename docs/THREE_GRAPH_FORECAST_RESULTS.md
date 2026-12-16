@@ -295,6 +295,39 @@ programs that change one subject at a time.
   [service, requirement and growth](THREE_GRAPH_CONDITIONAL_RETURNS.md#why-fewer-unmet-meals-can-mean-less-food)
   visible separately.
 
+### When the same policy keeps making decisions
+
+In [408 early deployments](THREE_GRAPH_CONDITIONAL_RETURNS.md#do-movement-forecasts-improve-six-consecutive-decisions)
+we followed each world for another six decisions, about 119 years.
+The destination forecasts plus extra practice moved sampled
+closing population from 50.23% to 51.38% of native. Three fits
+improved and three regressed. Better decisions about dispatch size
+alone did not produce reliable gains across whole programs.
+
+**Changing the question mattered more.** Each entry below is
+closing population as a percentage of the corresponding native
+world. Each neural column uses the same two fits trained to compare
+orders for the same subject and samples the indicated question.
+Trees maximize their forecast. All columns use the same three
+starts. Uniform sampling reached 31.54%.
+
+| Question on each new turn | Graph | Flat | Combined | Trees |
+|---|---:|---:|---:|---:|
+| Early · first population | 53.22 | 49.88 | 52.61 | 61.05 |
+| Early · first food | 57.08 | 59.80 | 58.44 | 58.07 |
+| Early · second population | 52.35 | 53.13 | 47.25 | 59.47 |
+| Early · minimum unmet demand | 16.39 | 18.71 | 17.22 | 10.79 |
+
+Across these actors and the pooled lesson, asking for first food
+instead of first population raised final population in 35 of
+36 pairs. It lowered average quality of life in 24. Minimizing
+the shortfall raised cumulative percentage coverage in 32 pairs
+while reducing the physical amount of demand met, person-years
+and final population in all 36. The [food accounts](THREE_GRAPH_CONDITIONAL_RETURNS.md#what-the-villages-actually-received)
+show exactly how the denominator changed. These comparisons reuse
+the same three histories. They identify a risk in the target
+definition across architectures.
+
 ## Where the forecasts still fail
 
 The most revealing cases hold almost everything fixed and change
