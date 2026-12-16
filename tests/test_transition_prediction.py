@@ -306,3 +306,48 @@ def test_expected_shuffle_keeps_the_same_opening_and_all_forecasts():
     expected = np.stack([np.abs(y - pred[:, ix]) for ix in permutations(range(3))]).mean(0)
     np.testing.assert_allclose(x.reassigned(y, pred), expected)
     assert x.reassigned(y, pred)[0, 0, 0] == 2
+
+
+def test_retrieval_fractional_tie_credit_and_missing_fields():
+    from anthropocene_rl.three_graph import transition_alignment as x
+
+    y = np.array(
+        [[[0.0, 1.0], [0.0, 5.0], [2.0, np.nan]], [[np.nan, np.nan], [1.0, 3.0], [1.0, 3.0]]]
+    )
+    pred = np.nan_to_num(y)
+    credit = x.retrieval(y, pred)
+    np.testing.assert_equal(credit, [[1, 1, 1], [np.nan, 0.5, 0.5]])
+    ties = x.retrieval(y, np.zeros_like(y))
+    np.testing.assert_allclose(ties[np.isfinite(ties)], 1 / 3)
+
+
+def test_isolation_only_changes_named_village():
+    from anthropocene_rl.three_graph import transition_isolate as x
+
+    names = list(d.p.HELD)
+    assignments = names.copy()
+    assignments[1:4] = assignments[2:4] + assignments[1:2]
+    base = {"labels": {"2": dict(zip(names, assignments, strict=True))}}
+    programs = {i: {name: (i, n) for n, name in enumerate(names)} for i in (1, 2, 3)}
+    gathered = x.local(programs, 2, base, names[1])
+    assert [gathered[i]["single"] for i in (1, 2, 3)] == [(1, 0), (2, 3), (3, 0)]
+
+
+def test_revisit_split_keeps_scenario_private():
+    from anthropocene_rl.three_graph import transition_refresh as x
+
+    panel = x.Rolling.__new__(x.Rolling)
+    panel.inspection = True
+    panel.town = np.ones(72, bool)
+    panel.age = np.repeat(2, 72)
+    panel.data = {
+        "key": np.repeat(np.arange(36), 2),
+        "switched": np.arange(72) % 2 == 1,
+        "state": np.zeros((72, 1)),
+        "request": np.zeros((72, 1)),
+    }
+    panel.edges = [m.local_edges(np.array([[0, 1, 1]]))] * 72
+    panel.data["state"][3] = 1.0
+    start, end, same = panel.pairs(2)
+    np.testing.assert_equal(start + 1, end)
+    assert same.sum() == 35 and not same[1]

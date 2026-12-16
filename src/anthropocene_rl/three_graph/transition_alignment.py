@@ -38,6 +38,21 @@ def errors(real, estimate):
     return dict(zero=blind, aligned=actual, shuffled=permuted, predicted=magnitudes)
 
 
+def retrieval(real, forecast):
+    """Match observed effects to candidate predictions with fractional tie credit."""
+    n, a, _ = real.shape
+    credit = np.full((n, a), np.nan)
+    valid = np.isfinite(real)
+    for j in range(a):
+        target = real[:, j : j + 1]
+        count = valid[:, j].sum(1)
+        errors = np.nansum(np.abs(target - forecast), axis=-1) / np.maximum(1, count[:, None])
+        tied = np.isclose(errors, np.min(errors, axis=1, keepdims=True), rtol=1e-6, atol=1e-7)
+        ok = count > 0
+        credit[ok, j] = tied[ok, j] / tied[ok].sum(1)
+    return credit
+
+
 def summarize(errors, mask, columns=slice(None)):
     return {key: report.mean(value[mask, :, columns]) for key, value in errors.items()}
 
@@ -75,6 +90,23 @@ def aligned(panel, out, extra):
             **{k: summarize(x, mask, t.INDEX[k]) for k in t.MATERIAL},
         }
 
+    def retrieve(real, forecast):
+        ix = [panel.names.index(k) for k in ("cheap", "dear")]
+        price = real[:, ix]
+        common = np.isfinite(price).all(axis=1, keepdims=True)
+        actual = np.where(common, price, np.nan)
+        distinct = (np.abs(actual[:, 0] - actual[:, 1]) > 1e-7).any(axis=1)
+        return retrieval(real, forecast), retrieval(actual, forecast[:, ix]), distinct
+
+    def credit(values, indices):
+        menu, price, active = (x[indices] for x in values)
+        return dict(
+            all=report.mean(menu),
+            prices=report.mean(price),
+            nChanged=int(active.sum()),
+            changedPrices=report.mean(price[active]),
+        )
+
     def score(run, z, scale):
         entries = []
         for h in range(1 if run.variant == "next" else len(panel.horizons)):
@@ -82,6 +114,9 @@ def aligned(panel, out, extra):
             true = delta[:, :, h] / scale[h]
             loss = errors(true, predicted)
             point = {name: summary(loss, mask) for name, mask in cohorts.items()}
+            recovery = retrieve(true, predicted)
+            for key, mask in cohorts.items():
+                point[key]["retrieval"] = credit(recovery, mask)
             if individual is not None:
                 y = solo[:, :, h] / scale[h]
                 raw_solo = individual["y"][:, :, h]
@@ -95,6 +130,8 @@ def aligned(panel, out, extra):
                 single = errors(y, prediction)
                 point["single"] = summary(single, all_rows)
                 point["jointMatched"] = summary(loss, i)
+                point["single"]["retrieval"] = credit(retrieve(y, prediction), all_rows)
+                point["jointMatched"]["retrieval"] = credit(recovery, i)
                 point["soloState"] = report.stats(y, prediction, raw_solo, native, detail=True)
                 point["matchedState"] = report.stats(
                     true[i], prediction, raw[i, :, h], native, detail=True
