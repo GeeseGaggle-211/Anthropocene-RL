@@ -895,3 +895,43 @@ The GNN's one-step error on changes across all 45 fields on the **civic** menu f
 The size of the GNN loss depends heavily on initialization. Regret changed from 39.74 to 39.82 at 73 and 36.83 to 83.51 at 79. Large settlements amplify these counts. Dividing regret by each opening population before averaging still gives a greater loss for all eight neural fits, from 5.82% to 7.05% for the GNN and 6.68% to 7.35% for the transformer. The [original menu selections](../evidence/three-graph-elder/opportunity/transitions/civic-decision-choices.npz) let readers check this sensitivity. Future comparisons should preserve economic coverage and measure the cost of adding separate civic examples under matched compute.
 
 At **600 years**, there were 196 observable comparisons per instruction among the younger openings. The signed shifts averaged −.0028, −.0072 and −.0028. The mean absolute shifts were .0853, .1009 and .1189. A prediction of zero beat every method's mean error on all three effects in both the varied and substitution groups. With the substitution the GNN's errors were .1013, .1105 and .1231, and the transformer's .0983, .1138 and .1327. These results leave open what would happen under a sustained institutional policy.
+
+## Can a fresh observation rescue the forecast?
+
+We [replayed all 48 paths](../evidence/three-graph-elder/opportunity/transitions/reobserve.json.gz) on the three young native histories through the last decision before each crossing. All 1,728 steps matched. From each new save we compared two simultaneous orders, continuity at **that date** and the scheduled next action. All 144 additional continuity branches settled. There were 886 current owners at 100 years, 1,713 at 300 and 2,923 at 600. These are observations on related histories. The [fresh scores](../evidence/three-graph-elder/opportunity/transitions/reobserve-scores.json.gz) use the frozen one-decision predictors.
+
+### Predicting one turn on a much later map
+
+One-step effect error over the 45 fields fell with varied training in **all 24 paired comparisons** of four encoders, two initializations and three dates. The simple zero forecast became a stronger competitor on later states. The three middle columns compare the narrow and varied training sets. The right columns measure the varied models on that final turn near 600 years.
+
+| Predictor | 100 | 300 | 600 | State error | Error in population effect, people | Sign on 489 population changes |
+|---|---:|---:|---:|---:|---:|---:|
+| Persistence | .1026 | .0750 | .0789 | .3549 | 2.92 | 0% |
+| Flat | .1341 → .0992 | .1086 → .0924 | .1196 → .1071 | .3030 | 4.45 | 75.6% |
+| GNN | .1161 → .0884 | .0909 → .0741 | .0966 → .0868 | .2687 | 3.41 | 72.3% |
+| Transformer | .1148 → .0856 | .0898 → .0714 | .0944 → .0830 | .2578 | 3.49 | 63.2% |
+| Graph + flat | .1277 → .0976 | .0999 → .0810 | .1070 → .0946 | .2757 | 4.45 | 76.2% |
+| Attention mean | .1110 → .0814 | .0863 → .0675 | .0905 → .0794 | .2490 | 3.29 | 69.6% |
+| Extra trees | .1287 → .1144 | .1020 → .0940 | .1061 → .1084 | .2978 | 4.14 | 56.1% |
+| Ridge | .4716 → .1502 | .4476 → .1431 | .5086 → .1677 | .4252 | 6.89 | 71.6% |
+
+* The last comparison included 223 population gains and 266 losses, so always predicting a loss scores 54.4% on changes. Of 355 unchanged local requests, ten still had a changed population under the joint orders.
+* Neither attention model reliably knew when the population would stay the same. The other 2,434 observations had zero population difference. The GNN predicted .83 people of absolute change on average there, the transformer .78. Across all 2,923 local comparisons, zero was more accurate than any of the learned estimates in people.
+* Near 600 years the two attention models each beat zero on the **same five** of 45 effects averaged over fits. These were plant and animal food stocks, stratification, gross food production and expedition deliveries. Stratification errors were .1340 and .0965 against .3579 for zero. Both lost to zero for total food, people and herd size. Knowing the state and learning about a few responsive controls can coexist with weak overall predictions of the effect of acting.
+
+### Estimating the population of an existing lineage
+
+Here we compare the **same 52 opening families and 16 histories per family**. The [updated estimates](../evidence/three-graph-elder/opportunity/transitions/reobserve-people.npz) sum across the actual descendants in each history at its last decision. Observed totals reconciled exactly with the original calendar labels. The numbers below are mean absolute errors in people at the 600-year crossing. The difference columns compare each history with the history that began with continuity.
+
+| Predictor | From opening | With fresh state | Difference from opening | Difference with fresh state |
+|---|---:|---:|---:|---:|
+| Carry population forward | 366.7 | 24.1 | 153.3 | 18.7 |
+| Flat | 286.1 | 22.1 | 191.5 | 17.5 |
+| GNN | 295.5 | 26.2 | 170.1 | 17.1 |
+| Transformer | 285.5 | 28.3 | 177.8 | 17.8 |
+| Graph + flat | 301.8 | 27.4 | 192.6 | 17.8 |
+| Attention mean | 278.4 | 26.4 | 170.3 | 17.1 |
+| Extra trees | 268.4 | 20.5 | 156.0 | 17.4 |
+| Ridge | 364.1 | 20.7 | 229.1 | 18.9 |
+
+Seeing the near-final population accounted for most of the improvement. On 573 nonzero differences, simply carrying it forward got 94.4% of signs right. The GNN reached 96.2% and the transformer 95.5%. Both were less accurate on total population than carrying it forward. **These updated forecasts are retrospective.** To use them at the initial choice one would need to simulate those other histories first.
