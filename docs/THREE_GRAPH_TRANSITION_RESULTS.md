@@ -851,3 +851,47 @@ Population ratios below are geometric means against **native throughout**. A col
 * Under the common follow-up rule, none of the 42 method-by-world results beat native first for population at 100 years. At 600 years 28 did. None beat native first for accumulated welfare at any of the three horizons. A population proxy would hide this separation.
 * At 600 years the varied GNN and transformer reached 107.1% and 108.2% of the uniform program baseline. They reached just 84.8% and 85.6% of a fixed fields opening. Both fields and commons exceeded every selector on geometric population at 300 and 600 years. The controls are shown after inspecting the deployment results. The linked data includes every script.
 * Replacing the **opening** and then playing the game with native decisions is a different experiment. It is needed to decide whether these rankings transfer to a stronger continuation.
+
+## Can the Elder separate civic choices from economic style?
+
+The original capital and commons rules changed several things at once. We [held the economic orders fixed](THREE_GRAPH_STATE_PREDICTION.md#do-the-networks-understand-the-three-institutional-decisions-separately) and changed focus, immigration and fission. All villages received the same edit at once. A difference can therefore include the response to another village's policy. Later decisions still used the common continuation. This tests an initial intervention, with any persistence the simulator allows.
+
+* [Twelve fitting histories and nine inspection histories](../evidence/three-graph-elder/opportunity/transitions/civic-decision-scores.json.gz) gave 219 joint paths and 1,314 settlements of a turn. We extended 73 of the paths to [600 years](../evidence/three-graph-elder/opportunity/transitions/civic-calendar-scores.json.gz) for 2,635 turns including the first six. There were no refusals.
+* We trained the same models again, replacing the six economic programs with six individual edits at 286 of 1,283 openings, or 69 of 279 for the calendar. We kept the other programs, the number of slots, draws and scales fixed. This measures the cost of substitution at a fixed training budget.
+* In inspection, 199 opening villages had 15 orders each. There were 2,553 distinct local submissions within openings. Of the single edits, 266 reproduced continuity. Of the 1,592 combinations, 166 matched continuity or a single edit. None matched the earlier 16 local options at that opening. All eight triples of settings occurred in the short training data. The complete public proposals including their bands had no exact training matches.
+
+### Separate instructions helped with combinations
+
+We tested each instruction at **four settings of the other two**. The [pair table](../evidence/three-graph-elder/opportunity/transitions/civic-effects.csv) records results for each setting. On decision one the 796 comparisons per instruction showed the following.
+
+| Change | Mean shift in stratification | Positive / changed | Population changed | Number of splits changed |
+|---|---:|---:|---:|---:|
+| Centralized vs communal | +.1944 | 796 / 796 | 21 | 1 |
+| Restricted vs open | +.0617 | 712 / 712 | 81 | 9 |
+| Discourage vs encourage fission | +.0614 | 711 / 713 | 12 | 23 |
+
+Always predicting an increase would get almost every changed sign right. **Magnitude** is a stronger test. Below is the mean absolute error in the change in stratification, in the simulator's units. The first number uses varied programs. The second uses the substitution. The simple mean uses just the isolated fitting effect for the same policy, age and horizon.
+
+| Predictor | Focus | Immigration | Fission |
+|---|---:|---:|---:|
+| Zero effect | .1944 | .0617 | .0616 |
+| Mean from isolated edits | .0443 | .0226 | .0248 |
+| Flat | .0913 → .0708 | .0245 → .0266 | .0418 → .0350 |
+| GNN | .0524 → .0403 | .0338 → .0285 | .0279 → .0233 |
+| Transformer | .0561 → .0466 | .0330 → .0267 | .0321 → .0261 |
+| Graph + flat | .0445 → .0482 | .0295 → .0309 | .0253 → .0283 |
+| Attention mean | .0431 → .0373 | .0316 → .0255 | .0285 → .0232 |
+| Ridge | .0505 → .0486 | .0243 → .0248 | .0330 → .0288 |
+| Extra trees | .1853 → .1932 | .0591 → .0614 | .0547 → .0612 |
+
+Both initializations of both attention networks improved on all three combination tests. The graph + flat mean worsened on all three despite improving on the isolated comparisons. With other instructions left at their original settings, the simple mean beat both attention networks on all three edits.
+
+For example, discouraging fission raised stratification by .0288 with communal focus and open immigration, and by .0864 with centralized focus and restricted immigration. After substitution the GNN predicted .0274 and .0674, the transformer .0276 and .0613. The simple mean predicted .0567 in both cases. The networks captured part of the interaction. Both understated the larger effect.
+
+### What did the economic examples buy?
+
+The GNN's one-step error on changes across all 45 fields on the **civic** menu fell from .0252 to .0207, and the transformer's from .0209 to .0179. On the **original** 16 options across all 821 map observations, the errors went up from .0817 to .0829 and .0809 to .0843 respectively. Population regret on those options rose from 38.28 to 61.66 people for the GNN and from 44.59 to 49.15 for the transformer. Flat went from 51.85 to 67.13 and graph + flat from 43.56 to 51.70. The average of the two attention forecasts went the other way, from 46.07 to 39.62.
+
+The size of the GNN loss depends heavily on initialization. Regret changed from 39.74 to 39.82 at 73 and 36.83 to 83.51 at 79. Large settlements amplify these counts. Dividing regret by each opening population before averaging still gives a greater loss for all eight neural fits, from 5.82% to 7.05% for the GNN and 6.68% to 7.35% for the transformer. The [original menu selections](../evidence/three-graph-elder/opportunity/transitions/civic-decision-choices.npz) let readers check this sensitivity. Future comparisons should preserve economic coverage and measure the cost of adding separate civic examples under matched compute.
+
+At **600 years**, there were 196 observable comparisons per instruction among the younger openings. The signed shifts averaged −.0028, −.0072 and −.0028. The mean absolute shifts were .0853, .1009 and .1189. A prediction of zero beat every method's mean error on all three effects in both the varied and substitution groups. With the substitution the GNN's errors were .1013, .1105 and .1231, and the transformer's .0983, .1138 and .1327. These results leave open what would happen under a sustained institutional policy.

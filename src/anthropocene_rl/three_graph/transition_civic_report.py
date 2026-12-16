@@ -205,10 +205,12 @@ def evaluate(out, path, physical):
     measured = {"fitting-mean": mean}
     metadata = {}
     costs = {}
+    choices = {}
 
     def add(name, civic, primary):
         raw = t.invert(civic, test.data["opening"][idx], test.units[idx], mix.scale)
         old = t.invert(primary, test.data["opening"], test.units, mix.scale)
+        choices[name] = primary[..., t.INDEX["people"]].argmax(1).astype(np.uint8)
         measured[name] = raw[..., INDEX]
         tables[name] = compare(active, forecast=measured[name])
         costs[name] = dict(civic=levels(y, raw, z, civic))
@@ -222,9 +224,12 @@ def evaluate(out, path, physical):
     prefix = panel.prefix(physical)
     archive = out / (prefix + "-estimates.npz")
     np.savez_compressed(archive, targets=TARGETS, **measured)
+    decisions = out / (prefix + "-choices.npz")
+    np.savez_compressed(decisions, **choices)
     result = dict(
         inputs=[mix.primary, mix.source, test.sha, source],
         predictions=d.digest(archive),
+        choices=d.digest(decisions),
         targets=TARGETS,
         horizons=test.horizons,
         support=overlap(original, mix, test, extra),
