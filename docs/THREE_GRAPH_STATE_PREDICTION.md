@@ -110,6 +110,8 @@ out=evidence/three-graph-elder/opportunity/transitions
 mkdir -p "$TX/roots" "$TX/logs"
 ```
 
+Before using the archive run `python -m "$m.transition_manifest" --out "$out"` against the matching learner revision. This checks the supplemental sampler and receipt code alongside the primary sources and published data. To record a **separate** reproduction after all outputs are in place, run `python -m "$m.transition_manifest" --out "$TX/results" --write`. Retain the original manifest for comparison.
+
 ### Fit from archived panels
 
 Point `--out` at a fresh copy of the tracked evidence directory when regenerating scores. For example, before running the commands below, copy the folder to `$TX/results` and set `out="$TX/results"`. No previous policy weights or simulator are required to refit the archived panels. Use one fresh working folder per code and data revision. Add `--parts 2 --part 0` and `--parts 2 --part 1` in separate processes to partition a command that supports sharding. Finish all its parts before the next stage.

@@ -2,3 +2,7 @@
 evidence/three-graph-elder/opportunity/*.json linguist-generated=true
 evidence/three-graph-elder/opportunity/*.npz linguist-generated=true
 evidence/three-graph-elder/opportunity/*.json.gz linguist-generated=true
+evidence/three-graph-elder/opportunity/transitions/*.npz linguist-generated=true
+evidence/three-graph-elder/opportunity/transitions/*.json linguist-generated=true
+evidence/three-graph-elder/opportunity/transitions/*.json.gz linguist-generated=true
+evidence/three-graph-elder/opportunity/transitions/*.csv linguist-generated=true

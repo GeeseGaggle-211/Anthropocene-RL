@@ -851,3 +851,53 @@ def test_missing_investment_changes_conditional_individual_effects():
     assert effects["addMaterials"] == 11 and effects["addStaff"] == 4 and effects["addWork"] == 13
     with pytest.raises(ValueError, match="incorrect factorial"):
         study.differences(table[:, :7])
+
+
+def test_donor_reassignment_preserves_world_and_dose_and_weights_each_recipient_once():
+    from anthropocene_rl.three_graph import transition_matching as match
+
+    keys = ["A", "A", "A", "A", "A", "B", "B"]
+    doses = [0, 0, 0, 1, 1, 0, 1]
+    groups = match.groups(keys, doses)
+    assert [x.tolist() for x in groups] == [[0, 1, 2], [3, 4]]
+    truth = np.array([0.0, 2.0, 10.0, 15.0, 18.0, 1000.0, -1000.0])
+    y, e, other = match.errors(truth, truth.copy(), groups)
+    np.testing.assert_equal(y, truth[:5])
+    np.testing.assert_equal(e, 0)
+    np.testing.assert_equal(other, [6.0, 5.0, 9.0, 3.0, 3.0])
+    fixed = np.array([2.0, 2.0, 2.0, 7.0, 7.0, 0.0, 0.0])
+    truth[0] = np.nan
+    _, a, b = match.errors(truth, fixed, groups)
+    np.testing.assert_equal(a, b)
+    assert np.isnan(a[0])
+
+
+def test_strategy_tables_have_no_access_to_the_held_outcomes():
+    from anthropocene_rl.three_graph import transition_matching as match
+
+    values = np.array(
+        [[2.0, 12.0, np.nan], [4.0, np.nan, np.nan], [90.0, 30.0, np.nan], [110.0, 50.0, 8.0]]
+    )
+    keys = ["73-X-6-native"] * 3 + ["79-X-21-flat"]
+    q, count = match.fixed_tables(
+        values, keys, np.array([0, 0, 0, 0]), ["83-B-6-native", "83-B-21-graph"], np.array([0, 4])
+    )
+    assert count == 4
+    np.testing.assert_allclose(q["label-mean"], [[32.0, 21.0, 0.0], [110.0, 50.0, 8.0]])
+    np.testing.assert_allclose(q["label-median"], [[4.0, 21.0, 0.0], [110.0, 50.0, 8.0]])
+
+
+def test_production_observer_rejects_changed_or_arbitrary_choices():
+    from anthropocene_rl.three_graph import transition_production as a
+
+    example = dict(hash="turn", slots=[0, 1], active=[1, 2], firstScores=None)
+    decision = dict(slots=[0, 1], scores=[[3.0, 3.0], [0.0, 2.0]], forecasts=3, same=1)
+    record = dict(hash="turn", choice=decision)
+    a.verify(record, example, 2)
+    decision["scores"][0][1] += 0.01
+    with pytest.raises(ValueError, match="first maximum"):
+        a.verify(record, example, 2)
+    decision["scores"][0][1] = np.nan
+    with pytest.raises(ValueError, match="missing scores"):
+        a.verify(record, example, 2)
+    assert a.commitments(None) is None
