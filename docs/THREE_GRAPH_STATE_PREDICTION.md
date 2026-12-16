@@ -609,3 +609,14 @@ python -m "$m.transition_steward_report" --out "$out"
 This last check follows a surprising split count in the renewed histories. Use the existing 30 inspection paths with explicit encouragement or discouragement, including the six with the other choices unchanged. Run the exact same requests on the same simulator binary. Observe the existing fission diagnostic, configured rules and settled reports in an isolated offline process. Preserve every attempted decision, match the entire earlier trajectory, and verify parent and daughter identities, requested policy, stage and commit count. Leave the gameplay and diagnostic alternatives disabled or enabled exactly as before. Never send diagnostic values to any model or act on them.
 
 Compare equivalent first decisions from identical openings separately from later responses. Stratify by the two background instructions. Inspect how estimated mover benefit and the effective threshold differ for pairs that both reached a decision. Later histories can have different populations, settlements, eligible sites, daughter cooldowns and economic opportunities. These comparisons establish how the simulator responded on these paths. They cannot isolate the separate causal contributions of daughter share, threshold, affinity and other changes.
+
+The [offline observer](../tools/FissionTrace/Program.cs) loads the exact original compiled host. Only the existing write-only `Fission.Diagnostic` hook is enabled on replay. The public decision protocol never includes this trace. Run the [replay](../src/anthropocene_rl/three_graph/transition_fission_trace.py) only as a separate job after collection and inference. It must finish successfully before running the [audit](../src/anthropocene_rl/three_graph/transition_fission_audit.py). Raw stderr contains private state and stays outside the evidence bundle. The published summary stores aggregate counts by world, policy combination and time. Use `transition_fission_audit --out "$out"` alone on a copy of the published data to reconcile split counts and regenerate the table.
+
+```bash
+dotnet build tools/FissionTrace -c Release -o "$TX/fission-observer" \
+    -p:ProbePath="$(realpath "$probe")" -p:NuGetAudit=false
+cmp "$probe" "$TX/fission-observer/TransitionProbe.dll"
+python -m "$m.transition_fission_trace" "$TX" --trace "$TX/fission-observer/FissionTrace.dll" \
+    2> "$TX/logs/fission.jsonl"
+python -m "$m.transition_fission_audit" "$TX" --out "$out" --logs "$TX/logs/fission.jsonl"
+```
