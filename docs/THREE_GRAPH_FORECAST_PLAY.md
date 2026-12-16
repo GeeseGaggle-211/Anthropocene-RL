@@ -266,3 +266,41 @@ reconstructs the first order for each branch, compares the complete
 joint digest and per-owner draw details, then checks the physical
 records. It compares cumulative person-years as well as ending
 population because calendar duration can differ.
+
+## How much requested work was likely to produce anything?
+
+The [early trajectories](THREE_GRAPH_CONDITIONAL_RETURNS.md#coverage-and-limits)
+showed very few Housing receipts with positive output. To interpret
+that count, check the existing archives after deployment. Keep
+every original outcome. There are no additional proposals, trials
+or fitted parameters in this check.
+
+* For all six steps count explicit work items and how often any
+  output was reported. Include partial production. These are
+  counts of instructions. Work can be contingent, and there is no
+  assumption that a high success rate alone is desirable.
+* For the **opening step only** we retained every owner's proposals
+  and [public production bands](../src/anthropocene_rl/three_graph/forecast_play.py#L32-L49).
+  Match the actual chosen program to its forecasts by owner and
+  camp. Ask how often the high end of a requested good's production
+  band is zero. Count whether another proposal for the same camp
+  has a positive projection. Also count distinct camps offered
+  at least one positive option. Keep the two generators separate.
+  A projection does not establish feasibility under others' actions.
+* For Housing inspect the presence of either a builder or a
+  craftsperson and whether the order also requests HousingMaterial.
+  The [recipe](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/NeolithicProduction.cs#L335-L340)
+  consumes one unit of that intermediate good. A camp might already
+  have stock. Labor, technology, tools, priority and deliveries
+  also matter. Compare HousingMaterial and HandTools as checks.
+* The [work audit](../src/anthropocene_rl/three_graph/wego_probe.py#L53-L85)
+  groups actual successes by good across the world. Where several
+  camps requested a good, bound how many positive forecasts could
+  have coincided with production. Given $n$ requests, $p$ positive
+  forecasts and $a$ positive receipts, the possible overlap is
+  $[\max(0,p+a-n),\min(p,a)]$. Sum the bounds **after** computing
+  them per world, controller and good. Never infer which specific
+  camp produced an item from these counts. At inference the
+  [program representation](../src/anthropocene_rl/three_graph/preview_data.py#L273-L295)
+  combines band centers across camps. A per-camp diagnostic may
+  reveal detail that representation lost.
