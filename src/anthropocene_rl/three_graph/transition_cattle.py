@@ -266,6 +266,8 @@ def events(raw, predicted, k):
         mean=refresh.score.mean(y),
         prediction=refresh.score.mean(actual[valid]),
         byAction=[int(arr.sum()) for arr in active.T],
+        detectedByAction=(called & active).sum(0).tolist(),
+        falseByAction=(called & quiet).sum(0).tolist(),
         actionMeans=[refresh.score.mean(q) for q in actual.T],
     )
 
@@ -287,23 +289,34 @@ def evaluate(path, out):
     numbers = {}
     for label in ("decision", "cattle"):
         entries = {}
-        for run in jobs():
-            model = refresh.predict.Frozen(
-                path / "fits" / label, run, panel.sha if label == "cattle" else panel.previous
-            )
-            if label == "cattle":
-                metadata[run.name] = model.meta
-            np.testing.assert_equal(model.scale, scale)
-            z = model.score(proposal, links)
-            if label == "cattle":
-                transfer = refresh.predict.batch(model, maps)[mask]
+        members = {}
+        means = [run for run in refresh.predict.paired(False) if run.curriculum == "varied"]
+        for run in [*jobs(), *means]:
+            if run.kind == refresh.predict.MEAN:
+                a, b = (members[(k, run.seed)] for k in ("graph", "transformer"))
+                z, transfer = ((x + y) * 0.5 for x, y in zip(a, b, strict=True))
             else:
-                with np.load(
-                    path / "predictions" / "decision" / (run.name + ".npz"), allow_pickle=False
-                ) as archive:
-                    if archive["fit"] != model.meta["sha256"] or archive["inspection"] != maps.sha:
-                        raise ValueError("unpaired map outcomes")
-                    transfer = archive["z"][mask]
+                model = refresh.predict.Frozen(
+                    path / "fits" / label, run, panel.sha if label == "cattle" else panel.previous
+                )
+                if label == "cattle":
+                    metadata[run.name] = model.meta
+                np.testing.assert_equal(model.scale, scale)
+                z = model.score(proposal, links)
+                if label == "cattle":
+                    transfer = refresh.predict.batch(model, maps)[mask]
+                else:
+                    with np.load(
+                        path / "predictions" / "decision" / (run.name + ".npz"), allow_pickle=False
+                    ) as archive:
+                        if (
+                            archive["fit"] != model.meta["sha256"]
+                            or archive["inspection"] != maps.sha
+                        ):
+                            raise ValueError("unpaired map outcomes")
+                        transfer = archive["z"][mask]
+                if run.kind in ("graph", "transformer"):
+                    members[run.kind, run.seed] = z, transfer
             native = t.invert(z, x["opening"], units, scale)
             numbers[label + "-" + run.name] = z
             table = []
@@ -339,6 +352,7 @@ def evaluate(path, out):
             sha256=d.digest(archive),
             fit=panel.sha,
             inspection=digest,
+            actions=OPTIONS,
             results=scores,
             metadata=metadata,
             scale=scale.tolist(),

@@ -14,7 +14,7 @@ Local diagnostic protocol. No release judgement, arm selection, reward change, P
 * Compare predictions of changes from opening values, and differences between predictions under alternative actions from the same state. Track persistence, action-blind and simple fitted controls. Cover single-step versus joint multi-horizon supervision and the contribution of explicit within-state contrasts. Pair initialization and data sampling across curricula. Report native-unit and standardized errors, material-direction hits including prediction ties, distinct requests, response frequency, and population regret from ranking the same action menu. Do not use a low overall state error as evidence of economic control.
 * Check closed-loop transfer with native play and fixed rules on identical starts. Keep the population readout a diagnostic. It is not an approved utility function. Map rows, controller prefixes, repeated towns and horizon slices share ancestors. Report paired descriptive differences and heterogeneity, without claims of independent-world significance. Draw no training-gate conclusion from one inspection seed.
 
-Implementation and numerical results will be linked here. Diagnostic programs live under `src/anthropocene_rl/three_graph/transition_*.py`. The standalone `tools/TransitionProbe` entry point uses the existing simulation and decision host unchanged.
+See the [numerical results](THREE_GRAPH_TRANSITION_RESULTS.md) for the limits of forecasting and repeated control. Diagnostic programs live under `src/anthropocene_rl/three_graph/transition_*.py`. The standalone `tools/TransitionProbe` entry point uses the existing simulation and decision host unchanged.
 
 ## Frozen scoring design
 
@@ -91,7 +91,7 @@ flowchart LR
 
 The two-step mapping is important. A physical branch can mean `fields` for one owner and `pastoral` for another. The archive is indexed by the **local request name**. `branch[g,j]` is the physical slot whose outcome is the label for local request $j$ of opening $g$. The reverse lookup recovers every submitted joint digest. A repeated request in a changed neighborhood can have a different outcome without contradicting the actor's knowledge.
 
-The data files contain NumPy arrays with no pickled objects. `state[g,record,channel]` is shared by all requests. `request[g,j,record,channel]` contains order features and public bands. `edges[offset[g]:offset[g+1]]` contains source, destination and directed relation. `hashes` contains the original request digests. `opening`, `scheduled`, `y[g,j,h,field]` and `years[g,j,h]` carry the normalization inputs, labels and realized calendar. A NaN means no label. `key`, `world`, `owner`, `branch`, `switched` and `age` are grouping and verification metadata. Only the record tensors and graph links enter the networks.
+The data files contain NumPy arrays with no pickled objects. `state[g,record,channel]` is shared by all requests. `request[g,j,record,channel]` contains order features and public bands. `edges[offset[g]:offset[g+1]]` contains source, destination and directed relation. `hashes` contains the original request digests. `opening`, `scheduled`, `y[g,j,h,field]` and `years[g,j,h]` carry the normalization inputs, labels and realized calendar. A NaN means no label. `key`, `world`, `owner`, `branch`, `switched` and `date` are grouping and verification metadata. Only the record tensors and graph links enter the networks.
 
 A sale counts once for the focal party. At world scope both parties have a receipt. The coverage report halves the total count of ordinary trade participations when counting agreements. An internal descendant trade contributes two participations to a founder. Do not read gross inflow as net external imports. Missing terminal receipt books remove cumulative production labels from the affected horizon onward. They do not remove known demographic totals or endpoint population. A daughter with an unknown welfare field makes the corresponding aggregate unavailable while that omission lasts.
 
@@ -129,6 +129,8 @@ do
 done
 python -m "$m.transition_alignment" "$TX" --out "$out" --single
 python -m "$m.transition_alignment" "$TX" --out "$out" --calendar
+python -m "$m.transition_reversals" "$TX" --out "$out" --single
+python -m "$m.transition_reversals" "$TX" --out "$out" --calendar
 for stage in train predict score
 do
     python -m "$m.transition_refresh" "$TX" --out "$out" --mode "$stage"
@@ -137,7 +139,14 @@ for stage in train score
 do
     python -m "$m.transition_cattle" "$TX" --out "$out" --mode "$stage"
 done
+cp evidence/three-graph-elder/opportunity/preview.npz "$TX/preview.npz"
+for stage in predict score
+do
+    python -m "$m.transition_transfer" "$TX" --out "$out" --mode "$stage"
+done
 ```
+
+The last two commands read `preview.npz` in the parent directory of the copied results. When using the original evidence paths, skip the copy. The archived deployment summary belongs to its recorded model hashes. To recreate it for new weights, complete the native replay below before exporting final tables.
 
 ### Regenerate the native panels
 
@@ -187,6 +196,7 @@ do
     python -m "$m.transition_cattle" "$TX" --probe "$probe" --out "$out" --mode collect "${flags[@]}"
 done
 python -m "$m.transition_isolate" "$TX" --probe "$probe" --out "$out" --materialize
+python -m "$m.transition_transfer" "$TX" --out "$out" --mode extract
 ```
 
 Complete fitting and scoring above, then collect repeated play and the separate hindsight check.
@@ -196,8 +206,19 @@ python -m "$m.transition_live" "$TX" --probe "$probe" --out "$out"
 python -m "$m.transition_live_report" "$TX" --out "$out"
 python -m "$m.transition_support" "$TX" --probe "$probe"
 python -m "$m.transition_support" "$TX" --probe "$probe" --archive --out "$out"
+python -m "$m.transition_roll" "$TX" --probe "$probe"
+python -m "$m.transition_drift" "$TX" --out "$out"
+dotnet build tools/ContinuationTrace -c Release -o "$TX/trace" \
+    -p:ProbePath="$(realpath "$probe")" -p:NuGetAudit=false
+cmp "$probe" "$TX/trace/TransitionProbe.dll"
+python -m "$m.transition_failures" "$TX" --trace "$TX/trace/ContinuationTrace.dll" \
+    2> "$TX/logs/refused.jsonl"
+python -m "$m.transition_failures" "$TX" --out "$out" --log "$TX/logs/refused.jsonl"
+python -m "$m.transition_tables" --out "$out"
 python -m pytest tests/test_transition_prediction.py
 ```
+
+The [table checks](../src/anthropocene_rl/three_graph/transition_tables.py) also bound errors when the supplier changes without warning. If two equally likely futures $y_1,y_2$ have identical public input, a shared estimate must have mean absolute error of at least $|y_1-y_2|/2$. Apply the same calculation to the contrast with continuity. For two vectors of action outcomes the minimum average regret under one common choice is $(\max y_1+\max y_2-\max (y_1+y_2))/2$. This bound uses the actual pair for evaluation only. The two cases receive equal weight by construction. It is not an estimated prevalence of supplier changes in play.
 
 ### Transfer outside the new menus
 
@@ -218,3 +239,13 @@ The six-decision play controls reveal a gap with native. A ranking on a fresh me
 * Use all nine native-history openings. Reconstruct every successful joint order submitted in the original repeated-play study from the recorded local indices or deterministic manual rule. Reconcile each recorded interval, including founder stocks, against a fresh native replay. Retain any stopped trajectories. Also run six additional scripts, each persisting with one of the diverse public strategies for all six decisions, recomputing availability and strength on the actual opening. Keep daughter controllers.
 * At each reached boundary, make the ordinary order and public projection anew. Freeze that boundary. Evaluate the submitted profile, the manual reference for **all** owners and actual native planning from that same state. Continue with the submitted profile only. For that single-step forecast, reset attribution to the current owners and credit new daughters once. Keep the longer lineage accounting for replay separately. The two comparisons are full simultaneous replacements. They include peer differences and native/manual control effects.
 * Score the frozen predictors across the repeated scripts, and re-evaluate every learned selector on its own visited states. Reconstruct the selected and reference scores from its exact fitted members before decoding population. Check the live scores against the two-proposal evaluation. Give separate counts for actually changed requests and unchanged requests exposed to other peers' choices. Report one-step state and effect errors, predicted and realized population gains over joint continuity, losses to native on those same openings, and how these change between the first decision and the next five. The question is whether the forecasts still describe the world after acting on them. These new observations must never enter the fit.
+* If a later native comparison fails, preserve the original refusal, continue the recorded manual path, and mask only that missing native outcome. Report matched native counts. The [offline trace](../tools/ContinuationTrace/Program.cs) uses the identical compiled host and a private copy of the pre-step state. Run this diagnostic only after collection. Verify each recorded refusal and each chosen order through the last refusal. Use the trusted log solely to identify the error and to check whether a standing assignment had become invalid. No actor sees these fields. The archived summary omits private tile and entity identities.
+
+## Diagnosing the cattle result
+
+This follow-up is explanatory and post hoc. The original transfer test found severe underprediction on the buy order despite a distinction between low and high bids. Freeze all existing predictors, training budgets and comparisons. Use no evidence from this check to change a deployed model, choose a treatment or optimize any parameter.
+
+1. Recompute the original and enriched forecasts of animal transfers through settlement two, on the very same 72 fitting towns as well as the 36 inspection towns. Count positive labels in the actual sampled menus and the fraction of observed loss cells they occupy. Check the sign and the amount of the change between bids of 45 and 205. Report false alarms and misses at the same threshold of half an animal. A correct sign can coexist with negligible magnitude.
+2. On each paired initialization, compare the four networks at initialization, after the varied fit and after exposure to voluntary livestock trades. Extract the vector supplied to the global final affine map, and where available the corresponding local vector immediately before the last affine map. Verify that the original coefficients recover the frozen score for this target. Read these features with a diagnostic linear regression for this one field. Apply the same check to the original scalar output, the public inputs and the public state alone. Use the existing ridge penalty 100, center on fit examples, omit constant dimensions and floor standard deviations at 0.1. The target is the original standardized transformed transfer count. The diagnostic sees only the 72 fitting fixtures times seven public alternatives with equal weight. Use no held value for normalization or fit. There is no backpropagation into an encoder and the regression supplies no actions. A successful readout can show accessibility of a feature. A failed readout cannot prove absence of information.
+3. On every inspection town fork, change only the maximum bid on the purchase order. Include 45 and 205 and the integers immediately below, at and above each of 140, 165 and 190. Cross each bid with those three simultaneous minimum asks. The seller keeps its earlier public state and all other terms. Calculate a single buyer forecast per bid. Never show the current hidden ask, its index or the settlement to the buyer. Repeat the original continuation through the second settlement. At ask 165 check the original endpoints against the saved fixture. Record a refusal as a missing comparison. Measure event detection, mean absolute count errors and the change immediately across each ask. Keep endpoint bids, unseen bids and changed sellers separate. For three equally weighted hidden outcomes the median gives the lowest achievable absolute error for any common prediction. The hidden distribution is an experimental construction.
+4. The input and initial-network diagnostic controls are essential. A linear regression given the two endpoint bids may extrapolate a smooth price response without learning the native acceptance rule. Do not treat an endpoint hit as understanding the threshold. These tests use the original two optimizer seeds, deterministic regressions and inspection-only public interventions.

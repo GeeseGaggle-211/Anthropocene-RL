@@ -376,6 +376,8 @@ def test_cattle_change_uses_an_ordered_counterparty():
     z[1, 1, animal] = 0.6
     rates = market.events(y, z, "animalsTraded")
     assert rates["valid"] == 27 and rates["active"] == rates["detected"] == rates["false"] == 1
+    assert rates["detectedByAction"] == [0, 0, 1, 0, 0, 0, 0]
+    assert rates["falseByAction"] == [0, 1, 0, 0, 0, 0, 0]
 
 
 def test_hindsight_local_choices_are_only_proposals():
