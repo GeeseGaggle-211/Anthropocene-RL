@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <StartupObject>TransitionRoots</StartupObject>
+    <SimulatorRoot Condition="'$(SimulatorRoot)' == ''">../../../Decision</SimulatorRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Reuse the existing procedural maps and town fixtures without changing the other executable. -->
+    <Compile Include="../CapitalProbe/*.cs" />
+    <Compile Include="$(SimulatorRoot)/Assets/_Anthropocene/Simulation/*.cs" />
+    <Compile Include="$(SimulatorRoot)/Tools/DecisionHost/*.cs" />
+    <EmbeddedResource Include="$(SimulatorRoot)/Assets/_Anthropocene/Resources/*OpeningConfig.json" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

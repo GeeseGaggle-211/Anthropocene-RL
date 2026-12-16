@@ -84,11 +84,15 @@ def select(z, keys, shape, t, owner, sample):
     )
 
 
-def menu(view, shape, t, owner, *, anchored=False):
+def menu(view, shape, t, owner, *, anchored=False, proposal_seed=83):
     if t + 1 != view.turn:
         raise ValueError("wrong public decision date")
-    initial = w.lc.proposals(view, 83, t, owner, prior=d.q.c.logits if anchored else None)
-    orders, slots = d.q.choices(view, initial, 83, shape, t, owner)
+    if proposal_seed not in (73, 79, 83):
+        raise ValueError("unexpected proposal stream")
+    initial = w.lc.proposals(
+        view, proposal_seed, t, owner, prior=d.q.c.logits if anchored else None
+    )
+    orders, slots = d.q.choices(view, initial, proposal_seed, shape, t, owner)
     return orders, slots, len(initial)
 
 
@@ -145,14 +149,16 @@ class Frozen:
         return (cost[:, r.FOCUS[0]] if rule == "cost" else logits[:, 0]).numpy()
 
     @torch.no_grad()
-    def decide_with_outlook(self, name, views, shape, t, project):
+    def decide_with_outlook(self, name, views, shape, t, project, *, proposal_seed=83):
         owners = list(views)
         requests, metadata = {}, {}
         for start in range(0, len(owners), p.BATCH):
             group = owners[start : start + p.BATCH]
             prepared, examples = [], []
             for i in group:
-                orders, slots, n = menu(views[i], shape, t, i, anchored=self.anchored)
+                orders, slots, n = menu(
+                    views[i], shape, t, i, anchored=self.anchored, proposal_seed=proposal_seed
+                )
                 rows, queries = estimates(orders, lambda plan, i=i: project(i, plan))
                 examples.append((views[i], orders, rows))
                 prepared.append((orders, slots, n, queries))
