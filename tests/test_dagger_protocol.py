@@ -318,3 +318,35 @@ def test_library_never_creates_teacher_from_simultaneous_history():
     (state + aux).backward()
     assert torch.isfinite(z.grad).all() and torch.isfinite(aux)
     assert z.grad[:, :, 2:].count_nonzero() == 0
+
+
+def test_gradient_sensitivities_describe_the_weighted_combination():
+    from anthropocene_rl.three_graph import dagger_gradients as gradients
+
+    # Forecast points along x, the first teacher along y, the others can oppose x.
+    vectors = np.array([[1, 0], [3, 0], [0, 8], [-16, 0]], dtype=float)
+    gram = vectors @ vectors.T
+    result = gradients.measure(gram, gradients.MIX["dagger"])
+    assert result["ratio"] == pytest.approx(0.2)
+    assert result["cosine"] == 0
+    for setup in gradients.MIX.values():
+        expected = np.linalg.norm(np.array(setup) @ vectors)
+        assert gradients.measure(gram, setup)["combined"] == pytest.approx(expected)
+    assert gradients.measure(gram, gradients.MIX["visited"])["cosine"] is None
+    assert gradients.measure(gram, gradients.MIX["mechanisms"])["cosine"] < 0
+    meta = dict(weight="weight", parent="before", draw="draw")
+    record = dict(
+        draw="draw",
+        parent="before",
+        model="weight",
+        draws=list(gradients.DRAWS),
+        gram=[gram.tolist()] * len(gradients.DRAWS),
+    )
+    gradients.validate(record, "before", meta, result["combined"])
+    with pytest.raises(ValueError):
+        gradients.validate(record, "after", meta, result["combined"])
+    with pytest.raises(AssertionError):
+        gradients.validate(record, "before", meta, 0.0)
+    record["gram"][0][1][1] = -2.0
+    with pytest.raises(ValueError):
+        gradients.validate(record, "before", meta)

@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
+from . import dagger_gradients as gradients
 from . import dagger_guard as g
 from . import dagger_inspect as ins
 
@@ -145,7 +146,8 @@ def assess(path, out, wave, kind, seed, retain, base, scale):
             estimates = m.summarize(q, scale, z, cohorts[key], horizons=(1, 2))
             measurements["visited" if key == source else "rotation"] = estimates
         output[run.name] = dict(weight=info["sha256"], panels=measurements)
-    return dict(sources={k: q.origin for k, q in panels.items()}, checks=output)
+    local = gradients.probe(path, out, wave, kind, seed, base, scale)
+    return dict(sources={k: q.origin for k, q in panels.items()}, checks=output, gradients=local)
 
 
 def compare(path, out, wave, retain, part, parts):

@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 
 from . import dagger_feedback as replay
+from . import dagger_gradients as gradients
 
 ins, live, audit = replay.ins, replay.live, replay.audit
 b, c, d, f, g, m = ins.b, ins.c, ins.d, ins.f, ins.g, ins.m
@@ -134,6 +135,14 @@ def history(out, through):
         report = monitor(out, wave, False, panels, previous, visits)
         records = report["records"]
         models.update(records)
+        if wave:
+            incoming = c.read(out / f"monitor/visits-{wave}.json.gz")
+            for source in b.SOURCES[1:]:
+                parent = f.generator(source, wave)
+                here = records[f"dagger-{source}-{wave}"]["stamp"]
+                gradients.validate(
+                    incoming[source]["gradients"], previous[parent.name]["stamp"]["weight"], here
+                )
         if report["alarms"]:
             sibling = monitor(out, wave, True, panels, previous, visits, records)
             models.update(sibling["records"])
@@ -246,6 +255,12 @@ def main():
         require(set(controls["neural"]) == set(models), "missing model")
         for key, run in models.items():
             require(controls["neural"][key]["sha256"] == run["stamp"]["weight"], "wrong model")
+        for wave in d.WAVES:
+            for source, record in c.read(args.out / f"monitor/visits-{wave}.json.gz").items():
+                run = f"dagger-{source}-{wave}"
+                norm = controls["neural"][run]["trace"][0][-1]
+                stamp = models[run]["stamp"]
+                gradients.validate(record["gradients"], stamp["parent"], stamp, norm)
         results = inspect(args.out)
         for job in ins.tickets((args.out / "monitor" / f"retention-{ins.FINAL}.json.gz").exists()):
             weights = []

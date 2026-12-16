@@ -7,6 +7,7 @@ import csv
 from pathlib import Path
 
 from . import dagger_adaptation as adaptation
+from . import dagger_gradients as gradients
 from . import dagger_inspect as ins
 
 d, c, g = ins.d, ins.c, ins.g
@@ -177,6 +178,7 @@ def main():
     write(root / "teacher.csv", adaptation.teacher_rows(root, wave, final))
     if wave:
         write(root / "transfer.csv", incoming(root, wave))
+        write(root / "gradients.csv", gradients.rows(root, wave))
     if args.through is None:
         write(root / "inspection.csv", frozen(root))
         write(root / "mechanics.csv", mechanics(root))
