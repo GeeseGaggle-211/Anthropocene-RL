@@ -53,3 +53,9 @@ Finally test repeated six-decision public choices on native-prefix map saves and
 ### Pre-fit amendment
 
 Independent review caught a fixture confound before any fit. Sampling only indices congruent to 5 modulo 6 would omit added lakes, the regular technology expansion and half the animal kinds. The indices above balance all six residues and all six kinds per fit seed. See [world construction](../tools/CapitalProbe/OpportunityWorld.cs#L174), [lake access](../tools/CapitalProbe/OpportunityWorld.cs#L231) and [species assignment](../tools/TransitionProbe/TransitionRoots.cs#L32). No scores informed the correction.
+
+### Collection check before scoring
+
+Four town fixtures produced the same scripted slots at every decision. The original scheduling hash used the turn and public subject IDs, which repeat across towns. Assign scripts exogenously by a separate deterministic permutation of each town cohort per turn and wave. Cycle slots 1–12 in that permutation. Each is scheduled five times per fit decision, once in development and three times at inspection. Keep failed or extinguished histories in the audit. Actual orders can coincide when prerequisites are missing. Replace all scripted town shards using a separate cache identity. Scripted map scheduling and every learned rollout are unchanged. A scorer never receives the key, index, wave or scheduled slot.
+
+Only a native refusal during submission may censor a label. Reject any shard containing another error. Require immutable generating weight and build digests, identical replay draws and source digests within matched comparisons. Before the first aggregate update, make sampling consume the same amount of randomness in every arm even when the extra group has only one source. The original 768-step initializations have their own unchanged sampler.
