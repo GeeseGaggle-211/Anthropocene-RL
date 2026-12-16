@@ -537,6 +537,45 @@ The overall mean hides two kinds of variation. The middle cohort accounts for mo
 
 The alternative matters. Comparing **the whole program with continuity** instead gave −42.83 and −26.29 people at decisions one and six. In the sixth decision, adding staffing when materials and work were already present averaged −35.78. Adding the work orders when staffing and materials were already present averaged +42.89. Staffing can displace food gathering. The other villages also change their orders, so these figures describe the joint strategy and cannot isolate one household's marginal product.
 
+### Can the models predict a combination omitted from training?
+
+The additional production study contains [336 fitting](../evidence/three-graph-elder/opportunity/transitions/crafts-fit.json.gz) and [288 inspection](../evidence/three-graph-elder/opportunity/transitions/crafts-inspection.json.gz) joint branches. In the paired exposure runs we changed roughly half of the 9,216 sampled map menus to the production menus, 4,707 and 4,577 respectively. The same owners, maps and incoming town draws were used as in varied training. The production fitting menus included only continuity, single changes and pairs of changes. Other strategies could still contain related actions. The triple was new as an explicit program.
+
+Arrows compare the original varied fit with that same budget split between the original and production menus. Errors use the eight production options on the 613 distinct openings. Regret scores the original 16 options and the 23-way union separately. Both menus preserve the original first-maximum tie rule. A larger menu changes the achievable maximum, so compare fits **within** each column.
+
+| Predictor | Effect error at one | Effect error at six | Population MAE, triple minus continuity at one | Regret at one, original | Regret at one, union |
+|---|---:|---:|---:|---:|---:|
+| Zero change, continuity on ties | .246 | .255 | 113.3 | 32.1 | 62.7 |
+| Flat | .299 → .192 | .321 → .287 | 89.9 → 69.5 | 44.0 → 33.9 | 66.7 → 41.8 |
+| GNN | .222 → .160 | .290 → .267 | 98.5 → 79.8 | 30.2 → 41.2 | 59.6 → 53.5 |
+| Transformer | .218 → .158 | .287 → .267 | 99.3 → 83.6 | 35.4 → 47.3 | 63.0 → 58.1 |
+| Graph + flat | .241 → .164 | .301 → .275 | 86.9 → 79.6 | 38.9 → 34.0 | 63.6 → 47.7 |
+| Attention mean | .209 → .150 | .280 → .262 | 97.8 → 80.5 | 38.3 → 42.6 | 59.7 → 55.0 |
+| Ridge | .792 → .226 | .653 → .300 | 1,088.9 → 86.5 | 27.5 → 33.4 | 83.8 → 45.1 |
+| Extra trees | .310 → .210 | .292 → .277 | 106.1 → 83.7 | 59.5 → 52.2 | 88.6 → 66.3 |
+
+All four networks generalized better to the full program in the first decision. Both attention encoders lost ground on the original menu. At decision six, an unchanged-state baseline with zero intervention effect still beat every fitted method on average effect error. On all 821 openings, union regret after the extra exposure averaged 58.5 for the GNN, 63.1 for the transformer, 51.0 for flat, 54.6 for graph + flat and 50.7 for ridge. The [archive](../evidence/three-graph-elder/opportunity/transitions/crafts-scores.json.gz) includes the 23-way ranks, the three age groups and every input contrast separately.
+
+### Do the models know when extra material labor pays back?
+
+Now compare the triple with the **staff and orders** alternative. A good mean prediction can come from assigning the same response to everyone. We therefore also require both rankings to be correct in the same opening, first at decision one and again at decision six. This additional check followed inspection of the native reversals. Among 613 openings, 121 switched sign and 257 kept the same sign. The others tied at one or both dates. We award no credit for a predicted tie.
+
+| Predictor after production exposure | Mean predicted population change, first → sixth | First MAE | Sixth MAE | Both correct on 121 reversals | Both correct on 257 stable responses |
+|---|---:|---:|---:|---:|---:|
+| Actual | −13.95 → +42.34 | — | — | — | — |
+| Zero | 0 → 0 | 43.92 | 124.62 | 0 | 0 |
+| Flat | +20.37 → +42.30 | 56.56 | 136.12 | 10 | 153 |
+| GNN | +16.54 → +27.12 | 51.07 | 129.06 | 4.5 | 173 |
+| Transformer | +20.72 → +28.67 | 55.98 | 134.87 | 7.5 | 168 |
+| Graph + flat | +27.08 → +52.10 | 57.82 | 137.85 | 8.5 | 164.5 |
+| Attention mean | +18.62 → +27.91 | 53.08 | 131.03 | 6 | 178 |
+| Ridge | +24.74 → +81.20 | 62.78 | 142.95 | 12 | 166 |
+| Extra trees | +2.12 → +11.99 | 51.91 | 129.84 | 32 | 102.5 |
+
+The GNN recovered 4 and 5 reversals, the transformer 7 and 8, and trees 31 and 33. Before production exposure their respective counts were 1 and 6, 20 and 13, and 16 and 23. These counts are conditional on a true reversal. For context, independent fair coin flips would average 30.25 correct reversal pairs and 64.25 stable pairs. A predictor that never changes its ranking can do well on stable cases and miss every reversal. The extra exposure improved stable-pair counts for both networks but left this distinction unresolved.
+
+There is a related inconsistency in the predicted food stock. Adding material gathering shifted mean food by −1,196 units at the first decision and +3,991 by the sixth. The GNN estimated −3,130 and −1,686, the transformer −1,727 and −2,188. Meanwhile mean housing coverage rose .009 and .027, and the welfare indicator rose .068 and .011. These signed averages mix markedly different settlements. The response of the whole program is much easier to recognize than the value of one more input at a particular date.
+
 ### What happens if we keep issuing these orders?
 
 Each rule now recalculates staffing and requests after **every** transition. This gives 63 further six-decision histories, seven rules on the same nine starts. The young cohort again covers the three youngest native-history starts. Population totals cover all three worlds. Work and outputs are sums over six decisions averaged across the three worlds. The last two columns use the closing resident weights and interval measures described [above](#why-does-a-well-fed-village-fall-behind).
