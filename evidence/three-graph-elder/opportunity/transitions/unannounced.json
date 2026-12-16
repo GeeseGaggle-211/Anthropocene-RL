@@ -1,0 +1,162 @@
+{
+  "source": "59cf48b9c49f804cbfb559e82c3c8f039eda0b2145768d2d7b858811bac46d34",
+  "pairs": 36,
+  "horizons": [
+    1,
+    2,
+    3,
+    6
+  ],
+  "limits": {
+    "people": [
+      {
+        "changed": 0,
+        "mae": 0.0,
+        "effectMAE": 0.0,
+        "regret": 0.0,
+        "distinctOptima": 0
+      },
+      {
+        "changed": 0,
+        "mae": 0.0,
+        "effectMAE": 0.0,
+        "regret": 0.0,
+        "distinctOptima": 0
+      },
+      {
+        "changed": 48,
+        "mae": 0.044270833333333336,
+        "effectMAE": 0.04537037037037037,
+        "regret": 0.0,
+        "distinctOptima": 0
+      },
+      {
+        "changed": 377,
+        "mae": 0.6467013888888888,
+        "effectMAE": 0.3824074074074074,
+        "regret": 0.18055555555555555,
+        "distinctOptima": 8
+      }
+    ],
+    "food": [
+      {
+        "changed": 0,
+        "mae": 0.0,
+        "effectMAE": 0.0,
+        "regret": 0.0,
+        "distinctOptima": 0
+      },
+      {
+        "changed": 0,
+        "mae": 0.0,
+        "effectMAE": 0.0,
+        "regret": 0.0,
+        "distinctOptima": 0
+      },
+      {
+        "changed": 567,
+        "mae": 27.031565534907802,
+        "effectMAE": 4.403281906763367,
+        "regret": 0.472661391587717,
+        "distinctOptima": 6
+      },
+      {
+        "changed": 537,
+        "mae": 90.31686451982111,
+        "effectMAE": 19.575859577746794,
+        "regret": 3.0557161254740155,
+        "distinctOptima": 14
+      }
+    ],
+    "foodIn": [
+      {
+        "changed": 0,
+        "mae": 0.0,
+        "effectMAE": 0.0,
+        "regret": 0.0,
+        "distinctOptima": 0
+      },
+      {
+        "changed": 0,
+        "mae": 0.0,
+        "effectMAE": 0.0,
+        "regret": 0.0,
+        "distinctOptima": 0
+      },
+      {
+        "changed": 576,
+        "mae": 26.905511562372,
+        "effectMAE": 3.898089066767359,
+        "regret": 0.5461725489280265,
+        "distinctOptima": 8
+      },
+      {
+        "changed": 576,
+        "mae": 97.81954535811415,
+        "effectMAE": 19.025746055359626,
+        "regret": 4.3348729562412185,
+        "distinctOptima": 23
+      }
+    ],
+    "foodOut": [
+      {
+        "changed": 0,
+        "mae": 0.0,
+        "effectMAE": 0.0,
+        "regret": 0.0,
+        "distinctOptima": 0
+      },
+      {
+        "changed": 0,
+        "mae": 0.0,
+        "effectMAE": 0.0,
+        "regret": 0.0,
+        "distinctOptima": 0
+      },
+      {
+        "changed": 26,
+        "mae": 0.5433659244448417,
+        "effectMAE": 0.579590319407831,
+        "regret": 0.0941945920994461,
+        "distinctOptima": 1
+      },
+      {
+        "changed": 144,
+        "mae": 3.9802995675768864,
+        "effectMAE": 2.6107089177545983,
+        "regret": 1.5556388633112133,
+        "distinctOptima": 6
+      }
+    ],
+    "trades": [
+      {
+        "changed": 0,
+        "mae": 0.0,
+        "effectMAE": 0.0,
+        "regret": 0.0,
+        "distinctOptima": 0
+      },
+      {
+        "changed": 0,
+        "mae": 0.0,
+        "effectMAE": 0.0,
+        "regret": 0.0,
+        "distinctOptima": 0
+      },
+      {
+        "changed": 399,
+        "mae": 0.5138888888888888,
+        "effectMAE": 0.21851851851851853,
+        "regret": 0.0,
+        "distinctOptima": 0
+      },
+      {
+        "changed": 556,
+        "mae": 2.2881944444444446,
+        "effectMAE": 0.5814814814814815,
+        "regret": 0.1527777777777778,
+        "distinctOptima": 11
+      }
+    ]
+  }
+}

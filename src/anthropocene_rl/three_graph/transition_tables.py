@@ -223,12 +223,56 @@ def public_estimates(out):
     (out / "public-food.json").write_text(json.dumps(results, allow_nan=False, indent=2) + "\n")
 
 
+def hidden(left, right):
+    """Equal-weight pair. One prediction and one choice must serve both futures."""
+    if (
+        left.shape != right.shape
+        or left.ndim != 2
+        or not np.isfinite(left).all()
+        or not np.isfinite(right).all()
+    ):
+        raise ValueError("require complete paired outcomes")
+    center = (left + right) * 0.5
+    aware = (left.max(1) + right.max(1)) * 0.5
+    regret = aware - center.max(1)
+    return dict(
+        changed=int((left != right).sum()),
+        mae=report.mean(np.abs(left - right) * 0.5),
+        effectMAE=report.mean(np.abs(report.diff(left) - report.diff(right)) * 0.5),
+        regret=report.mean(regret),
+        distinctOptima=int((regret > 1e-8).sum()),
+    )
+
+
+def limits(out):
+    panel = f.Panel(out, False, True)
+    b = panel.data
+    a, z = panel.town & ~b["switched"], b["switched"]
+    for k in ("key", "state", "request", "hashes", "scheduled", "opening"):
+        np.testing.assert_equal(b[k][a], b[k][z])
+    for i, j in zip(np.flatnonzero(a), np.flatnonzero(z), strict=True):
+        np.testing.assert_equal(panel.edges[i].endpoints, panel.edges[j].endpoints)
+    floors = {}
+    for key in ("people", "food", "foodIn", "foodOut", "trades"):
+        values = b["y"][:, :, :, report.t.INDEX[key]]
+        floors[key] = [hidden(values[a, :, h], values[z, :, h]) for h in range(len(panel.horizons))]
+    (out / "unannounced.json").write_text(
+        json.dumps(
+            dict(source=panel.sha, pairs=int(a.sum()), horizons=panel.horizons, limits=floors),
+            allow_nan=False,
+            indent=2,
+        )
+        + "\n"
+    )
+
+
 def export(out):
     scores = [row for physical in (False, True) for row in verify(out, physical)]
     deployed = deployment(out)
     table(out / "comparison.csv", scores)
     table(out / "deployments.csv", deployed)
     public_estimates(out)
+    limits(out)
     print(len(scores), "comparisons,", len(deployed), "deployments verified")
 
 

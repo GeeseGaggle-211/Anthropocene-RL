@@ -495,3 +495,66 @@ def test_prior_archive_is_losslessly_reindexed_around_the_old_reference():
     y = np.array([0.2, 0.5, 0.9])
     scores = np.array([1.0, -1.0, 1.0])
     assert legacy.rank(y, scores, 0.7) == pytest.approx([0.55, 0.35, -0.15, 2, 0.5])
+
+
+def test_replay_preserves_own_and_peer_effects_and_native_comparison():
+    from anthropocene_rl.three_graph import transition_drift as drift
+
+    y = np.zeros((4, 3, t.D))
+    y[:, :, 0] = [[40, 45, 50], [45, 40, 55], [40, 44, 43], [44, 44, 44]]
+    b = dict(
+        opening=y[:, 0],
+        step=np.array([1, 2, 3, 4]),
+        years=np.ones(len(y)),
+        y=y,
+        hashes=np.array([["a", "b"], ["a", "b"], ["a", "a"], ["b", "b"]]),
+        policy=np.array(["fields"] * len(y)),
+    )
+    z = np.zeros((4, 2, t.D))
+    z[:2, 1, 0] = 0.1
+    result = drift.summarize(b, z, np.ones((1, t.D)))
+    assert result["first"]["observedGain"] == 5
+    assert result["laterChanged"]["predictedPositiveLost"] == 1
+    assert result["laterChanged"]["versusNative"] == -15
+    assert result["laterUnchanged"]["n"] == 2
+    assert result["all"]["unchangedAffected"] == 1
+    assert result["all"]["observedGain"] == 1
+    assert result["all"]["direction"] == pytest.approx(1 / 3)
+    assert result["5"]["state"] is None
+
+
+def test_held_towns_have_identical_initial_public_states_under_both_futures():
+    from anthropocene_rl.three_graph import transition_fit as fit
+    from anthropocene_rl.three_graph import transition_reversals as rev
+
+    panel = fit.Panel(fit.DEFAULT_OUT, False, True)
+    b = panel.data
+    later = b["switched"]
+    early = panel.town & ~later
+    assert panel.n == 893 and early.sum() == later.sum() == 36
+    for name in ("state", "request", "hashes", "scheduled", "key", "owner", "opening"):
+        np.testing.assert_equal(b[name][early], b[name][later])
+    np.testing.assert_equal(b["y"][early, :, 0], b["y"][later, :, 0])
+    imports = b["y"][:, :, :, t.INDEX["foodIn"]]
+    np.testing.assert_equal(imports[early, :, :2], imports[later, :, :2])
+    assert (imports[early, :, 2] != imports[later, :, 2]).any()
+    _, _, allowed = dict(rev.masks(panel))["Farmer_Herder"]
+    assert 0 < allowed[~panel.town].sum() < (~panel.town).sum()
+
+
+def test_hidden_future_bound_is_a_common_prediction_and_a_common_choice():
+    from anthropocene_rl.three_graph import transition_tables as table
+
+    stable = np.array([[6.0, 0.0], [0.0, 6.0]])
+    new = np.array([[2.0, 8.0], [0.0, 6.0]])
+    floors = table.hidden(stable, new)
+    assert floors == {
+        "mae": 1.5,
+        "changed": 2,
+        "effectMAE": 3.0,
+        "regret": 1.5,
+        "distinctOptima": 1,
+    }
+    np.testing.assert_equal(table.hidden(stable, stable)["mae"], 0)
+    with pytest.raises(ValueError):
+        table.hidden(stable, new[:1])

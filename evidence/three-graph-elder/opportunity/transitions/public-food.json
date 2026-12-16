@@ -1,0 +1,138 @@
+{
+  "maps": {
+    "produced": {
+      "n": 13072,
+      "inBand": 1838,
+      "midpointError": 60276.20131996358,
+      "effects": {
+        "n": 12255,
+        "active": 6215,
+        "correct": 375,
+        "tied": 5652,
+        "direction": 0.06033789219629927,
+        "error": 3323.6691418029714,
+        "size": 3185.7867165774774,
+        "predicted": 317.47752867935395,
+        "quietResponse": 68.1536288685729
+      }
+    },
+    "food": {
+      "n": 13072,
+      "inBand": 2430,
+      "midpointError": 20416.322260460067,
+      "effects": {
+        "n": 12255,
+        "active": 4440,
+        "correct": 198,
+        "tied": 4173,
+        "direction": 0.0445945945945946,
+        "error": 2616.080304213823,
+        "size": 2487.775626572944,
+        "predicted": 167.2644771679899,
+        "quietResponse": 134.16658825783512
+      }
+    }
+  },
+  "towns": {
+    "produced": {
+      "n": 576,
+      "inBand": 293,
+      "midpointError": 97.23112393357833,
+      "effects": {
+        "n": 540,
+        "active": 248,
+        "correct": 45,
+        "tied": 203,
+        "direction": 0.1814516129032258,
+        "error": 21.2761321276797,
+        "size": 22.322700524738018,
+        "predicted": 10.177777492091122,
+        "quietResponse": 0.6575342574757969
+      }
+    },
+    "food": {
+      "n": 576,
+      "inBand": 510,
+      "midpointError": 220.13899049219174,
+      "effects": {
+        "n": 540,
+        "active": 260,
+        "correct": 10,
+        "tied": 249,
+        "direction": 0.038461538461538464,
+        "error": 33.64920514371237,
+        "size": 22.6410520048023,
+        "predicted": 13.511109850597968,
+        "quietResponse": 0.0
+      }
+    }
+  },
+  "native": {
+    "produced": {
+      "n": 3168,
+      "inBand": 386,
+      "midpointError": 75238.60142923743,
+      "effects": {
+        "n": 2970,
+        "active": 1343,
+        "correct": 112,
+        "tied": 1213,
+        "direction": 0.08339538346984364,
+        "error": 1311.18834665464,
+        "size": 1256.4953154968994,
+        "predicted": 290.6504153934013,
+        "quietResponse": 13.216958796066137
+      }
+    },
+    "food": {
+      "n": 3168,
+      "inBand": 477,
+      "midpointError": 28810.02292755508,
+      "effects": {
+        "n": 2970,
+        "active": 928,
+        "correct": 85,
+        "tied": 838,
+        "direction": 0.09159482758620689,
+        "error": 2239.2359409119326,
+        "size": 2193.320889477348,
+        "predicted": 100.37978200904638,
+        "quietResponse": 71.2713003689737
+      }
+    }
+  },
+  "visited": {
+    "produced": {
+      "n": 9904,
+      "inBand": 1452,
+      "midpointError": 55490.1670362217,
+      "effects": {
+        "n": 9285,
+        "active": 4872,
+        "correct": 263,
+        "tied": 4439,
+        "direction": 0.05398193760262726,
+        "error": 3967.4029018019514,
+        "size": 3802.910621931201,
+        "predicted": 326.05873777566825,
+        "quietResponse": 88.40786911511005
+      }
+    },
+    "food": {
+      "n": 9904,
+      "inBand": 1953,
+      "midpointError": 17731.422854830318,
+      "effects": {
+        "n": 9285,
+        "active": 3512,
+        "correct": 113,
+        "tied": 3335,
+        "direction": 0.032175398633257406,
+        "error": 2736.621796837045,
+        "size": 2581.9630869040075,
+        "predicted": 188.65893539330622,
+        "quietResponse": 156.41363102053302
+      }
+    }
+  }
+}
