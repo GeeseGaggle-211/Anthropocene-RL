@@ -823,3 +823,31 @@ We let every owner choose the order with the highest forecast population for its
 The varied GNN's 600-year ratios across Continents, Pangaea and Archipelagos were .933, 1.146 and 1.361. The transformer's were 1.082, .999 and 1.389. Both improved on continuity twice, with much of their mean gain from the same archipelago. Across methods, 31 of 42 choices beat continuity at 600 years. **Every selector's geometric mean exceeded one.** This prompted a check on the strength of continuity.
 
 Forecast accuracy and realized play diverged. Counting each opening lineage once, the selected 600-year population forecasts missed by 319 people for the varied GNN and 304 for the varied transformer. The single-strategy ridge forecast more than 20 million people for Continents where 7,403 ended up living. And simply adding each owner's **actual** outcome under its chosen option from the original profiles gave the wrong total in all 42 trials at 600 years. The mean absolute discrepancy was 550 people and the maximum 1,966. Different local predictions can assume incompatible actions by neighboring villages. Settle the proposed joint profile before treating a sum of local outcomes as attainable.
+
+### Would an ordinary opening have done as well?
+
+The [calendar controls](../evidence/three-graph-elder/opportunity/transitions/calendar-anchors.json.gz) compare the same three worlds at exactly the same elapsed times. For each of the 16 options we let every village issue that named option first. We replayed the six styles without rotating them across owners and verified that the other ten profiles already had the same submissions. We also ran native once before handing off to the same public rule, and native throughout. All 54 paths reached the three thresholds. They comprise 1,944 settled turns, including the 30 reused histories. The original native request path matched the previous live run for one and six steps respectively.
+
+Population ratios below are geometric means against **native throughout**. A column grades the selector aimed at that threshold. The last two columns show welfare per person-year through the 600-year crossing, averaged over the three worlds, and the 600-year population for each world. The uniform row takes the average across the 16 shared programs within each world before comparing populations. No regularity across seeds can be inferred from these three histories.
+
+| Opening, then public continuation unless indicated | 100 | 300 | 600 | Welfare | Continents / Pangaea / Archipelagos |
+|---|---:|---:|---:|---:|---:|
+| Native throughout | 1.000 | 1.000 | 1.000 | .8098 | 58,494 / 48,344 / 51,942 |
+| Native first | .358 | .167 | .138 | .0289 | 6,082 / 4,512 / 14,199 |
+| Continuity | .288 | .150 | .140 | .0091 | 6,856 / 6,508 / 8,950 |
+| Uniform shared program | .290 | .154 | .148 | .0073 | 6,965 / 6,626 / 10,255 |
+| Fields | .329 | .183 | .187 | .0041 | 8,561 / 8,278 / 13,478 |
+| Commons | .311 | .186 | .169 | .0032 | 7,497 / 7,017 / 13,591 |
+| Varied flat | .310 | .169 | .163 | .0054 | 7,286 / 6,387 / 13,786 |
+| Varied GNN | .315 | .168 | .158 | .0035 | 6,399 / 7,461 / 12,180 |
+| Varied transformer | .313 | .159 | .160 | .0041 | 7,418 / 6,500 / 12,430 |
+| Varied graph + flat | .330 | .179 | .141 | .0085 | 6,981 / 5,003 / 11,666 |
+| Varied attention mean | .315 | .169 | .147 | .0050 | 6,288 / 6,411 / 11,479 |
+| Varied ridge | .317 | .174 | .167 | .0037 | 7,365 / 6,614 / 13,977 |
+| Varied extra trees | .313 | .168 | .161 | .0096 | 8,809 / 6,316 / 11,050 |
+
+**The continuation changed the result profoundly.** With native first in both comparisons, changing just the remaining policy left 13.8% of native population by the last crossing. A large difference from native throughout therefore cannot be assigned to a forecaster that chooses only the first action.
+
+* Under the common follow-up rule, none of the 42 method-by-world results beat native first for population at 100 years. At 600 years 28 did. None beat native first for accumulated welfare at any of the three horizons. A population proxy would hide this separation.
+* At 600 years the varied GNN and transformer reached 107.1% and 108.2% of the uniform program baseline. They reached just 84.8% and 85.6% of a fixed fields opening. Both fields and commons exceeded every selector on geometric population at 300 and 600 years. The controls are shown after inspecting the deployment results. The linked data includes every script.
+* Replacing the **opening** and then playing the game with native decisions is a different experiment. It is needed to decide whether these rankings transfer to a stronger continuation.

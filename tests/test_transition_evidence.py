@@ -693,3 +693,57 @@ def test_housing_scores_preserve_the_full_program_and_count_changed_orders_only_
                 assert trial["pairs"][k]["changed"][0]["openings"] == n
             else:
                 assert "changed" not in trial["pairs"][k]
+
+
+def test_calendar_native_and_fixed_script_controls():
+    from anthropocene_rl.three_graph import transition_anchors as anchor
+
+    data = evidence("calendar-anchors")
+    deployed = evidence("calendar-distance")
+    assert data["distance"] == f.data.digest(out / "calendar-distance.json.gz")
+    assert len(data["keys"]) == 3
+    trajectories = {(q["key"], q["program"]): q for q in data["trajectories"]}
+    assert len(trajectories) == len(data["trajectories"]) == 3 * 18
+    results = data["results"]
+    assert set(results) == set(anchor.ALL) | {"uniform"} | set(deployed["results"])
+    for j, key in enumerate(data["keys"]):
+        reference = trajectories[key, "hold"]
+        a, b = (trajectories[key, k] for k in anchor.NATIVE)
+        assert a["steps"][0] == b["steps"][0]
+        for k in anchor.ALL:
+            q = trajectories[key, k]
+            for field in ("checkpoint", "start", "year", "initial"):
+                assert q[field] == reference[field]
+            day = q["start"]
+            people = sum(q["initial"].values())
+            owners = sorted(map(int, q["initial"]))
+            elapsed = 0
+            for step in q["steps"]:
+                assert day == step["start"] and step["duration"] > 0 and elapsed < 600
+                assert sorted(step["active"]) == owners
+                owners = sorted(step["after"])
+                day += step["duration"]
+                people += step["flows"]["births"] - step["flows"]["deaths"]
+                assert people == sum(step["people"].values())
+                elapsed = (day - q["start"]) / q["year"]
+            for h in anchor.cal.YEARS:
+                rows = results[k][str(h)]["worlds"]
+                assert anchor.summarize(q["steps"], q["start"], q["year"], h) == rows[j]
+            if q["error"]:
+                assert q["error"]["at"] == len(q["steps"]) + 1 and elapsed < 600
+            else:
+                assert elapsed >= 600 or not owners
+    for year in map(str, anchor.cal.YEARS):
+        for j in range(len(data["keys"])):
+            rows = [results[k][year]["worlds"][j] for k in anchor.p.HELD]
+            assert len(rows) == 16
+            assert results["uniform"][year]["worlds"][j] == anchor.average(rows)
+        for name, slices in results.items():
+            row = slices[year]
+            for policy, item in row["versus"].items():
+                assert item == anchor.stats(row["worlds"], results[policy][year]["worlds"])
+            if name in deployed["results"]:
+                left = row["versus"]["hold"]
+                right = deployed["results"][name][year]["vsHold"]
+                assert left["n"] == right["n"] == 3
+                assert left["ratios"] == right["ratios"]
