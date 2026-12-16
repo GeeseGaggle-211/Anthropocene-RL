@@ -23,9 +23,12 @@ available; the sections below describe their historical bring-up stages.
 
 The opt-in [Three-Graph Elder](docs/THREE_GRAPH_ELDER.md) uses the
 [common simulator interface](docs/DECISION_INTERFACE.md). Start with
-[public forecasts and repeated play](docs/THREE_GRAPH_FORECAST_RESULTS.md)
-for the comparison of graph, flat and combined networks, simpler
-predictors and native play. The [experiment index](docs/THREE_GRAPH_RESULTS.md)
+[learning the consequences of orders](docs/THREE_GRAPH_TRANSITION_RESULTS.md)
+for a comparison of graph, transformer, flat and combined networks,
+simple predictors and native play. It tests six economic strategies,
+changing suppliers and the effects of orders over time. See the
+[earlier forecast study](docs/THREE_GRAPH_FORECAST_RESULTS.md)
+for the shared decoder. The [experiment index](docs/THREE_GRAPH_RESULTS.md)
 links the individual protocols. These local diagnostics leave the
 earlier training gates and default policy unchanged.
 

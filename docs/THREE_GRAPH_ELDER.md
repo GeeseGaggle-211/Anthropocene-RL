@@ -4,6 +4,8 @@ This is the direct-control implementation of the [December 2026 Three-Graph Elde
 
 **No release gate has been cleared.** The production policy heads remain untrained. The first experiment below tested the public encoder and two prediction tasks. The [economic pretraining results](THREE_GRAPH_RESULTS.md) cover separate supervised proposal heads, opportunity costs, trade, technology, generated worlds and actual native outcomes.
 
+The [state prediction study](THREE_GRAPH_TRANSITION_RESULTS.md) compares public order-conditioned forecasts from a semantic transformer, the Elder's graph attention, flat and combined networks and simpler controls. The [protocol](THREE_GRAPH_STATE_PREDICTION.md) explains why the diagnostic transformer and fixed proposal selectors use the same simulator build as the graph encoder.
+
 ## Running the checks
 
 Build `Tools/DecisionHost` in Release with .NET 8. Set `ANTHROPOCENE_DECISION_HOST` to the full DLL path with dotnet on PATH. Use this repository's training and development dependencies. Python 3.12 and Torch 2.14.1+cpu were used locally.

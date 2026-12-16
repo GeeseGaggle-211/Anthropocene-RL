@@ -1,5 +1,7 @@
 # What the Elder learned about competing resources
 
+The [next-state study](THREE_GRAPH_TRANSITION_RESULTS.md) tests learning from varied economic strategies, changing trade partners and combinations of production decisions. It follows descendants across physical years and checks predictions in repeated play.
+
 See [what public forecasts teach the Elder](THREE_GRAPH_FORECAST_RESULTS.md)
 for the action-level experiments, comparisons with simpler methods,
 and the size of the gap that persists even with perfect selection.

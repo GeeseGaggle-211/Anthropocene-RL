@@ -1,5 +1,7 @@
 # What public forecasts teach the Elder
 
+For the follow-up comparing a transformer and a GNN on the consequences of several economic strategies, see [Can the Elder learn what its orders do?](THREE_GRAPH_TRANSITION_RESULTS.md). That study uses new interventions, continuation rules and evaluation panels.
+
 **A forecast helps most when it describes the consequence of the
 specific decision under consideration.** Changing the workforce,
 reordering two jobs and reducing a herd target each require a different

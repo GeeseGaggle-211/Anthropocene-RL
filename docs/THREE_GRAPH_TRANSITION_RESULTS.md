@@ -1,0 +1,428 @@
+# Can the Elder learn what its orders do?
+
+**Several strategies helped every neural model distinguish the effects of orders.** On the same 821 map openings, both initializations of each of the four networks improved their one-decision state error, intervention error and population choices. The evidence for generalizing to new combinations is weaker. In particular, transferring a crew between farming and herding was much harder than distinguishing two complete economic programs. The ability to match a later outcome to an order faded as time passed.
+
+These are local supervised experiments on [the common simulator interface](https://github.com/GeeseGaggle-211/Anthropocene/tree/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2). The [protocol](THREE_GRAPH_STATE_PREDICTION.md) gives the schedules, data flow, code, limitations and replay commands. The [evidence guide](../evidence/three-graph-elder/opportunity/transitions/README.md) links the underlying measurements, including the two initializations separately. The [preceding study](THREE_GRAPH_FORECAST_RESULTS.md) used a different policy and action generator.
+
+## How we varied the teachers
+
+The rules generate possible decisions. The simulator supplies the targets. No model sees a teacher ID or gets credit for copying a teacher. The networks predict the resulting economic and demographic state for a proposed order, including trade terms. They also learn differences between two orders from the same opening. One output can therefore be checked against several kinds of evidence.
+
+| Intervention source | Economic intent | Examples of controls when available |
+|---|---|---|
+| Continuity | Preserve staffing and feasible work | Reconstruct explicit work and prices, keep permitted upkeep, reset some standing instructions |
+| Single strategy | Cover shortfalls, otherwise build | Shift to fields and tools under stress or builders, materials and housing otherwise. Vary the transfer from 6% to 26% in six strengths. |
+| Fields | Cultivation and water | Farmers, farm tools, canals and traction |
+| Pastoral | Manage a herd | Herders, breeding, livestock bids, away pasture and access terms |
+| Water | Fishing and fallback gathering | Fishers, grounds, tools, weirs and exploitation shares |
+| Capital | Concentrate construction | Housing and kiln work, canal requests, centralized civic focus, restricted immigration, discourage fission |
+| Commons | Support collective services | Stewards, sanitation and civic upkeep, communal focus, open immigration, encourage fission |
+| Merchant | Earn through materials and exchange | Wood and stone, tools, expeditions, livestock sales and higher willingness to pay for food |
+
+Policy details are in [the public scripts](../src/anthropocene_rl/three_graph/transition_policies.py). Assignments transfer actual available workers. If a recipient, project or site cannot be used, the program may differ elsewhere or produce the same request as continuity. The simulator still settles trades, applies productive limits, consumes inputs and executes migration and fission. The [governance](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/CivicGovernance.cs#L8-L9) and [fission](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/Fission.cs#L10) options are requests. A civic orientation does not determine eventual inequality.
+
+The **narrow** curriculum offers continuity plus the single strategy at all six strengths. The **varied** curriculum uses continuity plus the six named styles, rotating the same strengths. This changes the correlation among actions, the strategic range and the outcomes seen in training. A difference between the two cannot be attributed to the number of teacher identities alone.
+
+* Each fit sees seven proposals at the same 1,283 openings. That is 8,981 slots per curriculum, with 8,979 distinct narrow and 8,980 distinct varied requests within openings. After public compression, the counts are 8,936 and 8,978. Some movement destinations collapse to the same record.
+* Both include farming, gathering, fishing, husbandry, production and trade. On the initial map branches the varied scripts generated 725 founder records with expedition delivery and 19 with traction use. Both counts were zero for the narrow collection. There was no observed livestock exchange in the primary fitting runs, even with later intervals included. The [cattle test](#how-much-do-purchase-examples-help) examines that gap directly.
+* Inspection uses a common 16-way menu, including four individual job transfers, two price edits, work suspension and a new mixed program. The 821 map and 72 town observations give 14,288 slots. There are 13,110 distinct requests within openings and 13,106 distinct public encodings. We keep the 1,178 requests identical to continuity in their original positions.
+* Across fitting and inspection there were 3,288 joint branches with 19,728 successful settlements of a simultaneous turn. The two fit curricula share the continuity trajectory. The four prefixes per map opening use three more decisions under native or previously frozen graph, flat and combined controllers. All 108 historical comparison points on the inspection maps replayed, including 81 from the learned prefixes. The subsequent intervention and future policy are new.
+* On maps the intervention changes multiple owners' orders simultaneously. The six bundled strategies rotate independently by owner. A local option can label a different physical profile for each owner. The town forks and selected single-village forks isolate changes to one owner's first request. The continuation after that first request follows the same public rule on the state actually reached. Later orders can differ.
+
+Every supervised neural fit used the same 768 updates, 16 whole menus per batch, paired optimizer seeds 73 and 79 and final weights. Historical starts and simulation fits used the same two seed identities. Seed 83 is reused for inspection, including an additional geography. These measurements share histories, villages and futures. They cannot establish readiness or select a model. There was no reward optimization, PPO, critic training, model search, simulator modification or release of confirmation seeds.
+
+## Predicting outcomes versus making a decision
+
+There are 45 targets per horizon. They include stocks, production, trade, demographics, pasture, institutional indicators and welfare. Errors below use changes from the opening in standardized inverse-hyperbolic-sine units. **State error** measures a forecast of an outcome. **Effect error** measures the difference from the continuity forecast against the realized difference from continuity. **Retrieval** asks which of the 16 predictions is closest to an observed next state on its available fields. Tied nearest predictions share credit. Uniform retrieval is 6.25%.
+
+**Population regret** is the number of people missed relative to the best offered alternative at that horizon, including descendants. The predictor picks the largest standardized population forecast, with the first exact maximum winning. This is a ranking probe. It gives no reward for imitating the native planner. On maps, each alternative was settled as part of a whole profile. Adding together the best local outcomes can give an infeasible village combination.
+
+All neural and tree entries below average **metrics** over two paired fits. In repeated play we instead average the **scores** before taking an action. The GNN uses the Elder's directed sparse attention. The transformer uses position-free semantic self-attention. They share public record content and forecast targets, with explicit endpoint pairs additionally available to the graph. The combined model fuses the graph and flat pathways in one network. The attention mean averages transformer and GNN predictions without another fit. The [model definitions](../src/anthropocene_rl/three_graph/transition_model.py) are small diagnostic encoders. They do not include the recurrent transformer in [learner PR #15](https://github.com/GeeseGaggle-211/Anthropocene-RL/pull/15), a learned action sampler or an institutional memory update.
+
+### One decision on the maps
+
+Read each arrow as narrow → varied. Lower error and regret are better. The rightmost column divides each opening's regret by its own starting population before averaging. The [per-origin table](../evidence/three-graph-elder/opportunity/transitions/map-origins.csv) also gives pooled rates. A decision on these maps lasts 13.14–20.00 simulated years.
+
+| Predictor | State error | Effect error | Retrieval | Regret in people | Regret per 100 |
+|---|---:|---:|---:|---:|---:|
+| Flat MLP, 607,700 parameters | .266 → .252 | .1127 → .0967 | 10.9 → 23.2% | 74.24 → 51.85 | 7.57 → 6.57 |
+| GNN, 84,930 | .244 → .230 | .0944 → .0817 | 16.8 → 25.6% | 86.00 → 38.28 | 9.50 → 5.82 |
+| Transformer, 74,554 | .241 → .223 | .0956 → .0809 | 18.3 → 26.4% | 63.33 → 44.59 | 7.67 → 6.68 |
+| Graph + flat, 669,282 | .246 → .224 | .1017 → .0845 | 15.3 → 26.6% | 91.22 → 43.56 | 8.22 → 6.13 |
+| Attention mean | .228 → .212 | .0903 → .0762 | 18.6 → 27.3% | 80.99 → 46.07 | 8.55 → 5.99 |
+| Extra trees | .268 → .256 | .1131 → .1063 | 8.8 → 17.6% | 78.32 → 69.88 | 7.75 → 7.24 |
+| Ridge | .720 → .383 | .5800 → .1615 | 9.7 → 18.9% | 63.71 → 33.60 | 7.47 → 6.18 |
+| Action-blind ridge | .410 → .394 | .0832 | 6.25% | 39.87 | 8.54 |
+| Fit mean | .370 → .389 | .0832 | 6.25% | 39.87 | 8.54 |
+| Persistence | .358 | .0832 | 6.25% | 39.87 | 8.54 |
+| Uniform choice | — | — | — | 70.29 | 9.14 |
+
+**The models learned order-specific information.** Reassigning the varied forecasts at random among the 15 alternatives within each opening increased the GNN's effect error from .0817 to .1345 and the transformer's from .0809 to .1319. The attention mean moved from .0762 to .1290. Predicting zero effect scored .0832. The latter comparison is much tougher because many changes have a very small effect or none. The attention mean's improvement over zero was about 8.4%.
+
+**Lower forecast error did not guarantee lower regret.** Ridge predicted one-step population with mean absolute error of 99.06 people, compared with 78.03 for the GNN and 74.00 for the transformer. Yet it lost fewer people in the mean ranking comparison. The ranking changes again when giving equal weight to a percentage point in a small or large village. Across the nine geography-by-start groups, varied pretraining reduced regret per 100 for the GNN in eight and for the transformer in seven, averaging their two fits within each group. Group counts describe these worlds only.
+
+**Most proposals left first-step population unchanged.** Among 12,315 map comparisons with continuity, only 3,525 changed first-step population by one person or more. Of these the GNN predicted the direction correctly in 55.6% → 63.8% and the transformer in 52.7% → 61.2%. The varied flat and combined predictors both reached about 66.4%. Direction gives no credit for a tie. A constant prediction picks continuity under the first-maximum convention and receives zero directional credit on changes.
+
+### What survived the passage of time?
+
+Figures below use the varied fits. The same map population comparisons move from 3,525 active first-step effects to 8,431 at the sixth step. An observed action becomes harder to recover from later states even as more actions have detectable consequences. A food stock, a birth count and a past trade can retain different amounts of information about the same early choice.
+
+| Decisions after order | 1 | 2 | 3 | 6 |
+|---|---:|---:|---:|---:|
+| Median elapsed map years | 17.03 | 33.90 | 50.60 | 99.76 |
+| GNN retrieval | 25.6% | 21.5% | 17.8% | 12.7% |
+| Transformer retrieval | 26.4% | 21.2% | 17.7% | 12.5% |
+| Attention mean retrieval | 27.3% | 22.0% | 18.1% | 12.9% |
+| GNN effect error | .0817 | .1161 | .1350 | .1809 |
+| Transformer effect error | .0809 | .1170 | .1356 | .1814 |
+| Attention mean effect error | .0762 | .1122 | .1312 | .1774 |
+| Zero-effect error | .0832 | .1119 | .1273 | .1686 |
+| Continuity regret, people | 39.87 | 109.15 | 155.40 | 245.07 |
+| Flat regret | 51.85 | 95.99 | 130.23 | 252.89 |
+| GNN regret | 38.28 | 92.91 | 155.46 | 266.46 |
+| Transformer regret | 44.59 | 91.14 | 159.72 | 289.02 |
+| Graph + flat regret | 43.56 | 95.75 | 133.20 | 264.45 |
+| Attention mean regret | 46.07 | 104.49 | 161.27 | 273.02 |
+| Ridge regret | 33.60 | 89.77 | 140.24 | 245.93 |
+| Tree regret | 69.88 | 148.00 | 215.29 | 313.65 |
+| Uniform regret | 70.29 | 145.26 | 207.54 | 308.93 |
+
+The six-decision GNN and transformer still beat randomly reassigning their predictions (.1976 and .1971 effect error respectively). Both lose on average effect error to predicting no effect. Both still forecast the state better than persistence (.371 and .370 versus .493). Their population regret is higher than continuity in absolute headcount, yet lower when averaging per 100 residents across openings (37.39 and 38.41 versus 43.08). Evaluation weights matter.
+
+The starts also differ. The maps contribute 210 openings at year 180, 303 around years 458–461 and 308 around years 907–914. Median linked populations are 134, 830 and 1,409. Varied GNN first-step regrets at these dates are 2.06, 30.60 and 70.54 people. Transformer regrets are 3.00, 29.34 and 87.96. Continuity gives 8.11, 38.18 and 63.18. The oldest starts can reverse the apparent value of acting.
+
+### Which parts of pretraining helped?
+
+The table compares matched diagnostics on the varied training set. "State only" still sees the request and predicts its future. It drops the explicit loss on the difference versus continuity. "Next only" trains on the first settlement. "No bands" removes the simulator's projections for both orders. Errors and crew direction rates are for one decision. The two numbers on the right are separate initializations.
+
+| Encoder and loss | State error | Effect error | Population direction on crew edits | Regret 73 | Regret 79 |
+|---|---:|---:|---:|---:|---:|
+| GNN, joint | .230 | .0817 | 60.1% | 39.74 | 36.83 |
+| GNN, next only | .224 | .0819 | 52.4% | 54.11 | 58.38 |
+| GNN, state only | .226 | .0833 | 54.2% | 54.71 | 49.10 |
+| GNN, no bands | .242 | .0886 | 52.6% | 57.35 | 47.17 |
+| Transformer, joint | .223 | .0809 | 55.9% | 49.81 | 39.38 |
+| Transformer, next only | .225 | .0775 | 59.7% | 38.09 | 35.23 |
+| Transformer, state only | .227 | .0859 | 52.2% | 77.15 | 47.12 |
+| Transformer, no bands | .241 | .0897 | 51.5% | 168.05 | 33.75 |
+
+Explicit contrasts improve first-step choices for both attention models relative to state loss alone on both seeds. Training beyond one decision helps the GNN's first-step ranking and hurts the transformer's here. Supplying the coarse projections reduces aggregate effect error for both. Check the transformer without bands before attributing an average ranking gain to both seeds.
+
+The [public outlook](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/ElderOutlook.cs#L8-L24) uses powers of two around a local estimate. These bands carry no promised statistical coverage. They use [staffing and local quantities](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/ElderOutlook.cs#L86-L159). Our measured outcome includes simultaneous settlement and linked descendants. Of 13,072 available map comparisons with a public food band, 1,838 produced amounts inside it. In 5,652 of 6,215 material changes from continuity, the projected production midpoint did not change. In the ordinary towns 293 of 576 actual production amounts fell inside the band and 510 of 576 final stocks did. The [band checks](../evidence/three-graph-elder/opportunity/transitions/public-food.json) explain why an advisory input can help while making a poor substitute for outcome supervision.
+
+## Can the models recognize a change in opportunity cost?
+
+The varied models see whole programs during training. At inspection a separate menu contains continuity plus **only** four job shifts toward Farmer, Herder, Fisher or Gatherer. The same script can produce different transfers given the jobs present. Deploying a fishing crew can also require a ground.
+
+| Model | Whole-program effect error, narrow → varied | Crew effect error, narrow → varied | Crew population regret, narrow → varied |
+|---|---:|---:|---:|
+| Flat | .1749 → .1358 | .0458 → .0417 | 54.39 → 11.69 |
+| GNN | .1446 → .1167 | .0376 → .0364 | 54.85 → 15.04 |
+| Transformer | .1432 → .1136 | .0392 → .0337 | 47.79 → 23.59 |
+| Graph + flat | .1562 → .1203 | .0418 → .0378 | 88.73 → 18.07 |
+| Attention mean | .1378 → .1085 | .0368 → .0335 | 60.72 → 14.29 |
+| Ridge | .8475 → .1793 | .2365 → .0911 | 21.06 → 17.38 |
+| Extra trees | .1693 → .1333 | .0404 → .0331 | 17.55 → 17.42 |
+| Zero effect, choose continuity | .1305 | .0298 | 14.74 |
+
+The error reduction is greater for the bundled programs. All models still miss the zero-effect error benchmark on crew edits. The fitted models can have very different rankings even when their crew effect errors are close. Choosing uniformly misses 34.57 people on this menu.
+
+### Equal workers from the same job
+
+Take only proposals that really transfer the same positive number of people from the same donor occupation. For each comparison, rank the openings by the predicted difference in outcome. The AUC is the probability that an opening favoring the second choice ranks above one favoring the first, with half credit for equal scores. A constant preference scores .5 when both signs occur. This test uses the **varied** fits. It measures conditional ranking and complements absolute error and realized regret.
+
+| First-decision outcome | Second choice better / worse | Flat | GNN | Transformer | Graph + flat | Ridge |
+|---|---:|---:|---:|---:|---:|---:|
+| Farmer vs Herder, population | 10 / 20 | .752 | .593 | .623 | .833 | .650 |
+| Farmer vs Herder, production | 37 / 45 | .520 | .636 | .557 | .791 | .535 |
+| Farmer vs Fisher, population | 46 / 27 | .514 | .506 | .488 | .517 | .506 |
+| Farmer vs Fisher, production | 99 / 55 | .595 | .565 | .557 | .493 | .417 |
+| Whole fields vs pastoral program, population | 189 / 173 | .829 | .778 | .694 | .796 | .811 |
+
+There were 122 comparable farmer and herder pairs, 170 farmer and fisher pairs and only 12 farmer and gatherer pairs. For that last pair just one population difference was material. Its population AUC is undefined. The last row provides context across all 821 openings and has different controls and amounts. The farming and herding bundles change prices and technology-dependent requests as well as staffing.
+
+**A good rank can still make expensive mistakes.** On farmer versus herder population, the combined predictor missed 4.16 people per comparable opening. The better fixed side in hindsight missed 2.52. The model favors the better option in a fraction of cases without necessarily knowing which losses are large.
+
+Of 29 farm and herd comparisons with material population differences at both the first and sixth decisions, 11 reversed direction. The varied GNN identified both signs on 5 and 0 of those 11, the transformer on 3 and 5, graph + flat on 0 and 3, and flat on 0 and 1. This test counts the two fits separately. For the richer whole-program comparison 135 switched. The GNN averaged 23 correct reversals and the transformer 35. Simultaneous peers can contribute. Neither panel directly identifies a specific cultivation threshold or isolates marginal soil quality. The [targeted farm and herd study](THREE_GRAPH_FARM_HERD.md) varies those constraints directly.
+
+## Transfer to earlier proposal menus
+
+We checked the public views, each request, its plan forecast and the native outcome against the [earlier archive](THREE_GRAPH_PREVIEW.md#selecting-the-highest-score). There are 384 decisions, with 240 map and 144 town decisions. The short lists contain 4,595 original proposals. The extended lists contain 10,424 proposals, including explicit crew and project alternatives. The old menus use different opening dates, first peer orders and continuation semantics. Only first-step linked population divided by opening population is compared. This is a retrospective comparison on the reused inspection seed.
+
+For the new models, calculating a request difference uses a reference. We use the old `keep-3` proposal and its public projection. This entails one additional public query outside the original short list at 381 of 384 decisions. It never makes that proposal eligible when it is outside the list. No realized reference outcome enters the forecast. For this transfer check exact top ties share equal credit, matching the earlier evaluation.
+
+| Predictor | Original regret per 100, narrow → varied | Extended regret per 100, narrow → varied |
+|---|---:|---:|
+| Flat | 5.89 → 6.71 | 7.23 → 4.99 |
+| GNN | 7.06 → 7.84 | 8.07 → 6.75 |
+| Transformer | 9.40 → 8.76 | 9.34 → 6.49 |
+| Graph + flat | 9.32 → 6.49 | 10.20 → 4.92 |
+| Attention mean | 8.68 → 7.65 | 9.35 → 6.28 |
+| Ridge | 6.85 → 7.38 | 6.36 → 6.53 |
+| Extra trees | 8.51 → 6.79 | 9.30 → 6.43 |
+| Uniform or action-blind | 8.72 | 7.41 |
+| Earlier flat policy, trained on the earlier distribution | 2.97 | 1.53 |
+| Earlier graph policy | 3.92 | 2.12 |
+| Earlier combined policy | 3.46 | 1.74 |
+
+All four neural models improved with varied experience on the extended menus. For short menus the GNN and flat model got worse. The earlier distribution-specific policies still had a substantial advantage. Their absolute-forecast and opportunity-cost comparisons are retained in [the score archive](../evidence/three-graph-elder/opportunity/transitions/prior-scores.json.gz).
+
+Even a perfect choice among the original proposals averaged 107.86 closing people per 100 starting residents, versus 109.25 for the separate native benchmark. The extended menu reached 109.63 in hindsight. A limited proposal set and inaccurate choices can both matter. None of these scores shows that an actor can generate the necessary programs without a menu.
+
+## How much is due to other villages?
+
+We repeated the original 16-way comparison at the nine native-history map openings, with the richest and median ranks in number of distinct public interventions. These **18 owners are deliberately selected**. In one branch all other owners submit continuity. In another they submit their part of the original joint profile. The focal village's opening public inputs, forecasts, orders and scores are identical. All later choices use the same rule, reacting to the state reached. The [single-village file](../evidence/three-graph-elder/opportunity/transitions/unilateral.npz) gives both the focal results and the indices into the original panel.
+
+| Varied fit | Effect error after one decision, isolated / joint | Population regret, isolated / joint | Effect error after six, isolated / joint | Population regret after six, isolated / joint |
+|---|---:|---:|---:|---:|
+| Flat | .0875 / .0894 | 58.58 / 58.11 | .1219 / .1304 | 163.97 / 174.17 |
+| GNN | .0771 / .0792 | 64.14 / 64.08 | .1107 / .1200 | 124.53 / 137.17 |
+| Transformer | .0752 / .0773 | 62.86 / 63.25 | .1122 / .1214 | 172.36 / 172.92 |
+| Graph + flat | .0793 / .0813 | 45.31 / 44.22 | .1178 / .1267 | 133.81 / 146.97 |
+| Attention mean | .0713 / .0734 | 62.69 / 63.36 | .1070 / .1164 | 123.72 / 131.06 |
+| Ridge | .1615 / .1634 | 61.94 / 62.17 | .1715 / .1792 | 163.06 / 164.89 |
+| Predict no effect and choose continuity | .0715 / .0737 | 64.50 / 65.28 | .0954 / .1052 | 199.50 / 220.06 |
+
+Changing peers altered 28 of 270 nonreference population outcomes after one decision and 62 after six. The mean absolute difference rose from 0.69 to 12.53 people. Joint settlement retained the sign of 89 of 96 material isolated effects at one decision and 142 of 157 at six. Holding peers fixed did little to resolve the immediate prediction errors here. The later losses are increasingly sensitive to the joint path.
+
+## Repeated play against the simulator
+
+Every live controller starts from the same nine native histories, spanning three map types and three dates. At each of six boundaries every surviving owner, including new daughters, receives a new public menu. The learned selectors take the largest **one-step** population score. We average the two trained scores before selecting, using a single fit for ridge. The simulator resolves each entire joint choice. No local hindsight maxima enter the rollout. This is a greedy test of the supervised predictors. It does not test a learned long-term policy.
+
+All 162 trajectories finished. Every initial forecast and selected slot matched its frozen evaluation. Six decisions covered 77.37–117.75 years with identical elapsed time within comparisons. The ratio below is the geometric mean of nine final population ratios to native play. The pooled column weights large populations more. The welfare column gives the mean paired difference in welfare per person-year against native play. A win compares final populations on the **same** start.
+
+| Controller | Final ratio, narrow → varied | Varied wins over narrow | Varied wins over continuity | Varied wins over native | Pooled ratio, varied | Welfare difference, varied |
+|---|---:|---:|---:|---:|---:|---:|
+| Flat | .426 → .557 | 8 | 7 | 0 | .701 | −.336 |
+| GNN | .425 → .560 | 9 | 6 | 0 | .716 | −.322 |
+| Transformer | .509 → .513 | 5 | 6 | 1 | .675 | −.313 |
+| Graph + flat | .418 → .536 | 9 | 6 | 0 | .643 | −.327 |
+| Attention mean | .433 → .559 | 9 | 8 | 1 | .724 | −.312 |
+| Ridge | .344 → .550 | 9 | 7 | 0 | .697 | −.332 |
+| Extra trees | .476 → .452 | 3 | 5 | 0 | .522 | −.358 |
+
+The manual continuity controller reached .506 of native. Reapplying the middle single-program rule reached .387 and rotating styles reached .458. The only two population wins over native came on the same oldest Archipelagos start, by 1.3% and 1.4%. There were no wins on welfare. These nine starts share a single inspection seed.
+
+| Final controller using varied fits | After 1 | After 2 | After 3 | After 4 | After 5 | After 6 |
+|---|---:|---:|---:|---:|---:|---:|
+| GNN | .961 | .863 | .770 | .682 | .616 | .560 |
+| Transformer | .959 | .868 | .771 | .677 | .593 | .513 |
+| Graph + flat | .977 | .887 | .789 | .684 | .598 | .536 |
+| Flat | .965 | .884 | .791 | .702 | .629 | .557 |
+| Ridge | .958 | .857 | .763 | .675 | .611 | .550 |
+| Continuity | .948 | .828 | .720 | .626 | .559 | .506 |
+
+Across the nine starts, native grew from 251,289 people to 312,005 with 844,587 births and 783,871 deaths. The varied GNN saw 819,558 births and 847,616 deaths. The varied transformer saw 783,355 births and 824,002 deaths. The [ledgers](../evidence/three-graph-elder/opportunity/transitions/live-ledgers.json.gz) reconcile changes including migration. The GNN chose the low price program at 501 of 1,224 owner decisions. The transformer chose the high one at 409 of 1,226. Neither price change could alter the current committed handshake. A spurious short-run preference can drive real later consequences.
+
+One gameplay caveat matters. In this simulator version, [trade planning](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/TurnPlanning.cs#L327-L332) passes whether player zero is controlled to [ordinary trade eligibility](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/Trade.cs#L658-L660). Manual and native play can therefore differ in who qualifies. The ledgers count 34 trade participations under native and 852 under the varied GNN. These count both parties. They do not establish superior trade strategy. Compare against manual continuity as well as native, and audit the intended player-zero rule before treating native differences as pure policy effects. No gameplay rule was changed.
+
+### Would perfect one-step information suffice?
+
+Two supplementary checks use the [hindsight archive](../evidence/three-graph-elder/opportunity/transitions/hindsight.json.gz).
+
+* Against native peers, 18 selected owners made 272 distinct unilateral submissions within their menus. The best one-turn population result exceeded native on eight, tied on three and fell short on seven. A ranking failure cannot explain the last seven cases. Native/manual eligibility and how the programs specify work also deserve scrutiny.
+* On nine starts, resolve 16 joint profiles **and** a seventeenth assembled from each owner's apparent best one-turn response. Compare to native at each reached boundary. Continue the manual trajectory from the best actually settled profile. This gives the selector knowledge no deployed Elder has.
+
+Assembling local maxima overestimated actual joint population in 36 of 54 comparisons, by as many as 961 people. The other 18 matched. Even so, the assembled program won the manual comparison 42 times. This highlights both the value of independent local choice and the danger of adding up separate counterfactuals.
+
+The best of the 17 settled profiles lost to native on **39 of 54** reached states. In all 54 comparisons one additional camp was eligible for ordinary trade under joint manual control. Over the full six decisions this greedy procedure reached **62.2% of native population** by geometric mean, or 80.9% pooled. It beat native on one start. Its ratios on the three youngest starts were .364, .354 and .351. This test leaves many combinations unexplored. It gives no upper bound on longer-term planning or on all manual policies.
+
+## Trade timing and changing suppliers
+
+**An action can carry information about a strategy before it can affect the outcome.** The ordinary [trade handshake](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/TurnPlanning.cs#L327-L332) reads the committed world. A new valuation affects a future handshake. On the original maps, switching only the low and high trade schedules changed **zero** first-settlement populations out of 821, then 81 at the second. The learned one-step scores often disagreed.
+
+| Varied predictor | Mean absolute population difference for the two quotes at step 1 | At step 2 |
+|---|---:|---:|
+| Actual | 0 | 2.30 |
+| Flat | 10.04 | 15.73 |
+| GNN | 9.62 | 19.12 |
+| Transformer | 14.02 | 20.30 |
+| Graph + flat | 6.14 | 11.80 |
+| Attention mean | 5.15 | 9.19 |
+| Ridge | 43.06 | 169.37 |
+| Extra trees | 28.15 | 35.58 |
+
+In the 36 trade-enabled town pairs the varied networks, ridge and trees all identified the direction of the incoming food difference at settlement two for all 36. Matching **which** of the two actions produced the whole state was harder. The GNN matched 87.5% and the transformer 81.2% on this two-choice test with 50% uniform credit. By six decisions those rates were 57.6% and 60.4% with a steady supplier and 50.0% for both after the switch.
+
+### When can the buyer know?
+
+The supplier either continues or changes its schedule in its **second submission**. The buyer sees no advance signal. The supplier's second order changes deliveries at settlement three. At the original observation, identical buyer inputs lead to different three-step incoming food totals on all 576 pairs. With both histories equally likely, the [minimum possible mean absolute error](../evidence/three-graph-elder/opportunity/transitions/unannounced.json) for one shared estimate was 26.91 units at three steps and 97.82 at six. At six the minimum population regret from having to choose one action for both histories averaged .18 people. These are bounds for this constructed pair distribution.
+
+Reobserve after two settlements and the encoded state and all 576 proposals are still identical across histories. Every next delivery now differs by at least one food unit. The models gave identical forecasts as required. After four settlements the 36 states are all distinct. When scripts adjust to inventories and labor, **none** of the 576 new requests is identical across histories. Comparing those adaptive menus mixes a response to new observations and a response to different orders.
+
+Give the fits a mixture of later public town histories on the training seeds, with no change of supplier there. Keep the total sampling and update budget fixed. The [adaptive menus](../evidence/three-graph-elder/opportunity/transitions/revisit-scores.json.gz) show better state forecasts, including on changed suppliers. At age four the GNN's first-step state error on switched histories fell from .330 to .258 and the transformer's from .298 to .246. Yet the errors on the **difference** in incoming food across histories moved from 37.49 to 37.72 and 37.63 to 39.35. Expecting no change missed 37.96. Broad state accuracy can obscure the missed change in a specific dependency.
+
+### Holding the buyer's orders fixed
+
+Use the original three schedules with work suspended and the same reference order on both sides. At age two 108 out of 108 orders and their reference match across 36 towns. At age three 102 match across 34 towns and at age four 84 match across 28 towns. The three schedules at a town share the same next delivery. Staffing can change as populations diverge. The model sees current stocks, so the same schedule can imply a different marginal valuation. These are direct tests of public history and current state. They do not measure recurrent memory.
+
+At the first observable boundary after settlement three, all 96 material one-step differences among the 102 matched comparisons are decreases. Always guessing a drop would be perfect on sign. The following numbers measure the **mean absolute error of the predicted change** in food received. Arrows compare original varied training with varied training that also visits later histories. The two-step quantity sums deliveries.
+
+| Predictor | Next settlement | Through the next two | Magnitude predicted at one step |
+|---|---:|---:|---:|
+| Flat | 51.15 → 55.70 | 78.66 → 78.05 | .27 → 5.14 |
+| GNN | 50.90 → 49.23 | 77.85 → 70.71 | .55 → 4.68 |
+| Transformer | 50.92 → 49.70 | 78.12 → 66.35 | .31 → 4.12 |
+| Graph + flat | 50.65 → 50.97 | 78.72 → 73.77 | .78 → 4.02 |
+| Attention mean | 50.85 → 49.34 | 77.97 → 68.28 | .46 → 4.19 |
+| Ridge | 52.67 → 64.52 | 80.16 → 86.26 | 1.66 → 13.69 |
+| Extra trees | 50.96 → 50.86 | 79.38 → 78.03 | .39 → 2.88 |
+| Zero change | 51.20 | 79.98 | 0 |
+
+There is a response to history, especially at two steps, but much of the change in deliveries remains unpredicted. At the following boundary, age four, the one-step zero-change error was 42.49. The GNN reached 41.07 and the transformer 42.82 with later histories.
+
+### Can a buyer simply remember the last delivery?
+
+Yes, and here that is a strong control. The [native observation](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/ElderObservation.cs#L664-L672) includes `trade.Food` on the incoming or outgoing leg, and the requester flag determines the direction. The original [market token](../src/anthropocene_rl/three_graph/transition_records.py#L398-L399) pools amounts and requester counts across goods. It loses that explicit pairing. For this check we sum only **previously observed** incoming food and predict that volume per future settlement. Every extracted past food total and number of trades reconciled with the prior ledger. No future delivery, supplier action or identity enters the forecast.
+
+| First observable switch, 102 matched orders | One-step difference MAE | Two-step difference MAE | One-step stable level MAE | One-step switched level MAE |
+|---|---:|---:|---:|---:|
+| Last incoming food receipt | 26.14 | 41.10 | 26.14 | 0 |
+| GNN trained with later histories | 49.23 | 70.71 | 25.57 | 33.90 |
+| Transformer trained with later histories | 49.70 | 66.35 | 26.81 | 33.11 |
+| Forecast zero incoming | 51.20 | 79.98 | 51.20 | 0 |
+
+The switch stopped deliveries, so repeating a zero was accurate once that zero was visible. Before the first changed receipt, persistence had the same 54.22 units of difference error as every other predictor. After settlement four its one-step difference error was 36.44. This is a favorable setting for persistence. It motivates checking trade resumption and changes that undo themselves.
+
+## How much do purchase examples help?
+
+The varied teacher can bid for livestock. That is different from seeing an affordable offer, a consenting seller and an actual transfer. There were zero recorded animal transfers on the primary fit paths. We therefore built a separate market on the same 72 fit and 36 inspection town pairs with explicit terms for both parties. The seven options were a no-trade cattle reference, bid 45, bid 205, sell, request traction, buy with traction and sell with traction. All seven set a target of 80 cattle. The reference turns off buying, selling and traction. The partner asks 165 food per animal. The [market diagnostic](../src/anthropocene_rl/three_graph/transition_cattle.py) reuses the native reservation, transfer, feeding, husbandry and labor rules.
+
+By settlement two, all 72 high bids on the fitting towns cleared, both alone and alongside traction. There were seven sales with and seven without traction. The corresponding inspection counts were 36, 36, five and five. No delivery occurred at the first settlement. The count below measures animals transferred in **either** direction. A predicted count of at least half an animal registers as an event. The original varied fits detected none of the 82 events in 252 inspection choices. We repeated the same fit with half the town sampling probability allocated to the new menus.
+
+| Predictor with market examples | Mean number predicted on bid 205 | Detections out of 82 | False positives out of 170 | Overall animal count MAE |
+|---|---:|---:|---:|---:|
+| Actual on high bids | 5.33 | | | |
+| Flat | .09 | 0 | 0 | 1.68 |
+| GNN | .12 | 0 | 0 | 1.68 |
+| Transformer | .06 | 0 | 0 | 1.70 |
+| Graph + flat | .92 | 72 | 11 | 1.52 |
+| Attention mean | .09 | 0 | 0 | 1.69 |
+| Ridge | 4.84 | 72 | 0 | .61 |
+| Extra trees | 1.23 | 75 | 86 | 1.68 |
+| No deliveries predicted | 0 | 0 | 0 | 1.70 |
+
+This did not translate into a consistent change in original map effect error. At one decision the GNN moved from .0817 to .0838, transformer from .0809 to .0821 and graph + flat from .0845 to .0842. There was **no traction** observed in the added fitting towns. Four inspection alternatives showed traction by six decisions. These were two towns, each with traction following both purchase options. The comparison cannot isolate the initial traction toggle. The simulator [rechecks traction and farmers](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/LivestockEconomy.cs#L234-L249) when using a draft. At the very small positive-work threshold of $10^{-7}$ the GNN identified two of four but averaged 167.5 false positives. The transformer reached three of four with 165.5 false positives. The fixture is insufficient for establishing that the models understand the transition from purchase to productive use.
+
+### Is the price distinction available inside the networks?
+
+The [frozen readout check](../src/anthropocene_rl/three_graph/transition_readout.py) never changes the weights or controls a game. First we measured the existing heads **on the actual training towns**. On the high bid the GNN predicted .13 animals on average and the transformer .06. Neither detected a purchase even there. Both saw about 1,500 livestock menus with repeats across 12,288 sampled menus per fit. Recorded positive transfers represented about .064% of the observed state loss entries across fields, horizons and choices. At the second settlement within the transfer field alone, positives accounted for about 3.8%. These denominators describe exposure. They do not measure the contribution to the gradient.
+
+A fitted linear readout of the final internal features, restricted to the 504 fitting examples for this target, recovered a larger signal. The table compares the same regression on untrained, original varied and market-exposed encoders. Each pair shows inspection MAE over 252 alternatives and the mean false event count. Fractional counts reflect the two fits.
+
+| Frozen features | At initialization | After varied training | After market exposure |
+|---|---:|---:|---:|
+| Flat | 1.82 / 92.5 | 1.95 / 160 | .95 / 23.5 |
+| GNN | 1.77 / 130 | 1.84 / 129 | 1.04 / 46 |
+| Transformer | 1.66 / 110.5 | 1.73 / 110 | 1.33 / 58.5 |
+| Graph + flat | 1.77 / 136 | 1.91 / 155.5 | .76 / 12.5 |
+
+Both market-exposed attention encoders supported detection of about 35 of the 36 standalone purchases. Even the untrained encoders supported 36 of 36, with many more false positives. A readout directly from public inputs gave .78 MAE and five false positives. The features carry the bid. The original output still fails to estimate its magnitude. A successful fitted readout is weak evidence of market understanding unless tested on different terms.
+
+### Interpolating bids and hidden asks
+
+On each of the 36 inspection openings, vary only the buyer ceiling and seller minimum. The buyer gets one forecast per bid, common to all three simultaneous asks. Verify the original endpoints at 45 and 205. Test nine interior bids around asks of 140, 165 and 190. This makes 972 interior outcomes. Of 324 buyer inputs, 144 correspond to both sales and no sale under the alternative asks. Even a predictor using the three outcomes' median in hindsight has MAE .858. It cannot infer the actual hidden ask.
+
+No direct predictor or regression caught both sides of the exact 164 → 165 or 189 → 190 purchase threshold on a single pair. The market-exposed ridge called all 468 interior transfers and also called all 504 non-transfers. Its count MAE was 2.41. The GNN and transformer called none and had MAE 2.59. High versus low bids in the original fixture were a much easier distinction.
+
+The low ask provided a useful check on the economic rule. The [native price](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/LivestockEconomy.cs#L105-L117) is at least the species food yield, [150 for cattle](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Resources/OpeningConfig.json#L411-L416). The low ask of 140 did not move this threshold. A separate check on both sides of 150 matched both earlier overlapping bids exactly.
+
+| Bid with ask 140 | Native transfers out of 36 | Mean animals | GNN prediction | Transformer | Graph + flat | Ridge |
+|---|---:|---:|---:|---:|---:|---:|
+| 149 | 0 | 0 | .108 | .054 | .745 | 2.956 |
+| 150 | 36 | 5.53 | .108 | .054 | .749 | 2.987 |
+
+Only one graph + flat initialization crossed the event threshold on one of 36 pairs. These networks did not receive an explicit field for the species price floor or examples bracketing it in training. The floor is a public rules question. The simultaneous offer is a separate information limit. Receipt estimation, whether the order clears and quantity conditional on clearing deserve separate checks before interpreting any forecast as a useful control signal.
+
+## Did the networks just memorize six strategies?
+
+I checked this after reviewing the primary results. The [matched comparison](../evidence/three-graph-elder/opportunity/transitions/decision-matching.json.gz) uses all 808 owners with at least one other owner in the **same saved world** assigned the **same workforce fraction** for the same named strategy. The 196 groups range from two to ten owners. Thirteen owners have no match. Each donor contributes its forecast of the effect relative to its own continuity order. Average the errors over the other donors for each recipient. This preserves the geography, controller prefix, calendar, program and intended fraction. It varies the actual village, number of workers, economic conditions, legal orders and associated peers.
+
+Two deliberately simple controls have access to the program label. They look up the mean or median standardized effect from the fitting maps according to the opening age, style and strength. Every cell used for the decision comparison had training data. Neither network gets the program label. A model that only recognized the strategy and intended strength would score exactly the same after reassignment.
+
+| Predictor on the six programs | First decision, own → reassigned | Second, own | Third, own | Sixth, own → reassigned |
+|---|---:|---:|---:|---:|
+| Zero effect | .1307 → .1307 | .1651 | .1813 | .2264 → .2264 |
+| Label mean | .1720 → .1720 | .2120 | .2265 | .2658 → .2658 |
+| Label median | .1193 → .1193 | .1565 | .1766 | .2246 → .2246 |
+| Flat | .1359 → .1799 | .1832 | .2062 | .2559 → .2714 |
+| GNN | .1168 → .1650 | .1649 | .1887 | .2421 → .2535 |
+| Transformer | .1137 → .1615 | .1636 | .1874 | .2407 → .2522 |
+| Graph + flat | .1204 → .1773 | .1711 | .1965 | .2496 → .2672 |
+| Attention mean | .1086 → .1575 | .1588 | .1831 | .2370 → .2485 |
+| Ridge | .1797 → .2319 | .2162 | .2349 | .2748 → .2884 |
+| Extra trees | .1333 → .1628 | .1787 | .1994 | .2449 → .2538 |
+
+**Both attention models used information specific to the opening.** On the first step, the one-strategy GNN and transformer also did better on their own openings, by .0205 and .0235 respectively. With varied exposure, the advantage rose to .0482 and .0478. All six strategies showed a positive mean advantage for each of the two varied models. A large reassignment penalty alone can reflect large predictions. The separate comparison to the label median matters. From the second decision onward the table had lower error than either network. By decision six each beat it on just one of the 45 individual targets, stratification.
+
+### Which mechanics drove the first-step improvement?
+
+Averages below use 4,848 contrasts per field for these targets. The change count uses a numerical tolerance of $10^{-8}$ in native units. It counts very small changes too. The remaining columns are standardized errors.
+
+| Field | Changed | Zero | Label median | GNN | Transformer |
+|---|---:|---:|---:|---:|---:|
+| Delivered expedition materials | 367 | .6528 | .6330 | .3891 | .4138 |
+| Hand tools | 321 | .3773 | .3773 | .1908 | .1792 |
+| Wood | 823 | .4722 | .3034 | .1722 | .1679 |
+| Stone | 558 | .2534 | .1676 | .0981 | .0934 |
+| Stratification | 4,023 | .5009 | .2826 | .1452 | .1520 |
+| Linked population | 1,828 | .3006 | .3008 | .3271 | .3201 |
+| Fish harvest | 2,506 | .1083 | .1059 | .1159 | .1057 |
+| Herd size | 83 | .0242 | .0242 | .0382 | .0397 |
+| Incoming food | 0 | 0 | 0 | .0298 | .0247 |
+| Irrigation delivery | 0 | 0 | 0 | .0128 | .0125 |
+
+The GNN beat the label median on eight fields and the transformer on ten. Much of the benefit came from uncommon, large changes. Excluding the merchant program in a sensitivity check, the other five programs' first-step effect errors averaged .1023 for the GNN and .0984 for the transformer. Zero effect scored .0972. Reassignment still hurt both, with errors of .1284 and .1256. There were only 18 changes each to pasture use and traction on this slice. These data cannot support a claim that the models have learned to exploit marginal pasture or plan an irrigation network.
+
+**The cultural programs do have measurable consequences.** Relative to continuity, the capital program raised mean stratification by .199 on the native scale in one decision, while the commons program lowered it by .111. Six decisions later the respective effects were +.225 and −.130 among 806 measured openings per program. The simulator [combines the steering terms](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/CivicGovernance.cs#L895-L915) for fission, immigration and civic focus and [moves towards a target over physical time](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/CivicGovernance.cs#L949-L961). These programs also differ economically. The comparison captures the joint effect. It does not identify any single policy lever or establish a preferred path for cultural development.
+
+## Predicting again after an order settles
+
+The first experiment changes the opening action and then gives control to the common continuation. Here we reobserve the actual states reached after repeated decisions. At each of 1,242 boundaries in 207 histories, restore that world for continuity, native and the current controller's joint order. Advance only the current controller's path. This includes daughters in subsequent decisions. The [population records](../evidence/three-graph-elder/opportunity/transitions/repeated-people.npz) cover 11,172 owner decisions under fixed rules and 17,419 under learned selectors. Every repeated controller and continuity branch executed. Each pair agreed on physical duration. The public rescoring reproduced every selected and reference population score under all 14 selectors exactly.
+
+### Same sequences, different forecasters
+
+These nine scripts include the six sustained styles along with continuity, the middle adaptive rule and rotation. Each computes new legal orders from each new observation. Both curricula predict every script's next transition against the same reference. First and later denote decision one versus decisions two through six. The first column of comparisons has 1,791 owner decisions and the later one has 9,381. Removing all later orders unchanged from continuity leaves 8,254 comparisons. The last column scores population direction on the 2,906 material responses among those changed orders.
+
+| Predictor | State error, first → later | Effect error, first → later | Effect error, later changed only | Population sign, later changed only |
+|---|---:|---:|---:|---:|
+| Zero effect | — | .0829 → .0802 | .0910 | 0% |
+| One-strategy GNN | .244 → .263 | .0996 → .0975 | .1106 | 61.4% |
+| One-strategy transformer | .242 → .257 | .0976 → .0946 | .1074 | 59.3% |
+| Varied flat | .248 → .275 | .0936 → .1139 | .1292 | 72.6% |
+| Varied GNN | .231 → .252 | .0824 → .0942 | .1068 | 71.5% |
+| Varied transformer | .217 → .251 | .0777 → .0910 | .1033 | 60.0% |
+| Varied graph + flat | .216 → .240 | .0842 → .0985 | .1118 | 73.9% |
+| Varied attention mean | .209 → .238 | .0745 → .0877 | .0995 | 71.0% |
+| Varied ridge | .320 → .483 | .1369 → .1952 | .2217 | 69.0% |
+| Varied trees | .222 → .290 | .0845 → .1205 | .1368 | 55.4% |
+
+Among the 2,906 later changes to population, 2,157 were losses. Always predicting a loss would get **74.2%** of those signs right. That asymmetry makes the direction column a poor measure of strategy. Even the persistent styles the models encountered as proposals in training create histories with different outcomes from the continuation used in training. For instance, holding the fields program for one more step on its own path averaged 67.6 fewer people per owner than switching to continuity at that point. The varied GNN and transformer estimated losses of 14.7 and 22.9. Under pastoral management the corresponding figures were 54.1 observed and 5.1 and 10.0 predicted. These are means over all six decision positions on the respective paths.
+
+### Do selected gains materialize?
+
+For every controller use its own forecast on its own sequence. The table gives the expected and actual **one-step** population difference in people per owner relative to reissuing joint continuity from the same state. Each selector maximizes its next population forecast with continuity available. The average estimated gain is therefore nonnegative by construction. The realized gains can have either sign. The first decision always covers the same 199 owners. The later counts reflect each controller's subsequent states.
+
+| Varied selector | First predicted | First realized | Later predicted | Later realized | Later owners | Improved / worsened |
+|---|---:|---:|---:|---:|---:|---:|
+| Flat | +43.60 | +20.83 | +12.67 | −6.25 | 1,036 | 179 / 119 |
+| GNN | +14.35 | +8.88 | +4.75 | −0.68 | 1,025 | 94 / 52 |
+| Transformer | +20.29 | +8.88 | +8.77 | −7.05 | 1,027 | 119 / 121 |
+| Graph + flat | +37.93 | +39.72 | +11.51 | −18.96 | 1,036 | 176 / 130 |
+| Attention mean | +15.17 | +8.93 | +3.63 | −1.64 | 1,034 | 141 / 121 |
+| Ridge | +119.57 | +6.33 | +53.09 | −4.69 | 1,014 | 105 / 61 |
+| Trees | +37.25 | +0.38 | +24.45 | −26.39 | 1,019 | 96 / 144 |
+
+All seven improved on the opening comparison and lost on average against a switch to continuity later. Several won more often than they lost, with larger losses than gains. A preference for interventions with optimistic errors, unexpected peer responses and poor coverage of the states actually visited can all contribute. These comparisons do not identify the fraction due to any one cause. A sequence can still outperform a trajectory that used continuity **from the beginning**. The reached states differ.
+
+Full per-policy and per-step results, including each of the two narrow-versus-varied fits on every script, are in the [replay report](../evidence/three-graph-elder/opportunity/transitions/repeated-scores.json.gz).
+
+### An automatic handoff can fail
+
+The uninterrupted native baselines all completed. A separate operation asks the simulator to take over for one turn from each **manual** state. In 16 of 1,242 comparisons the automatic plan failed validation. A trace replay of 60 steps reproduced all 16 exceptions. Fifteen compared states had at least one standing pasture destination outside current visibility. In the remaining state a visible destination failed the reachability test. Nine occurred under pastoral orders, two under the rotating rule, three under the narrow flat model and two under narrow graph + flat. None was at an initial opening.
+
+[Turn planning](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/TurnPlanning.cs#L459-L500) takes standing settings from the settlement and reconstructs the current constraints. [Economic intents](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/EconomicIntents.cs#L57-L58) copy the pasture policy. [Validation](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/EconomicIntents.cs#L87-L89) and [pasture routing](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/PastureEconomy.cs#L77-L82) require a known, reachable destination distinct from home. A formerly valid choice may no longer be available. The manual [continuity order](../src/anthropocene_rl/three_graph/transition_policies.py#L78-L90) explicitly selects home.
+
+This removed 416 owner-level **native comparisons** from 28,591 owner decisions. There was no native retry and no replacement value. The two manual orders still settled in all cases. The [sanitized failure report](../evidence/three-graph-elder/opportunity/transitions/repeated-errors.json.gz) comes from an [offline diagnostic](../tools/ContinuationTrace/Program.cs#L29-L56) that inspects a private copy after step execution. It provides no model inputs.
+
+Before using native takeover as a continuation policy, define an explicit rule for stale standing orders. One option is to require a new legal destination or a home request and issue a reason when a standing destination expires. That affects gameplay and belongs in a separately reviewed simulator change. This experiment preserved the native rejection.
