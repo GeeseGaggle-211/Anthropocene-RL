@@ -86,7 +86,7 @@ def details(truth, prediction):
     return result
 
 
-def predictions(path, train, digest, meta):
+def predictions(path, train, digest, meta, folder=study.MIX):
     def load(stage, run):
         label = stage + "-" + run.name
         directory = path / "fits" / stage
@@ -96,7 +96,7 @@ def predictions(path, train, digest, meta):
                 raise ValueError("missing forecast member")
             meta[label] = json.loads((directory / (run.name + ".json")).read_text())
         with np.load(
-            path / "predictions" / study.MIX / (label + ".npz"), allow_pickle=False
+            path / "predictions" / folder / (label + ".npz"), allow_pickle=False
         ) as bundle:
             if bundle["source"] != digest or bundle["weights"] != meta[label]["sha256"]:
                 raise ValueError("weights do not match predictions")

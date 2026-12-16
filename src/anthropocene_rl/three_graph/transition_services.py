@@ -162,6 +162,11 @@ def run(path, probe, held, part, parts):
 def bands(camp, labels):
     forecasts = []
     for label in labels:
+        if not camp["outlook"][label]:
+            if camp["orders"][label]["plans"]:
+                raise ValueError("missing active projection")
+            forecasts.append([[np.nan, np.nan] for _ in BANDS])
+            continue
         (home,) = camp["outlook"][label]
         forecasts.append(
             [

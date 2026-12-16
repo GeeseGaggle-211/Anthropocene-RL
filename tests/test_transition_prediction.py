@@ -992,3 +992,47 @@ def test_production_ranking_checks_both_dates_for_the_same_owner_and_job():
     assert pairs["addMaterials"][3]["stable"] == dict(n=1, both=1)
     assert pairs["addMaterials"][1]["reversal"]["n"] == 0
     assert pairs["joint"][3]["stable"] == dict(n=3, both=3)
+
+
+def test_housing_edits_are_independent_and_never_touch_the_crew():
+    from anthropocene_rl.three_graph import transition_housing as h
+
+    jobs = [dict(Good=k, Quantity=20) for k in ("Cloth", h.MATERIAL, "Pots", h.BUILD)]
+    order = {"plans": [dict(Work=jobs, Intent={"n": 6})]}
+    menu = h.alternatives(order, [dict(items={h.MATERIAL: [8.0, 16.0]})])
+    assert tuple(menu) == h.NAMES
+    for k, value in menu.items():
+        (plan,) = value["plans"]
+        assert plan["Intent"] == {"n": 6}
+        names = [q["Good"] for q in plan["Work"]]
+        if k in ("priority", "both"):
+            assert names == [*h.PAIR, "Cloth", "Pots"]
+        else:
+            assert names == ["Cloth", h.MATERIAL, "Pots", h.BUILD]
+        for q in plan["Work"]:
+            reduced = k in ("limit", "both") and q["Good"] == h.MATERIAL
+            assert q["Quantity"] == (6 if reduced else 20)
+    assert all(x["Quantity"] == 20 for x in jobs)
+    for amounts in ({}, {h.MATERIAL: [0, 0]}, {h.MATERIAL: [64, 128]}):
+        variants = h.alternatives(order, [dict(items=amounts)])
+        assert variants["limit"] == order
+        assert variants["both"] == variants["priority"]
+    short = {"plans": [dict(Work=jobs[:-1])]}
+    assert all(
+        x == short for x in h.alternatives(short, [dict(items={h.MATERIAL: [8, 16]})]).values()
+    )
+
+
+def test_unavailable_planning_has_neither_housing_edits_nor_fake_zero_bands():
+    from anthropocene_rl.three_graph import transition_housing as h
+
+    original = dict(plans=[])
+    choices = h.alternatives(original, [])
+    assert all(x == original for x in choices.values())
+    camp = dict(orders=choices, outlook={k: [] for k in choices})
+    result = np.array(h.services.bands(camp, h.NAMES))
+    assert result.shape == (4, len(h.services.BANDS), 2)
+    assert np.isnan(result).all()
+    camp["orders"]["both"]["plans"] = [dict(Work=[])]
+    with pytest.raises(ValueError, match="missing active"):
+        h.services.bands(camp, h.NAMES)

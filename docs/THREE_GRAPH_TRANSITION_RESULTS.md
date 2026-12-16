@@ -513,3 +513,23 @@ We held the full three-way combination out of the production training programs. 
 The overall mean hides two kinds of variation. The middle cohort accounts for most of the eventual improvement. Within villages, 76 losses turned into gains and 45 gains turned into losses between the first and sixth decisions. In another 53 openings there was no population difference at decision six. With the [original data](../evidence/three-graph-elder/opportunity/transitions/crafts-inspection.npz) these contrasts are columns 7 minus 5.
 
 The alternative matters. Comparing **the whole program with continuity** instead gave −42.83 and −26.29 people at decisions one and six. In the sixth decision, adding staffing when materials and work were already present averaged −35.78. Adding the work orders when staffing and materials were already present averaged +42.89. Staffing can displace food gathering. The other villages also change their orders, so these figures describe the joint strategy and cannot isolate one household's marginal product.
+
+### What happens if we keep issuing these orders?
+
+Each rule now recalculates staffing and requests after **every** transition. This gives 63 further six-decision histories, seven rules on the same nine starts. The young cohort again covers the three youngest native-history starts. Population totals cover all three worlds. Work and outputs are sums over six decisions averaged across the three worlds. The last two columns use the closing resident weights and interval measures described [above](#why-does-a-well-fed-village-fall-behind).
+
+| Script | Young population | Material work, worker-years | Production, worker-years | Cloth | Fixed housing built | Clothing | Housing |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Native | 30,929 | 21,144 | 47,035 | 30,126 | 2,047 | 96.4% | 75.9% |
+| Continuity | 9,529 | 0 | 20 | 17 | 0 | 0% | 1.4% |
+| Staff | 8,999 | 0 | 20 | 17 | 0 | 0% | 1.5% |
+| Materials | 9,620 | 41,267 | 9,065 | 1,803 | 95 | 7.9% | 10.6% |
+| Work orders | 9,523 | 0 | 20 | 17 | 0 | 0% | 1.4% |
+| Staff and materials | 8,614 | 38,299 | 5,144 | 2,085 | 99 | 10.3% | 3.4% |
+| Staff and orders | 9,002 | 0 | 20 | 17 | 0 | 0% | 1.4% |
+| Materials and orders | 10,226 | 43,720 | 21,526 | 2,991 | 0 | 10.7% | 2.4% |
+| All three | 14,004 | 50,103 | 48,851 | 12,985 | 0 | 76.8% | 1.9% |
+
+On each manual script one camp left the observable roster at some point. The final service readings covered between 93.0% and 100% of residents, including 95.6% for all three. Gross output uses available public receipts. The full program improved clothing and reduced recorded annual exposure mortality from .032 to .021 compared with continuity. It still left a large gap to native. The same full program on middle starts produced 71,684 people versus 53,378 under continuity. On older starts the order reversed, with 87,196 versus 148,687. Thus even sustained effort in a missing part of the production chain can become costly as circumstances change.
+
+**Producing the input can compete with using it.** Per young world the full program requested about 15,896 housing materials and 15,861 fixed houses. It recorded 30,124 worker-years producing 3,793 units of material and zero worker-years on assembly. The separate light housing recipe did produce 28 units. Native recorded 10,648 and 10,417 worker-years on material and assembly. The [direct request](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/ElderDecision.cs#L166-L180) sets independent ceilings and rank. The simulator [visits each recipe with eligible workers](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/ProductionDemand.cs#L1107-L1136), [debits the remaining labor by role](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/NeolithicProduction.cs#L1338-L1375) and [checks inputs and storage](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/NeolithicProduction.cs#L1095-L1117). The early scripts put a large order for material ahead of assembly whenever they add both jobs. The following check isolates the role of each request.
