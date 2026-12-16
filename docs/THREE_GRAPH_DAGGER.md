@@ -117,3 +117,10 @@ The review of these secondary checks flagged a bias. A single preferred program 
 
 For physical-unit errors use the [archived inverse](../src/anthropocene_rl/three_graph/transition_targets.py) with its limits on stocks, flows and rates. This can collapse infeasible predictions into a tie. Action selection still uses the unbounded standardized forecast. Check graph inputs, opening units and predictions on paired unannounced reversals and retain the predicted differences for independent replay.
 
+
+### Diagnosing the size of the expert update
+
+The first flat and graph fits triggered development alarms. This motivated a training-only diagnostic added after these pilots. It cannot affect subsequent weights or collection. Freeze the DAgger **parent** at each wave. At zero-based draws 0, 16, …, 176 from the actual 192-update schedule, compute gradients separately for the old forecast loss, incoming forecast loss, immediate population set loss and sum of the seven additional set losses. Use only the fit split. Archive their pairwise inner products and compare the implied first combined norm to the optimizer log. Reproduce the same draw digest.
+
+Report the ratio between weighted expert and supervised gradient norms and their cosine. Also compare the old forecast gradient with the combined gradient, before norm clipping, AdamW or parameter changes. An opposing direction can increase the old loss under a small plain gradient step. The ratios do not describe the size of the AdamW step. The alternative coefficients on this common parent describe local sensitivities, since the replay arms start from other weights after wave one.
+
