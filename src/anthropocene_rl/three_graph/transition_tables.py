@@ -195,11 +195,40 @@ def deployment(out):
     return rows
 
 
+def public_estimates(out):
+    """Magnitude bands are decision advice. Compare them to eventual quantities separately."""
+    panel = f.Panel(out, False, True)
+    b = panel.data
+    row = f.r.IX["Food"]
+    forecast = np.sinh(b["request"][:, :, row, f.r.ORDER :].astype(np.float64))
+    present = forecast[:, :, 8] > 0.5
+    results = {}
+    for cohort, mask in report.cohorts(panel):
+        if cohort not in ("towns", "maps", "native", "visited"):
+            continue
+        rows = {}
+        for field, j in (("produced", 0), ("food", 6)):
+            actual = b["y"][mask, :, 0, f.t.INDEX[field]]
+            low, high = forecast[mask, :, j], forecast[mask, :, j + 1]
+            valid = present[mask] & np.isfinite(actual)
+            mid = np.where(valid, (low + high) / 2, np.nan)
+            covered = valid & (actual >= low * (1 - 1e-5)) & (actual <= high * (1 + 1e-5))
+            rows[field] = dict(
+                n=int(valid.sum()),
+                inBand=int(covered.sum()),
+                midpointError=report.mean(np.abs(mid - actual)),
+                effects=report.detailed_effect(report.diff(actual), report.diff(mid), 1.0),
+            )
+        results[cohort] = rows
+    (out / "public-food.json").write_text(json.dumps(results, allow_nan=False, indent=2) + "\n")
+
+
 def export(out):
     scores = [row for physical in (False, True) for row in verify(out, physical)]
     deployed = deployment(out)
     table(out / "comparison.csv", scores)
     table(out / "deployments.csv", deployed)
+    public_estimates(out)
     print(len(scores), "comparisons,", len(deployed), "deployments verified")
 
 

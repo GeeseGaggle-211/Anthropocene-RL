@@ -198,3 +198,7 @@ python -m "$m.transition_support" "$TX" --probe "$probe"
 python -m "$m.transition_support" "$TX" --probe "$probe" --archive --out "$out"
 python -m pytest tests/test_transition_prediction.py
 ```
+
+### Transfer outside the new menus
+
+Use the earlier [public preview experiment](THREE_GRAPH_PREVIEW.md) as a separate, retrospective stress test. The 384 prior inspection decisions have different candidate programs, dates, peer policies and continuation semantics. Reproduce the authorized observations and exact 10,424 old requests and forecasts. Feed each frozen first-step predictor its current candidate with the old staffing-continuity proposal as its comparison. Restore the historical order after computing request displacements. Score only the common first-step population endpoint. Keep the original 10–12 programs and the full extended menus separate. Compare both curricula, their simpler controls and the archived linked first-population absolute, cost and policy ranks using expected population under a uniform choice among exactly tied maxima. Include the native first population and actual best candidate for context. No calibration on these labels. This is a different choice set on the already-used inspection seed, not an independent validation world.
