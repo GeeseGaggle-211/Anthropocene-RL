@@ -714,3 +714,37 @@ Across 4,904 first-step orders (613 openings × eight programs) we can compare p
 The missed cloth totaled **67.9% of all cloth volume** on this panel. Of the 1,679 misses, 1,644 produced at least one unit and 1,661 also showed a projected shortfall of plant food. On 1,627 misses with measured nutrition, 1,471 reached .99 or higher. The [public estimate](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/ElderOutlook.cs#L108-L117) approximates gathering and farming from local observations, [reserves meals](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/ElderOutlook.cs#L151-L159) and then [checks inputs](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/ElderOutlook.cs#L248-L278), including plant food for cloth. The association is consistent with an upstream food estimate limiting forecast fabric production. It does not establish the binding constraint in every case.
 
 This is a concrete reason to supervise gross receipts and forecast errors alongside future stocks, preserve direct access to the public inputs and never treat a projected zero as an action mask. The experiment made no change to the native forecast.
+
+## Does aiming further ahead improve repeated decisions?
+
+Use the original 16 options and fits. Hold every other part of selection fixed and vary the date of the population score. For decisions two, three and six we ran two futures for each of the seven selectors under each curriculum from nine native-history starts. Both use exactly the same first joint order. One hands control to the common continuation. The other recomputes fresh orders, including orders for daughters, aiming the same number of decisions ahead each time. All 378 pairs completed. The opening scores matched the frozen archive exactly. The [distance report](../evidence/three-graph-elder/opportunity/transitions/decision-distance.json.gz) retains each world and the [paths](../evidence/three-graph-elder/opportunity/transitions/decision-paths.json.gz) record what actually happened.
+
+**One intervention.** Each number below is the geometric mean of nine population ratios relative to issuing continuity at the start, followed by the same public continuation. The comparison stops at the decision the model aimed for. Both branches can change future orders as their states diverge.
+
+| Selector | One strategy, 2 | 3 | 6 | Varied, 2 | 3 | 6 |
+|---|---:|---:|---:|---:|---:|---:|
+| Flat | 1.011 | 1.017 | .963 | 1.073 | 1.092 | 1.074 |
+| GNN | .939 | .962 | .979 | 1.070 | 1.084 | 1.048 |
+| Transformer | .960 | .940 | .964 | 1.058 | 1.085 | 1.035 |
+| Graph + flat | .957 | .982 | .996 | 1.073 | 1.093 | 1.060 |
+| Attention mean | .893 | .925 | .979 | 1.068 | 1.085 | 1.047 |
+| Ridge | 1.016 | .919 | .860 | 1.053 | 1.069 | 1.039 |
+| Extra trees | 1.017 | 1.018 | .962 | 1.059 | 1.069 | 1.025 |
+
+The varied GNN and transformer each beat that reference in eight, eight and seven worlds at the three distances. At six their ratios ranged from .893 to 1.188 and .819 to 1.218 respectively. An improved first choice can therefore matter under the continuation even when the models miss many individual effects.
+
+**Repeated selection.** All rows now measure the sixth decision relative to **uninterrupted native play**. Each column specifies how far ahead the selector looks at **every** decision. Receding-horizon choices can differ from the future orders used to train the predictor.
+
+| Varied selector | Aim 1 | Aim 2 | Aim 3 | Aim 6 |
+|---|---:|---:|---:|---:|
+| Flat | .557 | .573 | .562 | .564 |
+| GNN | .560 | .570 | .558 | .560 |
+| Transformer | .513 | .511 | .506 | .494 |
+| Graph + flat | .536 | .547 | .564 | .544 |
+| Attention mean | .559 | .511 | .544 | .558 |
+| Ridge | .550 | .582 | .563 | .508 |
+| Extra trees | .452 | .469 | .478 | .460 |
+
+The three additional distances produced three population wins over native in 378 repeated trajectories, all on the same old Archipelagos start. They came from the varied GNN at two and six and the transformer at two. Their final populations were 54,659, 54,672 and 54,368 against native's 53,961. Their welfare scores were .694 to .696 against .880. On the nine starts, neither switching distance nor repeatedly choosing another recommended program closed the average gap.
+
+At distance six the original chosen forecast had an MAE of 278 people under the common continuation and 268 under replanning for the GNN. For the transformer the errors were 242 and 270. These measurements weight the 199 opening owners equally. They compare the same opening forecast with two different outcomes. Only the continuation matches the training rule for subsequent decisions. We also kept extreme errors. The narrow ridge forecast for the older Continents opening summed to 23.77 million people after six decisions. The executed orders followed by the continuation produced 31,869. The inverse transformation can amplify extrapolation far beyond realistic population changes.
