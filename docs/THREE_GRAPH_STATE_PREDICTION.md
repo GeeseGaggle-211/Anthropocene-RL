@@ -65,3 +65,136 @@ No animal deliveries occurred in the primary fitting trajectories. The town supp
 Use the same 72 fitting and 36 inspection town starts. Retain visible employment and goods trade. Use the explicit cattle terms from [HerdCases](../tools/CapitalProbe/HerdCases.cs) and [OpportunityCases](../tools/CapitalProbe/OpportunityCases.cs) for one decision. Cross no trade, a bid of 45, a bid of 205, sale, traction, purchase with traction and sale with traction against a willing counterpart. The other town has a target of 25 cattle, buys up to 195, asks 165 and limits sales to 25%. The focal target is 80 and its sale limit is 30%. The buyer's budget, contact and range, available animals, native reservation floor, technology, maintenance and husbandry rules still apply. Resume the original continuation rule.
 
 Score the original diverse models without adaptation. Separately repeat that condition from scratch with the same schedule and original scaling, replacing half of the town sampling probability with these livestock menus. The number of town decisions seen per update is unchanged. Keep both initialization seeds and the simple comparators. Report active deliveries and traction, false responses under unsupported conditions, and transfer to the original maps. Treat a positive result here as evidence about an expressly covered contract. It does not establish autonomous market discovery.
+
+## What a training row means
+
+For an opening $s$, program $a$, and horizon $h$, let $Y_h(s,a)$ be the endpoint stock or cumulative flow under the specified continuation. For a flow let $Y_0=0$. The projection in the public observation is an approximate band and is never a label. A stock uses the quantity observed at the opening. Let $u$ be its physical scale from [the schedule](../src/anthropocene_rl/three_graph/transition_targets.py). It depends on the current linked population, field and nominal horizon. The target before standardization is
+
+$$D_h(s,a)=\operatorname{asinh}(Y_h(s,a)/u)-\operatorname{asinh}(Y_0(s)/u).$$
+
+Divide by the per-field, per-horizon RMS of $D_h(s,\mathrm{hold})$ in fitting villages, floored at 0.1. No realized exposure or duration enters $u$. For the intervention loss, compare the difference of two forecasts to the difference of their two standardized labels. Keep each of the six contrasts with the reference, including physically identical ones. Compute each loss over its own observed entries. This encourages sensitivity to small differences without requiring a teacher's preferred action.
+
+```mermaid
+flowchart LR
+  A[Owner observation] --> R[Typed records]
+  Q[Proposed request and public bands] --> R
+  C[Public reference] --> R
+  R --> E[One encoder per fit]
+  E --> D[Future changes by horizon]
+  D --> V[Difference from reference]
+  X[Frozen simultaneous fork] --> L[Closing stock and interval ledger]
+  L --> T[Masked physical targets]
+  T --> Y[Training losses]
+  D --> Y
+  V --> Y
+```
+
+The two-step mapping is important. A physical branch can mean `fields` for one owner and `pastoral` for another. The archive is indexed by the **local request name**. `branch[g,j]` is the physical slot whose outcome is the label for local request $j$ of opening $g$. The reverse lookup recovers every submitted joint digest. A repeated request in a changed neighborhood can have a different outcome without contradicting the actor's knowledge.
+
+The data files contain NumPy arrays with no pickled objects. `state[g,record,channel]` is shared by all requests. `request[g,j,record,channel]` contains order features and public bands. `edges[offset[g]:offset[g+1]]` contains source, destination and directed relation. `hashes` contains the original request digests. `opening`, `scheduled`, `y[g,j,h,field]` and `years[g,j,h]` carry the normalization inputs, labels and realized calendar. A NaN means no label. `key`, `world`, `owner`, `branch`, `switched` and `age` are grouping and verification metadata. Only the record tensors and graph links enter the networks.
+
+A sale counts once for the focal party. At world scope both parties have a receipt. The coverage report halves the total count of ordinary trade participations when counting agreements. An internal descendant trade contributes two participations to a founder. Do not read gross inflow as net external imports. Missing terminal receipt books remove cumulative production labels from the affected horizon onward. They do not remove known demographic totals or endpoint population. A daughter with an unknown welfare field makes the corresponding aggregate unavailable while that omission lasts.
+
+## Reproduction
+
+Use Python 3.12 with the project's training, diagnostics and development dependencies, .NET 8 for native collection and CPU inference. The following commands run from the learner repository root. Set `simulator` to a checkout of [the simulator revision](https://github.com/GeeseGaggle-211/Anthropocene/tree/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2). The paths below intentionally keep checkpoints and fitted weights local. Local jobs are diagnostics. No confirmation seeds, policy updates, deployments or services are required.
+
+```bash
+export PYTHONPATH=src
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export DOTNET_PROCESSOR_COUNT=1
+m=anthropocene_rl.three_graph
+lab=artifacts/three_graph/opportunity
+export TX="$lab/transitions"
+out=evidence/three-graph-elder/opportunity/transitions
+mkdir -p "$TX/roots" "$TX/logs"
+```
+
+### Fit from archived panels
+
+Point `--out` at a fresh copy of the tracked evidence directory when regenerating scores. For example, before running the commands below, copy the folder to `$TX/results` and set `out="$TX/results"`. No previous policy weights or simulator are required to refit the archived panels. Use one fresh working folder per code and data revision. Add `--parts 2 --part 0` and `--parts 2 --part 1` in separate processes to partition a command that supports sharding. Finish all its parts before the next stage.
+
+```bash
+for timing in decisions calendar
+do
+    flags=()
+    if [ "$timing" = calendar ]
+    then
+        flags+=(--calendar)
+    fi
+    for task in fit controls predict score
+    do
+        python -m "$m.transition_$task" "$TX" --out "$out" "${flags[@]}"
+    done
+done
+python -m "$m.transition_alignment" "$TX" --out "$out" --single
+python -m "$m.transition_alignment" "$TX" --out "$out" --calendar
+for stage in train predict score
+do
+    python -m "$m.transition_refresh" "$TX" --out "$out" --mode "$stage"
+done
+for stage in train score
+do
+    python -m "$m.transition_cattle" "$TX" --out "$out" --mode "$stage"
+done
+```
+
+### Regenerate the native panels
+
+The historical controllers use the [pooled encoders and reviewed forecast adapters](THREE_GRAPH_PREVIEW.md#evidence-and-replay) from this branch in `$lab/common/pooled` and `$lab/reviewed`. Prepare those first. The saved model hashes are checked. The historical inspection logs and `preview.json` live one directory above `out`. Keep the same host binary for root creation, prefixes, matched collection and replay. The checkpoint format includes its build ID. Recompilation may change that ID and the checkpoint digests. The replay test compares economic orders, elapsed time and rosters across the two historical builds.
+
+```bash
+dotnet build tools/TransitionProbe -c Release -o "$TX/build" \
+    -p:SimulatorRoot="$simulator" -p:NuGetAudit=false
+export ANTHROPOCENE_TRANSITION_PROBE="$TX/build/TransitionProbe.dll"
+probe="$ANTHROPOCENE_TRANSITION_PROBE"
+for seed in 73 79 83
+do
+    shapes=(Continents Pangaea)
+    if [ "$seed" = 83 ]
+    then
+        shapes+=(Archipelagos)
+    fi
+    dotnet "$probe" --starts "$seed" Towns > "$TX/roots/$seed-Towns.jsonl"
+    for shape in "${shapes[@]}"
+    do
+        dotnet "$probe" --starts "$seed" "$shape" > "$TX/roots/$seed-$shape.jsonl"
+        python -m "$m.transition_visits" "$TX" --probe "$probe" \
+            --seed "$seed" --shape "$shape" --out "$(dirname "$out")"
+    done
+done
+python -m "$m.transition_data" "$TX" --probe "$probe" --out "$out" --prefixes
+for task in collect calendar isolate revisit
+do
+    python -m "$m.transition_$task" "$TX" --probe "$probe"
+done
+```
+
+The commands below create the decision and calendar panels, coverage totals, both supplements and the paired unilateral comparison.
+
+```bash
+for split in fit inspection
+do
+    flags=()
+    if [ "$split" = inspection ]
+    then
+        flags+=(--inspection)
+    fi
+    python -m "$m.transition_data" "$TX" --probe "$probe" --out "$out" "${flags[@]}"
+    python -m "$m.transition_data" "$TX" --probe "$probe" --out "$out" --calendar "${flags[@]}"
+    python -m "$m.transition_coverage" "$TX" --out "$out" "${flags[@]}"
+    python -m "$m.transition_revisit" "$TX" --probe "$probe" --out "$out" --materialize "${flags[@]}"
+    python -m "$m.transition_cattle" "$TX" --probe "$probe" --out "$out" --mode collect "${flags[@]}"
+done
+python -m "$m.transition_isolate" "$TX" --probe "$probe" --out "$out" --materialize
+```
+
+Complete fitting and scoring above, then collect repeated play and the separate hindsight check.
+
+```bash
+python -m "$m.transition_live" "$TX" --probe "$probe" --out "$out"
+python -m "$m.transition_live_report" "$TX" --out "$out"
+python -m "$m.transition_support" "$TX" --probe "$probe"
+python -m "$m.transition_support" "$TX" --probe "$probe" --archive --out "$out"
+python -m pytest tests/test_transition_prediction.py
+```

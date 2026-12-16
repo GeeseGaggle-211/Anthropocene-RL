@@ -105,6 +105,10 @@ def collect(folder, seed, is_town):
                 counts["steps"] += 1
                 counts["allOwners"] += len(row["active"])
                 counts["allPlans"] += row["audit"].get("plans", 0)
+                for record in row["state"].values():
+                    counts["allObservedAnimalDeliveries"] += int(record.get("animalsTraded", 0) > 0)
+                    counts["allMissingReceipts"] += int(not d.targets.present(record))
+                    counts["founderSteps"] += 1
         groups[name] = counts
     counts = {}
     for name, choices in arms.items():

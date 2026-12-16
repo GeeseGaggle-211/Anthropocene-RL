@@ -23,7 +23,7 @@ def mean(x):
 
 
 def detailed_effect(real, est, threshold):
-    valid = np.isfinite(real)
+    valid = np.isfinite(real) & np.isfinite(est)
     active = valid & (np.abs(real) >= threshold)
     ties = np.abs(est) <= 1e-7
     right = active & ~ties & (np.sign(real) == np.sign(est))
@@ -33,8 +33,8 @@ def detailed_effect(real, est, threshold):
         correct=int(right.sum()),
         tied=int((ties & active).sum()),
         direction=mean(right[active]),
-        error=mean(np.abs(real - est)),
-        size=mean(np.abs(real)),
+        error=mean(np.abs(real[valid] - est[valid])),
+        size=mean(np.abs(real[valid])),
         predicted=mean(np.abs(est[valid])),
         quietResponse=mean(np.abs(est[valid & ~active])),
     )

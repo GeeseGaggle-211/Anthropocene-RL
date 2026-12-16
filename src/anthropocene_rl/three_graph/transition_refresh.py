@@ -155,11 +155,13 @@ def evaluate(path, out, part, parts):
         print(name, run.name, flush=True)
 
 
-def difference(raw, estimated, baseline, changed, k):
+def difference(raw, estimated, baseline, changed, k, same=None):
     ix = t.INDEX[k]
+    if same is None:
+        same = slice(None)
     return score.detailed_effect(
-        raw[changed, :, ix] - raw[baseline, :, ix],
-        estimated[changed, :, ix] - estimated[baseline, :, ix],
+        (raw[changed, :, ix] - raw[baseline, :, ix])[same],
+        (estimated[changed, :, ix] - estimated[baseline, :, ix])[same],
         t.MATERIAL[k],
     )
 
@@ -182,9 +184,15 @@ def effects(panel, z, scaled, scale, pairs):
 
         rows = {"maps": subset(~panel.town)}
         for age, (left, right, _) in pairs.items():
+            same = b["hashes"][left] == b["hashes"][right]
             rows[str(age)] = dict(
                 stable=subset(left),
                 switch=subset(right),
+                unchangedRequests=int(same.sum()),
+                fixedRequest={
+                    k: difference(y, est, left, right, k, same)
+                    for k in ("foodIn", "foodOut", "food", "people", "welfare", "trades")
+                },
                 surprise={
                     k: difference(y, est, left, right, k)
                     for k in ("foodIn", "foodOut", "food", "people", "welfare", "trades")

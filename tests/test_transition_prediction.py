@@ -351,3 +351,52 @@ def test_revisit_split_keeps_scenario_private():
     start, end, same = panel.pairs(2)
     np.testing.assert_equal(start + 1, end)
     assert same.sum() == 35 and not same[1]
+
+
+def test_missing_partner_is_absent_from_direction_denominator():
+    from anthropocene_rl.three_graph import transition_score as score
+
+    results = score.detailed_effect(
+        np.array([1.0, 50.0, np.nan]), np.array([2.0, np.nan, 6.0]), 1.0
+    )
+    assert results["n"] == results["correct"] == 1
+    assert results["error"] == results["size"] == 1.0
+
+
+def test_cattle_change_uses_an_ordered_counterparty():
+    from anthropocene_rl.three_graph import transition_cattle as market
+
+    y = np.zeros((4, 7, t.D))
+    animal = t.INDEX["animalsTraded"]
+    y[0, 2, animal] = 3.0
+    y[1, 1, animal] = np.nan
+    z = np.zeros_like(y)
+    z[0, 2, animal] = 0.6
+    z[0, 1, animal] = 0.6
+    z[1, 1, animal] = 0.6
+    rates = market.events(y, z, "animalsTraded")
+    assert rates["valid"] == 27 and rates["active"] == rates["detected"] == rates["false"] == 1
+
+
+def test_hindsight_local_choices_are_only_proposals():
+    from anthropocene_rl.three_graph import transition_support as s
+
+    initial = {8: 100, 11: 20}
+    observations = [
+        dict(state={8: {"people": 120}, 11: {"people": 10}}),
+        dict(state={8: {"people": 90}, 11: {"people": 30}}),
+    ]
+    assert s.sample(initial, observations) == {8: 0, 11: 1}
+    assert max(s.population(row["state"]) for row in observations) == 130
+
+
+def test_fixed_request_supplier_response_excludes_new_actions():
+    from anthropocene_rl.three_graph import transition_refresh as x
+
+    y = np.zeros((2, 2, t.D))
+    y[1, :, 0] = [10, 200]
+    z = y.copy()
+    z[1, 1, 0] = -200
+    paired = x.difference(y, z, np.array([0]), np.array([1]), "people", np.array([[True, False]]))
+    assert paired["active"] == paired["correct"] == 1
+    assert paired["size"] == 10
