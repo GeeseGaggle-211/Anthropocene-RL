@@ -407,3 +407,20 @@ balance and all shared outcomes against the original decisions.
 The [receipts](../evidence/three-graph-elder/opportunity/dispatch-outcomes.npz)
 and [per-fit totals](../evidence/three-graph-elder/opportunity/dispatch-outcomes.json)
 support [offline replay](../tests/test_forecast_evidence.py).
+
+## Do lower food shortfalls carry over to repeated play?
+
+After seeing the dispatch result and the first completed question
+comparisons on early Continents, we added a check of the food
+accounts on the existing trajectories. No inputs, models or
+decisions changed. The [native ledger](../tools/CapitalProbe/WegoCases.cs#L33-L72)
+sums positive shortfalls across demographic records, so extra
+consumption in one cannot erase a shortfall in another.
+[The report](../src/anthropocene_rl/three_graph/early_report.py)
+retains the required, covered and missing amounts both at the
+first step and across the six steps. Compare those totals to the
+fraction covered, population, person-years, births, deaths and
+the time elapsed. Each policy can change how much is required.
+A smaller population alone can reduce future food demand.
+This check describes a consequence of the requested objective.
+It does not identify a unique mechanism.

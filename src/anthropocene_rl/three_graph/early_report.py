@@ -107,6 +107,30 @@ def audit(out, table, trace, rows):
     return dict(replayed=checked, unavailable=missing, scored=int(scores.size))
 
 
+def food_amounts(intervals):
+    """Keep the physical components of a changing denominator, including on the first decision."""
+    if not intervals:
+        raise ValueError("missing food ledger")
+    totals = Counter()
+    for i, entry in enumerate(intervals):
+        required, missing, consumed = (entry[k] for k in ("required", "missing", "consumed"))
+        covered = required - missing
+        if (
+            not np.isfinite([required, missing, consumed]).all()
+            or not 0 <= missing <= required
+            or consumed < 0
+            or covered - consumed > 1e-10 * max(1.0, required)
+        ):
+            raise ValueError("invalid food ledger")
+        # Native accumulates positive shortfalls per camp. Excess consumption
+        # elsewhere cannot cancel them when measuring how much demand was met.
+        fields = dict(food_required=required, food_covered=covered, food_missing=missing)
+        totals.update(fields)
+        if i == 0:
+            totals.update({"first_" + k: v for k, v in fields.items()})
+    return dict(totals)
+
+
 def summary(rows, native):
     base = {play.production.origin(row): row for row in native}
     reports = wr.summary(
@@ -131,6 +155,7 @@ def summary(rows, native):
         if key not in reports["complete"]:
             continue
         stats = play.outcomes(row, base[key])
+        stats.update(food_amounts(row["intervals"]))
         if name != "native":
             stats.update({"labor_" + k: v for k, v in play.production.a.labor(row).items()})
         individual[name].append(stats)

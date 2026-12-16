@@ -12,6 +12,27 @@ from anthropocene_rl.three_graph import early_report as report
 e, f, op = report.e, report.f, report.op
 
 
+def test_physical_food_cover_excludes_excess_and_distinguishes_a_shrinking_requirement():
+    first = dict(required=12.0, missing=4.0, consumed=13.0)
+    second = dict(required=6.0, missing=1.0, consumed=5.0)
+    assert report.food_amounts([first, second]) == dict(
+        first_food_required=12.0,
+        first_food_covered=8.0,
+        first_food_missing=4.0,
+        food_required=18.0,
+        food_covered=13.0,
+        food_missing=5.0,
+    )
+    assert (
+        report.food_amounts([second])["food_covered"] < report.food_amounts([first])["food_covered"]
+    )
+    for change in (dict(missing=13), dict(missing=-1), dict(consumed=7), dict(consumed=np.nan)):
+        with pytest.raises(ValueError, match="food ledger"):
+            report.food_amounts([dict(first, **change)])
+    with pytest.raises(ValueError, match="missing food"):
+        report.food_amounts([])
+
+
 def test_partition_is_exhaustive_without_turning_optimizer_starts_into_worlds():
     counts = Counter(k for block, kind in report.BATCHES for k in e.subset(block, kind))
     assert len(e.ORIGINS) == 3 and {r[1] for r in e.ORIGINS} == {6}
