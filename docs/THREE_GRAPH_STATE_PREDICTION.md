@@ -576,12 +576,13 @@ The village reassignment check shows that forecasts use more than a program name
 
 The [omission loader](../src/anthropocene_rl/three_graph/transition_omit.py) selects seven local proposal indices for each training run. Every earlier map or town outcome remains bound to its own intervention. The [comparison](../src/anthropocene_rl/three_graph/transition_omit_report.py) scores the candidate endpoint for state MAE. It subtracts the forecast on the same model's continuity order when measuring effect error. All averages pool observed cells before division. Retained-program counts include each program five times, once for each fit that omitted another program. Prediction errors use standardized units for state and effect, physical units for population. A positive unrounded population output difference selects the proposal over continuity. Paired town histories must give identical decisions before the supplier changes.
 
-Run with the same decision fits, frozen predictions, strength archive and input panels as the primary study. With the score archive alone use the last command with `--archive` to reproduce the CSV without the earlier fits.
+Run with the same decision fits, frozen predictions, strength archive and input panels as the primary study. With the score archive alone use `transition_omit_report` with `--archive` to reproduce the CSV without the earlier fits.
 
 ```bash
 python -m "$m.transition_omit" "$TX" --out "$out"
 python -m "$m.transition_omit" "$TX" --out "$out" --infer
 python -m "$m.transition_omit_report" "$TX" --out "$out"
+python -m "$m.transition_omit_support" --out "$out"
 ```
 
 ## Which workers did the farming order take?

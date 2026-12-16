@@ -15,7 +15,10 @@ These are local supervised experiments on [the common simulator interface](https
 | Can the Elder learn exchange? | [Changing suppliers](#distinguishing-suppliers-who-enter-and-leave-a-market) and [livestock bids](#how-much-do-purchase-examples-help) | Receipt detail, positive trade examples and knowing when an order can take effect matter. The seller's hidden next decision is unavailable. |
 | Can these scores control a village? | [Repeated play](#repeated-play-against-the-simulator) and [production choices](#was-it-the-training-or-the-available-choices) | Expanded options and production exposure closed part of the gap. At decision six the GNN reached 72.9% of native population and the transformer 68.8%. Flat reached 74.3% and ridge 71.8%. |
 | Which targets are missing? | [Housing](#can-asking-for-fewer-materials-get-more-housing-built) and [work receipts](#do-the-45-predictions-contain-enough-about-work-and-services) | A closing stock can hide the gross work done, a binding input and foregone assembly. Direct public features recovered omitted services more accurately at the first step. |
-| How far ahead can we trust a prediction? | [Replanning](#does-aiming-further-ahead-improve-repeated-decisions) and [600 simulated years](#how-much-does-one-order-tell-us-about-the-next-600-years) | Both attention networks predicted long-run state levels better than persistence. Neither beat zero effect on any of the 45 matched targets at 600 years. |
+| How far ahead can we trust a prediction? | [Replanning](#does-aiming-further-ahead-improve-repeated-decisions) and [600 simulated years](#how-much-does-one-order-tell-us-about-the-next-600-years) | Both attention networks predicted long-run state levels better than persistence. At 600 years neither beat zero effect on any of 45 matched opening targets. |
+| Can the Elder predict a new decision late in those histories? | [Fresh public observations](#can-a-fresh-observation-rescue-the-forecast) | Varied training reduced one-step effect error at all three dates. Near year 600 the two attention models beat zero on the same five effects. |
+| Does the continuation matter? | [Native handoff](#would-the-first-orders-work-with-a-different-future-policy) and [failed automatic plans](#what-stopped-34-handoffs) | Changing the future rule reversed 218 of 418 nonzero population differences at 600 years. Standing pasture destinations caused 34 refusals. |
+| Can the models distinguish specific civic choices? | [Separate instructions](#can-the-elder-separate-civic-choices-from-economic-style) | Isolated examples helped both attention networks estimate combinations of policies. Substituting them for six economic programs made other choices worse. |
 
 Results apply to these local histories only. **Do not promote the population score to a reward or use these trials to select a deployment architecture.**
 
@@ -989,3 +992,57 @@ We checked each of 44 invalid standing assignments across those 34 cases. The sa
 This last cross-check is retrospective. The narrow and varied selectors issued 83 and 35 pastoral orders respectively in 1,092 owner decisions each. Of those, 50 and two specified an away site. The smaller number of refusals under varied training went along with much less exposure to this action. It cannot show that the models learned to manage the risk. A rotated profile can include pastoral decisions even if its profile name is fields or capital.
 
 A separate simulator decision is needed on how to handle a standing destination after relocation. Preserve the rule requiring reachable, known territory. The interface should indicate why an old instruction no longer applies and allow a fresh destination or an explicit return home. No gameplay rule, failed transition or policy request was changed here.
+
+## What happens when a strategy is missing from pretraining?
+
+We repeated the training six times, each time replacing one opening strategy with an adaptive order at the same intended fraction of workers. Each model still saw seven proposals per fitting opening. Each evaluation compares **one** proposed order with continuity under the same checkpoint. A model never gets to pick a checkpoint for a proposal. The [protocol](THREE_GRAPH_STATE_PREDICTION.md) specifies how other villages and later orders can still use the omitted strategy. The [table](../evidence/three-graph-elder/opportunity/transitions/omission.csv) contains all four horizons and both optimizer seeds where applicable.
+
+**Most of the one-step benefit depended on seeing the strategy.** On maps, each column below pools 821 openings times six comparisons. Omitted measures each strategy under the fit that left it out. Retained measures it under the five fits that each left out another strategy. The last two columns repeat the test on 72 paired town histories with the same supplier order at the opening. Lower standardized effect MAE is better.
+
+| Predictor | Maps, narrow | Varied | Omitted | Retained | Towns, varied | Towns, omitted |
+|---|---:|---:|---:|---:|---:|---:|
+| GNN | .1446 | .1167 | .1409 | .1168 | .0606 | .1390 |
+| Transformer | .1432 | .1136 | .1424 | .1150 | .0581 | .1535 |
+| Flat | .1749 | .1358 | .1850 | .1350 | .0749 | .1584 |
+| Graph + flat | .1562 | .1203 | .1519 | .1194 | .0664 | .1405 |
+| GNN and transformer mean | .1378 | .1085 | .1358 | .1089 | .0494 | .1371 |
+| Trees | .1693 | .1333 | .1648 | .1316 | .0549 | .1189 |
+| Ridge | .8475 | .1793 | .5881 | .1762 | .0849 | .5042 |
+| Zero effect, state-only or mean | .1305 | .1305 | .1305 | .1305 | .0934 | .0934 |
+
+There is still a village-specific signal. On matched maps, swapping forecasts within the same program and intended strength raised GNN error from .1411 to .1623 and transformer error from .1426 to .1654 for the omitted orders. Both still lost to zero effect. At six decisions even full varied training missed that baseline on these six strategies (.2420 and .2406 against .2261). These are the six complete programs only. The earlier 16-option experiment also included probes and other much smaller changes.
+
+### What did the models really see?
+
+No omitted inspection order exactly matched an order in its training set, either as a request hash or as the public proposal including its projection. Within training, zero to six omitted public proposals per style were reproduced elsewhere. A strategy can also be unfamiliar in a much more elementary way. We checked the signs of each changed order coordinate against continuity without looking at its size or at forecast bands. The last three columns count openings out of 821 in the omitted fit where every individual direction appeared at least once, every pair appeared together at least once, or a single example matched the whole pattern.
+
+| Program | GNN varied → omitted | Transformer varied → omitted | Every direction | Every pair | Whole pattern |
+|---|---:|---:|---:|---:|---:|
+| Fields | .1136 → .1159 | .1072 → .1149 | 821 | 137 | 22 |
+| Pastoral | .0783 → .0850 | .0790 → .0845 | 4 | 4 | 4 |
+| Water | .0891 → .0923 | .0866 → .0964 | 4 | 4 | 4 |
+| Capital | .1435 → .1734 | .1388 → .1812 | 4 | 1 | 1 |
+| Commons | .0863 → .0941 | .0797 → .0939 | 11 | 3 | 3 |
+| Merchant | .1899 → .2852 | .1905 → .2840 | 4 | 1 | 0 |
+
+With full varied training, every individual direction occurred for every style. For fields, pair and whole-pattern coverage rose to 815 and 763. Leaving out merchant had the largest effect on average error, but it also took away examples of using particular controls. Only the fields comparison consistently tests combining familiar directions. Even here an order can share its signs with another while differing in dose, location and the input that binds.
+
+### A small average change hid a large allocation error
+
+There were 1,857 nonzero one-step population changes in 4,926 comparisons. Across these, GNN direction accuracy fell from 63.2% to 55.5% and transformer accuracy from 59.8% to 53.8% when the strategy was missing. A binary choice selected the proposal only for a positive forecast. The mean number of people missed compared with the better of that proposal and continuity rose from 8.84 to 27.20 and 11.02 to 22.99 respectively. Always holding missed 7.57. These numbers depend on the choice set. A model can be better at picking from 16 options and worse at deciding whether to take a particular risk.
+
+For **fields alone**, holding missed 5.09 people per opening, always using fields missed 119.77. There were 134 gains, 175 losses and 512 ties. The [workforce audit](../evidence/three-graph-elder/opportunity/transitions/omission-support.json.gz) breaks down the losses.
+
+| Predictor | People missed, varied | Without fields | Without fields, per 100 initial residents | Share of missed people from 115 transfers out of stewardship |
+|---|---:|---:|---:|---:|
+| GNN | 5.22 | 94.56 | 3.86 | 87.2% |
+| Transformer | 7.91 | 67.74 | 2.87 | 83.4% |
+| Flat | 2.37 | 101.93 | 3.25 | 94.8% |
+| Graph + flat | 2.97 | 44.76 | 1.90 | 83.9% |
+| GNN and transformer mean | 4.11 | 99.21 | 3.88 | 87.5% |
+| Trees | 4.74 | 54.89 | 2.65 | 85.0% |
+| Ridge | 3.40 | 13.62 | 1.34 | 43.5% |
+
+Without fields, the models saw only **five** openings with fewer stewards and more farmers in a proposal, compared with 169 in varied training. Just one example removed the whole stewardship workforce, compared with 82. At inspection, the GNN and transformer trained without fields moved the entire crew in 39.5 and 30 of 45 such cases on average across seeds. With fields the counts were zero and 1.5.
+
+The 308 openings from the oldest saves account for 93,872 of the 98,328 people lost when fields underperformed continuity. Large villages dominate the absolute count. This triggered a separate native check of the labor transfer. Multiple changes in the original orders, including neighbors' choices, make the source of the losses ambiguous.
