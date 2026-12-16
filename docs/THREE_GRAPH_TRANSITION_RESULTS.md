@@ -284,6 +284,48 @@ Yes, and here that is a strong control. The [native observation](https://github.
 
 The switch stopped deliveries, so repeating a zero was accurate once that zero was visible. Before the first changed receipt, persistence had the same 54.22 units of difference error as every other predictor. After settlement four its one-step difference error was 36.44. This is a favorable setting for persistence. It motivates checking trade resumption and changes that undo themselves.
 
+### Distinguishing suppliers who enter and leave a market
+
+For each of the 36 town pairs I reran both directions of a supplier change. The supplier can value food more or less highly, starting with its second submission. A higher valuation makes the supplier more reluctant to part with food. [Other goods](../src/anthropocene_rl/three_graph/transition_policies.py#L154-L171) also change marginal valuation relative to wood. The buyer observes the first affected delivery at settlement three. We then try the public 16 choices and the same three fixed schedules used above. This gives [432 histories](../evidence/three-graph-elder/opportunity/transitions/supplier-inspection.json.gz) including future reversals. All 8,208 inspection and 2,016 fitting branches completed.
+
+We changed two things independently. The fitting histories either all had stable suppliers or mixed stable and changing suppliers. The model either saw the pooled records or additionally saw its own incoming amounts, outgoing amounts and participation counts for each good in the **previous** settlement. All four runs per initialization sampled the same maps, town IDs and current supplier valuations at each update. Each used 3,072 town menus. In the mixed condition 1,509 and 1,581 of those draws involved a prior switch in the two runs.
+
+**Predicting the next delivery.** Compare a changed supplier to its steady counterpart with the same starting price, using only identical buyer submissions and reference orders. Both grids have 207 paired comparisons. The original grid (.42 and 6) has 96 material decreases and 93 increases. The new supplier grid (.66 and 1.93) has 90 of each. Those two intermediate prices are familiar from the buyer's menu. We measure mean absolute error in food units over all comparisons, including the quiet ones. Each cell gives **original / new supplier prices**. The last column uses cumulative deliveries through six decisions under mixed histories and itemized receipts.
+
+| Predictor | Stable, pooled | Mixed, pooled | Stable, itemized | Mixed, itemized | Through six |
+|---|---:|---:|---:|---:|---:|
+| Flat | 31.9 / 25.4 | 38.9 / 27.7 | 26.3 / 20.5 | 27.6 / 19.5 | 225.8 / 164.0 |
+| GNN | 25.9 / 22.1 | 27.3 / 20.4 | 24.0 / 20.6 | 23.8 / 19.7 | 208.1 / 161.3 |
+| Transformer | 37.9 / 25.6 | 36.0 / 23.3 | 33.9 / 23.5 | 30.6 / 20.9 | 197.3 / 138.9 |
+| Graph + flat | 27.3 / 20.9 | 27.9 / 19.8 | 28.5 / 21.3 | 27.6 / 20.2 | 230.3 / 175.8 |
+| Attention mean | 27.2 / 20.1 | 30.0 / 20.7 | 25.4 / 19.2 | 24.5 / 17.9 | 177.4 / 135.5 |
+| Ridge | 27.4 / 22.3 | 25.7 / 22.3 | 25.9 / 17.8 | 25.1 / 17.1 | 191.6 / 151.4 |
+| Extra trees | 38.2 / 26.6 | 39.7 / 27.4 | 34.5 / 24.4 | 33.6 / 23.2 | 271.1 / 200.2 |
+| State-only ridge | 29.7 / 24.6 | 30.2 / 24.4 | 26.0 / 16.6 | 24.7 / 15.4 | 208.5 / 161.8 |
+| Repeat last receipt | 26.8 / 21.6 | 26.8 / 21.6 | 26.8 / 21.6 | 26.8 / 21.6 | 158.5 / 115.7 |
+| Zero change | 50.8 / 31.5 | 50.8 / 31.5 | 50.8 / 31.5 | 50.8 / 31.5 | 389.2 / 269.5 |
+
+The GNN and transformer improved in both initializations comparing the first and fourth columns. They also got every material direction right with mixed histories and itemized receipts. So did the last receipt and the state-only regression. Even with stable histories and pooled fields, the GNN and transformer got all directions right on the original grid. Exposure to the later buyer state helped substantially compared with the one-sided study, which had a different supplier distribution. Variation in suppliers alone had mixed effects. Even the two-step benefit of the attention mean (34.8 / 22.9 against 45.5 / 42.8 for the last receipt) disappeared by decision six. The strong state-only results make sense because the next delivery is already in motion.
+
+### Does changing our own bid help?
+
+Use the two fixed buyer valuation schedules **within** each changed history. This time any difference must come from the buyer's order or its downstream effects. There are 72 comparisons per grid. Nothing changes on the first settlement. By the second, 38 gains and five losses on the original grid, and 59 gains and one loss on the new grid, reached one food unit. Always predicting a gain would score 88% and 98% on those material responses.
+
+| Mixed, itemized | False effect at one | Error through two | Sign through two | Error through two if supplier quietly reverts |
+|---|---:|---:|---:|---:|
+| Flat | 1.9 / 2.0 | 21.8 / 24.1 | 48% / 54% | 24.5 / 26.5 |
+| GNN | 6.6 / 9.1 | 19.2 / 21.4 | 60% / 69% | 33.4 / 30.1 |
+| Transformer | 17.4 / 16.2 | 35.5 / 28.6 | 81% / 96% | 60.8 / 46.9 |
+| Graph + flat | 2.5 / 2.6 | 20.7 / 22.8 | 66% / 62% | 26.1 / 27.0 |
+| Attention mean | 10.2 / 10.6 | 17.7 / 14.2 | 77% / 96% | 41.4 / 32.7 |
+| Ridge | 5.4 / 5.8 | 30.7 / 25.8 | 88% / 98% | 57.9 / 43.1 |
+| Extra trees | 2.5 / 2.4 | 23.3 / 24.1 | 51% / 63% | 24.1 / 25.6 |
+| Any action-blind forecast | 0 / 0 | 22.1 / 24.3 | 0% / 0% | 22.4 / 26.1 |
+
+The supplier can also revert at the same time as the buyer submits its order. Every forecast was identical on those two futures before the surprise. For the **level** of incoming food under each of the three schedules, the lower bound on two-step MAE was 22.62 / 10.20 for an equal mixture of the two futures. The GNN scored 35.22 / 31.28 and the transformer 40.22 / 26.86. At six the bound rose to 172.49 / 110.84. These bounds apply to the paired futures and to levels. The preceding table measures **differences between buyer actions**.
+
+Better supplier estimates did not reliably improve unrelated decisions. Moving from stable, pooled to mixed, itemized on the original 821 map openings, GNN one-step state error moved from .229 to .229, effect error from .0843 to .0822 and population regret from 40.4 to 54.9. Transformer figures were .224 to .226, .0831 to .0826 and 36.1 to 34.5. The [full results](../evidence/three-graph-elder/opportunity/transitions/supplier-scores.json.gz) include the adaptive menus, the two seeds, intermediate dates and every buyer comparison. The [summary table](../evidence/three-graph-elder/opportunity/transitions/supplier.csv) keeps price grids separate. The sharper test of agency is to identify which deliveries are committed, predict the later response to a changed bid and update once new information arrives.
+
 ## How much do purchase examples help?
 
 The varied teacher can bid for livestock. That is different from seeing an affordable offer, a consenting seller and an actual transfer. There were zero recorded animal transfers on the primary fit paths. We therefore built a separate market on the same 72 fit and 36 inspection town pairs with explicit terms for both parties. The seven options were a no-trade cattle reference, bid 45, bid 205, sell, request traction, buy with traction and sell with traction. All seven set a target of 80 cattle. The reference turns off buying, selling and traction. The partner asks 165 food per animal. The [market diagnostic](../src/anthropocene_rl/three_graph/transition_cattle.py) reuses the native reservation, transfer, feeding, husbandry and labor rules.
