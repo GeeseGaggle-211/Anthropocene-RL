@@ -650,3 +650,95 @@ def test_hidden_asks_permit_only_one_buyer_estimate_and_no_held_scaling():
     constant = x[:, :, 1:]
     a, b = inspect.ridge(constant, y[:, :, 0], future[:, :, 1:])
     assert np.all(a == 1) and np.all(b == 1)
+
+
+def test_schedule_rotation_is_a_grid_and_preserves_every_other_control():
+    from anthropocene_rl.three_graph import transition_cross as crossed
+    from anthropocene_rl.three_graph import transition_cross_report as report
+
+    n = crossed.N
+    for offset in range(n):
+        rows = (np.arange(n) + offset) % n
+        visits = [crossed.index(x, delta) for x in rows for delta in range(n)]
+        np.testing.assert_equal(np.sort(visits), np.arange(n * n))
+    source = {
+        "plans": [
+            dict(
+                Camp=7,
+                Intent=dict(Labor=dict(TradeValues=[1]), Livestock={"Buy": True}),
+                Work=["Housing"],
+            )
+        ]
+    }
+    other = copy.deepcopy(source)
+    other["plans"][0]["Intent"]["Labor"]["TradeValues"] = [2]
+    other["plans"][0]["Work"] = []
+    change = crossed.combine(source, other)
+    assert change["plans"][0]["Work"] == ["Housing"]
+    change["plans"][0]["Intent"]["Labor"]["TradeValues"].append(5)
+    assert other["plans"][0]["Intent"]["Labor"]["TradeValues"] == [2]
+    assert source["plans"][0]["Intent"]["Labor"]["TradeValues"] == [1]
+    g = np.broadcast_to(np.arange(n)[None, :, None], (2, n, n))
+    assert np.all(report.price_differences(g) == 0)
+    assert np.all(report.price_differences(g.transpose(0, 2, 1)) != 0)
+    assert report.price_differences(g).shape == (2, n * (n - 1))
+
+
+def test_horizon_clocks_and_opening_prediction_do_not_depend_on_final_ledger():
+    from anthropocene_rl.three_graph import transition_horizon as h
+
+    assert h.elapsed(41, 142, 20, 1, 1, False)
+    assert not h.elapsed(41, 142, 20, 1, 6, True)
+    assert h.elapsed(41, 161, 20, 2, 6, True)
+    assert not h.elapsed(41, 161, 20, 2, 6, False)
+    assert [h.HORIZONS[False][i] for i in h.indices(False)] == [2, 3, 6]
+    assert [h.HORIZONS[True][i] for i in h.indices(True)] == [100, 300, 600]
+
+
+def test_import_and_export_channels_follow_the_party_and_units():
+    from types import SimpleNamespace
+
+    from anthropocene_rl.decision_interface.observation import Field
+    from anthropocene_rl.three_graph import transition_supplier as trade
+
+    def record(want, give, requester):
+        return SimpleNamespace(
+            kind=trade.p.K.FLOW,
+            concept="trade",
+            provenance="receipt",
+            fields=(
+                Field("requester", "bool", requester),
+                Field("want", "trade." + want, 3.0),
+                Field("give", "trade." + give, 9.0),
+            ),
+        )
+
+    view = SimpleNamespace(entities={1: record("Food", "Wood", 1), 2: record("Food", "Clay", 0)})
+    recent = trade.exposure(view)
+    np.testing.assert_equal(recent[trade.ITEMS.index("Food")], [3, 3, 2])
+    np.testing.assert_equal(recent[trade.ITEMS.index("Wood")], [0, 9, 1])
+    np.testing.assert_equal(recent[trade.ITEMS.index("Clay")], [9, 0, 1])
+    assert trade.fixed.previous_trade(view) == (3, 3, 2)
+    x = np.zeros((r.N, r.STATIC))
+    z = trade.typed(x, recent)
+    assert not x.any()
+    np.testing.assert_allclose(np.sinh(z[r.IX["Wood"], trade.CHANNELS]), [0, 9, 1])
+    with pytest.raises(ValueError, match="occupied"):
+        trade.typed(z, recent)
+    view.entities[1].provenance = "private"
+    with pytest.raises(ValueError, match="receipt"):
+        trade.exposure(view)
+
+
+def test_alternative_supplier_exposure_pairs_buyer_and_latest_terms():
+    from anthropocene_rl.three_graph import transition_supplier_fit as study
+
+    grid = np.tile(np.array(list(study.sup.schedules(False))), (3, 1))
+    steady = study.pair_index(grid, False)
+    mixed = study.pair_index(grid, True)
+    np.testing.assert_equal(steady, mixed[::2])
+    np.testing.assert_equal(grid[mixed, 2], np.repeat(grid[steady, 2], 2))
+    np.testing.assert_equal(grid[steady, 1], grid[steady, 2])
+    assert np.all(grid[mixed[1::2], 1] != grid[mixed[1::2], 2])
+    assert not grid[mixed, 3].any()
+    assert len(list(study.sup.schedules(True))) == 12

@@ -254,7 +254,11 @@ def score(path, out):
             results[stage + "-" + run.name] = stats(y, raw, subsets)
     results["zero"] = stats(y, np.zeros_like(y), subsets)
     prior = b["previousTrade"][:, 0, None, None] * np.asarray([1, 2])
-    results["lastReceipt"] = stats(y, np.broadcast_to(prior, y.shape), subsets)
+    detailed = {
+        age: (i, j, same, match & (b["previousTrade"][i, 0] == b["previousTrade"][j, 0]))
+        for age, (i, j, same, match) in subsets.items()
+    }
+    results["lastReceipt"] = stats(y, np.broadcast_to(prior, y.shape), detailed)
     artifact = out / "fixed-quote-forecasts.npz"
     np.savez_compressed(artifact, **forecasts)
     c.dump(
