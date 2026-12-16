@@ -2,9 +2,10 @@
 
 In [six simultaneous decisions](#six-decisions-in-the-same-world),
 the direct prediction connection helped all three encoders on
-average when sampling. Switching the proposal generator had a larger effect
-than adding that connection to a policy trained with the same
-inputs. [Checking the work receipts](#opening-estimates-and-actual-production)
+average when sampling. Switching the proposal generator had a
+larger average effect than adding that connection to a policy
+trained with the same inputs.
+[Checking the work receipts](#opening-estimates-and-actual-production)
 also found real production where the public forecast was zero.
 
 ## Protocol before deploying the fitted policies
@@ -511,8 +512,10 @@ exchange. Sampled linked policies averaged 34.13 trades with
 pretraining proposals, versus 2.11 for native. The
 [reserved slot](#who-can-ask-for-a-workforce-forecast) matters
 here. A count of trades does not identify profitable transactions.
-The same actors covered 5.35% of need with fish and averaged
-1.39 animal-years of traction. Several controls averaged very few
+Their [fish harvest](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/GenerationalEconomy.cs#L1785-L1791)
+averaged 5.35% of recorded food requirements. We cannot infer
+fish consumption from that figure. They also averaged 1.39
+animal-years of traction. Several controls averaged very few
 livestock deliveries despite having access to those choices.
 The experiment exercises available actions without guaranteeing
 equal experience of every technology.

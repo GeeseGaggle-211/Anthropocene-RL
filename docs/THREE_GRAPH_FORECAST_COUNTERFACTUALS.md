@@ -835,6 +835,16 @@ other four starts averaged 59.07%, versus 65.99% on these five.
 Use [all nine starts](THREE_GRAPH_FORECAST_PLAY.md#six-decisions-in-the-same-world)
 to assess deployment performance.
 
+The following count also keeps individual fits where some other
+fit lost its comparison. Across all nine starts, native continuation
+outperformed repeated play in 44 of the 54 attempted pairs with
+original proposals. Ten remain unknown. With pretraining proposals
+the corresponding counts are 38 higher, one lower and 15 unknown.
+Among those 15 missing pairs the observed repeated policy averaged
+55.76%, compared with 65.67% for the 39 with native outcomes.
+This is a different grouping from the five complete starts.
+These counts do not assign a value to any missing continuation.
+
 $R$ is final population after the first order and five **native**
 decisions. $P$ is final population under the continuing **policy**.
 Each is relative to six native decisions from the same start.

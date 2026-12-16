@@ -552,5 +552,18 @@ def test_two_continuations_use_only_starts_shared_across_both_generators_and_eve
             columns("Five starts · " + label), [first, after, kept, after - kept], strict=True
         ):
             printed(shown, 100 * actual)
+    for panel, higher, lower, unknown in zip(panels, [44, 38], [0, 1], [10, 15], strict=True):
+        attempted = [
+            (panel["handback"][i][j][5], panel["repeated"][i][j][5])
+            for i in range(9)
+            for j in columns_used
+        ]
+        assert len(attempted) == 54
+        assert sum(r is not None and r > p for r, p in attempted) == higher
+        assert sum(r is not None and r < p for r, p in attempted) == lower
+        assert sum(r is None for r, p in attempted) == unknown
+        if panel is panels[1]:
+            printed("55.76", 100 * mean(p for r, p in attempted if r is None))
+            printed("65.67", 100 * mean(p for r, p in attempted if r is not None))
     work = read("forecast-work-receipts")["panels"]["forecast-anchored"]["outcomes"]["6"]
     assert [work[f"HandTools/{k}"] for k in ("requests", "predicted", "actual")] == [179, 0, 23]

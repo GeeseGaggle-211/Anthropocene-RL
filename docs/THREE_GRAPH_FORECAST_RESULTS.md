@@ -200,7 +200,8 @@ the target, controller, proposals or states encountered later.
 
 The [coverage limit](THREE_GRAPH_FORECAST_COUNTERFACTUALS.md#which-native-continuations-failed)
 matters. Across all deployments including the additional early
-tests, the simulator refused 409 of 1,753 distinct continuations.
+tests, the simulator refused 409 of 1,753 distinct continuations,
+affecting 460 of 1,920 controller comparisons.
 Every refusal followed an initially accepted pasture instruction
 whose destination became hidden, unreachable or the new home.
 We reproduced each failure and kept its endpoint missing.
