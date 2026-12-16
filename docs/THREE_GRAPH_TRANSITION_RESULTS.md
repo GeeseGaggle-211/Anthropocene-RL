@@ -11,7 +11,7 @@ These are local supervised experiments on [the common simulator interface](https
 | Question | Most informative check | Finding |
 |---|---|---|
 | Do different strategies help? | [One decision](#one-decision-on-the-maps) and [matched villages](#did-the-networks-just-memorize-six-strategies) | Given the same style and intended strength, swapping villages' forecasts still raised error. By decision two a simple strategy table was more accurate than either attention network. |
-| Did the forecasts capture opportunity cost? | [Equal crews](#equal-workers-from-the-same-job) and [material gathering](#do-the-models-know-when-extra-material-labor-pays-back) | Both learned some order-specific differences. Both missed most cases where the preferred input changed over time. |
+| Did the forecasts capture opportunity cost? | [Equal crews](#equal-workers-from-the-same-job) and [material gathering](#do-the-models-know-when-extra-material-labor-pays-back) | Both learned some order-specific differences and missed most cases where the preferred input changed over time. |
 | Can the Elder learn exchange? | [Changing suppliers](#distinguishing-suppliers-who-enter-and-leave-a-market) and [livestock bids](#how-much-do-purchase-examples-help) | Receipt detail, positive trade examples and knowing when an order can take effect matter. The seller's hidden next decision is unavailable. |
 | Can these scores control a village? | [Repeated play](#repeated-play-against-the-simulator) and [production choices](#was-it-the-training-or-the-available-choices) | Expanded options and production exposure closed part of the gap. At decision six the GNN reached 72.9% of native population and the transformer 68.8%. Flat reached 74.3% and ridge 71.8%. |
 | Which targets are missing? | [Housing](#can-asking-for-fewer-materials-get-more-housing-built) and [work receipts](#do-the-45-predictions-contain-enough-about-work-and-services) | A closing stock can hide the gross work done, a binding input and foregone assembly. Direct public features recovered omitted services more accurately at the first step. |
@@ -19,6 +19,12 @@ These are local supervised experiments on [the common simulator interface](https
 | Can the Elder predict a new decision late in those histories? | [Fresh public observations](#can-a-fresh-observation-rescue-the-forecast) | Varied training reduced one-step effect error at all three dates. Near year 600 the two attention models beat zero on the same five effects. |
 | Does the continuation matter? | [Native handoff](#would-the-first-orders-work-with-a-different-future-policy) and [failed automatic plans](#what-stopped-34-handoffs) | Changing the future rule reversed 218 of 418 nonzero population differences at 600 years. Standing pasture destinations caused 34 refusals. |
 | Can the models distinguish specific civic choices? | [Separate instructions](#can-the-elder-separate-civic-choices-from-economic-style) | Isolated examples helped both attention networks estimate combinations of policies. Substituting them for six economic programs made other choices worse. |
+| How should the Elder interpret fission? | [Native split decisions](#why-did-discouraging-fission-produce-more-splits) | Reissuing Discourage led to 881 splits versus four for Encourage across the crossed paths. Names alone do not capture crew sizes or the required gain. |
+| Do effects persist if an Elder keeps the same policies? | [Renewal](#what-if-civic-instructions-are-renewed-throughout-the-600-years) | At 600 years the gap in stratification between the two extremes averaged −.005 for one initial order and +1.193 under repeated instructions. Both models learned part of the sustained difference. |
+| What is a worker worth? | [One change at a time](#what-happens-if-only-the-workforce-changes) | For the same herding job, using farmers instead of stewards preserved an average 761 people. Both attention models underestimated this cost. |
+| Does learning transfer to a missing strategy? | [Withholding one program](#what-happens-when-a-strategy-is-missing-from-pretraining) | On that program the GNN and transformer lost most of the advantage of varied training. Accuracy on the other five held up. Borrowing stewards for farming accounted for most of the population missed on fields. |
+
+**Recommended next curriculum.** Keep both attention encoders, the flat and combined controls and the simple means. Combine varied policies with paired examples that independently vary the source job, recipient, size and duration of an intervention. Keep trade terms and other workers fixed for part of each set, then vary the neighbors' responses. Include zero effects, refusals and costs to the source activity. Retain next-state levels, differences between orders, and separate targets for gross production and services. Compare stated commitments with one-time instructions at the same physical dates. Reobserve before predicting the next action. These are proposals for a future evaluation. The current fits used specific schedules and targets, detailed below.
 
 Results apply to these local histories only. **Do not promote the population score to a reward or use these trials to select a deployment architecture.**
 
@@ -937,6 +943,41 @@ The first four columns are errors in **stratification differences** at year 600 
 
 Keep the duration of a commitment explicit in future state prediction targets. Renewing every instruction everywhere is a strong scenario assumption. This experiment does not show an actor can infer another Elder's intentions, or that any one civic regime is desirable.
 
+## Why did discouraging fission produce more splits?
+
+**With the current rules a policy name is a poor guide to its realized effect.** After seeing the outcome, we [replayed](THREE_GRAPH_STATE_PREDICTION.md#do-the-names-of-the-fission-policies-describe-their-effects) all 30 sustained inspection paths with an explicit fission edit. All 1,080 joint decisions matched the original trajectories. The [native audit](../evidence/three-graph-elder/opportunity/transitions/renewal-fission.json.gz) confirms the policy actually executed, the parent, the daughter, and the recorded outcome at each split. No model used this private diagnostic.
+
+| Background policies | Fission request | Splits on turn one | By 100 years | By 300 | By 600 | Decisions with a site evaluation through 600 | Of these, failed the mover test |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Four combinations | Encourage | 4 | 4 | 4 | 4 | 6,350 | 6,346 |
+| Four combinations | Discourage | 8 | 43 | 387 | 881 | 13,676 | 12,786 |
+| Other two unchanged | Encourage | 0 | 0 | 0 | 0 | 1,555 | 1,555 |
+| Other two unchanged | Discourage | 1 | 8 | 86 | 170 | 3,128 | 2,957 |
+
+These are [cumulative event counts](../evidence/three-graph-elder/opportunity/transitions/renewal-fission.csv). The four combinations include 208 opening owners across profiles, with the same 52 owners repeated four times. Counts include decisions and splits of descendants. After many splits the two sides have very different numbers of active camps. Looking only at the final counts exaggerates the initial difference. For the four combinations the 881 splits came from 322 on Continents, 199 on Pangaea and 360 on Archipelagos. Of these 726 were triggered by crowding and 155 by distress. Nine more proposals passed evaluation but conflicted with another destination. All four on the other side occurred under distress.
+
+[The policy mapping](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/Fission.cs#L65-L71) and the exact saved configurations explain why the direction is plausible. The simulator uses the physical demographic rules. Discourage requests an initial 15% daughter with a base mover gain of .080 and kin affinity .5. Encourage requests 40%, .0955 and 1.0. Both have a minimum daughter size of 12, a cooldown and the same [legality and distress rules](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/Fission.cs#L692-L712). Civic conditions [adjust the threshold](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/Fission.cs#L303-L318). The [social evaluation](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/SocialRelocation.cs#L343-L371) compares expected utility for movers, aggregate welfare and harm to those staying. The [diagnostic stages](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/Fission.cs#L509-L535) record the first reported reason an evaluated move failed.
+
+Of the 208 paired first decisions, 172 reached a destination decision under both requests. With Discourage, 148 had smaller candidate groups, 148 had larger predicted mover gains and all 172 had a lower effective threshold. Holding the observed mover benefit fixed and comparing it with the **other** request's threshold reduces the eight passes for Discourage to four. Applying the lower threshold to the Encourage forecasts leaves four passes. This is arithmetic on a completed forecast. It does not recalculate the site search, household composition or native resolution. The two policy choices change several things together.
+
+### Did the predictors learn the inversion?
+
+At 600 years, discouraging fission added **4.216 splits per founder** in the crossed comparisons and 3.269 when only the fission order changed. All 156 nonzero differences among the 208 crossed comparisons were positive. A constant positive forecast gets every changed direction right. The GNN and transformer achieved 99.0% and 98.7%, but tended to predict far too small a difference. The table measures absolute error over **all** pairs including ties. The final column measures errors in the accompanying population difference, whose observed mean was +417 people.
+
+| Predictor for renewed orders | Predicted mean extra splits, crossed | Split MAE, crossed | Split MAE, isolated | Population MAE, crossed |
+|---|---:|---:|---:|---:|
+| GNN | 1.739 | 3.161 | 2.103 | 370 |
+| Transformer | 2.107 | 2.999 | 2.163 | 368 |
+| Flat | 2.176 | 3.093 | 2.428 | 330 |
+| Graph + flat | 2.562 | 2.654 | 1.981 | 363 |
+| GNN and transformer mean | 1.782 | 3.023 | 1.991 | 335 |
+| Trees | .314 | 4.010 | 3.071 | 414 |
+| Ridge | 1.887 | 3.389 | 2.589 | 371 |
+| Mean by isolated instruction | 3.391 | 3.183 | 2.421 | 408 |
+| Zero change | 0 | 4.216 | 3.269 | 438 |
+
+**Gameplay question for review.** Should the names indicate an intended size and kinship strategy, or should encouragement increase the propensity to split in matched conditions? The latter is unverified and fails on these paths. Preserve actual native events as training targets. Avoid rewarding the direction implied by an enum name. We left all simulator rules intact.
+
 ## Can a fresh observation rescue the forecast?
 
 We [replayed all 48 paths](../evidence/three-graph-elder/opportunity/transitions/reobserve.json.gz) on the three young native histories through the last decision before each crossing. All 1,728 steps matched. From each new save we compared two simultaneous orders, continuity at **that date** and the scheduled next action. All 144 additional continuity branches settled. There were 886 current owners at 100 years, 1,713 at 300 and 2,923 at 600. These are observations on related histories. The [fresh scores](../evidence/three-graph-elder/opportunity/transitions/reobserve-scores.json.gz) use the frozen one-decision predictors.
@@ -1084,3 +1125,57 @@ For **fields alone**, holding missed 5.09 people per opening, always using field
 Without fields, the models saw only **five** openings with fewer stewards and more farmers in a proposal, compared with 169 in varied training. Just one example removed the whole stewardship workforce, compared with 82. At inspection, the GNN and transformer trained without fields moved the entire crew in 39.5 and 30 of 45 such cases on average across seeds. With fields the counts were zero and 1.5.
 
 The 308 openings from the oldest saves account for 93,872 of the 98,328 people lost when fields underperformed continuity. Large villages dominate the absolute count. This triggered a separate native check of the labor transfer. Multiple changes in the original orders, including neighbors' choices, make the source of the losses ambiguous.
+
+## What happens if only the workforce changes?
+
+**The opportunity cost of a worker depended much more on where that worker came from than on where they went.** We reran all 115 openings where the fields order would draw from civic stewardship. We changed one owner's staffing at a time, preserving that owner's other orders and every other owner's continuity request. We kept the original projector and all earlier models frozen. These are older histories selected after studying the failure, so the result cannot estimate how often this situation occurs in the game.
+
+All 21 common references replayed exactly and all 1,608 new submissions settled on the first try. We used four sizes up to the original fields transfer, which ranged from four to 942 workers with a median of 204. A first turn here spans 13.14 to 17.20 years. The [menu and outcomes](../evidence/three-graph-elder/opportunity/transitions/steward.npz) preserve the mapping to the original public inputs. Each row below compares two native resolutions of the same opening.
+
+| Workers moved from stewardship to farming | Mean change in population | Change per 100 starting residents | Gains / losses | Change in civic coverage | Change in gross food |
+|---|---:|---:|---:|---:|---:|
+| One quarter | −118.9 | −1.98 | 2 / 33 | −.067 | +1,443 |
+| Half | −283.1 | −5.89 | 2 / 38 | −.141 | +2,573 |
+| Three quarters | −482.9 | −11.46 | 5 / 49 | −.247 | +3,608 |
+| Full | −734.1 | −18.55 | 2 / 63 | −.425 | +4,388 |
+
+The full transfer reproduced the original bundled population difference exactly at 98 openings. In 60 of the 63 losses, gross food changed by less than one unit. In the other three, it increased. Averaged across all 115, births fell by 28, deaths rose by 701 and net migration accounted for the remaining difference. Welfare fell .159 on the 103 complete pairs. The other 12 lacked complete measurements, so this average excludes them. The reverse full transfer from farming to stewardship averaged −4.95 people with 11 gains, eight losses and 96 ties. It gave up 9,101 gross food units on average.
+
+### A concrete example
+
+In `83-Continents-51-native`, owner 21 started with 8,012 people, including 6,225 farmers and 928 stewards. Over 13.24 years, gross production stayed at 468,800 food in every case below. At full transfer there was one split. We include the daughter in population and do not impute missing welfare.
+
+| Moved from civic work | Civic coverage | Births | Deaths | People after farming transfer | People after herding transfer |
+|---|---:|---:|---:|---:|---:|
+| 0 | .977 | 4,665 | 4,989 | 7,688 | 7,688 |
+| 232 | .780 | 3,613 | 6,711 | 4,914 | 4,914 |
+| 464 | .536 | 3,005 | 7,401 | 3,616 | 3,616 |
+| 696 | .276 | 2,599 | 7,749 | 2,862 | 2,862 |
+| 928 | .000 | 2,304 | 7,947 | 2,369 | 2,369 |
+
+Coverage, births and deaths are from the farming comparison. Transferring 232 farmers into stewardship produced 8,043 people. Moving farmers to herding at any dose left 7,688. The simulator caps [coverage](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/CivicGovernance.cs#L757-L767) by both civic capital and staffing. Coverage can reduce [crowding pressure](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/CivicGovernance.cs#L793-L801) in [physical demography](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/Demography.cs#L76-L88). Changing staffing alone reproduced the loss. This check does not decompose all paths from staffing to mortality.
+
+### A test of the source and destination jobs
+
+Of the 115 openings, 86 offered the herding profession, and 78 of those had livestock. At the full dose, keeping the same steward crew and switching the destination from farming to herding changed the mean population by **+8.05**. There were five gains, two losses and 79 ties. Keeping herding as the destination and taking farmers instead of stewards changed the mean by **+761.19**, with 46 gains, five losses and 35 ties. The mean absolute changes were 10.67 and 782.91. Even at a quarter dose the differences in means were −10.0 and +127.7.
+
+For the second comparison, using farmers preserved .455 more civic coverage on average while costing 8,590 gross food. A labor transfer on its own was a weak way to test actual herd expansion. Only one full transfer from either source changed herd stock. Dairy output changed by at least one unit at 14 openings with the steward crew and 19 with the farmer crew. Recorded pasture use and traction did not change. Keep bids, animals, forage access and labor as separate decisions.
+
+### Can the models price that cost?
+
+The first four columns give **people missed** relative to the best population on the same menu of nine or 17 options including continuity and every available dose. The last columns use the full varied curriculum. They report the predicted mean effect of moving stewards to farming (actual −734.1), the mean advantage of sending farmers instead of stewards into herding (actual +761.2), and standardized effect MAE across all 45 targets. See the [full decision results](../evidence/three-graph-elder/opportunity/transitions/steward-scores.json.gz) and [individual worker comparisons](../evidence/three-graph-elder/opportunity/transitions/steward-effects.csv).
+
+| Predictor | Narrow | Without fields | Without pastoral | Varied | Stewards to fields | Farmers vs stewards for herding | Effect MAE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GNN | 422.09 | 472.69 | 31.21 | 28.84 | −77.8 | +83.0 | .0894 |
+| Transformer | 374.40 | 477.17 | 142.53 | 122.17 | −180.0 | +191.0 | .0806 |
+| Flat | 601.57 | 649.96 | 27.09 | 26.79 | −463.0 | +426.5 | .0924 |
+| Graph + flat | 687.30 | 212.33 | 29.80 | 26.06 | −506.9 | +456.1 | .0854 |
+| GNN and transformer mean | 515.49 | 493.39 | 32.70 | 30.68 | −134.7 | +143.2 | .0827 |
+| Trees | 49.47 | 105.41 | 28.42 | 36.00 | −339.3 | +291.3 | .0828 |
+| Ridge | 34.54 | 29.13 | 28.71 | 28.71 | −603.2 | +566.8 | .2054 |
+| Zero, state-only or mean | 29.99 | 29.99 | 29.99 | 29.99 | 0 | 0 | .0792 |
+
+* Continuity was optimal, possibly tied, for 93 of 115 openings. Uniform choice missed 220.19 people. The full rules always transferring stewards to farming or farmers to stewardship missed 764.09 and 34.94. On the 86 eligible herding menus, holding missed 30.50, sending stewards missed 802.12 and sending farmers missed 40.93.
+* The varied GNN correctly called 63 of 65 nonzero population directions for the full farming transfer in each fit. Always predicting a loss gets 63. Its mean forecast missed nearly nine tenths of the magnitude of the mean loss. Predicting civic coverage gave a mean reduction of .026 against .425 observed. The varied transformer predicted a .136 reduction. For the example above, both varied GNNs moved workers **into** stewardship and both varied transformers sent farmers to herding. Without fields both transformers sent all stewards to herding.
+* The transformer had lower aggregate effect error than the other neural predictors but lost to zero. Its two varied fits missed 211.61 and 32.74 people on the full menu. The GNN fits missed 29.47 and 28.22. Examples involving the expensive transfer during training mattered for both. Leaving out pastoral examples was much less costly. The result points to weak coverage of particular source and destination combinations and unstable estimates of their magnitude. It cannot identify an architecture winner.

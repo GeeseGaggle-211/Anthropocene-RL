@@ -56,6 +56,16 @@ The [omission table](omission.csv) reports the same six styles under narrow, var
 
 The [order coverage and workforce audit](omission-support.json.gz) counts occurrences of individual directions, every pair and full patterns, in that order. It also reconciles the population missed for the two-way choice of farming or continuity by workforce source and starting history. The absolute sums weight large villages more. `per100` first divides each opening's loss by its own starting population.
 
+### What do the native fission settings do?
+
+The [table](renewal-fission.csv) and [native replay audit](renewal-fission.json.gz) count split evaluations and actual founder and descendant splits. Each line is cumulative to the indicated review, so do not add different dates. A background of `00` keeps both other policies at the opening settings. For the crossed backgrounds the first character is focus and the second is immigration. L means communal or open and H means centralized or restricted. In the paired audit `low` means encourage, `high` means discourage. The `otherThreshold` calculation holds the observed mover utility change fixed and compares it to the threshold from the other order. It does not recalculate a native decision.
+
+### Which job supplies the workers?
+
+The [workforce menu](steward.npz) refers to the original decision inspection rows by `index`. The 17 columns give continuity and four increasing transfers for each of the four ordered pairs in `names`. The `active` mask protects unavailable herding options. The [audit](steward.json.gz) records the joint submission and settlement fingerprints. The [forecasts](steward-predictions.npz) are standardized first-step changes in the original 45 variables. The [identities](steward-predictions.json.gz) bind them to the frozen models. The group prefix is either the full curriculum or the style that was omitted.
+
+The [pair table](steward-effects.csv) shows five of the outcomes. The [full results](steward-scores.json.gz) include the other six, fixed rules and population choices. For `same-donor`, subtract the result of stewards going to farming from stewards going to herding. For `same-recipient`, subtract stewards going to herding from farmers going to herding. In choice records, `0` uses every dose, and `1` through `4` use a single dose and continuity. In fixed rules, a transfer to herding is graded only where it is available. In each record `reference` and `uniform` are people missed by holding and by choosing uniformly on that exact menu.
+
 ## Reading the archive
 
 `supplier.csv` distinguishes the price grid at inspection from results pooled across grids. `buyer`, `buyerStable` and `buyerReversal` measure the high versus low buyer valuation with a changed, steady and newly reverting supplier. A rise means the supplier values food more highly. It need not mean the buyer receives more food. The supplier's rule also changes other valuations. On the production side, `observed_housing` is the denominator for the ratio `housing`. The stock `Housing` uses a separate column. Newly created settlements can have stocks without a previous service reading.
