@@ -16,8 +16,16 @@ Each neural comparison uses paired initializations 73 and 79. Stream
 or policy updates from realized rewards here. No encoder has cleared a
 selection gate.
 
-Start with [choosing among complete orders](#does-passing-predictions-to-the-actor-improve-the-decision)
-for the closest test of providing forecasted returns to an actor.
+Start with [six decisions under continuous control](#what-happens-when-the-same-elder-keeps-control)
+and [holding the first order fixed](#the-same-first-order-with-two-different-futures).
+With the pretraining proposals, adding public state and forecast
+inputs raised sampled closing population from 55.31% to 61.27%
+of native. Passing predicted returns into the choice raised it
+to 62.92%. Retain all three encoders. Prioritize practice on
+later states reached under the learned policies.
+
+The [single decision comparison](#does-passing-predictions-to-the-actor-improve-the-decision)
+measures the immediate gain from sending forecasted returns to the actor.
 The [workforce comparison](#learning-which-occupation-to-staff)
 shows where adding examples of competing jobs helped. The
 [longer deployments](#repeating-the-decision-over-a-century) used
@@ -108,6 +116,96 @@ In all six neural fits the new choice also left fewer people by the
 second decision. The requirement includes food budgeted for growth.
 Keep [production, intake, unmet need and residents](THREE_GRAPH_PREVIEW.md#same-programs-four-physical-questions)
 separate until the objective is settled.
+
+## What happens when the same Elder keeps control?
+
+The [repeated experiment](THREE_GRAPH_FORECAST_PLAY.md#six-decisions-in-the-same-world)
+completed 1,512 six-decision deployments. Every active owner
+chose from public alternatives. We reused the same nine starts
+on three historical paths and compared with the native planner.
+We changed how the programs were proposed as well as what
+the selector could see. The original generator draws a wide
+range of workforces. The pretraining generator draws around
+current counts and recent work. Both offer changes of strategy.
+
+Each entry is a percentage of the native population at the same
+decision, averaged across starts. Graph, flat, combined and
+mean refer to **decision six**. The final column shows the
+mean at decision one for perspective. Each encoder averages
+two initializations. Sampling draws from the learned policy.
+Top uses its maximum score. Advantage maximizes a separate
+prediction of the change in population relative to alternatives.
+
+| Proposals and choice | Graph | Flat | Combined | Mean at six | Mean at one |
+|---|---:|---:|---:|---:|---:|
+| Original · Sample · preview | 48.71 | 55.13 | 54.11 | 52.65 | 95.30 |
+| Original · Sample · linked | 52.67 | 58.48 | 55.68 | 55.61 | 96.22 |
+| Original · Top · linked | 57.52 | 58.83 | 58.76 | 58.37 | 96.90 |
+| Original · Advantage · linked | 60.16 | 64.73 | 59.84 | 61.58 | 97.92 |
+| Pretraining · Sample · plain | 50.93 | 57.28 | 57.72 | 55.31 | 93.85 |
+| Pretraining · Sample · ledger | 58.52 | 60.47 | 57.77 | 58.92 | 96.38 |
+| Pretraining · Sample · outlook | 54.57 | 61.44 | 60.16 | 58.72 | 94.96 |
+| Pretraining · Sample · preview | 60.38 | 62.07 | 61.36 | 61.27 | 96.28 |
+| Pretraining · Sample · linked | 61.66 | 63.41 | 63.68 | 62.92 | 96.95 |
+| Pretraining · Sample · muted | 51.73 | 50.15 | 52.80 | 51.56 | 93.17 |
+| Pretraining · Top · linked | 64.66 | 64.58 | 65.00 | 64.75 | 98.26 |
+| Pretraining · Advantage · linked | 67.76 | 66.73 | 63.70 | 66.06 | 98.20 |
+
+* **More visibility helped when combined with the right choices.**
+  Plain uses the original representation. Ledger adds detailed
+  public state, outlook adds public production forecasts to plain,
+  and preview uses both. Linked also passes predicted returns to
+  the policy. With pretraining proposals the sampled mean rose
+  7.61 points over plain, including 1.65 over an independently
+  trained preview policy. Muting the connection on the same
+  weights cost 11.35 points. That last effect measures reliance.
+* **The proposals themselves mattered.** Switching to pretraining
+  proposals added 7.31 points for the sampled linked actors.
+  It moved uniform sampling from 27.23 to 40.46, interaction
+  ridge from 28.84 to 63.28 and trees from 62.97 to 64.33.
+  The advantage mean went from below trees to above them. With
+  pretraining proposals, trees still had higher mean quality of
+  life than the advantage choice, .49 versus .41. Native had .68.
+* **A projected zero is a poor reason to suppress a legal action.**
+  On the three earliest starts with pretraining proposals all
+  179 selected [hand tool requests](THREE_GRAPH_FORECAST_PLAY.md#opening-estimates-and-actual-production)
+  had a zero upper forecast at the opening. Twenty-three produced
+  tools. Keep the observed quantity and error as training signals.
+
+### The same first order with two different futures
+
+At the [first joint decision](THREE_GRAPH_FORECAST_COUNTERFACTUALS.md#what-changed-when-everyone-acted-together)
+the sampled linked policies on pretraining proposals lost 2.81
+points within the offered alternatives against native rivals.
+Letting everyone act together added back .12 points in total
+population. That first-step comparison covers all nine starts.
+
+Then [hold the first joint order fixed](THREE_GRAPH_FORECAST_COUNTERFACTUALS.md#what-happened-after-the-same-first-order)
+and let native choose for all owners for decisions two through
+six. The table below uses **only the five starts** with complete
+results for every sampled linked model under both generators.
+The first column uses native first population as denominator,
+the others use native final population. Gain is the effect of
+changing the continuation after the same recorded first result.
+
+| Linked sample, five starts | First | Native continues | Policy continues | Gain in points |
+|---|---:|---:|---:|---:|
+| Five starts · original | 96.24 | 94.04 | 57.56 | 36.48 |
+| Five starts · pretraining | 97.44 | 94.61 | 65.99 | 28.62 |
+
+Native continuation improved final population in 29 of 30
+pretraining comparisons. That points to a shared difficulty
+sustaining the economy after the opening. It does not isolate
+the target, controller, proposals or states encountered later.
+
+The [coverage limit](THREE_GRAPH_FORECAST_COUNTERFACTUALS.md#which-native-continuations-failed)
+matters. Across all deployments including the additional early
+tests, the simulator refused 409 of 1,753 distinct continuations.
+Every refusal followed an initially accepted pasture instruction
+whose destination became hidden, unreachable or the new home.
+We reproduced each failure and kept its endpoint missing.
+None of the 1,920 deployments under continuous manual control
+had that failure. The simulator is unchanged.
 
 ## Which visibility changes helped?
 
@@ -469,6 +567,9 @@ the Elder should optimize.
 ## Reading the remaining experiments
 
 ### Repeating the decision over a century
+
+These earlier controllers use different proposals, training
+and features from the [forecast deployments](#what-happens-when-the-same-elder-keeps-control).
 
 Each cell is closing population as a percentage of the matched
 native result, averaged across nine starts. Native is 100%. Direct

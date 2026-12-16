@@ -482,3 +482,75 @@ def test_repeated_objectives_use_identical_worlds_and_compare_every_encoder():
             and sum(a > b for a, b in pairs) == higher
             and all(a != b for a, b in pairs)
         )
+
+
+def test_repeated_forecasts_are_compared_on_all_nine_starts():
+    results = read("forecast-play")
+    assert results["replayed"] == 1512 and len(results["matched"]) == 9
+    for proposals, source in (("Original", "forecast-play"), ("Pretraining", "forecast-anchored")):
+        report = results["paired"][source]["results"]
+        for rule, label in (("sample", "Sample"), ("max", "Top"), ("cost", "Advantage")):
+            versions = ["linked"]
+            if rule == "sample":
+                versions.append("preview")
+                if proposals == "Pretraining":
+                    versions.extend(["plain", "outlook", "ledger", "muted"])
+            for version in versions:
+                values = [report[f"{rule}_{arm}_{version}"] for arm in ARMS]
+                closing = [v["relative_population"] for v in values]
+                target = [*closing, mean(closing), mean(v["first_relative"] for v in values)]
+                row = columns(f"{proposals} · {label} · {version} |")
+                for shown, actual in zip(row, target, strict=True):
+                    printed(shown, 100 * actual)
+        assert all(v["extinct"] == 0 for v in report.values())
+        changes = results["paired"][source]["changes"]
+        for control, expected in (("muted", (53, 52)), ("preview", (39, 33))):
+            differences = [
+                x
+                for b in ARMS
+                for seed in changes[f"sample_{b}_linked minus sample_{b}_{control}"]["population"]
+                for x in seed
+            ]
+            assert len(differences) == 54
+            assert sum(x > 0 for x in differences) == expected[int(proposals == "Pretraining")]
+
+
+def test_two_continuations_use_only_starts_shared_across_both_generators_and_every_fit():
+    results = read("one-order")
+    panels = [results["panels"][k] for k in ("forecast-play", "forecast-anchored")]
+    columns_used = [
+        panels[0]["methods"].index(f"sample_{b}_linked-{s}") for b in ARMS for s in (73, 79)
+    ]
+    assert (
+        panels[0]["starts"] == panels[1]["starts"] and panels[0]["methods"] == panels[1]["methods"]
+    )
+    indices = [
+        i
+        for i in range(9)
+        if all(panel["available"][i][j] for panel in panels for j in columns_used)
+    ]
+    assert [panels[0]["starts"][i] for i in indices] == [
+        ["Continents", 6],
+        ["Continents", 21],
+        ["Pangaea", 21],
+        ["Pangaea", 51],
+        ["Archipelagos", 51],
+    ]
+    assert len(results["complete_general"]) == 4
+    for label, panel, increases in zip(["original", "pretraining"], panels, [30, 29], strict=True):
+        pairs = [
+            (panel["handback"][i][j], panel["repeated"][i][j])
+            for i in indices
+            for j in columns_used
+        ]
+        assert len(pairs) == 30 and all(r[0] == p[0] for r, p in pairs)
+        assert sum(r[5] > p[5] for r, p in pairs) == increases
+        first = mean(r[0] for r, _ in pairs)
+        after = mean(r[5] for r, _ in pairs)
+        kept = mean(p[5] for _, p in pairs)
+        for shown, actual in zip(
+            columns("Five starts · " + label), [first, after, kept, after - kept], strict=True
+        ):
+            printed(shown, 100 * actual)
+    work = read("forecast-work-receipts")["panels"]["forecast-anchored"]["outcomes"]["6"]
+    assert [work[f"HandTools/{k}"] for k in ("requests", "predicted", "actual")] == [179, 0, 23]
