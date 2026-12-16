@@ -106,15 +106,19 @@ export DOTNET_PROCESSOR_COUNT=1
 m=anthropocene_rl.three_graph
 lab=artifacts/three_graph/opportunity
 export TX="$lab/transitions"
-out=evidence/three-graph-elder/opportunity/transitions
+published=evidence/three-graph-elder/opportunity
+out="$TX/results"
 mkdir -p "$TX/roots" "$TX/logs"
+mkdir "$out"
+cp -R "$published/transitions/." "$out/"
+cp "$published"/{preview.npz,preview.json,forecast-anchored.json.gz,wego.json.gz} "$TX/"
 ```
 
 Before using the archive run `python -m "$m.transition_manifest" --out "$out"` against the matching learner revision. This checks the supplemental sampler and receipt code alongside the primary sources and published data. To record a **separate** reproduction after all outputs are in place, run `python -m "$m.transition_manifest" --out "$TX/results" --write`. Retain the original manifest for comparison.
 
 ### Fit from archived panels
 
-Point `--out` at a fresh copy of the tracked evidence directory when regenerating scores. For example, before running the commands below, copy the folder to `$TX/results` and set `out="$TX/results"`. No previous policy weights or simulator are required to refit the archived panels. Use one fresh working folder per code and data revision. Add `--parts 2 --part 0` and `--parts 2 --part 1` in separate processes to partition a command that supports sharding. Finish all its parts before the next stage.
+The setup above makes a separate copy of the panels and four earlier inputs for the transfer and replay checks. No previous policy weights or simulator are required to refit the archived panels. Use one fresh working folder per code and data revision. Add `--parts 2 --part 0` and `--parts 2 --part 1` in separate processes to partition a command that supports sharding. Finish all its parts before the next stage.
 
 ```bash
 for timing in decisions calendar
@@ -143,14 +147,13 @@ do
 done
 python -m "$m.transition_readout" "$TX" --out "$out"
 python -m "$m.transition_quotes" "$TX" --score --out "$out"
-cp evidence/three-graph-elder/opportunity/preview.npz "$TX/preview.npz"
 for stage in predict score
 do
     python -m "$m.transition_transfer" "$TX" --out "$out" --mode "$stage"
 done
 ```
 
-The last two commands read `preview.npz` in the parent directory of the copied results. When using the original evidence paths, skip the copy. The archived deployment summary belongs to its recorded model hashes. To recreate it for new weights, complete the native replay below before exporting final tables.
+The last two commands read `preview.npz` in the parent directory of the copied results. The archived deployment summary belongs to its recorded model hashes. To recreate it for new weights, complete the native replay below before exporting final tables.
 
 ### Regenerate the native panels
 
