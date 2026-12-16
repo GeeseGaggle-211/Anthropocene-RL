@@ -294,3 +294,15 @@ def test_control_selection_ignores_unobserved_outcomes():
     hashes = np.zeros(y.shape[:2], dtype="S32")
     tables = score.menu_details(d.p.HELD, y, past, y, past, hashes)
     assert tables["alias"]["peopleAffected"] == 2
+
+
+def test_expected_shuffle_keeps_the_same_opening_and_all_forecasts():
+    from itertools import permutations
+
+    from anthropocene_rl.three_graph import transition_alignment as x
+
+    y = np.array([[[1.0], [3.0], [5.0]], [[np.nan], [7.0], [0.0]]])
+    pred = np.array([[[1.0], [3.0], [5.0]], [[13.0], [7.0], [-1.0]]])
+    expected = np.stack([np.abs(y - pred[:, ix]) for ix in permutations(range(3))]).mean(0)
+    np.testing.assert_allclose(x.reassigned(y, pred), expected)
+    assert x.reassigned(y, pred)[0, 0, 0] == 2
