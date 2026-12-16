@@ -98,3 +98,17 @@ Compare both one vote per decision and total population weights. Track the most 
 
 On complete pairs of label horizons, count when all immediate population winners miss a later target and when only some do. Report the shortfall if we choose uniformly among immediate population winners and if we choose continuity. Use the same target-specific tolerance for classifying winners as in training. Measure shortfalls in the original units, including differences inside the tolerance. These diagnostics describe ambiguity and conflicts in the teaching signal. They cannot determine a reward.
 
+
+### Does a broad curriculum retain specific mechanics?
+
+The following secondary readouts were added during wave-one collection, after the first pilot and before the other wave-one fits. Reuse the archived decision-length inspection problems from the [previous study](THREE_GRAPH_TRANSITION_RESULTS.md). Run after the last fit with the same frozen predictors. No extra training rows, receipt features or adjustments to the alarms. The archive and geography have already been studied. Treat this as a targeted regression check.
+
+| Archived intervention | Quantity differences, first minus second |
+|---|---|
+| Joint production programs | Add materials to a staffed work order and add staffing to a work order. Check production of food, housing materials on hand, housing stocks and people. |
+| Joint policy programs | High versus low civic focus for coverage, stratification and people. The immigration extremes for people. The fission extremes for splits and people. |
+| Paired supplier | High versus low standard food quote, holding the peer fixed within each comparison. Check cumulative imports, trade counts and people under steady quotes, previously changed quotes and an unannounced reversal. |
+| Livestock | Competitive versus low cattle bid for animals exchanged, herd and people. Enable traction on the competitive bid for traction, food production and people. |
+
+Use the previously published definition of each comparison. The joint programs also change the neighbors. The supplier and cattle probes hold contemporaneous peers fixed. Compare absolute errors of predicted differences in physical units at 1, 2, 3 and 6 decisions against predicting zero effect. Keep the signed means and score directions separately on effects of at least one unit, or .005 for rates. Keep missing endpoints missing. A predictor must give the same answer before seeing an unannounced reversal. Report whether gains on broad menus carry over to individual interventions.
+
