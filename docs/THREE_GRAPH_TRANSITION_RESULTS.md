@@ -899,6 +899,44 @@ The size of the GNN loss depends heavily on initialization. Regret changed from 
 
 At **600 years**, 196 of 208 stratification comparisons per instruction had readings at both endpoints. Population and splits were observed on all 208. The signed shifts averaged −.0028, −.0072 and −.0028. The mean absolute shifts were .0853, .1009 and .1189. No action-conditioned method improved on zero in mean error on any of these three effects in either training group. The state-only fits tied zero. With the substitution the GNN's errors were .1013, .1105 and .1231, and the transformer's .0983, .1138 and .1327. These results leave open what would happen under a sustained institutional policy.
 
+## What if civic instructions are renewed throughout the 600 years?
+
+A one-time intervention and a standing institution produced very different targets. We paired each earlier civic path with another that kept the **opening, inputs, first response and economic continuation rule** intact. We reissued the three original civic settings at every later decision, including the first decision of a new daughter. This was a choice by the experiment's Elder. [Fission](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/Fission.cs#L1116-L1123) and [civic initialization](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/CivicGovernance.cs#L1027-L1053) still give daughters their native opening state.
+
+The [fitting runs](../evidence/three-graph-elder/opportunity/transitions/renewal-fit.json.gz) took 4,028 turns on 112 paths. The [45 inspection paths](../evidence/three-graph-elder/opportunity/transitions/renewal-inspection.json.gz) took 1,620 turns. None refused. Of 42,963 inspection orders renewed after the opening, 12,760 changed at least one setting relative to the ordinary continuation at that state and 16,859 were for daughters or later descendants. All 43,638 readings on existing settlements agreed with the requested settings on all three axes. At birth, all 1,055 new camps differed from the requested fission and immigration settings, and 885 differed on focus.
+
+We retrained all predictors with the same inputs and sampling, replacing the outcomes only. Results below use the common observed cells, 102,042 of 105,300 possible. There are 52 original owners across three worlds and 15 options. For the two extreme triples the difference is **centralized, restricted, discourage** minus **communal, open, encourage**. The [protocol](THREE_GRAPH_STATE_PREDICTION.md#does-renewing-a-public-policy-change-the-prediction-problem) specifies how to compare single instructions at all four combinations of the other two. Each pair changes instructions for all villages simultaneously.
+
+| Year threshold | Observed pairs at the extremes | Mean stratification difference after one order | After renewal | GNN MAE for renewal | Transformer MAE | Additive mean MAE |
+|---|---:|---:|---:|---:|---:|---:|
+| 100 | 51 | +.2885 | +.8572 | .1295 | .1507 | .1585 |
+| 300 | 49 | +.0059 | +1.1174 | .2065 | .2442 | .3031 |
+| 600 | 49 | −.0053 | +1.1930 | .2363 | .3183 | .3568 |
+
+The realized review dates were 116.7–117.8, 311.9–315.1 and 604.5–610.3 years after the opening. The one-order mean near zero hides a mean absolute difference of .1268 and a standard deviation of .2108. Under renewal, all 49 year-600 differences were positive with a standard deviation of .2951. The mean control adds the three isolated fitting responses. It never sees the crossed inspection outcomes.
+
+### How much can an Elder predict about its own village?
+
+The first four columns are errors in **stratification differences** at year 600 under renewal. The next measures the error in predicting how much renewal changes the two extremes' difference, using separate forecasts for both schedules. The final two columns are standardized absolute errors over all 45 fields under renewal. State error includes continuity, effect error subtracts it from each other option. [Paired results](../evidence/three-graph-elder/opportunity/transitions/renewal-scores.json.gz) and [per-seed contrasts](../evidence/three-graph-elder/opportunity/transitions/renewal-effects.csv) include the other dates and both directions of transfer.
+
+| Predictor | Focus | Immigration | Fission | Extremes | Change in extremes | State | Effect |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GNN | .1619 | .1308 | .1318 | .2363 | .2728 | .2994 | .1277 |
+| Transformer | .2082 | .1250 | .1359 | .3183 | .3174 | .3220 | .1329 |
+| Flat | .2339 | .1253 | .1418 | .3876 | .4172 | .3253 | .1300 |
+| Graph + flat | .2287 | .1653 | .1438 | .4124 | .3884 | .3067 | .1276 |
+| GNN and transformer mean | .1598 | .1211 | .1252 | .2644 | .2842 | .2922 | .1213 |
+| Ridge | .2529 | .1467 | .1844 | .4306 | .4644 | .3425 | .1336 |
+| Trees | .5025 | .2122 | .2662 | .9648 | .9565 | .3328 | .1280 |
+| Mean by isolated instruction | .2534 | .1455 | .1733 | .3568 | .3470 | — | — |
+| Persistence and zero effect | .6713 | .2268 | .2789 | 1.1930 | 1.1982 | .4558 | .1319 |
+
+* **Schedule matters.** Applying the one-order forecasts to sustained endpoints raised GNN and transformer error to 1.1786 and 1.2206. Applying sustained forecasts to one-order endpoints gave .9986 and .9272. On their own one-order labels the two errors were .1296 and .1377, both above the .1268 zero-effect error. These are separate fits for a known continuation. The input alone cannot tell the Elder which future rule an evaluator will use.
+* **Context helps on some axes.** On the renewed crossed comparisons, randomly reassigning forecasts within the same world and background policy raised GNN errors to .2006, .1394 and .1582. Transformer errors became .2179, .1271 and .1541. The mean observed shifts were +.6713, +.2267 and +.2789. Their standard deviations were .2625, .2030 and .2312 across 194, 195 and 194 observed comparisons. The effect of matching was small for immigration. On isolated immigration edits the simple mean beat both (.0141 versus .0430 and .0339).
+* **Magnitude matters.** At the extremes the GNN predicted a mean difference of +.9934 and the transformer +.9219. Their errors were .2270 and .2455 across the two GNN fits and .3431 and .2934 for the two transformer fits. Both benefit from the large shared direction. Several other state changes remain difficult. Under renewal the average error in extra people at the two extremes was 483 for the GNN and 473 for the transformer, compared with 503 for the additive mean, 468 for ridge and 580 for zero. Errors in additional splits were 4.21, 4.19, 4.36, 4.67 and 5.73 respectively.
+
+Keep the duration of a commitment explicit in future state prediction targets. Renewing every instruction everywhere is a strong scenario assumption. This experiment does not show an actor can infer another Elder's intentions, or that any one civic regime is desirable.
+
 ## Can a fresh observation rescue the forecast?
 
 We [replayed all 48 paths](../evidence/three-graph-elder/opportunity/transitions/reobserve.json.gz) on the three young native histories through the last decision before each crossing. All 1,728 steps matched. From each new save we compared two simultaneous orders, continuity at **that date** and the scheduled next action. All 144 additional continuity branches settled. There were 886 current owners at 100 years, 1,713 at 300 and 2,923 at 600. These are observations on related histories. The [fresh scores](../evidence/three-graph-elder/opportunity/transitions/reobserve-scores.json.gz) use the frozen one-decision predictors.
