@@ -82,3 +82,19 @@ For each incoming wave, compare the before and after models on the exact DAgger 
 A second transfer check was added after the round-zero development monitor and before any new 83 results. The main question is whether a policy that looks good on scripted visits can avoid costly choices after its own previous mistakes. At end inspection, each varied and final DAgger model generates a separate trajectory for its own architecture and initialization. On the same previously specified crossed menu, query the first two owners of the deterministic map sample at decisions 2 through 5, and the town focal at decisions 2 and 4 under changing suppliers. Require the same joint choices and physical checkpoint digests as the corresponding six-step episodes. Compare both selectors and their controls on the **same frozen menus** from each trajectory source. Separate differences due to the policy's own state distribution from differences due to the selector. These labels never update a fit.
 
 For repeated play, run each neural checkpoint and initialization separately at the initial and final stage, including attention averages within a seed. Use a second set of constant-price town partners to pair with the changed suppliers. At inspection the first supplier price change is submitted on decision 3. Verify identical first two outcomes and identical focal submissions at the change. Keep the scripted supplier in the native focal comparison as well. On maps, all active controllers follow the tested rule. Sum population and welfare exposure by original lineage, including daughters once. Report both joint completion and paired completion with native. Whenever the two histories differ, distinguish output ranking on a common root from the realized value of following a policy.
+
+### Can a single strategy explain the choices?
+
+This descriptive check was added after seeing the initial development results, the first flat model's wave-one pilot and the first graph collector's concentration on one trade policy in towns. It does not alter a fit or the stopping rule. Use only complete unilateral crossed menus, with the same 13 named proposals on every row. Keep native alias outcomes when a proposal collapses into an earlier order. Predictors choose from first occurrences only.
+
+For each frozen selector and domain, report first-decision population missed under four assignments.
+
+1. Use the actual choices.
+2. Redistribute the same chosen program names uniformly among the openings. Calculate the exact expectation across permutations, including the identity. Apply the named program as defined on each destination village. No order from another village is submitted.
+3. Repeat within map start age or town decision number. This keeps the mix at each stage of development.
+4. Compute the in-sample minimum over always using one of the 13 programs for the entire domain. This optimistic hindsight bound is only a comparison. Never use it to choose a policy.
+
+Compare both one vote per decision and total population weights. Track the most frequent choice and its share. Gaining on the shuffled mix is evidence that the matching of proposal to state matters on those openings. It does not establish that the network learned the economic mechanism. Redundant orders and different responses of the same program to local constraints also affect this comparison.
+
+On complete pairs of label horizons, count when all immediate population winners miss a later target and when only some do. Report the shortfall if we choose uniformly among immediate population winners and if we choose continuity. Use the same target-specific tolerance for classifying winners as in training. Measure shortfalls in the original units, including differences inside the tolerance. These diagnostics describe ambiguity and conflicts in the teaching signal. They cannot determine a reward.
+
