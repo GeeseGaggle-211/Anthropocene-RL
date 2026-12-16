@@ -28,7 +28,7 @@ def source_files():
     d = Path(__file__).parent.resolve()
     yield from d.glob("transition_*.py")
     yield d / "model.py"
-    for folder in ("TransitionProbe", "ContinuationTrace", "CapitalProbe"):
+    for folder in ("TransitionProbe", "ContinuationTrace", "FissionTrace", "CapitalProbe"):
         for extension in ("*.cs", "*.csproj"):
             yield from (ROOT / "tools" / folder).glob(extension)
 

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ProbePath Condition="'$(ProbePath)' == ''">../TransitionProbe/bin/Release/net8.0/TransitionProbe.dll</ProbePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="TransitionProbe">
+      <HintPath>$(ProbePath)</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
