@@ -95,6 +95,20 @@ The data files contain NumPy arrays with no pickled objects. `state[g,record,cha
 
 A sale counts once for the focal party. At world scope both parties have a receipt. The coverage report halves the total count of ordinary trade participations when counting agreements. An internal descendant trade contributes two participations to a founder. Do not read gross inflow as net external imports. Missing terminal receipt books remove cumulative production labels from the affected horizon onward. They do not remove known demographic totals or endpoint population. A daughter with an unknown welfare field makes the corresponding aggregate unavailable while that omission lasts.
 
+## Check the published evidence without fitting
+
+Use the training, diagnostic and development Python dependencies from a learner checkout. The following checks use the published files, with no simulator checkout, training histories or fitted weights. The one end-to-end native replay in this group is skipped until the probe and local roots are available. Read the [guide](../evidence/three-graph-elder/opportunity/transitions/README.md) for a short independent reconstruction of a population choice from the raw arrays.
+
+```bash
+export PYTHONPATH=src
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -m anthropocene_rl.three_graph.transition_manifest
+env -u ANTHROPOCENE_TRANSITION_PROBE -u TX \
+    python -m pytest -q -o addopts= -ra --tb=short tests/test_transition_*.py
+```
+
+The [manifest](../evidence/three-graph-elder/opportunity/transitions/manifest.json) binds the transition modules, model definition, native diagnostic projects and published numeric files. It does not hash all dependencies in the two repositories. Use the matching learner checkout and pinned simulator to regenerate histories. A new build can have a different host identity even with equivalent economics.
+
 ## Reproduction
 
 Use Python 3.12 with the project's training, diagnostics and development dependencies, .NET 8 for native collection and CPU inference. The following commands run from the learner repository root. Set `simulator` to a checkout of [the simulator revision](https://github.com/GeeseGaggle-211/Anthropocene/tree/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2). The paths below intentionally keep checkpoints and fitted weights local. Local jobs are diagnostics. No confirmation seeds, policy updates, deployments or services are required.

@@ -26,7 +26,7 @@ These are local supervised experiments on [the common simulator interface](https
 
 **Recommended next curriculum.** Keep both attention encoders, the flat and combined controls and the simple means. Combine varied policies with paired examples that independently vary the source job, recipient, size and duration of an intervention. Keep trade terms and other workers fixed for part of each set, then vary the neighbors' responses. Include zero effects, refusals and costs to the source activity. Retain next-state levels, differences between orders, and separate targets for gross production and services. Compare stated commitments with one-time instructions at the same physical dates. Reobserve before predicting the next action. These are proposals for a future evaluation. The current fits used specific schedules and targets, detailed below.
 
-Results apply to these local histories only. **Do not promote the population score to a reward or use these trials to select a deployment architecture.**
+Results apply to these local histories only. **Do not promote the population score to a reward or use these trials to select a deployment architecture.** An independent diagnostic review checked the withheld-program comparisons, worker transfers, sustained-policy contrasts and fission replay. The main corrections distinguish pooled from per-seed metrics, separate stocked villages, and identify the one transformer fit that beat zero on the staffing menu. This was an advisory review. [Check the archive locally](THREE_GRAPH_STATE_PREDICTION.md#check-the-published-evidence-without-fitting).
 
 ## How we varied the teachers
 
