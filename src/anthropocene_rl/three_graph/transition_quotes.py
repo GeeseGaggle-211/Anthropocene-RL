@@ -18,6 +18,31 @@ NAMES = ("hold", "cheap", "dear")
 IX = t.INDEX["foodIn"]
 
 
+def previous_trade(view):
+    """A per-decision persistence control using exactly the buyer's own receipts."""
+    received = sent = 0.0
+    records = 0
+    for entry in view.entities.values():
+        if entry.kind != p.K.FLOW or entry.concept != "trade":
+            continue
+        if entry.provenance != "receipt":
+            raise ValueError("unexpected trade source")
+        fields = {field.name: field for field in entry.fields}
+        if fields["requester"].value not in (0, 1):
+            raise ValueError("unknown trade side")
+        incoming, outgoing = (
+            (fields["want"], fields["give"])
+            if fields["requester"].value
+            else (fields["give"], fields["want"])
+        )
+        if incoming.unit == "trade.Food":
+            received += incoming.value
+        if outgoing.unit == "trade.Food":
+            sent += outgoing.value
+        records += 1
+    return received, sent, records
+
+
 def orders(view, original):
     base = p.menu(view, ["suspend"])["suspend"]
     choices = {}
@@ -112,7 +137,16 @@ def collect(path, client, entry, changed):
         if w.pc.signature(executed) != w.pc.signature(history["log"][age - 1]):
             raise ValueError("different visit")
         if age in DATES:
+            public = previous_trade(views[owner])
+            ledger = executed["state"][owner]
+            np.testing.assert_allclose(
+                public,
+                [ledger.get(k, 0) for k in ("foodIn", "foodOut", "trades")],
+                rtol=1e-10,
+                atol=1e-10,
+            )
             row, root = at_boundary(client, root, views, entry, original, age, changed)
+            row["previousTrade"] = public
             result.append(row)
     return result
 
@@ -163,6 +197,7 @@ def stats(y, forecast, subsets):
         for h in (0, 1):
             actual = y[j, :, h] - y[i, :, h]
             guessed = forecast[j, :, h] - forecast[i, :, h]
+            residual = np.abs(y[:, :, h] - forecast[:, :, h])
             report = evaluate.score.detailed_effect
             rows.append(
                 dict(
@@ -170,6 +205,8 @@ def stats(y, forecast, subsets):
                     identicalInput=int(match.sum()),
                     all=report(actual, guessed, 1),
                     fixed=report(actual[same], guessed[same], 1),
+                    fixedStableMAE=evaluate.score.mean(residual[i][same]),
+                    fixedSwitchMAE=evaluate.score.mean(residual[j][same]),
                     lowerBound=evaluate.score.mean(np.abs(actual[match]) * 0.5),
                 )
             )
@@ -216,6 +253,8 @@ def score(path, out):
             )
             results[stage + "-" + run.name] = stats(y, raw, subsets)
     results["zero"] = stats(y, np.zeros_like(y), subsets)
+    prior = b["previousTrade"][:, 0, None, None] * np.asarray([1, 2])
+    results["lastReceipt"] = stats(y, np.broadcast_to(prior, y.shape), subsets)
     artifact = out / "fixed-quote-forecasts.npz"
     np.savez_compressed(artifact, **forecasts)
     c.dump(

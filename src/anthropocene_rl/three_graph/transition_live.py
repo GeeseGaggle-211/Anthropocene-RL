@@ -50,7 +50,7 @@ def load_models(path, out, policy, forecast="decision"):
     return selected
 
 
-def propose(client, root, views, models):
+def propose(client, root, views, models, *, horizon_index=0):
     menu = p.HELD
     candidates = {}
     features = []
@@ -76,7 +76,10 @@ def propose(client, root, views, models):
     for j in range(0, len(rows), 8):
         take = slice(j, j + 8)
         x = f.m.assemble(state[take], request[take])
-        scores = [model.score(x, topology[take])[:, :, 0, f.t.INDEX["people"]] for model in models]
+        scores = [
+            model.score(x, topology[take])[:, :, horizon_index, f.t.INDEX["people"]]
+            for model in models
+        ]
         average = np.mean(scores, axis=0)
         selection.extend(average)
     ranking = np.stack(selection)
