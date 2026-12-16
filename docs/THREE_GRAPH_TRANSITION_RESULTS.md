@@ -595,3 +595,44 @@ Each rule now recalculates staffing and requests after **every** transition. Thi
 On each manual script one camp left the observable roster at some point. The final service readings covered between 93.0% and 100% of residents, including 95.6% for all three. Gross output uses available public receipts. The full program improved clothing and reduced recorded annual exposure mortality from .032 to .021 compared with continuity. It still left a large gap to native. The same full program on middle starts produced 71,684 people versus 53,378 under continuity. On older starts the order reversed, with 87,196 versus 148,687. Thus even sustained effort in a missing part of the production chain can become costly as circumstances change.
 
 **Producing the input can compete with using it.** Per young world the full program requested about 15,896 housing materials and 15,861 fixed houses. It recorded 30,124 worker-years producing 3,793 units of material and zero worker-years on assembly. The separate light housing recipe did produce 28 units. Native recorded 10,648 and 10,417 worker-years on material and assembly. The [direct request](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/ElderDecision.cs#L166-L180) sets independent ceilings and rank. The simulator [visits each recipe with eligible workers](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/ProductionDemand.cs#L1107-L1136), [debits the remaining labor by role](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/NeolithicProduction.cs#L1338-L1375) and [checks inputs and storage](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/NeolithicProduction.cs#L1095-L1117). The early scripts put a large order for material ahead of assembly whenever they add both jobs. The following check isolates the role of each request.
+
+## Can asking for fewer materials get more housing built?
+
+**Yes, in these starts.** We kept staffing, extraction and the rest of the submission fixed. The [four-way experiment](THREE_GRAPH_STATE_PREDICTION.md#can-an-order-for-fewer-inputs-produce-more-housing) changes the priority of the two fixed housing jobs, the ceiling on preparing material, or both. The ceiling uses half the midpoint of the public material output range for the unchanged program, where available and positive. Both stages have the same base rate. A change to priority puts material and then assembly before other jobs in the request. [Production still resolves tools first](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/NeolithicProduction.cs#L1338-L1366).
+
+Across 36 held-out histories, all 144 joint branches completed six decisions. Replaying the unchanged full order reproduced the original trajectories. The interventions occurred only at the opening. Values below average the 821 local openings, including cases where an edit did nothing. All first-step production flows and population endpoints were observed. The two service columns restrict all four options to the same 712 openings with complete public welfare and housing readings. Percentages use equal weight per opening in this table.
+
+| Order | Materials made | Fixed units built | Openings building any | Housing coverage | Welfare | Population at one | Population at six |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Full program | 274.9 | 15.7 | 34 | 62.2% | .567 | 998.1 | 728.4 |
+| Priority only | 305.8 | 34.1 | 53 | 62.3% | .523 | 986.1 | 730.6 |
+| Ceiling only | 149.0 | 53.5 | 418 | 67.8% | .614 | 1,075.9 | 757.9 |
+| Both | 167.2 | 124.1 | 536 | 69.8% | .574 | 994.3 | 739.2 |
+
+The tradeoff is especially clear on the 210 young openings. Neither the original program nor priority alone produced any fixed housing. With the ceiling, 14 openings did. With both changes, 29 did. Putting the two housing jobs first while applying the ceiling reduced average cloth output from 55.4 to 4.9 and next population from 120.1 to 109.4. A strategy focused on producing houses alone would miss that cost.
+
+Output and stock can disagree across time. At decision one the ceiling alone raised the average fixed housing stock from 260 to 298. At six, after the common continuation, the corresponding stocks were 421 and 306. The population advantage had narrowed from 77.9 to 29.5. These averages describe the intervention, including any response through changed village populations and peer interactions. They cannot identify an optimal material ceiling.
+
+### Could either predictor spot the bottleneck?
+
+The ceiling changed 532 local orders, priority changed 779 and the combination changed 783. Only 528 openings had four distinct requests. Seven other openings saw a population change with the ceiling even though their own order was unchanged. The four-way ranking below uses all 821 openings. The middle columns use the 532 changed submissions for **ceiling only versus full**. The reversal column scores the 186 cases where the better population choice switched between decisions one and six. It gives credit only for getting both signs right. The final two columns rank all four options, including duplicates.
+
+| Predictor with production exposure | First effect MAE, 45 fields | Predicted change in residents at one | Predicted change in fixed housing stock at one | Reversals correct / 186 | Population regret at one | At six |
+|---|---:|---:|---:|---:|---:|---:|
+| Observed change | — | +120.4 | +58.4 | — | — | — |
+| Zero, first option on ties | .223 | 0 | 0 | 0 | 80.30 | 147.74 |
+| Flat | .222 | +96.6 | +10.5 | 30 | 7.77 | 111.20 |
+| GNN | .173 | +70.3 | +13.5 | 14 | 5.38 | 112.17 |
+| Transformer | .166 | +99.7 | +22.8 | 12 | 4.79 | 113.39 |
+| Graph + flat | .186 | +86.7 | +8.0 | 27.5 | 5.46 | 110.01 |
+| Attention mean | .164 | +84.9 | +17.9 | 11.5 | 4.49 | 111.91 |
+| Ridge | .291 | +78.8 | +9.4 | 28 | 14.39 | 112.74 |
+| Extra trees | .232 | +55.8 | +14.5 | 32 | 12.00 | 120.90 |
+
+Both encoders learned something about the value of the change, even though their production training never included this quantity rule. Compared with the original varied models, first-step population regret fell from 9.14 to 5.38 for the GNN and 10.56 to 4.79 for the transformer. The forecasts understated both fixed output retained and relief of unmet need. On the 472 changed cases with both service readings, mean housing coverage improved by .085. The GNN predicted .025 and the transformer .034. On the 779 orders where moving the jobs forward after imposing the ceiling changed the request, population fell 86.0 on average. Those models predicted losses of 46.3 and 61.0.
+
+A uniform rule was strong on the first decision. Regret for the full order, priority, ceiling and both was 80.30, 92.29, **2.41** and 84.05 respectively. Applying the ceiling matched the best offered population at 656 openings including ties. Simply maximizing the midpoint of the public assembly forecast scored 74.44. At decision six, these five regrets were 147.74, 145.57, 118.24, 137.01 and 144.24. The low first-step regret of an attention model alone would overstate how much it understood about this chain.
+
+The simulator's projected fixed assembly output range contained the receipt at 93.4%, 91.3%, 87.4% and 93.6% of 817 paired readings respectively. The full order produced positive fixed assembly on just 34 of 821 openings. Containment alone can therefore be misleading. The ceiling-only midpoint had 20.57 units of MAE. These bands describe **gross output**. The long-horizon models forecast [closing fixed housing](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/ElderObservation.cs#L357) and coverage. The [scores](../evidence/three-graph-elder/opportunity/transitions/housing-scores.json.gz) keep all three separate.
+
+An archive check caught a reference mismatch during analysis. The quantity experiment scores changes relative to the full production order. The production models encode changes relative to **continuity**. We restored that feature reference and reran all forecasts, verifying the continuity and full-program columns against the earlier archive. The failed run supplied no reported results.

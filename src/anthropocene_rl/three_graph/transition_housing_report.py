@@ -128,6 +128,9 @@ def predict(path, out):
     base, b, digest, source = load(out)
     ix = b["index"]
     states = base.data["state"][ix]
+    # The feature reference is always the public continuity order. The
+    # experiment compares the four housing options against the full program.
+    requests = np.concatenate([base.data["request"][ix, :1], b["request"]], axis=1)
     edges = [base.edges[i] for i in ix]
     train = study.Panel(out)
     folder = path / "predictions" / KEY
@@ -138,11 +141,12 @@ def predict(path, out):
             path / "fits" / stage, run, train.sha if stage == study.MIX else train.original
         )
         np.testing.assert_equal(frozen.scale, train.reference)
-        z = study.shared.predict_batch(frozen, states, b["request"], edges)
+        full = study.shared.predict_batch(frozen, states, requests, edges)
+        z = full[:, 1:]
         with np.load(path / "predictions" / study.MIX / (name + ".npz"), allow_pickle=False) as old:
             if old["source"] != source or old["weights"] != frozen.meta["sha256"]:
                 raise ValueError("different production forecasts")
-            np.testing.assert_allclose(z[:, 0], old["z"][:, -1], rtol=1e-5, atol=3e-5)
+            np.testing.assert_allclose(full[:, :2], old["z"][:, [0, -1]], rtol=1e-5, atol=3e-5)
         np.savez(folder / (name + ".npz"), z=z, source=digest, weights=frozen.meta["sha256"])
         print(name, flush=True)
 
@@ -201,6 +205,20 @@ def compare(b, z, estimate):
     return out
 
 
+def rules(b):
+    """Evaluate each script as written, without choosing the best after observing its outcomes."""
+    n = len(b["index"])
+    jobs = np.eye(len(h.NAMES))
+    scores = {k: np.broadcast_to(jobs[i], (n, len(h.NAMES))) for i, k in enumerate(h.NAMES)}
+    # All four bands or none. An owner without a preview retains its full order.
+    assembly = b["bands"][:, :, h.GOODS.index(h.BUILD)].mean(-1)
+    scores["mostAssembly"] = np.where(np.isfinite(assembly).all(1, keepdims=True), assembly, 0)
+    return {
+        k: [s.ranking(b["y"][:, :, j, t.INDEX["people"]], rank) for j in range(len(c.HORIZONS))]
+        for k, rank in scores.items()
+    }
+
+
 def score(path, out):
     base, b, digest, _ = load(out)
     train = study.Panel(out)
@@ -229,6 +247,7 @@ def score(path, out):
             weights={k: x["sha256"] for k, x in fits.items()},
             scale=rms.tolist(),
             forecasts=direct(b),
+            rules=rules(b),
             results=results,
         ),
     )
