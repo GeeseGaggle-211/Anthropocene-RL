@@ -65,6 +65,8 @@ def requests(client, root, views, policy, index, previous):
 
 
 def targets(row, owner, year):
+    if row is None:
+        return np.full(f.t.D, np.nan)
     return f.t.future([row], owner, year, False)[0][0]
 
 
@@ -95,6 +97,7 @@ def episode(client, path, job, policy):
         initial_state = c.book.state(views, current)
         frozen = client.capture(root)
         y = []
+        native_error = None
         for name, action in (("hold", hold), ("native", None), ("selected", choice)):
             try:
                 result = c.step(
@@ -106,6 +109,10 @@ def episode(client, path, job, policy):
                     current,
                 )
             except c.DecisionError as exc:
+                if name == "native" and k:
+                    native_error = str(exc)
+                    y.append(None)
+                    continue
                 if name != "selected" or source:
                     raise
                 failure = dict(at=k + 1, message=str(exc), requests=SIGN(action))
@@ -132,9 +139,10 @@ def episode(client, path, job, policy):
             dict(
                 step=k + 1,
                 start=row["start"],
-                ids=[SIGN(item) for item in y],
-                durations=[item["duration"] for item in y],
-                joint=[item["requests"] for item in y],
+                ids=[SIGN(item) if item is not None else None for item in y],
+                durations=[item["duration"] if item is not None else None for item in y],
+                joint=[item["requests"] if item is not None else None for item in y],
+                nativeFailure=native_error,
             )
         )
         for owner, public in inputs.items():

@@ -14,6 +14,18 @@ from . import transition_score as report
 
 f, d, c, live = replay.f, replay.d, replay.c, replay.live
 t, m = f.t, f.m
+OUTCOMES = ("hold", "selected", "native")
+
+
+def normalize_log(note):
+    """The native worker evaluates the continuing profile last. Store it second, beside hold."""
+    collected = ("hold", "native", "selected")
+    for step in note["log"]:
+        step.setdefault("nativeFailure", None)
+        for field in ("ids", "durations", "joint"):
+            values = dict(zip(collected, step[field], strict=True))
+            step[field] = [values[k] for k in OUTCOMES]
+    return note
 
 
 def read(path, policies, runs):
@@ -27,6 +39,8 @@ def read(path, policies, runs):
                 note = json.loads(str(bundle["info"]))
                 if (note["key"], note["policy"]) != (key, name):
                     raise ValueError("misfiled replay")
+                if note["checkpoint"] != runs[key + "/native"]["checkpoint"]:
+                    raise ValueError("different native checkpoint")
                 if name not in replay.p.STYLES:
                     src = runs[key + "/" + name]
                     if (
@@ -34,7 +48,7 @@ def read(path, policies, runs):
                         or note["checkpoint"] != src["checkpoint"]
                     ):
                         raise ValueError("wrong replay")
-                index.append(note)
+                index.append(normalize_log(note))
                 offsets = bundle["offset"]
                 if len(offsets) == 1:
                     continue
@@ -78,11 +92,12 @@ def summarize(b, z, scale):
     state = np.abs(actual[:, 1] - z[:, 1])
     effect = np.abs(report.diff(actual) - report.diff(z))
     base = np.abs(report.diff(actual))
-    if not np.isfinite(y[:, :, 0]).all():
+    if not np.isfinite(y[:, :2, 0]).all():
         raise ValueError("missing population")
 
     def one(mask):
         people = report.detailed_effect(a[mask], e[mask], 1)
+        paired = mask & np.isfinite(other)
         return dict(
             n=int(mask.sum()),
             changed=int(changed[mask].sum()),
@@ -95,6 +110,8 @@ def summarize(b, z, scale):
             selectedMAE=report.mean(np.abs(manual - estimate[:, 1, 0])[mask]),
             bias=report.mean((estimate[:, 1, 0] - manual)[mask]),
             versusNative=report.mean((manual - other)[mask]),
+            nativePairs=int(paired.sum()),
+            pairedTotals=y[paired, :, 0].sum(0).tolist(),
             better=int((a[mask] > 0).sum()),
             worse=int((a[mask] < 0).sum()),
             direction=people["direction"],
@@ -104,7 +121,11 @@ def summarize(b, z, scale):
             predictedPositive=int((e[mask] > 1e-7).sum()),
             predictedPositiveLost=int(((e > 1e-7) & (a < 0) & mask).sum()),
             opening=float(b["opening"][mask, 0].sum()),
-            totals=y[mask, :, 0].sum(0).tolist(),
+            totals=[
+                float(reference[mask].sum()),
+                float(manual[mask].sum()),
+                float(other[mask].sum()) if paired.sum() == mask.sum() else None,
+            ],
         )
 
     first = b["step"] == 1
@@ -186,11 +207,28 @@ def export(path, out):
         deployed[policy] = summarize(b, z, scale)
         print("replay", policy, len(z), gap[policy], flush=True)
     table = out / "repeated-people.npz"
-    np.savez_compressed(table, **{k: np.concatenate([q[k] for q in raw]) for k in raw[0]}, **people)
+    rows = {k: np.concatenate([q[k] for q in raw]) for k in raw[0]}
+    scripted = np.isin(rows["policy"], replay.SCRIPTS)
+    if (
+        not np.array_equal(np.flatnonzero(scripted), np.arange(len(raw[0]["owner"])))
+        or any(v.shape != (scripted.sum(), 2) for v in people.values())
+        or not np.isnan(rows["live"][scripted]).all()
+        or not np.isfinite(rows["live"][~scripted]).all()
+    ):
+        raise ValueError("repeated forecast row alignment")
+    np.savez_compressed(
+        table,
+        **rows,
+        **people,
+        outcomes=OUTCOMES,
+        script_index=np.flatnonzero(scripted),
+        selector_index=np.flatnonzero(~scripted),
+    )
     c.dump(
         out / "repeated-scores.json.gz",
         dict(
             people=d.digest(table),
+            outcomes=OUTCOMES,
             source=d.digest(file),
             fit=results["inputs"][0],
             scripts=scores,

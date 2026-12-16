@@ -521,6 +521,10 @@ def test_replay_preserves_own_and_peer_effects_and_native_comparison():
     assert result["all"]["observedGain"] == 1
     assert result["all"]["direction"] == pytest.approx(1 / 3)
     assert result["5"]["state"] is None
+    y[1, 2, :] = drift.replay.targets(None, 0, 365)
+    loss = drift.summarize(b, z, np.ones((1, t.D)))["all"]
+    assert loss["nativePairs"] == 3 and loss["totals"][-1] is None
+    assert loss["observedGain"] == 1 and loss["versusNative"] == pytest.approx(-4 / 3)
 
 
 def test_held_towns_have_identical_initial_public_states_under_both_futures():
@@ -558,3 +562,57 @@ def test_hidden_future_bound_is_a_common_prediction_and_a_common_choice():
     np.testing.assert_equal(table.hidden(stable, stable)["mae"], 0)
     with pytest.raises(ValueError):
         table.hidden(stable, new[:1])
+
+
+def test_replay_metadata_matches_the_physical_outcome_axis():
+    from anthropocene_rl.three_graph import transition_drift as drift
+
+    note = drift.normalize_log(
+        dict(log=[dict(ids=[1, 3, 2], joint=["a", "c", "b"], durations=[30, 90, 60])])
+    )
+    assert drift.OUTCOMES == ("hold", "selected", "native")
+    assert note["log"] == [
+        dict(ids=[1, 2, 3], joint=["a", "b", "c"], durations=[30, 60, 90], nativeFailure=None)
+    ]
+
+
+def test_refused_native_diagnostics_strip_private_identifiers():
+    from anthropocene_rl.three_graph import transition_failures as failed
+
+    item = dict(Home=1223, Destination=1224, Seen=True, Husbandry=True, Range=4, Steps=1)
+    row = dict(
+        Error="invalid",
+        Message="unreachable",
+        Destinations=[
+            item,
+            dict(item, Destination=1223),
+            dict(item, Seen=False, Steps=-1),
+            dict(item, Steps=7),
+            dict(item, Husbandry=False),
+        ],
+    )
+    assert failed.diagnose(row) == dict(
+        standing=5,
+        invalid={
+            "home": 1,
+            "unseen": 1,
+            "unreachable": 1,
+            "noHusbandry": 1,
+        },
+        error="invalid",
+        message="unreachable",
+    )
+
+
+def test_size_weighting_does_not_turn_a_large_village_into_many_openings():
+    from anthropocene_rl.three_graph import transition_tables as table
+
+    size = np.array([10, 90, 50])
+    y = np.array([[10, 7], [100, 91], [np.nan, 8]])
+    z = np.array([[0, 1], [0, 1], [1, 0]])
+    rows = list(table.by_size(np.array(["a", "b", "b"]), size, y, z))
+    assert [r["n"] for r in rows] == [2, 1, 1]
+    assert rows[0]["people_missed"] == 6
+    assert rows[0]["per_100"] == 20
+    assert rows[0]["per_100_pooled"] == 12
+    assert rows[-1]["per_100"] == 10

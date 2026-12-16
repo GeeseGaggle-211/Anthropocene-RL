@@ -91,7 +91,35 @@ def presentation(raw, alignment):
     )
 
 
-def verify(out, physical):
+def by_size(keys, initial, y, z):
+    """Separate the value of an average opening from the value of a resident-weighted opening."""
+    if not np.isfinite(z).all() or not np.isfinite(initial).all() or min(initial) <= 0:
+        raise ValueError("invalid starting population or forecast")
+    chosen = z.argmax(1)
+    full = np.isfinite(y).all(1)
+    best = y.max(1)
+    loss = best - y[np.arange(len(best)), chosen]
+    ref = best - y[:, 0]
+    uniform = best - y.mean(1)
+    for key in ["all", *np.unique(keys)]:
+        eligible = full if key == "all" else full & (keys == key)
+        if not eligible.any():
+            continue
+        sizes = initial[eligible]
+        regret = loss[eligible]
+        yield dict(
+            origin=key,
+            n=len(regret),
+            opening=int(sizes.sum()),
+            people_missed=report.mean(regret),
+            per_100=report.mean(100 * regret / sizes),
+            per_100_pooled=float(100 * regret.sum() / sizes.sum()),
+            hold_per_100=report.mean(100 * ref[eligible] / sizes),
+            uniform_per_100=report.mean(100 * uniform[eligible] / sizes),
+        )
+
+
+def verify(out, physical, sizes=None):
     panel, results, aligned, values = load(out, physical)
     if not physical:
         subset = report.d.c.read(out / "unilateral.json.gz")
@@ -113,6 +141,14 @@ def verify(out, physical):
             unit = panel.units[:, j, 0][:, None]
             baseline = b["opening"][:, 0][:, None]
             z = values[tag][:, :, j]
+            if sizes is not None:
+                ix = ~panel.town
+                keys = np.array([k.rsplit("-", 1)[0] for k in b["key"][ix]])
+                strata = by_size(keys, b["opening"][ix, 0], b["y"][ix, :, j, 0], z[ix])
+                sizes.extend(
+                    dict(**setup, horizon=panel.horizons[j], unit=results["units"], **r)
+                    for r in strata
+                )
             raw = unit * np.sinh(
                 np.clip(
                     z * np.float64(results["scale"][j][0]) + np.arcsinh(baseline / unit),
@@ -267,9 +303,11 @@ def limits(out):
 
 
 def export(out):
-    scores = [row for physical in (False, True) for row in verify(out, physical)]
+    sizes = []
+    scores = [row for physical in (False, True) for row in verify(out, physical, sizes)]
     deployed = deployment(out)
     table(out / "comparison.csv", scores)
+    table(out / "map-origins.csv", sizes)
     table(out / "deployments.csv", deployed)
     public_estimates(out)
     limits(out)

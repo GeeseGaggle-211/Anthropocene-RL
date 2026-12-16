@@ -150,9 +150,13 @@ def rank(y, scores, native):
 
 def summarize(path, out):
     original = out.parent / "preview.npz"
+    with np.load(out / "prior-inputs.npz", allow_pickle=False) as inputs:
+        if str(inputs["prior"]) != d.digest(original):
+            raise ValueError("prior transfer archive changed")
     with np.load(original, allow_pickle=False) as archive:
         raw = dict(archive)
     j = list(raw["fields"]).index("first_people")
+    extra = raw["slots"][:, list(raw["menu"]).index("keep-3")] >= raw["old"]
     prefix = "decision"
     metadata = c.read(out / (prefix + "-scores.json.gz"))["metadata"]
     input_hash = d.digest(out / "prior-inputs.npz")
@@ -207,6 +211,7 @@ def summarize(path, out):
             inputs=input_hash,
             forecasts=d.digest(save),
             prior=d.digest(original),
+            referenceOutsideOriginal=int(extra.sum()),
             fields=["peoplePerInitial", "regret", "minusNative", "tiedMaxima", "optimalShare"],
             results=tables,
         ),
