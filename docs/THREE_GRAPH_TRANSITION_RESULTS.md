@@ -4,6 +4,21 @@
 
 These are local supervised experiments on [the common simulator interface](https://github.com/GeeseGaggle-211/Anthropocene/tree/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2). The [protocol](THREE_GRAPH_STATE_PREDICTION.md) gives the schedules, data flow, code, limitations and replay commands. The [evidence guide](../evidence/three-graph-elder/opportunity/transitions/README.md) links the underlying measurements, including the two initializations separately. The [preceding study](THREE_GRAPH_FORECAST_RESULTS.md) used a different policy and action generator.
 
+## What to take forward
+
+**Keep both attention models in the comparison.** They learned some effects beyond a lookup of the strategy and the size of the workforce transfer. Neither consistently beat simpler models at deciding when an extra input pays for itself. The training targets, the orders available to the Elder and what it sees after acting all affect the result.
+
+| Question | Most informative check | Finding |
+|---|---|---|
+| Do different strategies help? | [One decision](#one-decision-on-the-maps) and [matched villages](#did-the-networks-just-memorize-six-strategies) | Given the same style and intended strength, swapping villages' forecasts still raised error. By decision two a simple strategy table was more accurate than either attention network. |
+| Did the forecasts capture opportunity cost? | [Equal crews](#equal-workers-from-the-same-job) and [material gathering](#do-the-models-know-when-extra-material-labor-pays-back) | Both learned some order-specific differences. Both missed most cases where the preferred input changed over time. |
+| Can the Elder learn exchange? | [Changing suppliers](#distinguishing-suppliers-who-enter-and-leave-a-market) and [livestock bids](#how-much-do-purchase-examples-help) | Receipt detail, positive trade examples and knowing when an order can take effect matter. The seller's hidden next decision is unavailable. |
+| Can these scores control a village? | [Repeated play](#repeated-play-against-the-simulator) and [production choices](#was-it-the-training-or-the-available-choices) | Expanded options and production exposure closed part of the gap. At decision six the GNN reached 72.9% of native population and the transformer 68.8%. Flat reached 74.3% and ridge 71.8%. |
+| Which targets are missing? | [Housing](#can-asking-for-fewer-materials-get-more-housing-built) and [work receipts](#do-the-45-predictions-contain-enough-about-work-and-services) | A closing stock can hide the gross work done, a binding input and foregone assembly. Direct public features recovered omitted services more accurately at the first step. |
+| How far ahead can we trust a prediction? | [Replanning](#does-aiming-further-ahead-improve-repeated-decisions) and [600 simulated years](#how-much-does-one-order-tell-us-about-the-next-600-years) | Both attention networks predicted long-run state levels better than persistence. Neither beat zero effect on any of the 45 matched targets at 600 years. |
+
+Results apply to these local histories only. **Do not promote the population score to a reward or use these trials to select a deployment architecture.**
+
 ## How we varied the teachers
 
 The rules generate possible decisions. The simulator supplies the targets. No model sees a teacher ID or gets credit for copying a teacher. The networks predict the resulting economic and demographic state for a proposed order, including trade terms. They also learn differences between two orders from the same opening. One output can therefore be checked against several kinds of evidence.
@@ -790,3 +805,21 @@ These are the varied fits, using [all 16 proposals](../evidence/three-graph-elde
 Using a threshold of $10^{-8}$ in native units, 1,171 of 3,360 futures had herds at the final crossing and 2,048 recorded food imports. Of the 2,767 observed cumulative flows per field, 995 showed pasture use, 576 dairy output and 2,575 fish harvest. Neither split of the early calendar study recorded positive canal delivery, traction or livestock exchange. Missing receipt histories are excluded. There were no opening canal construction or maintenance orders in this cohort. The short experiment with older starts had 384 inspection futures with measured canal delivery and 90 with traction by decision six, out of 14,268 measured on maps and towns. Six centuries of early trajectories supply **no positive training examples of how those activities pay back**. Do not infer irrigation skill or centuries of soil improvement from elapsed time.
 
 On the young inspection starts the mean stratification difference from continuity for capital and commons was +.170 and −.088 by 100 years, +.036 and −.019 by 300, and +.019 and +.032 by 600. The last two means used 177 and 182 measured pairs respectively. Individual effects were still substantial, averaging .208 and .216 in absolute value. The two bundles no longer have reliably opposed average effects at that date. They change labor, public works and prices along with all three civic policies.
+
+### What happened when the villages acted on the century forecasts?
+
+We let every owner choose the order with the highest forecast population for its own lineage. The [126 simultaneous interventions](../evidence/three-graph-elder/opportunity/transitions/calendar-distance.json.gz) used the three young worlds after native play, 52 owners in total, two curricula, seven selectors and three horizons. The entire opening score array matched the archived scores. The common rule supplied all later orders. All 2,478 transitions settled, through 116.7–117.8, 311.9–315.1 or 604.5–610.3 years from the opening. The table gives geometric mean population ratios over the three worlds relative to **continuity first**, with the same continuation.
+
+| Selector | Single at 100 | Single at 300 | Single at 600 | Varied at 100 | Varied at 300 | Varied at 600 |
+|---|---:|---:|---:|---:|---:|---:|
+| Flat | 1.054 | 1.090 | 1.173 | 1.078 | 1.133 | 1.171 |
+| GNN | 1.078 | 1.091 | 1.050 | 1.093 | 1.124 | 1.133 |
+| Transformer | 1.022 | 1.115 | 1.143 | 1.088 | 1.064 | 1.145 |
+| Graph + flat | 1.129 | 1.155 | 1.189 | 1.148 | 1.199 | 1.007 |
+| Attention mean | 1.059 | 1.115 | 1.192 | 1.094 | 1.133 | 1.050 |
+| Ridge | 1.052 | 1.144 | 1.137 | 1.101 | 1.162 | 1.195 |
+| Extra trees | .969 | .996 | 1.011 | 1.087 | 1.120 | 1.155 |
+
+The varied GNN's 600-year ratios across Continents, Pangaea and Archipelagos were .933, 1.146 and 1.361. The transformer's were 1.082, .999 and 1.389. Both improved on continuity twice, with much of their mean gain from the same archipelago. Across methods, 31 of 42 choices beat continuity at 600 years. **Every selector's geometric mean exceeded one.** This prompted a check on the strength of continuity.
+
+Forecast accuracy and realized play diverged. Counting each opening lineage once, the selected 600-year population forecasts missed by 319 people for the varied GNN and 304 for the varied transformer. The single-strategy ridge forecast more than 20 million people for Continents where 7,403 ended up living. And simply adding each owner's **actual** outcome under its chosen option from the original profiles gave the wrong total in all 42 trials at 600 years. The mean absolute discrepancy was 550 people and the maximum 1,966. Different local predictions can assume incompatible actions by neighboring villages. Settle the proposed joint profile before treating a sum of local outcomes as attainable.
