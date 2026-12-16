@@ -426,3 +426,27 @@ The uninterrupted native baselines all completed. A separate operation asks the 
 This removed 416 owner-level **native comparisons** from 28,591 owner decisions. There was no native retry and no replacement value. The two manual orders still settled in all cases. The [sanitized failure report](../evidence/three-graph-elder/opportunity/transitions/repeated-errors.json.gz) comes from an [offline diagnostic](../tools/ContinuationTrace/Program.cs#L29-L56) that inspects a private copy after step execution. It provides no model inputs.
 
 Before using native takeover as a continuation policy, define an explicit rule for stale standing orders. One option is to require a new legal destination or a home request and issue a reason when a standing destination expires. That affects gameplay and belongs in a separately reviewed simulator change. This experiment preserved the native rejection.
+
+## Why does a well-fed village fall behind?
+
+I replayed all 162 original trajectories for [production receipts](../evidence/three-graph-elder/opportunity/transitions/crafts-flows.json.gz) and [service measurements](../evidence/three-graph-elder/opportunity/transitions/crafts-services.csv). The largest population shortfall occurred on the three youngest starts, where residents had little clothing and housing. On the very first decision, native allocated enough labor for 1,503 **recorded** worker-years of extraction and 4,793 of production per world on average. The manual continuity rule had zero and 20. The original varied GNN also had zero and 20. The transformer had 140 and 19.
+
+The table covers the same three young worlds under six decisions of repeated play. Population is the total across worlds. Work columns sum observed worker-years across decisions and average over the three worlds. Nutrition, clothing, housing and annual mortality from exposure are resident-weighted public readings at the sixth boundary. Each row uses the 16-choice menu for the learned selectors.
+
+| Controller | Population | Extraction | Production | Nutrition | Clothing | Housing | Exposure per year |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Native | 30,929 | 21,144 | 47,035 | 100.0% | 96.4% | 75.9% | .0073 |
+| Continuity | 9,529 | 0 | 20 | 100.0% | 0 | 1.4% | .0324 |
+| Varied flat | 10,830 | 0 | 14 | 100.0% | 0 | 1.7% | .0323 |
+| Varied GNN | 10,481 | 0 | 20 | 100.0% | 0 | 1.6% | .0323 |
+| Varied transformer | 9,583 | 4,278 | 730 | 99.0% | 0 | 1.6% | .0323 |
+| Varied graph + flat | 10,845 | 0 | 14 | 100.0% | 0 | 1.6% | .0323 |
+| Varied attention mean | 10,373 | 524 | 307 | 100.0% | 0 | 1.9% | .0323 |
+| Varied ridge | 10,681 | 657 | 14 | 100.0% | 0 | 1.5% | .0323 |
+| Varied trees | 10,271 | 1,410 | 593 | 100.0% | 0 | 1.6% | .0323 |
+
+The [settlement readings](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/ElderObservation.cs#L298-L319) exclude founding daughters. At the last decision the observed share was 99.6% for the GNN and attention mean, 99.4% for ridge and 100% for the other rows. Clothing and housing represent [needs covered](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/NeolithicProduction.cs#L1416-L1445). These are different from inventories, fractions of individual people counted as clothed or housed, or cumulative welfare per person-year. The [receipt collector](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/ElderObservation.cs#L648-L663) reports work for still observable camps. One departed camp can affect the continuity flow totals. The other rows had no lost camp on these starts.
+
+The link to demography is visible in [exposure mortality](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/Demography.cs#L146-L158). Food availability alone does not eliminate exposure. Total effective annual mortality at the sixth observation averaged .0298 under native, .0413 under the GNN and .0410 under the transformer. Many factors changed at once, so the table cannot assign the whole population gap to one hazard.
+
+**Extracting raw materials was only one part of the problem.** The transformer produced 23.2 units of housing material and zero assembled housing units per world over six decisions. Native produced about 2,134 and 2,047 respectively. Cloth output averaged 16.6 under both attention selectors and 30,126 under native. The 45 original training targets include the housing stock and coverage but omit cloth output, clothing coverage and the delivery of each separate production job. The Elder needs opportunities to predict and act on the steps between an order and a usable product.
