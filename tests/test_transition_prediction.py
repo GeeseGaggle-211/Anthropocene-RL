@@ -901,3 +901,78 @@ def test_production_observer_rejects_changed_or_arbitrary_choices():
     with pytest.raises(ValueError, match="missing scores"):
         a.verify(record, example, 2)
     assert a.commitments(None) is None
+
+
+def test_service_readout_inputs_use_no_orders_other_than_the_reference_and_proposal():
+    from anthropocene_rl.three_graph import transition_service_readout as x
+
+    generator = np.random.default_rng(73)
+    z = generator.normal(size=(2, 8, len(x.c.HORIZONS), x.t.D))
+    before = x.response_features(z)
+    z[:, 2:-1] += 10
+    after = x.response_features(z)
+    np.testing.assert_equal(before[:, [0, 1, 7]], after[:, [0, 1, 7]])
+    np.testing.assert_equal(before[:, 0, :, x.t.D :], 0)
+    np.testing.assert_equal(before[:, 7, :, x.t.D :], z[:, 7] - z[:, 0])
+    scales = x.units([100, 250], np.array([8.0, 10.0]))
+    np.testing.assert_allclose(
+        scales[:, 0, :, 0], [[8.0, 16.0, 24.0, 48.0], [25.0, 50.0, 75.0, 150.0]]
+    )
+    assert (scales[..., x.data.IX["exposure"]] == 0.01).all()
+    estimates = np.full((2, 8, 4, len(x.data.FIELDS)), 1.5)
+    physical = x.invert(estimates, scales)
+    assert np.all(physical[..., x.data.IX["housing"]] == 1)
+    assert (physical[..., x.data.IX["Housing"]] > 1).all()
+    assert not x.invert(-estimates, scales).any()
+    with pytest.raises(ValueError, match="invalid units"):
+        x.units([80], np.array([0.0]))
+
+
+def test_service_outputs_require_actual_receipts_and_all_linked_readings():
+    from types import SimpleNamespace
+
+    from anthropocene_rl.decision_interface.observation import Field
+    from anthropocene_rl.three_graph import transition_services as study
+
+    def camp(i, stock, new):
+        fields = [Field("linked", "people", 10.0)]
+        if not new:
+            fields.extend([Field("housing", "ratio", 0.75), Field("clothing", "ratio", 0.3)])
+        home = SimpleNamespace(kind=study.p.K.SETTLEMENT, provenance="owned", fields=fields)
+        invoice = SimpleNamespace(
+            kind=study.p.K.FLOW,
+            provenance="receipt",
+            concept="production.Cloth",
+            fields=[Field("output", "output.Cloth", stock), Field("labor", "worker.year", 1.0)],
+        )
+        return SimpleNamespace(entities={study.p.home(i): home, "flow": invoice})
+
+    views = {7: camp(3, 5.0, False), 8: camp(9, 3.0, True)}
+    ((owner, people, q, health),) = list(study.observed(views, {3: 7, 9: 7}))
+    assert owner == 7 and people == 20 and q[study.IX["Cloth"]] == 8
+    assert q[study.IX["productionYears"]] == 2 and np.isnan(health).all()
+    views[8].entities["flow"].provenance = "private"
+    with pytest.raises(ValueError, match="public flow"):
+        list(study.observed(views, {3: 7, 9: 7}))
+
+
+def test_services_measure_the_held_combination_and_last_material_contribution():
+    from anthropocene_rl.three_graph import transition_service_report as study
+
+    k = study.data.IX["Cloth"]
+    y = np.zeros((3, 8, 4, len(study.data.FIELDS)))
+    y[:, study.PARENT, :, k] = 5
+    y[:, study.TRIPLE, :, k] = 7
+    y[2, study.TRIPLE, :, k] = np.nan
+    shape = study.study.units(np.full(3, 100), np.full(3, 10.0))
+    zero = np.zeros_like(y)
+    scores = study.evaluate(y, zero, shape, np.array([True, True, True]))
+    a = scores[0]["fields"]["Cloth"]
+    assert a["triple"]["n"] == 2 and a["triple"]["size"] == 7
+    assert a["addMaterials"]["size"] == 2 and a["addMaterials"]["tied"] == 2
+    assert a["level"] == pytest.approx((5 * 3 + 7 * 2) / 23)
+    ramp = np.arcsinh(np.nan_to_num(y) / shape)
+    result = study.evaluate(y, ramp, shape, np.ones(3, bool))
+    for row in result:
+        assert row["triple"]["error"] < 1e-10
+        assert row["fields"]["Cloth"]["addMaterials"]["correct"] == 2

@@ -411,3 +411,25 @@ This is an exploratory readout check after seeing the missing production and clo
 3. Predict levels in inverse hyperbolic sine coordinates. For amounts and worker-years use units of one per 100 initial residents per scheduled year, multiplied by the requested number of decisions. Coverage uses unit scale and exposure mortality uses 0.01 per year. Never use realized time for a feature. Invert to physical amounts for reporting and bound coverage in [0,1]. Compare levels and differences from continuity. The primary check uses the unseen three-way combination on openings passing the production study's `full` test. Keep the whole menu, age cohorts and all horizons in the archive. Compare adding materials when both other orders are present. Use thresholds of one unit, .005 coverage and .0001 annual exposure for sign. Check public band midpoints and containment separately on the first step for corresponding goods.
 4. Each forecast readout gets only its model's standardized 45 estimates at four horizons for this request, and their differences from the same opening's continuity estimates. A fit-only ridge with the same penalty and feature scaling as the other controls reads these values. Neither actual future state nor action labels enter these features. Keep the paired narrow, varied and production-exposed predictors, including the attention mean, ridge and trees. Include randomly initialized neural outputs from the same seeds and independent public input, band, state-only and constant controls. The direct input controls include ridge and extra trees. No search over readouts. Keep the initial optimizer seeds and held set unchanged.
 5. The readout observes all fitting map programs. Some frozen models have previously trained on outcomes for those same fitting rows, with different exposure depending on curriculum. This can affect transfer. The readout is a test of accessible information and statistical generalization to seed 83. It neither proves a native law was learned nor trains a playable policy.
+
+After generating both production panels, collect the additional public measurements from their existing trajectories. For an archive-only reproduction skip this first block. It verifies the typed orders by rebuilding them from the saved public observations before the replay.
+
+```bash
+for split in fit inspection
+do
+    flags=()
+    if [ "$split" = inspection ]
+    then
+        flags+=(--inspection)
+    fi
+    python -m "$m.transition_services" "$TX" --probe "$probe" "${flags[@]}"
+    python -m "$m.transition_services" "$TX" --materialize --out "$out" "${flags[@]}"
+done
+```
+
+Complete the primary and production study fits and predictions before attaching the readouts. The service fit reads no inspection outcomes as features or labels during regression. It checks the held input and forecast digests. Record the program forecasts in the same order as the original comparison. To keep the archive compact, preserve the fitted service predictions for continuity, staffing with work, and the triple. The report covers all eight orders.
+
+```bash
+python -m "$m.transition_service_readout" "$TX" --out "$out"
+python -m "$m.transition_service_report" "$TX" --out "$out"
+```
