@@ -263,3 +263,34 @@ def test_untrained_output_cells_are_never_scored():
     assert np.isnan(blind[:, :, 1:]).all()
     assert np.isfinite(blind[:, :, :1]).all()
     assert np.isfinite(s.supported(s.f.Run("graph", "varied", 73), z)).all()
+
+
+def test_effect_signs_count_ties_and_hide_incomplete_menu():
+    from anthropocene_rl.three_graph import transition_score as score
+
+    y = np.array([[12.0, 20.0, 21.0], [20.0, 19.0, 12.0], [50.0, np.nan, 37.0]])
+    forecast = np.array([[8.0, 8.0, 8.0], [1.0, -1.0, -2.0], [12.0, 40.0, 10.0]])
+    ranked = score.ranking(y, forecast)
+    assert ranked["n"] == 2 and ranked["best"] == 1
+    assert ranked["held"] == 2 and ranked["regret"] == 4.5
+    stats = score.detailed_effect(score.diff(y), score.diff(forecast), 1.0)
+    assert stats["n"] == stats["active"] == 5
+    assert stats["correct"] == 3 and stats["tied"] == 2
+
+
+def test_control_selection_ignores_unobserved_outcomes():
+    from anthropocene_rl.three_graph import transition_score as score
+
+    y = np.zeros((2, len(d.p.HELD), t.D))
+    y[0, 1, 0] = 4.0
+    y[1, 2, 0] = 1.0
+    past = np.zeros_like(y)
+    estimates = score.stats(y, past, y, past, detail=True)
+    assert estimates["populationChoice"]["regret"] == 2.5
+    assert estimates["peopleEffect"]["direction"] == 0.0
+    assert estimates["peopleEffect"]["active"] == 2
+    assert estimates["foodEffect"]["direction"] is None
+    assert estimates["effect"] > 0
+    hashes = np.zeros(y.shape[:2], dtype="S32")
+    tables = score.menu_details(d.p.HELD, y, past, y, past, hashes)
+    assert tables["alias"]["peopleAffected"] == 2
