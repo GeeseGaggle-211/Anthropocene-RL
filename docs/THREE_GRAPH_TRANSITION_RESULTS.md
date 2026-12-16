@@ -693,7 +693,7 @@ We trained a fixed ridge regression on the original fitting histories to predict
 | Production-exposed ridge outputs | .372 → .445 | .380 → .420 | .302 → .310 |
 | Production-exposed tree outputs | .569 → .429 | .578 → .415 | .501 → .305 |
 
-**Forecasting the original targets can discard details needed for another task.** Both random attention encoders provided a better basis for reading out the 11 omitted first-step targets than their trained counterparts in both paired initializations. These random outputs still have a trained readout. In addition, the public regression has access to many more features, and the trained predictors saw different subsets of the fitting histories. This test does not establish why the difference arose. By decision six the advantage of full public inputs for estimating levels was gone.
+**The 45 trained forecasts gave little advantage in reading out omitted services.** On the 11 omitted first-step targets the two random encoders each gave lower mean error than their corresponding trained versions. One individual fit reversed that pattern. For seed 73 the original varied GNN scored .426 against .430 from the random GNN. These random outputs still have a trained readout. In addition, the public regression has access to many more features, and the trained predictors saw different subsets of the fitting histories. This test does not establish why the difference arose. By decision six the advantage of full public inputs for estimating levels was gone.
 
 In physical units on the triple, first-step extraction errors were 446 worker-years for direct public ridge, 973 from the production-exposed GNN forecasts and 936 from the transformer. For cloth, the errors were 199, 235 and 212 units. Clothing coverage errors were .133, .154 and .175 on 551 complete readings. There were 613 complete physical outputs for these jobs. The [readout table](../evidence/three-graph-elder/opportunity/transitions/services.csv) also includes the other openings and horizons.
 
@@ -721,7 +721,7 @@ Use the original 16 options and fits. Hold every other part of selection fixed a
 
 **One intervention.** Each number below is the geometric mean of nine population ratios relative to issuing continuity at the start, followed by the same public continuation. The comparison stops at the decision the model aimed for. Both branches can change future orders as their states diverge.
 
-| Selector | One strategy, 2 | 3 | 6 | Varied, 2 | 3 | 6 |
+| Selector | Single at 2 | Single at 3 | Single at 6 | Varied at 2 | Varied at 3 | Varied at 6 |
 |---|---:|---:|---:|---:|---:|---:|
 | Flat | 1.011 | 1.017 | .963 | 1.073 | 1.092 | 1.074 |
 | GNN | .939 | .962 | .979 | 1.070 | 1.084 | 1.048 |
@@ -748,3 +748,45 @@ The varied GNN and transformer each beat that reference in eight, eight and seve
 The three additional distances produced three population wins over native in 378 repeated trajectories, all on the same old Archipelagos start. They came from the varied GNN at two and six and the transformer at two. Their final populations were 54,659, 54,672 and 54,368 against native's 53,961. Their welfare scores were .694 to .696 against .880. On the nine starts, neither switching distance nor repeatedly choosing another recommended program closed the average gap.
 
 At distance six the original chosen forecast had an MAE of 278 people under the common continuation and 268 under replanning for the GNN. For the transformer the errors were 242 and 270. These measurements weight the 199 opening owners equally. They compare the same opening forecast with two different outcomes. Only the continuation matches the training rule for subsequent decisions. We also kept extreme errors. The narrow ridge forecast for the older Continents opening summed to 23.77 million people after six decisions. The executed orders followed by the continuation produced 31,869. The inverse transformation can amplify extrapolation far beyond realistic population changes.
+
+## How much does one order tell us about the next 600 years?
+
+**Predicting the level of an economy was easier than attributing the change to an opening order.** Each trajectory starts just after decision nine, from one of four histories. Issue one joint set of orders, then use the same public continuation rule as in the short experiment. Let villages migrate, split and die. Count all descendants against the opening settlement. These are direct forecasts from the initial observation. The models do not simulate each intervening turn internally, and a chosen strategy need not last 600 years.
+
+The [calendar study](THREE_GRAPH_STATE_PREDICTION.md#frozen-scoring-design) used separate fits with the same schedule, 279 map owners and seven orders per curriculum. Each batch sampled 16 owners with replacement. The 16 fitting histories generated 208 joint paths with 7,486 transitions. The 12 inspection histories generated 192 paths with 6,983 transitions, 7,617 fissions and no refusals. All 400 paths reached 600 years and matched the short experiment exactly on their first six transitions.
+
+| Requested years | Actual years on inspection | Decisions to cross | Living lineages out of 3,360 | With multiple camps | Population changed vs continuity out of 3,150 |
+|---|---:|---|---:|---:|---:|
+| 100 | 115.35–118.64 | 6 on all paths | 3,340 | 389 | 1,217 |
+| 300 | 300.84–315.07 | 16 on 9 paths, 17 on 183 | 3,227 | 1,447 | 1,758 |
+| 600 | 601.50–612.62 | 35 on 9, 36 on 103, 37 on 80 | 3,101 | 2,016 | 2,158 |
+
+The 210 opening owners each have 16 recorded futures. By the last crossing 2,080 owner futures had recorded at least one split. All have population labels, including zero after extinction. Only 2,891 had full nutrition measurements. In 2,767 futures the whole food and demography receipt history reconciled to the native record. That check gates the nine cumulative flow labels. Missing values contribute no loss. Changes in later decisions are included in the measured effect. The opening observations omit other simultaneous orders and cannot specify the future choices of daughters.
+
+### One prediction per opening and horizon
+
+These are the varied fits, using [all 16 proposals](../evidence/three-graph-elder/opportunity/transitions/comparison.csv). Triples run from 100 through 300 to 600 years. Regret counts people per opening relative to the best realized option on that local menu. The uniform benchmark was 43.0, 147.6 and 391.7.
+
+| Forecaster | State MAE | Effect MAE | Population regret |
+|---|---:|---:|---:|
+| Flat | .336 / .395 / .384 | .157 / .199 / .213 | 25.9 / 121.4 / 373.7 |
+| GNN | .311 / .379 / .368 | .137 / .176 / .192 | 40.3 / 138.6 / 405.1 |
+| Transformer | .308 / .376 / .366 | .148 / .188 / .201 | 26.8 / 129.8 / 357.7 |
+| Graph + flat | .327 / .392 / .379 | .163 / .200 / .212 | 26.3 / 120.7 / 363.9 |
+| Attention mean | .293 / .360 / .352 | .135 / .174 / .189 | 30.3 / 133.3 / 379.3 |
+| Extra trees | .323 / .366 / .362 | .121 / .155 / .173 | 31.0 / 135.8 / 374.9 |
+| Ridge | .417 / .452 / .469 | .185 / .213 / .226 | 26.5 / 126.7 / 369.2 |
+| Action-blind ridge | .394 / .430 / .442 | .106 / .145 / .164 | 42.3 / 148.8 / 390.8 |
+| Fit mean | .400 / .459 / .431 | .106 / .145 / .164 | 42.3 / 148.8 / 390.8 |
+| Persistence | .433 / .521 / .520 | .106 / .145 / .164 | 42.3 / 148.8 / 390.8 |
+
+* At 600 years the GNN's population error averaged 281 people, the transformer's 283 and persistence 328. Predicting the **difference** in population from continuity incurred errors of 168 and 173 people against 152 from a zero difference. Of 2,158 nonzero effects, 1,118 were positive. GNN and transformer direction scores were 45.5% and 44.8%. The signs alone offer little support for using these heads to choose a long-term investment.
+* The single-strategy GNN and transformer had 600-year effect errors of .196 and .206, slightly worse than varied. Population rankings went in opposite directions. GNN regret was 358 → 405 and transformer regret 370 → 358. Even within the varied GNN, its two initializations missed 386 and 424 people per opening. Results on shared inspection worlds cannot settle an architecture choice.
+* [Retrieval](../evidence/three-graph-elder/opportunity/transitions/calendar-alignment.json.gz) at 600 years was 6.51% for the GNN and 6.85% for the transformer against a uniform 6.25%. With the [same strategy and strength](../evidence/three-graph-elder/opportunity/transitions/calendar-matching.json.gz), exchanging predictions between villages raised effect error from .306 to .311 and .317 to .323 respectively. This comparison used 204 matched owners in 59 groups. The label median scored .265 and a zero difference .263. Both networks beat the median on just one of 45 targets, stratification. On the 1,048 available stratification comparisons their errors were .663 and .683 for the GNN and .662 and .672 for the transformer. Zero scored .650. Neither initialization of either varied attention model improved on zero on **any** of the 45 matched targets at 600 years.
+* The first calendar crossing coincided with decision six on **exactly the same 210 openings and realized futures**. Replacing the six-decision fits with calendar fits reduced population level error from 58.3 to 51.4 for the GNN and from 54.5 to 49.5 for the transformer. Population effect error increased from 23.4 to 25.2 and from 21.2 to 27.4. The models also differ in ages, inclusion of towns, normalization and other supervised horizons. This overlap checks how the fits differ on one shared task. It cannot identify a benefit of time units alone.
+
+### Economic coverage and persistence
+
+Using a threshold of $10^{-8}$ in native units, 1,171 of 3,360 futures had herds at the final crossing and 2,048 recorded food imports. Of the 2,767 observed cumulative flows per field, 995 showed pasture use, 576 dairy output and 2,575 fish harvest. Neither split of the early calendar study recorded positive canal delivery, traction or livestock exchange. Missing receipt histories are excluded. There were no opening canal construction or maintenance orders in this cohort. The short experiment with older starts had 384 inspection futures with measured canal delivery and 90 with traction by decision six, out of 14,268 measured on maps and towns. Six centuries of early trajectories supply **no positive training examples of how those activities pay back**. Do not infer irrigation skill or centuries of soil improvement from elapsed time.
+
+On the young inspection starts the mean stratification difference from continuity for capital and commons was +.170 and −.088 by 100 years, +.036 and −.019 by 300, and +.019 and +.032 by 600. The last two means used 177 and 182 measured pairs respectively. Individual effects were still substantial, averaging .208 and .216 in absolute value. The two bundles no longer have reliably opposed average effects at that date. They change labor, public works and prices along with all three civic policies.
