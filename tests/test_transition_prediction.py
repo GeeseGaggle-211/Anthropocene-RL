@@ -976,3 +976,19 @@ def test_services_measure_the_held_combination_and_last_material_contribution():
     for row in result:
         assert row["triple"]["error"] < 1e-10
         assert row["fields"]["Cloth"]["addMaterials"]["correct"] == 2
+
+
+def test_production_ranking_checks_both_dates_for_the_same_owner_and_job():
+    from anthropocene_rl.three_graph import transition_craft_report as study
+
+    index = study.t.INDEX["people"]
+    actual = np.zeros((3, 23, 4, 45))
+    actual[:, 20, :, index] = 10  # staffing with orders
+    actual[:, 22, :, index] = [[9, 10, 10, 11], [11, 10, 10, 9], [12, 12, 12, 12]]
+    predicted = actual.copy()
+    predicted[1, 22, 0, index] = 9
+    pairs = study.rankings(actual, predicted)
+    assert pairs["addMaterials"][3]["reversal"] == dict(n=2, both=1)
+    assert pairs["addMaterials"][3]["stable"] == dict(n=1, both=1)
+    assert pairs["addMaterials"][1]["reversal"]["n"] == 0
+    assert pairs["joint"][3]["stable"] == dict(n=3, both=3)

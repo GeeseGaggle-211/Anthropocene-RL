@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 
 from . import transition_craft_fit as study
+from . import transition_reversals as reversals
 from . import transition_score as score
 from . import transition_tables as tables
 
@@ -119,12 +120,25 @@ def predictions(path, train, digest, meta):
             yield stage + "-" + run.name, (g + x) * 0.5
 
 
+def rankings(raw, forecast):
+    # Score the selector's ordering before physical clipping. Select the field
+    # before the option subset to preserve the opening axis in NumPy.
+    people = differences(raw[..., t.INDEX["people"]][:, study.FACTOR])
+    scores = differences(forecast[..., t.INDEX["people"]][:, study.FACTOR])
+    return {
+        k: reversals.metrics(people[k], scores[k], t.MATERIAL["people"])
+        for k in people
+        if k not in ("interaction", "staffedInteraction")
+    }
+
+
 def quantify(groups, raw, scaled, forecast, units):
     result = {}
     for group, mask in groups.items():
         n = mask.sum()
         if not n:
             continue
+        comparisons = rankings(raw[mask], forecast[mask])
         rows = []
         for j in range(len(c.HORIZONS)):
             actual = raw[mask, :, j]
@@ -142,6 +156,7 @@ def quantify(groups, raw, scaled, forecast, units):
                     item["triple"] = int(np.sum(winners == indices[-1]))
                 record[name] = item
             record["terms"] = details(actual[:, study.FACTOR], entries[:, study.FACTOR])
+            record["populationPairs"] = {k: v[j] for k, v in comparisons.items()}
             rows.append(record)
         result[group] = rows
     return result

@@ -454,3 +454,20 @@ The [settlement readings](https://github.com/GeeseGaggle-211/Anthropocene/blob/0
 The link to demography is visible in [exposure mortality](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/Demography.cs#L146-L158). Food availability alone does not eliminate exposure. Total effective annual mortality at the sixth observation averaged .0298 under native, .0413 under the GNN and .0410 under the transformer. Many factors changed at once, so the table cannot assign the whole population gap to one hazard.
 
 **Extracting raw materials was only one part of the problem.** The transformer produced 23.2 units of housing material and zero assembled housing units per world over six decisions. Native produced about 2,134 and 2,047 respectively. Cloth output averaged 16.6 under both attention selectors and 30,126 under native. The 45 original training targets include the housing stock and coverage but omit cloth output, clothing coverage and the delivery of each separate production job. The Elder needs opportunities to predict and act on the steps between an order and a usable product.
+
+## When is it worth moving gatherers into materials?
+
+The [production experiment](THREE_GRAPH_STATE_PREDICTION.md#which-inputs-are-missing-from-early-production) crosses three switches. Fill staffing deficits in eligible crafts, reserve gatherers for known raw material sources and submit work for the available recipes. Each switch has an off and on position, producing eight orders including continuity. The two workforce interventions each target 16% before legal and staffing limits. On the youngest starts the full order reserved 10.6 gatherers for extraction per village on average and requested 6.0 jobs. The corresponding numbers for continuity were zero and .24. The simulator determines the work actually delivered.
+
+We held the full three-way combination out of the production training programs. Of 821 map openings, **613 across all 36 histories** had eight distinct local requests, eight distinct encodings and a triple absent from the original menu in both representations. The other 208 remain in the all-opening results. The table uses the 613, changes all villages together for one decision and follows the common continuation. It measures the difference in linked people when **adding material extraction to existing staffing and work orders**. All 613 have measured populations at all four endpoints.
+
+| Starting cohort | Openings | Decision 1 | Decision 2 | Decision 3 | Decision 6 | Gained / lost at 6 |
+|---|---:|---:|---:|---:|---:|---:|
+| Young | 185 | +5.22 | +3.77 | +3.28 | +7.52 | 111 / 51 |
+| Middle | 226 | +6.41 | +42.40 | +76.36 | +126.02 | 149 / 68 |
+| Old | 202 | −54.30 | −14.25 | +6.44 | −19.41 | 87 / 94 |
+| All | 613 | −13.95 | +12.07 | +31.26 | +42.34 | 347 / 213 |
+
+The overall mean hides two kinds of variation. The middle cohort accounts for most of the eventual improvement. Within villages, 76 losses turned into gains and 45 gains turned into losses between the first and sixth decisions. In another 53 openings there was no population difference at decision six. With the [original data](../evidence/three-graph-elder/opportunity/transitions/crafts-inspection.npz) these contrasts are columns 7 minus 5.
+
+The alternative matters. Comparing **the whole program with continuity** instead gave −42.83 and −26.29 people at decisions one and six. In the sixth decision, adding staffing when materials and work were already present averaged −35.78. Adding the work orders when staffing and materials were already present averaged +42.89. Staffing can displace food gathering. The other villages also change their orders, so these figures describe the joint strategy and cannot isolate one household's marginal product.
