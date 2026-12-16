@@ -59,3 +59,18 @@ Independent review caught a fixture confound before any fit. Sampling only indic
 Four town fixtures produced the same scripted slots at every decision. The original scheduling hash used the turn and public subject IDs, which repeat across towns. Assign scripts exogenously by a separate deterministic permutation of each town cohort per turn and wave. Cycle slots 1–12 in that permutation. Each is scheduled five times per fit decision, once in development and three times at inspection. Keep failed or extinguished histories in the audit. Actual orders can coincide when prerequisites are missing. Replace all scripted town shards using a separate cache identity. Scripted map scheduling and every learned rollout are unchanged. A scorer never receives the key, index, wave or scheduled slot.
 
 Only a native refusal during submission may censor a label. Reject any shard containing another error. Require immutable generating weight and build digests, identical replay draws and source digests within matched comparisons. Before the first aggregate update, make sampling consume the same amount of randomness in every arm even when the extra group has only one source. The original 768-step initializations have their own unchanged sampler.
+
+### Separate test of delayed economic feedback
+
+Before any model scores, the coverage audit found only 5 of 24 development town menus with different first-step populations. This secondary diagnostic was specified after that count. It cannot change the learners collecting the primary data. A price change may affect later deliveries even when relative population never changes.
+
+Train two additional **replay** predictors for each neural encoder and initialization from the same varied initialization. Continue their own weights through all waves. Use the DAgger collector's exact rows, loss and sampling schedule. They do not generate roll-ins. Compare with Visited and DAgger to isolate what the action labels contribute.
+
+| Replay arm | Coefficient on first population set loss | Additional labels |
+|---|---|---|
+| Dose | 0.00625 | None |
+| Mechanisms | 0.00625 | Seven second-decision set losses at 0.00625 each |
+
+The seven targets are linked people, cumulative food imports, cumulative gross food production, living herd size, cumulative fish harvest, civic coverage and housing adequacy. Give each target its own complete-menu mask. Include all alternatives less than one physical unit from the largest observed quantity or less than .005 for rates. Use the same temperature and exact-request deduplication. Always deploy the same first-population selector for comparisons. These are questions about which action produces a quantity. Predicting more imports carries no economic judgment about whether a village should trade.
+
+Check for generalization on the same fixed panels and monitor each arm, with no change to the primary study. On the two isolated crossed prices measure immediate false trade responses, cumulative second-decision import errors, regret for all eight quantity questions and target coverage. Preserve the option of zero predicted difference. Distinguish a successful auxiliary prediction from a better deployed policy.
