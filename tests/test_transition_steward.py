@@ -186,3 +186,16 @@ def test_publish_every_control_and_regrade_from_frozen_files():
                 assert metrics["positive"] + metrics["negative"] == metrics["active"]
         if name == "persistence" or "-blind-" in name or "-mean-" in name:
             assert model["choices"]["all"]["0"]["gain"] == 0
+
+
+def test_only_matching_published_joint_orders_and_model_hashes_are_graded(inspected):
+    _, _, source = inspected
+    train = f.Panel(out, False, False)
+    meta = c.read(out / "steward-predictions.json.gz")["metadata"]
+    bad = copy.deepcopy(source)
+    bad["records"][0]["receipts"][0]["joint"] = "different"
+    with pytest.raises(ValueError, match="different reference"):
+        report.verify_sources(out, train, bad, meta)
+    meta["fields-transformer-full-73"]["sha256"] = meta["varied-transformer-full-73"]["sha256"]
+    with pytest.raises(ValueError, match="different trained"):
+        report.verify_sources(out, train, source, meta)

@@ -182,6 +182,35 @@ def grade(panel, b, scale, z, groups):
     )
 
 
+def verify_sources(out, train, source, metadata):
+    """The inspection panel and every fit must match the earlier published experiments."""
+    archive = c.read(out / "decision-inspection.json.gz")
+    prior = c.read(out / "omission-scores.json.gz")
+    if archive["sha256"] != source["inspection"] or prior["inputs"] != [
+        train.sha,
+        source["inspection"],
+    ]:
+        raise ValueError("unmatched published inputs")
+    by_key = {entry["key"]: entry for entry in archive["openings"]}
+    for record in source["records"]:
+        ref = by_key[record["key"]]
+        if (
+            ref["checkpoint"] != record["checkpoint"]
+            or ref["config"] != record["config"]
+            or ref["branches"]["hold"]["signatures"] != [record["receipts"][0]["joint"]]
+        ):
+            raise ValueError("different reference joint order or checkpoint")
+    for group in data.GROUPS:
+        _, fingerprint = data.training(train, group)
+        for job in data.omit.jobs(group):
+            meta = metadata[data.name(group, job)]
+            if meta["data"] != fingerprint or meta["original"] != job.name:
+                raise ValueError("wrong curriculum")
+            trained = prior["metadata"][group][job.name]
+            if (trained["data"], trained["sha256"]) != (fingerprint, meta["sha256"]):
+                raise ValueError("different trained parameters")
+
+
 def tally(out):
     panel = f.Panel(out, False, True)
     train = f.Panel(out, False, False)
@@ -196,12 +225,7 @@ def tally(out):
     ):
         raise ValueError("wrong inputs")
     metadata = prediction["metadata"]
-    for group in data.GROUPS:
-        _, fingerprint = data.training(train, group)
-        for job in data.omit.jobs(group):
-            meta = metadata[data.name(group, job)]
-            if meta["data"] != fingerprint or meta["original"] != job.name:
-                raise ValueError("wrong curriculum")
+    verify_sources(out, train, source, metadata)
     scale = t.standardizer(train.deltas())
     groups = cohorts(panel, b)
     table = {k: grade(panel, b, scale, v, groups) for k, v in results(out, metadata, b)}
