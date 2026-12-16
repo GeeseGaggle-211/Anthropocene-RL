@@ -831,12 +831,12 @@ supply orders, after subtracting the matching no-project outcome.
 
 | Project | Edits | Continuing | Builders | Forecast | Supplies | Forecast | More | Less |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| CivicConstruction | 175 | 0 | 175 | 124 | 127 | 61 | 69 | 2 | 122 |
-| SanitationConstruction | 138 | 0 | 138 | 124 | 124 | 61 | 66 | 2 | 122 |
-| KilnConstruction | 85 | 0 | 85 | 78 | 78 | 37 | 41 | 2 | 43 |
-| WeirConstruction | 65 | 0 | 65 | 65 | 65 | 33 | 36 | 0 | 59 |
-| CanalConstruction | 96 | 0 | 96 | 88 | 92 | 42 | 48 | 5 | 77 |
-| Housing | 186 | 0 | 186 | 124 | 124 | 62 | 68 | 3 | 122 |
+| CivicConstruction | 175 | 0 | 124 | 127 | 61 | 69 | 2 | 122 |
+| SanitationConstruction | 138 | 0 | 124 | 124 | 61 | 66 | 2 | 122 |
+| KilnConstruction | 85 | 0 | 78 | 78 | 37 | 41 | 2 | 43 |
+| WeirConstruction | 65 | 0 | 65 | 65 | 33 | 36 | 0 | 59 |
+| CanalConstruction | 96 | 0 | 88 | 92 | 42 | 48 | 5 | 77 |
+| Housing | 186 | 0 | 124 | 124 | 62 | 68 | 3 | 122 |
 
 No added request on the continuing staff produced the named
 item in these cases. Across the 96 distinct canal edits, 88
