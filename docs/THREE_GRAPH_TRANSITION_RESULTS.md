@@ -935,3 +935,57 @@ Here we compare the **same 52 opening families and 16 histories per family**. Th
 | Ridge | 364.1 | 20.7 | 229.1 | 18.9 |
 
 Seeing the near-final population accounted for most of the improvement. On the 573 nonzero differences among 780 comparisons with continuity, simply carrying it forward got 94.4% of signs right. The GNN reached 96.2% and the transformer 95.5%. Both were less accurate on total population than carrying it forward. **These updated forecasts are retrospective.** To use them at the initial choice one would need to simulate those other histories first.
+
+## Would the first orders work with a different future policy?
+
+We replayed each opening exactly, including the actions of other villages. On the next turn native took over in every settlement. The common scripts remained the future rule in training. The [192 distinct handoffs](../evidence/three-graph-elder/opportunity/transitions/calendar-handoff.json.gz) comprised 48 original profiles, 18 extra profiles with the same strategy in every village, and 126 orders assembled from the model scores. The first response matched in all 192. There were 4,175 settled turns and 34 refusals. We retained all earlier observed dates and no later ones.
+
+### The sign of a long-run benefit can change
+
+Compare the change in a founder's population relative to continuity **under the same future rule**. Then change the future rule and recompute both sides. These comparisons use the original rotated profiles, so peers may change their opening actions too. There are 52 original owners × 15 alternatives before censoring.
+
+| Years | Observed under both rules | At least one person of difference under both | Opposite signs | Mean absolute effect under common rule | Under native |
+|---|---:|---:|---:|---:|---:|
+| 100 | 727 | 233 | 78 (33.5%) | 19.3 | 51.5 |
+| 300 | 711 | 298 | 148 (49.7%) | 54.6 | 213.9 |
+| 600 | 711 | 418 | 218 (52.2%) | 147.7 | 502.6 |
+
+The [paired errors](../evidence/three-graph-elder/opportunity/transitions/calendar-handoff-scores.json.gz) use exactly those observable cases at each horizon. At 600 years the GNN's mean absolute population-effect error rose from 163.9 to 519.7 people under the change in future rule. The transformer's rose from 170.7 to 528.7. Both were already worse than predicting zero on this subset under the original rule. Both remained worse under native. Only 16 owners had every profile available at 100 years and none did at 300 or 600. There is no complete late menu on which to estimate ranking regret.
+
+### One decision followed by native play
+
+These interventions instead use the actual **assembled joint requests**, with all founders choosing from their own menus. Each year's selector aimed at that year's endpoint. Ratios are geometric means of population relative to native from the start. The final two columns compare population with the same future rule after a continuity opening, and the change in welfare per person-year against native throughout. Welfare differences are arithmetic means.
+
+| First order | 100 | 300 | 600 | Worlds at 600 | 600 vs continuity | 600 welfare difference |
+|---|---:|---:|---:|---|---:|---:|
+| Continuity | .983 | 1.149 | 1.115 | All three | 1.000 | −.039 |
+| Fields | 1.074 | 1.226 | 1.238 | All three | 1.111 | −.031 |
+| Commons | 1.113 | 1.178 | 1.140 | All three | 1.023 | −.025 |
+| Varied flat | 1.081 | 1.153 | 1.147 | All three | 1.029 | −.021 |
+| Varied GNN | 1.098 | 1.185 | 1.208 | All three | 1.084 | −.029 |
+| Varied transformer | 1.066 | 1.136 | 1.105 | All three | .992 | −.019 |
+| Varied graph + flat | 1.099 | 1.147 | 1.145 | Pangaea, Archipelagos | .985 | −.017 |
+| Varied attention mean | 1.078 | 1.148 | 1.092 | All three | .980 | −.027 |
+| Varied ridge | 1.064 | 1.135 | 1.041 | All three | .934 | −.019 |
+| Varied extra trees | 1.044 | 1.098 | 1.109 | Continents, Pangaea | 1.002 | −.024 |
+
+All displayed 100- and 300-year ratios have three paired worlds. The 600-year ratios on two worlds have different denominators. In the GNN row, the three last populations were 63,604, 52,942 and 76,887. The fixed fields opening gave 71,385, 52,735 and 74,073. The GNN narrowly won in two of these worlds and lost by more in the third. This is a descriptive comparison of three starts on the same inspection seed.
+
+**An opening can outperform native on population while losing on welfare.** Of 42 model selections at 600 years across both curricula and the three worlds, 32 reached the threshold under native continuation. Of those, 30 beat native throughout on population, 14 beat a continuity opening, nine beat fields and none beat native throughout on cumulative welfare per person-year. On all 32 paths the identical first order followed by the common scripts produced fewer people. A model that makes a single favorable choice still needs a way to sustain the economy.
+
+### What stopped 34 handoffs?
+
+The [offline diagnostic replay](../evidence/three-graph-elder/opportunity/transitions/calendar-handoff-errors.json.gz) reproduced all 34 refusals across 168 attempted turns. All 34 reported the same invalid pasture destination in the automatic economic plan. The first manual orders had been accepted. In 28 cases the simulator refused decision three. The remaining six stopped at decision 14.
+
+We checked each of 44 invalid standing assignments across those 34 cases. The same player, camp and destination were present at every decision after the opening. Each destination remained valid through the previous decision. The home location changed before the refusal. In 21 assignments the destination became home. In the other 23 the destination was no longer visible. See the [automatic plan and validation path](#an-automatic-handoff-can-fail).
+
+| Opening source | Joint orders | Joint orders with at least one explicit away site | Of these, stopped | Stopped without a site |
+|---|---:|---:|---:|---:|
+| Original profiles | 48 | 8 | 4 | 0 |
+| Additional fixed economic programs | 18 | 3 | 3 | 0 |
+| Narrow selectors | 63 | 27 | 25 | 0 |
+| Varied selectors | 63 | 2 | 2 | 0 |
+
+This last cross-check is retrospective. The narrow and varied selectors issued 83 and 35 pastoral orders respectively in 1,092 owner decisions each. Of those, 50 and two specified an away site. The smaller number of refusals under varied training went along with much less exposure to this action. It cannot show that the models learned to manage the risk. A rotated profile can include pastoral decisions even if its profile name is fields or capital.
+
+A separate simulator decision is needed on how to handle a standing destination after relocation. Preserve the rule requiring reachable, known territory. The interface should indicate why an old instruction no longer applies and allow a fresh destination or an explicit return home. No gameplay rule, failed transition or policy request was changed here.

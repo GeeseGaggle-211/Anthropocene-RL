@@ -34,6 +34,36 @@ def replay(path, out, trace):
             client.drop(save)
 
 
+def destinations(row):
+    return {(x["Player"], x["Camp"], x["Destination"]): x for x in row["Destinations"]}
+
+
+def follow(history, failure):
+    """Describe only changes in previously assigned sites. Never sent to a controller."""
+
+    def invalid(point):
+        return audit.diagnose(dict(Destinations=[point], Error=None, Message=None))["invalid"]
+
+    earlier = [destinations(q) for q in history[1:]]
+    current = destinations(failure)
+    transitions = []
+    for key, site in current.items():
+        reason = invalid(site)
+        if not reason:
+            continue
+        prior = earlier[-1].get(key) if earlier else None
+        transitions.append(
+            dict(
+                reason=next(iter(reason)),
+                sameSinceFirst=bool(earlier) and all(key in r for r in earlier),
+                validThroughPrior=bool(earlier)
+                and all(key in r and not invalid(r[key]) for r in earlier),
+                homeChanged=prior is not None and prior["Home"] != site["Home"],
+            )
+        )
+    return transitions
+
+
 def parse(archive, rows):
     records = {q["Nonce"]: q for q in rows}
     if len(records) != len(rows):
@@ -44,8 +74,10 @@ def parse(archive, rows):
             continue
         steps = episode["steps"]
         prefix = episode["key"] + "/handoff/" + steps[0]["identity"] + "/"
+        history = []
         for j, item in enumerate(steps):
             row = records.pop(prefix + str(j))
+            history.append(row)
             if row["Turn"] != item["turn"] or row["Error"]:
                 raise ValueError("unreproduced accepted order")
         failure = records.pop(prefix + str(len(steps)))
@@ -58,6 +90,7 @@ def parse(archive, rows):
                 aliases=episode["aliases"],
                 turn=failure["Turn"],
                 at=episode["error"]["at"],
+                transitions=follow(history, failure),
                 **audit.diagnose(failure),
             )
         )

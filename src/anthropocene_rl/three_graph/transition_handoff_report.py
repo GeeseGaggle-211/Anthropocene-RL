@@ -112,6 +112,53 @@ def comparisons(episodes, anchors):
     return reports
 
 
+def destinations(episodes, out, b):
+    """Decode the submitted mode from the public request, independent of later outcomes."""
+    originals = {
+        (q["key"], alias(q["policy"], q["distance"])): q
+        for q in c.read(out / "calendar-paths.json.gz")
+    }
+    index = {(k, int(i)): j for j, (k, i) in enumerate(zip(b["key"], b["owner"], strict=True))}
+    labels = list(b["names"])
+    away = b["request"][:, :, h.f.r.IX["land"], 0] > 0
+    results = []
+    for (key, label), episode in episodes.items():
+        first = episode["steps"][0]
+        rows = np.asarray([index[key, i] for i in first["active"]])
+        role, tag = label.split("/", 1)
+        if role == "selected":
+            q = originals[key, label]
+            if q["active"] != first["active"]:
+                raise ValueError("different selected owner sequence")
+            slots = np.asarray(q["continuation"]["steps"][0]["slots"])
+            group = q["policy"].split("-")[0]
+        elif role == "profile":
+            slots = np.argsort(b["branch"][rows], axis=1)[:, labels.index(tag)]
+            group = role
+        elif role == "fixed":
+            slots = np.full(len(rows), labels.index(tag))
+            group = role
+        else:
+            raise ValueError("unknown handoff control")
+        past = slots == labels.index("pastoral")
+        site = away[rows, slots]
+        if (site & ~past).any():
+            raise ValueError("unexpected pasture destination mode")
+        results.append(
+            dict(
+                key=key,
+                label=label,
+                group=group,
+                requests=first["requests"],
+                owners=len(rows),
+                pastoral=int(past.sum()),
+                away=int(site.sum()),
+                refusal=episode["error"] is not None,
+            )
+        )
+    return results
+
+
 def population(episodes, b):
     # Local map options have different physical profile assignments by founder.
     indices = np.flatnonzero(np.char.endswith(b["key"], "-native"))
@@ -183,6 +230,7 @@ def evaluate(episodes, out):
             ]
     return dict(
         source=panel.sha,
+        destinations=destinations(episodes, out, panel.data),
         forecasts=records["population"],
         changes=[switches(old[:, :, j], y[:, :, j]) for j in range(len(YEARS))],
         predictors=reports,
