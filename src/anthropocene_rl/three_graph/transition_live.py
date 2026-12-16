@@ -50,15 +50,16 @@ def load_models(path, out, policy, forecast="decision"):
     return selected
 
 
-def propose(client, root, views, models, *, horizon_index=0):
-    menu = p.HELD
+def propose(client, root, views, models, *, horizon_index=0, menu=p.HELD, build=p.menu):
     candidates = {}
     features = []
     topology = []
     submitted = 0
     for i in root.players:
         view = views[i]
-        options = p.menu(view, menu)
+        options = build(view, menu)
+        if tuple(options) != tuple(menu):
+            raise ValueError("proposal order differs from score columns")
         candidates[i] = [options[b] for b in menu]
 
         def query(plan, owner=i):
