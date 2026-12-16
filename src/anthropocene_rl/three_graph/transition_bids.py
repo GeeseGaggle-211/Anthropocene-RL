@@ -14,6 +14,7 @@ from . import transition_cattle as market
 d, c, f, t, w = market.d, market.c, market.f, market.t, market.w
 ASKS = (140, 165, 190)
 BIDS = (45, 139, 140, 141, 164, 165, 166, 189, 190, 191, 205)
+FLOOR_BIDS = (141, 149, 150, 151, 164)
 ORIGINAL = {45: "low", 205: "buy"}
 IX = t.INDEX["animalsTraded"]
 
@@ -48,7 +49,7 @@ def settle(client, snapshot, key, actors, requests, owner, bid, ask):
     return dict(log=history, failure=None)
 
 
-def collect(path, client, entry):
+def collect(path, client, entry, bids=BIDS, asks=ASKS):
     key, initial, *_ = entry
     root, signature = c.load_save(client, initial, None, None)
     owner = initial["focal"]
@@ -59,8 +60,8 @@ def collect(path, client, entry):
     other = client.observe(root, who)
     plans = market.policy(view, "buy")
     seller = market.policy(other, "peer")
-    options = [terms(plans, "Maximum", bid) for bid in BIDS]
-    offered = [terms(seller, "Minimum", ask) for ask in ASKS]
+    options = [terms(plans, "Maximum", bid) for bid in bids]
+    offered = [terms(seller, "Minimum", ask) for ask in asks]
     preview, _ = c.f.estimates(options, lambda req: client.project(root, owner, req))
     snap = client.capture(root)
     try:
@@ -76,9 +77,9 @@ def collect(path, client, entry):
                     bid,
                     ask,
                 )
-                for ask, b in zip(ASKS, offered, strict=True)
+                for ask, b in zip(asks, offered, strict=True)
             ]
-            for bid, a in zip(BIDS, options, strict=True)
+            for bid, a in zip(bids, options, strict=True)
         ]
     finally:
         client.drop(snap)
@@ -95,7 +96,7 @@ def collect(path, client, entry):
     )
 
 
-def audit(info, baseline, x, index):
+def audit(info, baseline, x, index, bids=BIDS, asks=ASKS):
     key = info["key"]
     if (str(x["key"][index]), int(x["owner"][index]), baseline["base"]["checkpoint"]) != (
         key,
@@ -113,9 +114,9 @@ def audit(info, baseline, x, index):
     start, stop = x["offset"][index : index + 2]
     np.testing.assert_equal(x["edges"][start:stop], links)
     inputs = facts[:, :, f.r.STATIC :]
-    y = np.full((len(BIDS), len(ASKS)), np.nan)
+    y = np.full((len(bids), len(asks)), np.nan)
     failures = []
-    for a, (bid, row) in enumerate(zip(BIDS, info["results"], strict=True)):
+    for a, (bid, row) in enumerate(zip(bids, info["results"], strict=True)):
         proposal = info["attempts"][a]
         if w.pc.signature(proposal) != w.pc.signature(terms(high, "Maximum", bid)):
             raise ValueError("different buyer")
@@ -123,7 +124,7 @@ def audit(info, baseline, x, index):
             np.testing.assert_equal(
                 x["request"][index, market.OPTIONS.index(ORIGINAL[bid])], inputs[a]
             )
-        for b, (ask, trace) in enumerate(zip(ASKS, row, strict=True)):
+        for b, (ask, trace) in enumerate(zip(asks, row, strict=True)):
             order = info["quotes"][b]
             if order != terms(original, "Minimum", ask):
                 raise ValueError("different seller")
@@ -150,38 +151,53 @@ def audit(info, baseline, x, index):
     return inputs, y, failures
 
 
-def folder(path, key):
-    return path / "bids" / (key + ".json.gz")
+def folder(path, key, floor=False):
+    return path / ("bid-floor" if floor else "bids") / (key + ".json.gz")
 
 
-def materialize(path, out):
+def grid(floor):
+    return (FLOOR_BIDS, (140,)) if floor else (BIDS, ASKS)
+
+
+def materialize(path, out, floor=False):
+    bids, asks = grid(floor)
     x, checksum = market.load(out, True)
     cases = []
     for i, key in enumerate(x["key"]):
         baseline = c.read(path / "cattle" / (key + ".json.gz"))
-        cases.append(audit(c.read(folder(path, key)), baseline, x, i))
+        info = c.read(folder(path, key, floor))
+        cases.append(audit(info, baseline, x, i, bids, asks))
+        if floor:
+            prev = c.read(folder(path, key))
+            for bid in (141, 164):
+                if (
+                    info["results"][bids.index(bid)][0]
+                    != prev["results"][BIDS.index(bid)][ASKS.index(140)]
+                ):
+                    raise ValueError("floor control did not reproduce original native trace")
     rows, labels, errors = zip(*cases, strict=True)
-    target = out / "bid-inspection.npz"
+    stem = "bid-floor" if floor else "bid-inspection"
+    target = out / (stem + ".npz")
     np.savez_compressed(
-        target, request=np.stack(rows), y=np.stack(labels), key=x["key"], bids=BIDS, asks=ASKS
+        target, request=np.stack(rows), y=np.stack(labels), key=x["key"], bids=bids, asks=asks
     )
     c.dump(
-        out / "bid-inspection.json.gz",
+        out / (stem + ".json.gz"),
         dict(sha256=d.digest(target), source=checksum, failures=[q for e in errors for q in e]),
     )
     print(len(labels), np.isfinite(labels).sum(), "observations")
 
 
-def run(path, probe, part, parts):
+def run(path, probe, part, parts, floor=False):
     jobs = [job for job in c.starts(path, "towns") if job[1]["seed"] == c.visits.HELD]
     if len(jobs) != 36:
         raise ValueError("expected all inspection towns")
     with w.DecisionClient(["dotnet", str(probe)], privileged=True) as client:
         for entry in jobs[part::parts]:
-            file = folder(path, entry[0])
+            file = folder(path, entry[0], floor)
             if not file.exists():
                 start = time.monotonic()
-                c.dump(file, collect(path, client, entry))
+                c.dump(file, collect(path, client, entry, *grid(floor)))
                 print(entry[0], round(time.monotonic() - start, 2), flush=True)
 
 
@@ -193,11 +209,14 @@ if __name__ == "__main__":
     a.add_argument("--part", type=int, default=0)
     a.add_argument("--parts", type=int, default=1)
     a.add_argument("--materialize", action="store_true")
+    a.add_argument(
+        "--floor", action="store_true", help="recheck the game price floor after the held bid grid"
+    )
     args = a.parse_args()
     if not 0 <= args.part < args.parts:
         a.error("invalid split")
     d.calendar.check_code()
     if args.materialize:
-        materialize(args.path, args.out)
+        materialize(args.path, args.out, args.floor)
     else:
-        run(args.path, args.probe, args.part, args.parts)
+        run(args.path, args.probe, args.part, args.parts, args.floor)

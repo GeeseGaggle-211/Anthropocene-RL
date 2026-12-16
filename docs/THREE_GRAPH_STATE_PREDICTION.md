@@ -139,6 +139,8 @@ for stage in train score
 do
     python -m "$m.transition_cattle" "$TX" --out "$out" --mode "$stage"
 done
+python -m "$m.transition_readout" "$TX" --out "$out"
+python -m "$m.transition_quotes" "$TX" --score --out "$out"
 cp evidence/three-graph-elder/opportunity/preview.npz "$TX/preview.npz"
 for stage in predict score
 do
@@ -196,6 +198,17 @@ do
     python -m "$m.transition_cattle" "$TX" --probe "$probe" --out "$out" --mode collect "${flags[@]}"
 done
 python -m "$m.transition_isolate" "$TX" --probe "$probe" --out "$out" --materialize
+for grid in main floor
+do
+    flags=()
+    if [ "$grid" = floor ]
+    then
+        flags+=(--floor)
+    fi
+    python -m "$m.transition_bids" "$TX" --probe "$probe" --out "$out" "${flags[@]}"
+    python -m "$m.transition_bids" "$TX" --probe "$probe" --out "$out" --materialize "${flags[@]}"
+done
+python -m "$m.transition_quotes" "$TX" --probe "$probe" --out "$out"
 python -m "$m.transition_transfer" "$TX" --out "$out" --mode extract
 ```
 
@@ -250,6 +263,8 @@ This follow-up is explanatory and post hoc. The original transfer test found sev
 3. On every inspection town fork, change only the maximum bid on the purchase order. Include 45 and 205 and the integers immediately below, at and above each of 140, 165 and 190. Cross each bid with those three simultaneous minimum asks. The seller keeps its earlier public state and all other terms. Calculate a single buyer forecast per bid. Never show the current hidden ask, its index or the settlement to the buyer. Repeat the original continuation through the second settlement. At ask 165 check the original endpoints against the saved fixture. Record a refusal as a missing comparison. Measure event detection, mean absolute count errors and the change immediately across each ask. Keep endpoint bids, unseen bids and changed sellers separate. For three equally weighted hidden outcomes the median gives the lowest achievable absolute error for any common prediction. The hidden distribution is an experimental construction.
 4. The input and initial-network diagnostic controls are essential. A linear regression given the two endpoint bids may extrapolate a smooth price response without learning the native acceptance rule. Do not treat an endpoint hit as understanding the threshold. These tests use the original two optimizer seeds, deterministic regressions and inspection-only public interventions.
 
+The first grid missed the configured food-yield floor. After verifying the simulator rule, repeat the low ask at 141 and 164 to check the earlier traces, then also test bids of 149, 150 and 151. Keep the original scores and errors on the nine interior bids separate. Check both sides of the actual 149 to 150 crossing against the same frozen models. These are post hoc checks.
+
 ## Same orders before and after a delivery
 
 The public support audit of later town decisions found **zero** identical requests at the fourth boundary. The adaptive policy revises quantities and price schedules as stocks change. Retain the original comparison and add an inspection-only test of the same requests.
@@ -257,3 +272,11 @@ The public support audit of later town decisions found **zero** identical reques
 After two, three and four completed decisions, reconstruct the focal village's public suspension order. Keep explicit staffing and extraction but clear the work list. Reuse the neutral, low and high schedules the village could have submitted at the original opening without recalculating terms from new stocks. Use the neutral suspension as the common reference in this diagnostic, including for input displacements. The same nominal terms can have a different effective marginal price at a different stock. Do this independently on each side of the original, unannounced supplier switch. Check full request digests, including staffing. Count changed requests separately, since births and deaths can make a different payroll necessary.
 
 Measure incoming food through one and two settlements and changes across supplier histories. At the common three dates use all the existing price-aware fits and simple predictors with and without training on later histories. Include a zero-change forecast. Pay particular attention to the first boundary where new deliveries could be observed, after three settlements. Compare **the same focal request and reference** across the two histories as well as the full set. This is a response to the observable state, which includes inventories and history. It cannot establish that the model used a specific receipt field, nor does it test recurrent memory. The new cases have no role in fitting.
+
+## Breaking the link between a strategy and its prices
+
+This is a supplementary diagnostic prompted by repeated selection of price edits despite identical next populations. The six scripts each pair their control choices with a specific schedule of valuations. A shortcut based on this regularity could look like understanding how a change in labor affects output. Check frozen models without another fit or changes to candidate generation in the primary experiment.
+
+* Use all 36 inspection map histories and all 36 ordinary inspection town pairs. Cross seven sets of non-price orders (continuity plus the six styles) with all seven of their ordinary goods price schedules. Replace only the full list of trade valuations. Keep livestock terms, pasture access, staffing, work, expeditions, party decisions and institutions fixed within each row of the cross. Check that proposals, bands and forecasts on the original diagonal agree with the historical panel. Keep physically identical submissions and count them.
+* Within one simultaneous profile, keep the established program rotation by owner. Use a cyclic shift from each owner's own program index to assign that owner's price index. Zero shift exactly reproduces the original profile. One complete sweep gives every village all 49 combinations. Other villages' prices may also change on maps. Town peers keep the earlier supplier rule. Reobserve and use the same continuation for settlement two. Retain refusals as missing and verify both diagonal turns against the original outcomes.
+* Measure the actual change in first population, production and incoming food across prices within each fixed program. Check the corresponding predicted changes and compare with the size of the actual differences between programs. Repeat for the second settlement, when new trade terms can matter. Assess effects on active deliveries separately. Retain both curricula and all full models and controls. Check how often a different program wins the population comparison when all programs take the continuity quote instead of their original prices, and the realized regret under each of the two seven-option menus. Resolve equal forecast maxima by the first slot. Varying the price can legitimately affect later rankings. The main question is whether an inert first-step control changes the estimated effect of a different decision.

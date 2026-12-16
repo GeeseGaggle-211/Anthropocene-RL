@@ -111,11 +111,26 @@ def read(out):
     np.testing.assert_equal(offers["key"], held["key"])
     np.testing.assert_equal(offers["bids"], experiment.BIDS)
     np.testing.assert_equal(offers["asks"], experiment.ASKS)
+    slab = out / "bid-floor.npz"
+    info = c.read(out / "bid-floor.json.gz")
+    if digest != info["source"] or d.digest(slab) != info["sha256"]:
+        raise ValueError("unmatched floor control")
+    with np.load(slab, allow_pickle=False) as bundle:
+        floor = dict(bundle)
+    np.testing.assert_equal(floor["key"], held["key"])
+    np.testing.assert_equal(floor["bids"], experiment.FLOOR_BIDS)
+    np.testing.assert_equal(floor["asks"], [140])
+    for bid in (141, 164):
+        for field in ("request", "y"):
+            main = offers[field][:, experiment.BIDS.index(bid)]
+            control = floor[field][:, experiment.FLOOR_BIDS.index(bid)]
+            np.testing.assert_equal(main[:, :1] if field == "y" else main, control)
     training = m.assemble(train["state"], train["request"])
     testing = m.assemble(
-        held["state"], np.concatenate((held["request"], offers["request"]), axis=1)
+        held["state"],
+        np.concatenate((held["request"], offers["request"], floor["request"]), axis=1),
     )
-    return train, held, offers, training, testing
+    return train, held, offers, floor, training, testing
 
 
 def rates(y, estimate):
@@ -172,6 +187,20 @@ def quotes(y, estimate):
     return result
 
 
+def crossing(y, estimate):
+    a, b = (experiment.FLOOR_BIDS.index(k) for k in (149, 150))
+    return dict(
+        below=rates(y[:, a], estimate[:, a]),
+        at=rates(y[:, b], estimate[:, b]),
+        change=rates(y[:, b] - y[:, a], estimate[:, b] - estimate[:, a]),
+        both=int(
+            (
+                (y[:, a] == 0) & (y[:, b] > 0) & (estimate[:, a] < 0.5) & (estimate[:, b] >= 0.5)
+            ).sum()
+        ),
+    )
+
+
 def bounds(y):
     valid = np.isfinite(y).all(-1)
     complete = y[valid]
@@ -187,7 +216,7 @@ def bounds(y):
 def run(path, out):
     f.setup()
     panel = market.Enriched(out)
-    train, held, offers, x, q = read(out)
+    train, held, offers, floor, x, q = read(out)
     scale = panel.reference
     data = c.read(out / "cattle-scores.json.gz")
     np.testing.assert_equal(scale, np.array(data["scale"]))
@@ -206,6 +235,7 @@ def run(path, out):
     observed = {}
     forecasts = {}
     offset = len(market.OPTIONS)
+    end = offset + len(experiment.BIDS)
 
     def save(key, a, b):
         fit, test = (
@@ -214,7 +244,8 @@ def run(path, out):
         observed[key] = dict(
             fit=endpoints(train_y, fit),
             inspection=endpoints(held_y, test[:, :offset]),
-            quotes=quotes(offers["y"], test[:, offset:]),
+            quotes=quotes(offers["y"], test[:, offset:end]),
+            floor=crossing(floor["y"][:, :, 0], test[:, end:]),
         )
         forecasts[key] = np.concatenate((fit.flatten(), test.flatten()))
 
@@ -268,6 +299,7 @@ def run(path, out):
         out / "bid-scores.json.gz",
         dict(
             source=d.digest(out / "bid-inspection.npz"),
+            floor=d.digest(out / "bid-floor.npz"),
             forecasts=d.digest(table),
             shapes=[x.shape[:2], q.shape[:2]],
             rms=rms,
