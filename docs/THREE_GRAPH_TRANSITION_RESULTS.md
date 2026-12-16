@@ -862,7 +862,7 @@ The original capital and commons rules changed several things at once. We [held 
 
 ### Separate instructions helped with combinations
 
-We tested each instruction at **four settings of the other two**. The [pair table](../evidence/three-graph-elder/opportunity/transitions/civic-effects.csv) records results for each setting. On decision one the 796 comparisons per instruction showed the following.
+We tested each instruction at **four settings of the other two**. The [pair table](../evidence/three-graph-elder/opportunity/transitions/civic-effects.csv) records results for each setting. On decision one the 796 comparisons per instruction reused the same 199 owners and eight joint settings in each world. Mean signed population change was zero on all three axes. Changes for individual owners offset one another.
 
 | Change | Mean shift in stratification | Positive / changed | Population changed | Number of splits changed |
 |---|---:|---:|---:|---:|
@@ -884,7 +884,7 @@ Always predicting an increase would get almost every changed sign right. **Magni
 | Ridge | .0505 → .0486 | .0243 → .0248 | .0330 → .0288 |
 | Extra trees | .1853 → .1932 | .0591 → .0614 | .0547 → .0612 |
 
-Both initializations of both attention networks improved on all three combination tests. The graph + flat mean worsened on all three despite improving on the isolated comparisons. With other instructions left at their original settings, the simple mean beat both attention networks on all three edits.
+Both initializations of both attention networks improved on all three combination tests. The graph + flat mean worsened on all three despite improving on the isolated comparisons. With other instructions left at their original settings, the simple mean beat the two-seed average of each attention network on all three edits. One GNN fit at seed 79 beat that control on focus.
 
 For example, discouraging fission raised stratification by .0288 with communal focus and open immigration, and by .0864 with centralized focus and restricted immigration. After substitution the GNN predicted .0274 and .0674, the transformer .0276 and .0613. The simple mean predicted .0567 in both cases. The networks captured part of the interaction. Both understated the larger effect.
 
@@ -894,7 +894,7 @@ The GNN's one-step error on changes across all 45 fields on the **civic** menu f
 
 The size of the GNN loss depends heavily on initialization. Regret changed from 39.74 to 39.82 at 73 and 36.83 to 83.51 at 79. Large settlements amplify these counts. Dividing regret by each opening population before averaging still gives a greater loss for all eight neural fits, from 5.82% to 7.05% for the GNN and 6.68% to 7.35% for the transformer. The [original menu selections](../evidence/three-graph-elder/opportunity/transitions/civic-decision-choices.npz) let readers check this sensitivity. Future comparisons should preserve economic coverage and measure the cost of adding separate civic examples under matched compute.
 
-At **600 years**, there were 196 observable comparisons per instruction among the younger openings. The signed shifts averaged −.0028, −.0072 and −.0028. The mean absolute shifts were .0853, .1009 and .1189. A prediction of zero beat every method's mean error on all three effects in both the varied and substitution groups. With the substitution the GNN's errors were .1013, .1105 and .1231, and the transformer's .0983, .1138 and .1327. These results leave open what would happen under a sustained institutional policy.
+At **600 years**, 196 of 208 stratification comparisons per instruction had readings at both endpoints. Population and splits were observed on all 208. The signed shifts averaged −.0028, −.0072 and −.0028. The mean absolute shifts were .0853, .1009 and .1189. No action-conditioned method improved on zero in mean error on any of these three effects in either training group. The state-only fits tied zero. With the substitution the GNN's errors were .1013, .1105 and .1231, and the transformer's .0983, .1138 and .1327. These results leave open what would happen under a sustained institutional policy.
 
 ## Can a fresh observation rescue the forecast?
 
@@ -916,12 +916,12 @@ One-step effect error over the 45 fields fell with varied training in **all 24 p
 | Ridge | .4716 → .1502 | .4476 → .1431 | .5086 → .1677 | .4252 | 6.89 | 71.6% |
 
 * The last comparison included 223 population gains and 266 losses, so always predicting a loss scores 54.4% on changes. Of 355 unchanged local requests, ten still had a changed population under the joint orders.
-* Neither attention model reliably knew when the population would stay the same. The other 2,434 observations had zero population difference. The GNN predicted .83 people of absolute change on average there, the transformer .78. Across all 2,923 local comparisons, zero was more accurate than any of the learned estimates in people.
+* Neither attention model reliably knew when the population would stay the same. The other 2,434 observations had zero population difference. The GNN predicted .83 people of absolute change on average there, the transformer .78. Across all 2,923 local comparisons no action-conditioned model improved on zero in mean absolute population-effect error. The state-only controls tied it.
 * Near 600 years the two attention models each beat zero on the **same five** of 45 effects averaged over fits. These were plant and animal food stocks, stratification, gross food production and expedition deliveries. Stratification errors were .1340 and .0965 against .3579 for zero. Both lost to zero for total food, people and herd size. Knowing the state and learning about a few responsive controls can coexist with weak overall predictions of the effect of acting.
 
 ### Estimating the population of an existing lineage
 
-Here we compare the **same 52 opening families and 16 histories per family**. The [updated estimates](../evidence/three-graph-elder/opportunity/transitions/reobserve-people.npz) sum across the actual descendants in each history at its last decision. Observed totals reconciled exactly with the original calendar labels. The numbers below are mean absolute errors in people at the 600-year crossing. The difference columns compare each history with the history that began with continuity.
+Here we compare the **same 52 opening families and 16 histories per family**. The [updated estimates](../evidence/three-graph-elder/opportunity/transitions/reobserve-people.npz) sum across the actual descendants in each history at its last decision. All 832 founder-history totals at each date reconciled exactly with the original calendar labels. At 600 years 44 of these histories had no living representatives before that last decision and contributed known zeros. The numbers below are mean absolute errors in people at the 600-year crossing. The difference columns compare each history with the history that began with continuity.
 
 | Predictor | From opening | With fresh state | Difference from opening | Difference with fresh state |
 |---|---:|---:|---:|---:|
@@ -934,4 +934,4 @@ Here we compare the **same 52 opening families and 16 histories per family**. Th
 | Extra trees | 268.4 | 20.5 | 156.0 | 17.4 |
 | Ridge | 364.1 | 20.7 | 229.1 | 18.9 |
 
-Seeing the near-final population accounted for most of the improvement. On 573 nonzero differences, simply carrying it forward got 94.4% of signs right. The GNN reached 96.2% and the transformer 95.5%. Both were less accurate on total population than carrying it forward. **These updated forecasts are retrospective.** To use them at the initial choice one would need to simulate those other histories first.
+Seeing the near-final population accounted for most of the improvement. On the 573 nonzero differences among 780 comparisons with continuity, simply carrying it forward got 94.4% of signs right. The GNN reached 96.2% and the transformer 95.5%. Both were less accurate on total population than carrying it forward. **These updated forecasts are retrospective.** To use them at the initial choice one would need to simulate those other histories first.

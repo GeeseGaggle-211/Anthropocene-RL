@@ -37,6 +37,10 @@ def effects(y, worlds, forecast=None, fixed=None):
     for h, row in enumerate(results):
         for i, kind in enumerate(g.POLICY):
             actual = civic.contrasts(y[:, :, h, 0], i, True)
+            for paired, label in ((False, "isolated"), (True, "factorial")):
+                row[kind + "/" + label]["stratification"]["sd"] = spread(
+                    civic.contrasts(y[:, :, h, 0], i, paired)
+                )
             if fixed is not None:
                 estimate = np.broadcast_to(fixed[:, i : i + 1, h, 0], actual.shape)
             else:
@@ -54,7 +58,13 @@ def effects(y, worlds, forecast=None, fixed=None):
             key: civic.native_error(actual[:, j], estimate[:, j], key)
             for j, key in enumerate(civic.TARGETS)
         }
+        row["all/LLL-HHH"]["stratification"]["sd"] = spread(actual[:, 0])
     return results
+
+
+def spread(values):
+    observed = values[np.isfinite(values)]
+    return float(np.std(observed)) if len(observed) else None
 
 
 def paired(left, right):
@@ -152,6 +162,7 @@ def csv_rows(summary):
                         observed=shift["n"],
                         effect=shift["actual"],
                         size=shift["size"],
+                        sd=shift["sd"],
                         predicted=shift["estimate"],
                         mae=shift["error"],
                         shuffled=shift.get("permuted"),

@@ -45,6 +45,11 @@ def receipt(branch, year):
     totals = Counter()
     for row in branch["renewal"]:
         totals.update(row)
+    # Reissues above count settled decisions. Include the unaccepted final
+    # joint submission in attempts only, with the last verified roster.
+    totals["attempted"] = totals["reissued"] + (
+        len(branch["log"][-1]["after"]) if branch["error"] is not None else 0
+    )
     return dict(**d.trace(branch, year), first=g.signature(branch["log"][0]), renewal=totals)
 
 
