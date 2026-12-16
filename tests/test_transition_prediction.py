@@ -618,3 +618,35 @@ def test_size_weighting_does_not_turn_a_large_village_into_many_openings():
     assert rows[0]["per_100"] == 20
     assert rows[0]["per_100_pooled"] == 12
     assert rows[-1]["per_100"] == 10
+
+
+@pytest.mark.parametrize("kind", m.ARCHES)
+def test_diagnostic_final_layer_features_reproduce_the_fixed_score(kind):
+    from anthropocene_rl.three_graph import transition_readout as inspect
+
+    net = m.Network(kind, 4).eval()
+    x, edge = sample(2, 7)
+    edges = [m.local_edges(edge)] * 2
+    with torch.no_grad():
+        expected = net(x, m.batch_edges(edges, 7))[:, :, 1, t.INDEX["animalsTraded"]].numpy()
+    z, actual = inspect.affine(net, x.numpy(), edges)
+    assert z.shape == (2, 7, 128 if kind == "flat" else 160)
+    np.testing.assert_allclose(expected, actual, atol=2e-6)
+    assert not net.global_regions._forward_pre_hooks
+
+
+def test_hidden_asks_permit_only_one_buyer_estimate_and_no_held_scaling():
+    from anthropocene_rl.three_graph import transition_readout as inspect
+
+    y = np.array([[[2, 2, 0], [0, 0, 4]]], dtype=float)
+    r = inspect.bounds(y)
+    assert r["groups"] == r["conflicts"] == 2
+    assert r["floor"]["mae"] == 1
+    assert r["floor"]["false"] == 1 and r["floor"]["detected"] == 2
+    x = np.array([[[0.0, 1.0], [1.0, 1.0]]])
+    future = np.concatenate((x, x + 50), axis=0)
+    a, b = inspect.ridge(x, y[:, :, 0], future)
+    np.testing.assert_allclose(a[0], b[0])
+    constant = x[:, :, 1:]
+    a, b = inspect.ridge(constant, y[:, :, 0], future[:, :, 1:])
+    assert np.all(a == 1) and np.all(b == 1)
