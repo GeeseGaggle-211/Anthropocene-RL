@@ -69,3 +69,51 @@ def test_later_winners_can_agree_disagree_or_expose_a_tie():
     assert summary["aligned"] == summary["conflict"] == 1
     assert summary["teacherGap"] == pytest.approx(5 / 4)
     assert summary["holdGap"] == pytest.approx(2 / 4)
+
+
+def test_hidden_reversal_must_match_inputs_and_predictions():
+    from types import SimpleNamespace
+
+    econ = study.replay.ins.econ
+    # Synthetic histories only. The three states stand for a stable supplier, a prior
+    # change and a surprise after exactly the same prior change.
+    observations = {
+        "config": np.asarray([[0, 1, 1, 0], [1, 1, 0, 0], [1, 1, 0, 1]]),
+        "key": np.array(["a", "a", "a"]),
+        "state": np.asarray([2, 1, 1]),
+        "request": np.asarray([3, 4, 4]),
+    }
+    panel = SimpleNamespace(b=observations)
+    z = np.asarray([0, 1, 1])
+    result = econ.histories(panel, z)
+    np.testing.assert_equal(np.stack(list(result.values())), np.eye(3, dtype=bool))
+    with pytest.raises(AssertionError):
+        econ.histories(panel, np.asarray([0, 1, 2]))
+    panel.b["state"][2] = 0
+    with pytest.raises(AssertionError):
+        econ.histories(panel, z)
+
+
+def test_mechanics_preserve_true_zero_and_missing_target_support():
+    from types import SimpleNamespace
+
+    ins = study.replay.ins
+    econ = ins.econ
+    with pytest.raises(ValueError, match="inspection"):
+        econ.cohort("production", SimpleNamespace(inspection=False), {}, "")
+    # Use a development panel only to exercise the scoring path with a known null.
+    panel = study.d.visits(study.d.DEFAULT_OUT, study.b.SCRIPTS, 0, "dev")
+    panel.b["names"] = np.asarray(["hold", "work", "staff-work", "all-three"])
+    panel.b["y"][:, 3, 0, 0] = panel.b["y"][:, 2, 0, 0]
+    panel.b["y"][:5, 3, 0, 0] = np.nan
+    rms = np.ones_like(panel.b["y"][0, 0])
+
+    def zero(x, links):
+        return np.zeros((*x.shape[:2], *rms.shape))
+
+    rows = econ.measure({"production": panel}, zero, rms, ins.contrast)["production"]["rows"]
+    assert len(rows) == 32
+    assert all(r["error"] == r["zero"] and r["sign"] == 0 for r in rows)
+    record = next(r for r in rows if r["target"] == "people")
+    assert record["n"] == panel.rows - 5 and record["active"] == 0
+    assert record["error"] == 0 and record["activeMAE"] is None

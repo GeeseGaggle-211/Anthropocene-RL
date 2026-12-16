@@ -10,6 +10,7 @@ import numpy as np
 
 from . import dagger_controls as ctrl
 from . import dagger_guard as g
+from . import dagger_mechanics as econ
 from . import transition_steward_data as workers
 
 b, c, d, f, m = g.b, g.c, g.d, g.fit, g.metrics
@@ -278,7 +279,7 @@ def topics(path, out, wave, retain):
     c.dump(out / "monitor" / (marker + "-topics.json.gz"), dict(inputs=inputs, records=rows))
 
 
-def inspect(path, panels, rms, run):
+def inspect(path, panels, rms, run, mechanics):
     predict, weights = frozen(path, run, rms)
     records = {}
     arrays = {}
@@ -304,16 +305,18 @@ def inspect(path, panels, rms, run):
         records[label] = record
         for k, x in m.trace(panel, rms, z).items():
             arrays[label + "_" + k] = x
+    records["mechanics"] = econ.measure(mechanics, predict, rms, contrast)
     return dict(weights=weights, **records), arrays
 
 
 def execute(path, out, retain, part, parts, publish):
     if not publish:
         fixed = panels(out)
+        mechanics = econ.panels()
         rms = d.scale(d.old("fit"))
         inputs = {k: q.origin for k, q in fixed.items()}
         for run in list(tickets(retain))[part::parts]:
-            rec, arrays = inspect(path, fixed, rms, run)
+            rec, arrays = inspect(path, fixed, rms, run, mechanics)
             d.save_array(path / "inspection" / (run.name + ".npz"), **arrays)
             sha = d.f.data.digest(path / "inspection" / (run.name + ".npz"))
             c.dump(

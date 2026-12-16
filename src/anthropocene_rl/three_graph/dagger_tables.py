@@ -107,6 +107,14 @@ def frozen(out):
             yield from metric_rows("cross-" + sub, name, domains)
 
 
+def mechanics(out):
+    report = c.read(out / "inspection.json.gz")
+    for name, entry in report["records"].items():
+        for source, data in entry["mechanics"].items():
+            for row in data["rows"]:
+                yield dict(**model(name), probe=source, **row)
+
+
 def feedback(out):
     for path in sorted((out / "feedback").glob("*-scores.json.gz")):
         source = path.name.removesuffix("-scores.json.gz")
@@ -171,6 +179,7 @@ def main():
         write(root / "transfer.csv", incoming(root, wave))
     if args.through is None:
         write(root / "inspection.csv", frozen(root))
+        write(root / "mechanics.csv", mechanics(root))
         write(root / "feedback.csv", feedback(root))
         write(root / "live.csv", live(root))
 
