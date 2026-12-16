@@ -66,7 +66,7 @@ def test_only_primary_learners_generate_trajectories():
             assert run.parent.arm == (run.arm if wave > 1 else "varied")
             if run.source:
                 founder = f.generator(run.source, wave)
-                if run.arm in ("visited", "dagger"):
+                if run.arm in ("visited", "dagger", *d.SHADOW):
                     assert founder.arm == ("varied" if wave == 1 else "dagger")
                     assert founder.kind == run.kind and founder.seed == run.seed
                 else:
@@ -268,3 +268,53 @@ def test_town_schedules_are_balanced_before_native_attrition(split, size):
             assert all(
                 v.balanced(key, "rotation") and not v.balanced(key, "graph-73") for key in jobs
             )
+
+
+def test_delayed_questions_are_masked_independently():
+    valid = np.ones((2, 3), bool)
+    x = np.array([[1.0, 1.003, 0.0], [1.0, 1.0, np.nan]])
+    win, observed = d.expert(x, valid, 0.005)
+    assert win.tolist() == [[True, True, False], [False, False, False]]
+    assert observed.tolist() == [True, False]
+    z = torch.zeros(2, 3, 4, 45, requires_grad=True)
+    ix = d.t.INDEX["coverage"]
+    value = f.imitation(z, *map(torch.from_numpy, (valid, win, observed)), 1, ix)
+    value.backward()
+    assert z.grad[0, :, 1, ix].count_nonzero() == 3 and z.grad.count_nonzero() == 3
+    assert f.questions("visited") == 0
+    assert f.questions("mechanisms") == len(d.TASKS) == 8
+    assert f.questions("dose") == f.questions("dagger") == 1
+
+
+def test_library_never_creates_teacher_from_simultaneous_history():
+    rng = np.random.default_rng(73)
+    origin = d.old("fit")
+    subset = list(np.flatnonzero(~origin.town)[:6]) + list(np.flatnonzero(origin.town)[:2])
+    panel = d.Panel(
+        {k: x[subset] for k, x in origin.b.items()},
+        [origin.edges[j] for j in subset],
+        "mock",
+        False,
+    )
+    rms = d.scale(origin)
+    old = d.Library([panel], rms)
+    assert not old.complete.any() and not old.winner.any()
+    panel.unilateral = True
+    panel.b["y"][:, :, 2:] = np.nan
+    fresh = d.Library([panel], rms)
+    assert fresh.complete[:, 0].any() and torch.equal(fresh.complete, fresh.winner.any(2))
+    rows = fresh.draw(rng, 1, 8)[0]
+    x = fresh.x[rows]
+    z = torch.zeros((8, x.shape[1], 4, d.t.D), requires_grad=True)
+
+    class Predictor:
+        graph = False
+
+        def __call__(self, states, links):
+            assert torch.equal(states, x) and links is None
+            return z
+
+    state, aux = f.objective(Predictor(), fresh, rows, 8)
+    (state + aux).backward()
+    assert torch.isfinite(z.grad).all() and torch.isfinite(aux)
+    assert z.grad[:, :, 2:].count_nonzero() == 0

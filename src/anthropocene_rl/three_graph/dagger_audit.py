@@ -15,7 +15,7 @@ b, c, d, a = g.b, g.c, g.d, g.b.a
 M = a.M
 
 
-def trajectory(panel, entries, split, source, wave):
+def trajectory(panel, entries, split, source, wave, *, feedback=False):
     x = panel.b
     completed = 0
     log = {}
@@ -31,7 +31,8 @@ def trajectory(panel, entries, split, source, wave):
                 raise ValueError("broken roll-in")
             log[key, step] = row
             actors = {int(i): j for i, j in row["actors"].items()}
-            if not town and b.active(key, step, list(actors), None, wave) != row["owners"]:
+            scheduled = b.active(key, step, list(actors), None, wave)
+            if not town and (scheduled[:2] if feedback else scheduled) != row["owners"]:
                 raise ValueError("unplanned focal controller")
             if v.balanced(key, source) and set(actors.values()) - {
                 a.town_slots(split, wave, step)[key]
@@ -182,7 +183,19 @@ def coverage(panel, mask, alias):
     picked = x["selected"][mask]
     ids = np.arange(len(picked))
     scheduled = x["scheduled"][mask]
-    hits = winner[ids, picked]
+    # Keep the scheduled script slot in the choice counts, but score its request.
+    chosen_keys = x["hashes"][mask][ids, picked]
+    first = (x["hashes"][mask] == chosen_keys[:, None]).argmax(1)
+    hits = winner[ids, first]
+    support = {}
+    for h, k, tol in d.TASKS:
+        opt, eligible = d.expert(x["y"][mask, :, h, d.t.INDEX[k]], valid, tol)
+        active = eligible & (valid & ~opt).any(1)
+        support[f"{k}-{d.H[h]}"] = dict(
+            complete=int(eligible.sum()),
+            active=int(active.sum()),
+            hits=int((active & opt[ids, first]).sum()),
+        )
     tied = winner.sum(1) > 1
     groups = defaultdict(Counter)
     last = x["length"][mask]
@@ -208,6 +221,7 @@ def coverage(panel, mask, alias):
         years=[float(v) for v in np.quantile(scheduled, [0, 0.5, 1])],
         groups=groups,
         exposure=exposure(panel, mask),
+        targets=support,
         selected=Counter(x["names"][mask][ids, picked]),
         requests=Counter(x["names"][mask][valid]),
         exclusive=Counter(x["names"][mask][winner & ~tied[:, None]]),
@@ -238,16 +252,20 @@ def run(path, out, split, source, wave):
     return dict(data=panel.origin, logs=record, model=model, conflicts=conflicts, **stats)
 
 
-if __name__ == "__main__":
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("path", type=Path)
-    p.add_argument("wave", type=int, choices=(0, *d.WAVES))
-    p.add_argument("--out", type=Path, default=d.DEFAULT_OUT)
-    p.add_argument("--split", choices=d.SPLITS, default="fit")
-    args = p.parse_args()
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("path", type=Path)
+    parser.add_argument("wave", type=int, choices=(0, *d.WAVES))
+    parser.add_argument("--out", type=Path, default=d.DEFAULT_OUT)
+    parser.add_argument("--split", choices=d.SPLITS, default="fit")
+    args = parser.parse_args()
     d.f.setup()
     sources = b.SOURCES if args.split == "fit" else [b.SCRIPTS]
     for name in sources:
         b.validate(name, args.wave, args.split)
     rows = {name: run(args.path, args.out, args.split, name, args.wave) for name in sources}
     c.dump(args.out / "support" / f"{args.split}-{args.wave}.json.gz", rows)
+
+
+if __name__ == "__main__":
+    main()

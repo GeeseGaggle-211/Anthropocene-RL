@@ -50,7 +50,7 @@ class Run:
 
     @property
     def source(self):
-        if self.arm in ("visited", "dagger", d.RETAIN):
+        if self.arm in ("visited", "dagger", d.RETAIN, *d.SHADOW):
             return f"{self.kind}-{self.seed}"
         if self.arm in ("expert", "scripts"):
             return "rotation"
@@ -84,11 +84,11 @@ def restore(path, run):
     return model.eval(), data["scale"].numpy(), info
 
 
-def imitation(z, valid, winner, complete):
+def imitation(z, valid, winner, complete, horizon=0, feature=0):
     if not torch.equal(winner.any(1), complete) or (winner & ~valid).any():
         raise ValueError("inconsistent expert set")
     # Drop incomplete rows *before* logsumexp. All ties then subtract identical terms.
-    scores = z[complete, :, 0, 0] / TEMP
+    scores = z[complete, :, horizon, feature] / TEMP
 
     def total(mask):
         return torch.logsumexp(scores.masked_fill(~mask[complete], -torch.inf), 1)
@@ -96,14 +96,22 @@ def imitation(z, valid, winner, complete):
     return (total(valid) - total(winner)).sum() / complete.sum().clamp_min(1)
 
 
-def objective(model, pool, rows, teach):
+def questions(arm):
+    if arm == "mechanisms":
+        return len(d.TASKS)
+    return int(arm in ("dagger", "expert", "dose", d.RETAIN))
+
+
+def objective(model, pool, rows, n):
     x = pool.x[rows]
     links = m.batch_edges([pool.edges[i] for i in rows], x.shape[1]) if model.graph else None
     pred = model(x, links)
     loss = m.loss(pred, pool.y[rows])
     aux = torch.zeros(())
-    if teach:
-        aux = imitation(pred, pool.valid[rows], pool.winner[rows], pool.complete[rows])
+    for j, (h, k, _) in enumerate(d.TASKS[:n]):
+        aux = aux + imitation(
+            pred, pool.valid[rows], pool.winner[rows, j], pool.complete[rows, j], h, d.t.INDEX[k]
+        )
     return loss, aux
 
 
@@ -155,7 +163,8 @@ def fit(path, out, run, source, rms):
             new.draw(rng, steps, 8)
         pairs = old.draw(rng, steps, 8)
         added = new.draw(rng, steps, 8)
-    expert = run.arm in ("dagger", "expert", d.RETAIN)
+    n = questions(run.arm)
+    weight = ACTION_WEIGHT / (len(d.TASKS) if run.arm in d.SHADOW else 1)
     share = 0 if not run.wave else 0.25 if run.arm == d.RETAIN else 0.5
     setup = dict(
         version=FIT_VERSION,
@@ -167,7 +176,7 @@ def fit(path, out, run, source, rms):
         steps=steps,
         lr=rate,
         share=share,
-        teacher=ACTION_WEIGHT if expert else 0.0,
+        teacher=weight if n else 0.0,
         temp=TEMP,
     )
     file, meta = locations(path, run)
@@ -182,11 +191,11 @@ def fit(path, out, run, source, rms):
     print("start", run.name, flush=True)
     for j, index in enumerate(pairs):
         opt.zero_grad(set_to_none=True)
-        prior, _ = objective(model, old, index, False)
+        prior, _ = objective(model, old, index, 0)
         extra = aux = torch.zeros(())
         if new is not None:
-            extra, aux = objective(model, new, added[j], expert)
-        loss = (1 - share) * prior + share * extra + (2 * share * ACTION_WEIGHT) * aux
+            extra, aux = objective(model, new, added[j], n)
+        loss = (1 - share) * prior + share * extra + (2 * share * weight) * aux
         if not torch.isfinite(loss):
             raise FloatingPointError(run.name)
         loss.backward()
@@ -204,7 +213,7 @@ def fit(path, out, run, source, rms):
     c.dump(meta, dict(**setup, trace=trace, sha256=f.data.digest(file)))
 
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("path", type=Path)
     parser.add_argument("wave", type=int, choices=(0, *d.WAVES))
@@ -220,3 +229,7 @@ if __name__ == "__main__":
     scales = d.scale(d.old("fit", source=panel))
     for job in runs(args.wave, args.retain)[args.part :: args.parts]:
         fit(args.path, args.out, job, panel, scales)
+
+
+if __name__ == "__main__":
+    main()

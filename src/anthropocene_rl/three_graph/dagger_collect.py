@@ -275,7 +275,7 @@ def query_all(client, root, state, parents, orders, nonce, origins, market, choi
         client.drop(snap)
 
 
-def collect(client, job, wave, predictor):
+def collect(client, job, wave, predictor, *, feedback=False):
     key, info, addr, prior = job
     focal = info["focal"]
     root, initial = c.load_save(client, info, addr, prior)
@@ -289,6 +289,10 @@ def collect(client, job, wave, predictor):
         parents = c.book.founders(views)
         state = c.book.state(views, parents)
         owners = active(key, turn, root.players, focal, wave)
+        if feedback:
+            if wave or predictor is None:
+                raise ValueError("unexpected feedback controller")
+            owners = owners[:2]
         group = a.block(key, wave, turn)
         orders, actors, choices = propose(
             client,
@@ -337,5 +341,7 @@ def collect(client, job, wave, predictor):
             duration=row["duration"],
             after=row["after"],
         )
+        if feedback:
+            record["checkpoint"] = client.save(root).native.split(":")[2]
         origins = lineage(origins, row)
     return dict(key=key, initial=initial, log=history, rows=len(visits)), visits

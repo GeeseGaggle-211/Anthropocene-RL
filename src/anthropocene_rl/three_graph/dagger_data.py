@@ -17,7 +17,19 @@ VERSION = "visits-v1"
 DEFAULT_OUT = f.DEFAULT_OUT.parent / "dagger"
 H = c.HORIZONS
 WAVES = (1, 2, 3)
-ARMS = ("refresh", "scripts", "expert", "visited", "dagger")
+PRIMARY = ("refresh", "scripts", "expert", "visited", "dagger")
+SHADOW = ("dose", "mechanisms")
+ARMS = PRIMARY + SHADOW
+TASKS = (
+    (0, "people", 0.0),
+    (1, "people", 1.0),
+    (1, "foodIn", 1.0),
+    (1, "produced", 1.0),
+    (1, "herd", 1.0),
+    (1, "harvest", 1.0),
+    (1, "coverage", 0.005),
+    (1, "housing", 0.005),
+)
 RETAIN = "retain"
 KINDS = m.ARCHES
 BASE = ("varied", "narrow")
@@ -184,13 +196,15 @@ def visits(out, source, wave, split="fit", *, weights=None):
     return decode(read_array(file), sha, split)
 
 
-def expert(pop, valid):
+def expert(pop, valid, tolerance=0.0):
     # Use exact physical counts for ties, even if network targets round together.
     if not valid[:, 0].all():
         raise ValueError("missing reference")
     complete = (np.isfinite(pop) | ~valid).all(1)
     objective = np.where(valid & np.isfinite(pop), pop, -np.inf)
-    winners = (objective == objective.max(1, keepdims=True)) & valid & complete[:, None]
+    top = objective.max(1, keepdims=True)
+    close = objective == top if not tolerance else objective > top - tolerance
+    winners = close & valid & complete[:, None]
     return winners, complete
 
 
@@ -213,7 +227,8 @@ class Library:
             valid = panel.valid()
             z = (panel.deltas() / rms).astype(np.float32)
             z[~valid] = np.nan
-            winner, complete = expert(b["y"][:, :, 0, 0], valid)
+            targets = [expert(b["y"][:, :, h, t.INDEX[k]], valid, eps) for h, k, eps in TASKS]
+            winner, complete = (np.stack(q, axis=1) for q in zip(*targets, strict=True))
             if not panel.unilateral:
                 winner[:] = False
                 complete[:] = False

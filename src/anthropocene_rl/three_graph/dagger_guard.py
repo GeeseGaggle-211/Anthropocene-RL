@@ -51,7 +51,7 @@ def name(wave, retain):
     return ("retention" if retain else "wave") + f"-{wave}"
 
 
-def evaluate(path, out, wave, retain, part, parts):
+def references(out):
     source = d.f.Panel(d.f.DEFAULT_OUT, False, False)
     base = d.old("fit", source=source)
     scale = d.scale(base)
@@ -59,6 +59,11 @@ def evaluate(path, out, wave, retain, part, parts):
         train=base, old=d.old("dev", source=source), cross=d.visits(out, b.SCRIPTS, 0, "dev")
     )
     inputs = {k: q.origin for k, q in panels.items()}
+    return panels, scale, inputs
+
+
+def evaluate(path, out, wave, retain, part, parts):
+    panels, scale, inputs = references(out)
     directory = path / "guard"
     for run in fit.runs(wave, retain)[part::parts]:
         file = directory / (run.name + ".json.gz")
@@ -72,9 +77,9 @@ def evaluate(path, out, wave, retain, part, parts):
             old=info["old"],
             new=info["new"],
         )
-        if file.exists():
+        if file.exists() and "sha256" in c.read(file):
             row = c.read(file)
-            if row["stamp"] != stamp:
+            if row["stamp"] != stamp or row["sha256"] != d.f.data.digest(file.with_suffix(".npz")):
                 raise ValueError("stale evaluation")
             continue
         stats, arrays = {}, {}
@@ -89,20 +94,28 @@ def evaluate(path, out, wave, retain, part, parts):
                 for k, x in metrics.trace(panel, scale, z).items():
                     arrays[f"{label}_{k}"] = x
         d.save_array(file.with_suffix(".npz"), **arrays)
-        c.dump(file, dict(stats=stats, stamp=stamp))
+        c.dump(
+            file, dict(stats=stats, stamp=stamp, sha256=d.f.data.digest(file.with_suffix(".npz")))
+        )
         print("scored", run.name, flush=True)
 
 
 def report(path, out, wave, retain):
-    digest = None
+    _, _, digest = references(out)
     reports = {}
     ledger = []
     previous = c.read(out / "monitor" / (name(wave - 1, False) + ".json.gz")) if wave else None
     for run in fit.runs(wave, retain):
         file = path / "guard" / (run.name + ".json.gz")
         score = c.read(file)
-        if digest is None:
-            digest = score["stamp"]["inputs"]
+        actual = fit.restore(path, run)[2]
+        stamp = score["stamp"]
+        if (
+            score["sha256"] != d.f.data.digest(file.with_suffix(".npz"))
+            or stamp["weight"] != actual["sha256"]
+            or any(stamp[k] != actual[k] for k in ("draw", "old", "new", "parent"))
+        ):
+            raise ValueError("stale guard predictions")
         if digest != score["stamp"]["inputs"]:
             raise ValueError("inconsistent observations")
         if previous:
@@ -125,7 +138,12 @@ def report(path, out, wave, retain):
                 pair = (
                     (("retain", "dagger"),)
                     if retain
-                    else (("visited", "dagger"), ("scripts", "expert"))
+                    else (
+                        ("visited", "dagger"),
+                        ("scripts", "expert"),
+                        ("dose", "dagger"),
+                        ("mechanisms", "dagger"),
+                    )
                 )
                 for first, second in pair:
                     left = reports[fit.Run(kind, seed, first, wave).name]["stamp"]
@@ -135,12 +153,6 @@ def report(path, out, wave, retain):
                     if retain and left["parent"] != right["parent"]:
                         raise ValueError("retention check did not start from the same model")
     root = out / "monitor" / name(wave, retain)
-    c.dump(
-        root.with_suffix(".json.gz"),
-        dict(
-            wave=wave, retain=retain, records=reports, alarms=ledger, floors=FLOORS, relative=RATIO
-        ),
-    )
     runs = list(reports)
     arrays = [d.read_array(path / "guard" / (run + ".json.npz")) for run in runs]
     d.save_array(
@@ -148,11 +160,23 @@ def report(path, out, wave, retain):
         runs=runs,
         **{k: np.stack([a[k] for a in arrays]) for k in arrays[0]},
     )
+    c.dump(
+        root.with_suffix(".json.gz"),
+        dict(
+            wave=wave,
+            retain=retain,
+            records=reports,
+            sha256=d.f.data.digest(root.with_suffix(".npz")),
+            alarms=ledger,
+            floors=FLOORS,
+            relative=RATIO,
+        ),
+    )
     print(len(reports), "fits", len(ledger), "alarms on", len({e["run"] for e in ledger}), "fits")
     return ledger
 
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("path", type=Path)
     parser.add_argument("wave", type=int, choices=(0, *d.WAVES))
@@ -173,3 +197,7 @@ if __name__ == "__main__":
         report(args.path, args.out, args.wave, args.retain)
     else:
         evaluate(args.path, args.out, args.wave, args.retain, args.part, args.parts)
+
+
+if __name__ == "__main__":
+    main()
