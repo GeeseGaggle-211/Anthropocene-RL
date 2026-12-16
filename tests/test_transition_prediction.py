@@ -1,0 +1,265 @@
+"""Contract tests for the public state-change diagnostic."""
+
+from __future__ import annotations
+
+import copy
+import json
+import os
+from pathlib import Path
+
+import numpy as np
+import pytest
+import torch
+
+from anthropocene_rl.three_graph import transition_calendar as calendar
+from anthropocene_rl.three_graph import transition_data as d
+from anthropocene_rl.three_graph import transition_model as m
+from anthropocene_rl.three_graph import transition_records as r
+from anthropocene_rl.three_graph import transition_targets as t
+
+
+@pytest.fixture(autouse=True)
+def cpu():
+    n = torch.get_num_threads()
+    torch.set_num_threads(1)
+    with torch.random.fork_rng(devices=[]):
+        torch.manual_seed(73)
+        try:
+            yield
+        finally:
+            torch.set_num_threads(n)
+
+
+def sample(actors=2, n=5):
+    rng = np.random.default_rng(73)
+    x = rng.normal(size=(actors, n, r.N, r.INPUT)).astype(np.float32)
+    edges = np.array([[i, (i + 1) % r.N, 1 + i % 2] for i in range(r.N)])
+    return torch.from_numpy(m.assemble(x[:, 0, :, : r.STATIC], x[:, :, :, r.STATIC :])), edges
+
+
+@pytest.mark.parametrize("kind", m.ARCHES)
+def test_scores_follow_semantic_ids_across_permutations_and_disjoint_graphs(kind):
+    net = m.Network(kind, 4).eval()
+    x, links = sample()
+
+    def predict(features, edges, semantic=None):
+        with torch.no_grad():
+            return net(
+                features,
+                m.batch_edges([m.local_edges(edges)] * len(features), features.shape[1]),
+                semantic,
+            )
+
+    ref = predict(x, links)
+    perm = torch.randperm(r.N)
+    inverse = perm.argsort()
+    alt = links.copy()
+    alt[:, :2] = inverse[links[:, :2]].numpy()
+    torch.testing.assert_close(predict(x[:, :, perm], alt[::-1], perm), ref, atol=1e-5, rtol=1e-5)
+    torch.testing.assert_close(
+        predict(x[:1, [0, 4, 1]], links), ref[:1, [0, 4, 1]], atol=1e-5, rtol=1e-5
+    )
+    changed = x.clone()
+    changed[0, 2] = 1e3
+    changed[1] = -1e3
+    torch.testing.assert_close(predict(changed, links)[0, [0, 1, 3]], ref[0, [0, 1, 3]])
+    with pytest.raises(ValueError, match="permutation"):
+        predict(x, links, torch.zeros_like(perm))
+
+
+def test_ablations_apply_before_differencing():
+    raw = np.random.default_rng(79).normal(size=(2, 3, r.N, r.ORDER + r.BANDS))
+    state = np.zeros((2, r.N, r.STATIC))
+    no = m.assemble(state, raw, outlook=False)
+    raw[..., r.ORDER :] = 999
+    np.testing.assert_array_equal(no, m.assemble(state, raw, outlook=False))
+    blind = m.assemble(state, raw, blind=True)
+    assert np.count_nonzero(blind) == 0
+    assert np.count_nonzero(no[:, 0, :, -r.ORDER - r.BANDS :]) == 0
+
+
+def test_hidden_horizons_and_masked_receipts_cannot_train_the_forecaster():
+    y = torch.ones((2, 3, 4, t.D))
+    y[:, 1, :, 0] = float("nan")
+    y[:, 2, 0, 2] = 2
+    forecast = torch.zeros_like(y, requires_grad=True)
+    next_loss = m.loss(forecast, y, "next")
+    next_loss.backward()
+    assert forecast.grad[:, 1, :, 0].count_nonzero() == 0
+    assert forecast.grad[:, :, 1:].count_nonzero() == 0
+    assert m.loss(forecast, y, "full") > m.loss(forecast, y, "state")
+    assert m.loss(forecast, torch.full_like(y, torch.nan)) == 0
+
+
+def test_irregular_calendar_and_terminal_receipts_preserve_earlier_observations():
+    rows = []
+    for start, length in [(71.0, 91.0), (162.0, 23.0), (185.0, 200.0), (385.0, 300.0)]:
+        rows.append(
+            dict(
+                start=start,
+                duration=length,
+                state={
+                    "17": dict(
+                        people=12,
+                        food=5,
+                        yearsLived=100,
+                        exposure=100,
+                        demographics=1,
+                        foodRecords=1,
+                        produced=40,
+                        trades=1,
+                        welfare=0.7,
+                    )
+                },
+            )
+        )
+    assert calendar.crossing(rows, 1, 100) == 2
+    assert calendar.crossing(rows, 1, 300) == 3
+    assert calendar.crossing(rows, 1, 600) == 4
+    assert calendar.crossing(rows[:1], 1, 100) is None
+    rows[2]["state"]["17"].update(exposure=0, foodRecords=0, people=0)
+    y, years = t.future(rows, 17, 1, True)
+    np.testing.assert_equal(years, [114, 314, 614])
+    np.testing.assert_equal(y[:, t.INDEX["trades"]], [2, 3, 4])
+    np.testing.assert_equal(y[:, t.INDEX["produced"]], [80, np.nan, np.nan])
+    assert y[1, t.INDEX["people"]] == 0
+    assert np.isnan(y[:, t.INDEX["welfare"]]).all()
+    y, _ = t.future(rows[:2], 17, 1, False)
+    assert np.isnan(y[2:]).all()
+
+
+def test_inverse_is_physical_and_standardizer_uses_only_continuity():
+    pops = np.array([[0.0, 1.0, 27.0, 1000.0], [1.0, 2.0, 30.0, 0.0]])
+    opening = np.stack([t.previous(dict(people=23, food=200, stratification=-0.2))] * len(pops))
+    y = np.broadcast_to(opening[:, None, None], (2, 4, 4, t.D)).copy()
+    y[:, :, :, 0] = pops[:, None]
+    scale = t.units(opening, np.array([0.1, 20]), (1, 2, 3, 6), False)
+    delta = t.changes(y, opening, scale)
+    rms = t.standardizer(delta)
+    np.testing.assert_allclose(
+        t.invert(delta / rms, opening, scale, rms), y, atol=1e-10, rtol=1e-10
+    )
+    delta[:, 1:] = 1e9
+    np.testing.assert_array_equal(t.standardizer(delta), rms)
+
+
+def test_trade_lag_is_two_stage_and_future_identity_is_checked():
+    def trial():
+        return dict(log=[{"trade": {}, "state": {"5": {"trades": j}}} for j in range(3)])
+
+    a = {"cheap": trial(), "dear": trial()}
+    b = copy.deepcopy(a)
+    b["dear"]["log"][2]["state"]["5"]["trades"] = 77
+    counts = d.timing(dict(focal=5), list(a), a, b)
+    assert counts["supplier/3/changed"] == 1
+    b["dear"]["log"][1]["state"]["5"]["trades"] = 78
+    with pytest.raises(ValueError, match="publication"):
+        d.timing(dict(focal=5), list(a), a, b)
+
+
+@pytest.mark.skipif(
+    "ANTHROPOCENE_TRANSITION_PROBE" not in os.environ,
+    reason="build TransitionProbe and collect local roots",
+)
+def test_end_to_end_native_orders_match_rotated_forecasts_and_fissions():
+    path = Path(os.environ["TX"])
+    host = os.environ["ANTHROPOCENE_TRANSITION_PROBE"]
+    jobs = list(d.c.starts(path))
+    with d.w.DecisionClient(["dotnet", host], privileged=True) as client:
+        for key in ("73-Continents-6-native", "83-Towns-0"):
+            job = next(j for j in jobs if j[0] == key)
+            folder = path / "matched" / key
+            b = d.c.read(folder / "base.json.gz")
+            initial, save, controller = job[1:]
+            root, _ = d.c.load_save(client, initial, save, controller)
+            menu = d.p.HELD if b["focal"] is not None else d.p.FIT
+            public, views, orders, labels = d.c.opening(client, root, b["focal"], menu)
+            assert json.loads(json.dumps(public)) == b["public"]
+            assert json.loads(json.dumps(labels)) == b["labels"]
+            new = d.c.rollout(client, root, views, orders, key, "capital", b["focal"], False)
+            old = d.c.read(folder / d.c.file_name("capital"))
+            assert new["error"] == old["error"] is None
+            assert json.loads(json.dumps(new["log"])) == old["log"]
+            audit, owners = d.collect(client, path, job, False)
+            if b["focal"] is None:
+                assert any(k != v for z in labels.values() for k, v in z.items())
+                assert sum(v["children"] for v in audit["branches"].values()) > 0
+                assert any(np.any(x["branch"] != np.arange(len(menu))) for x in owners)
+            else:
+                assert len(owners) == 2
+                np.testing.assert_array_equal(owners[0]["request"], owners[1]["request"])
+                assert (
+                    len(
+                        {
+                            d.w.pc.signature(x)
+                            for i, z in orders.items()
+                            if i != b["focal"]
+                            for x in z.values()
+                        }
+                    )
+                    == 1
+                )
+
+
+def test_fit_never_samples_the_inspection_panel_and_pairs_draws():
+    from anthropocene_rl.three_graph import transition_fit as f
+
+    panel = f.Panel.__new__(f.Panel)
+    panel.physical = False
+    panel.inspection = False
+    panel.town = np.array([False] * 11 + [True] * 4)
+    ix = panel.samples(73)
+    np.testing.assert_array_equal(ix, panel.samples(73))
+    assert (panel.town[ix].sum(1) == 4).all()
+    assert len(list(f.neural(False))) == 28
+    with pytest.raises(ValueError, match="outside diagnostic"):
+        panel.samples(83)
+    panel.inspection = True
+    with pytest.raises(ValueError, match="outside diagnostic"):
+        panel.samples(73)
+    with pytest.raises(ValueError, match="inspection"):
+        panel.supervision("narrow")
+
+
+@pytest.mark.parametrize("name", ("blind", "mean", "ridge", "trees"))
+def test_simple_control_masks_and_frozen_actions(name):
+    from anthropocene_rl.three_graph import transition_controls as controls
+
+    rng = np.random.default_rng(73)
+    n = 12
+    states = rng.normal(size=(n, 2, r.STATIC)).astype(np.float32)
+    options = rng.normal(size=(n, 3, 2, 1)).astype(np.float32)
+    raw = np.concatenate([np.broadcast_to(states[:, None], (n, 3, 2, r.STATIC)), options], axis=-1)
+    y = np.concatenate([options, options * 0.5], axis=-1)
+    y[:1, :, :, 1] = np.nan
+    w = controls.weights(np.arange(n) < 4, 3)
+    np.testing.assert_allclose(w[:12].sum() / w.sum(), 0.25)
+    bundle, _ = controls.estimate(raw, y, w, name, 73)
+    yhat = controls.predict(bundle, raw)
+    assert yhat.shape == y.shape and np.isfinite(yhat).all()
+    if name in ("mean", "blind"):
+        np.testing.assert_allclose(yhat[:, 1], yhat[:, 0])
+    else:
+        assert not np.array_equal(yhat[:, 1], yhat[:, 0])
+
+
+def test_three_cycle_joins_orders_to_realized_physical_branches():
+    slots = ("hold", "farmer", "herder", "fisher")
+    actual = dict(hold="hold", farmer="herder", herder="fisher", fisher="farmer")
+    population = dict(hold=10, farmer=100, herder=200, fisher=300)
+    assert [population[k] for k in d.source_order(actual, slots)] == [10, 300, 100, 200]
+    with pytest.raises(ValueError, match="bijection"):
+        d.source_order(dict(actual, farmer="fisher"), slots)
+
+
+def test_untrained_output_cells_are_never_scored():
+    from anthropocene_rl.three_graph import transition_predict as s
+
+    run = s.f.Run("graph", "varied", 73, "next")
+    z = np.zeros((6, 7, 4, t.D))
+    blind = s.supported(run, z)
+    z[:, :, 1:] = 1e10
+    np.testing.assert_equal(blind, s.supported(run, z))
+    assert np.isnan(blind[:, :, 1:]).all()
+    assert np.isfinite(blind[:, :, :1]).all()
+    assert np.isfinite(s.supported(s.f.Run("graph", "varied", 73), z)).all()

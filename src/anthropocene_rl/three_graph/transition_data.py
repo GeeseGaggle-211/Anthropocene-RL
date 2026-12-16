@@ -65,6 +65,17 @@ def verify_starts(path, out):
     return result
 
 
+def source_order(names, branches):
+    inverse = {a: b for b, a in names.items()}
+    if (
+        len(inverse) != len(branches)
+        or set(names) != set(branches)
+        or set(inverse) != set(branches)
+    ):
+        raise ValueError("expected a bijection")
+    return [inverse[a] for a in branches]
+
+
 def fields(base, branches, peer):
     """Bind actual joint requests through each owner's independent rotation."""
     orders = {}
@@ -96,9 +107,8 @@ def fields(base, branches, peer):
             if not np.array_equal(values[j], values[i]):
                 raise ValueError("two actor inputs for an identical request")
         orders[int(owner)] = {b: x["orders"][names[b]] for b in branches}
-        inverse = {a: b for b, a in names.items()}
         actor[owner] = dict(
-            x=values, edge=links, hashes=signatures, physical=[inverse[a] for a in branches]
+            x=values, edge=links, hashes=signatures, physical=source_order(names, branches)
         )
     joint = {b: {i: r[b] for i, r in orders.items()} | peer for b in branches}
     if (
