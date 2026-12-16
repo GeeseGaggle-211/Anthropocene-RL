@@ -17,7 +17,7 @@ STYLES = ("fields", "pastoral", "water", "capital", "commons", "merchant")
 LEVELS = (0.06, 0.10, 0.14, 0.18, 0.22, 0.26)
 PROBES = ("Farmer", "Herder", "Fisher", "Gatherer", "cheap", "dear", "suspend", "mixed")
 REPEAT = tuple(f"steady/{i}" for i in range(len(STYLES)))
-HELD = ("hold", *STYLES, *PROBES)
+HELD = ("hold", *STYLES, "steady/2", *PROBES)
 FIT = ("hold", *STYLES, *REPEAT)
 # Style, willingness to pay for food in units of wood, priority list, public work.
 STRATEGIES = {
@@ -363,7 +363,9 @@ def assignment(view, branches):
     return {
         b: group[(group.index(b) + offset) % len(group)] if group else b
         for b in branches
-        for group in [STYLES if b in STYLES else REPEAT if b in REPEAT else ()]
+        for group in [
+            STYLES if b in STYLES else REPEAT if b in REPEAT and "steady/0" in branches else ()
+        ]
     }
 
 
