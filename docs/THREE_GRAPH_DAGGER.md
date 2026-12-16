@@ -1,0 +1,51 @@
+# Expanding economic pretraining with DAgger
+
+Local stability protocol, 16 December 2026. This follows the [transition experiments](THREE_GRAPH_TRANSITION_RESULTS.md). The question is whether adding new trades, labor substitutions, civic priorities and production bundles improves forecasts **and** the use of those forecasts after several decisions. A smaller error on the learner's own examples is insufficient.
+
+## Fixed before looking at new outcomes
+
+Use the [existing simulator and data contracts](THREE_GRAPH_STATE_PREDICTION.md). Freeze the transition study at learner `1bf20e2178a8a2c9b9a31da88bd666fe7458b44a` with simulator `0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2`. Keep the 56 semantic records, sparse relations, coarse public forecast bands, direct 45-output forecasts at 1, 2, 3 and 6 decisions, and separate exact native labels. No new simulator rule, planner override, private input, PPO objective or reward decision. The transformer here is the prior semantic attention comparator.
+
+* Start from new weights. Use optimizer initializations 73 and 79 paired across all four neural encoders. Fit on the old 73 and 79 material **excluding** every 79 Pangaea history and town indices 5, 11, 17, 23, 29 and 35 in each fit seed. Fit scales on continuity within that subset. Preserve map and town sampling at 3 to 1. Old histories include frozen prior controllers. They are shared historical fixtures and their upstream training predates this split.
+* Use the excluded histories as development sentinels. Include fresh rollouts with unfamiliar combinations there. Reserve 83 for an end inspection only, including Archipelagos and the fusion and frontier towns. Its geography, prior histories and labor stress set have been studied before. Neither partition is a blind confirmation set. No seed in 3000–3059, VM, model selection, tuning on local scores or readiness inference.
+* Score the same public candidates independently. Choose the greatest predicted first-step linked population change in standardized coordinates. The opening, unit and transform are shared and monotone for an owner. Resolve exact ties by menu order, continuity first. Keep predictions before clipping. Public labor and prices remain explicit. No intervention sees other simultaneous orders or future supplier changes.
+
+## Three rounds of aggregate supervision
+
+Start with the seven-way varied curriculum (continuity and six different strategies). Refit the repeated single strategy at six strengths for reference. Use the original 768 AdamW updates with batch 16. Then freeze the varied networks at round zero.
+
+Each round uses the current DAgger checkpoint of **each encoder and initialization** to make all of its own subsequent map decisions jointly. Use its decisions for the focal town and a scripted partner for the other. This is pure learner collection (expert mix probability zero). In parallel, produce the same number of starts and scheduled queries with rotating public scripts. Reset to the same original native-prefix saves between rounds. Change curriculum, query rotation and partner regime together across rounds. Within a round they are matched across collectors. Do not interpret a difference between rounds as an isolated effect of the newest skill.
+
+| Wave | Additional bundles available in a rotating six-slot block |
+|---|---|
+| 1 | Source-specific transfers and price or reserve changes |
+| 2 | Also production staffing, gathering and work combinations, and food, herding and fishing alternatives |
+| 3 | Also institutional changes and investment bundles |
+
+Keep continuity and the six old styles on every menu. Use a separate block of six crossed interventions for development and final transfer. All options, including the crossing block, are generated from the actor's current public observation. A missing prerequisite can collapse an alternative into another public order. Report distinct requests. Do not hide rejected orders.
+
+* Fit collection starts at three ages of each of three map worlds and 60 two-town openings. Query up to four owners per map on decisions 2 through 5 and the original town focal owner on decisions 2 and 4, with a deterministic public rotation independent of the model's scores. Retain attrition. Use a fresh decision after at least one actual roll-in.
+* Freeze the entire WEGO joint request, then branch **one owner at a time** over its distinct requests, including the learner's own. Replay the chosen joint exactly. Record native receipts, lineage, calendar and outcomes. The second decision uses a common public continuation *rule* on each branch's own state, including the prescribed partner shift. It never supplies a proposed action at the first decision. Earlier data retain the longer horizons. Missing future labels stay missing. The old simultaneous-style comparisons have different peer actions and never supervise the new expert classification.
+* The expert is the set of population-maximizing requests at one decision, including ties, on a **complete** unilateral menu. This is a finite, hindsight best response to the frozen joint. It supplies labels only. Maximizing the learner forecast gives the policy. Penalize minus log probability mass assigned to the expert set with a softmax temperature of 0.25 standardized units on this same forecast. Deduplicate exact requests first. An all-tie menu contributes zero. Monitor welfare, production and trade separately. A short population target has no authority to set long-run priorities.
+
+## Comparisons and retention checks
+
+Each subsequent wave continues from its own prior weights for 192 updates at a fixed learning rate of 0.0005 with a fresh AdamW optimizer. Batch 16, norm cap 1. Average two equal groups of eight menus with the previous masked state and action-minus-continuity loss. Add 0.05 times the expert loss on the second group for the two expert arms. Use all available rounds in equal expectation for that group. Match the sampled rows for the with and without expert comparison within each source.
+
+| Arm | First group | Second group | Expert |
+|---|---|---|---|
+| Refresh | Old varied | All 13 old scripts including the six versions of steady | No |
+| Scripts | Old varied | New scripted visits | No |
+| Scripts + expert | Old varied | Same scripted visits | Yes |
+| Visited | Old varied | DAgger's recorded visits | No |
+| DAgger | Old varied | Each DAgger learner's own aggregate | Yes |
+
+Visited is a matched replay control. Only DAgger generates its own next training distribution. Refresh matches the number of alternatives and optimization steps, while the available horizons and physical peer interventions differ. Compare against continuity, uniform over distinct orders, fixed strategies, input-blind or action-blind controls, ridge and extra trees on common exogenous data. Keep per-seed results, a GNN and transformer score mean as a descriptive ensemble, and the individual models.
+
+**Pause between rounds.** On fixed development map panels check the first-step standardized effect MAE across observed channels and population missed per 100 opening residents against the menu maximum. Also check towns separately. Flag either metric increasing by more than 5% and more than 0.001 MAE or 0.05 people per 100 versus the prior checkpoint, for any fit. Track training versus development gap on like menus. Check finite values, masks, exact replay, splits, teacher coverage, aliasing and domain concentration before resuming. On any alarm run a prespecified retention diagnostic for all DAgger fits from that wave's starting checkpoint. Give the original data 75% instead of 50% of the loss, keeping the same batches and update count and scaling the expert term with the new data. This sibling never supplies the next roll-in. Log regressions and retain all arms. Fix invalid experiments at the source and repeat affected runs. No replacing a model or choosing a hyperparameter by the score.
+
+## Reading the results
+
+Compare the initial and successive checkpoints on unchanged development data and the frozen endpoints on 83. Separate old menus from new crossed menus, maps from towns and common from learner-generated states. Report standardized state and action effect errors against zero change, regret relative to continuity and the finite expert, error direction on nonzero effects and cases where the best response changes. Inspect the earlier isolated stewardship transfers, and measure whether predictions recover their size. Include seed disagreement and the contribution of large villages. Avoid row-independent uncertainty claims for related villages and histories.
+
+Finally test repeated six-decision public choices on native-prefix map saves and town pairs with supplier changes, including native and simple scripted controls. Report execution failures and completed matched starts, population including descendants, trade, welfare coverage and actual elapsed time. At an equal number of decisions the economic horizon can differ. Policy feedback, partner behavior and births affect later observations. Use paired starts for comparisons. Neither an offline best response nor increased agreement on training visits demonstrates robust closed-loop performance.
