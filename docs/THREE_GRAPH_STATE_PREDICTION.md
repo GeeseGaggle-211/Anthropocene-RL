@@ -471,3 +471,27 @@ The original capital and commons scripts jointly changed the economy and all thr
 * Use the original continuation after the first order. Settle six decisions and, for all openings after decision nine, extend to the first crossings of 100, 300 and 600 years. Check the same six boundary records in both views. Allow censoring and report any refusals. A policy can persist until changed by later orders. There is no promise of sustaining the original civic orientation.
 * Evaluate the frozen narrow and varied predictors. Also run one fixed-budget diagnostic with the **same varied training rows, draws and timing** but replace the six bundles with the six single-policy edits only at native-prefix map openings. Preserve continuity, normalization, all other menus, training settings and paired seeds. Use every original full model and control. Fit by the original public next-state and difference loss. The inspection factorial is absent from the new collector's training menu. Its settings may coincide with an existing request or policy combination, so report that overlap. This substitution trades some economic examples for isolated decisions. Check its cost on the original inspection menus too.
 * In physical units compare centralized minus communal, restricted minus open, and discourage minus encourage. Keep each pair under the original other policies separate from the four pairs under the other two fixed endpoints. Report observed changes, absolute errors against a zero-effect control, directional hits on changed rows, and errors on the whole state in the original standardized units. Focus on stratification, also report effects on fission and population. For a simple additional comparator on each policy use its mean isolated fitting effect at the same opening age and horizon. Never derive a predictor from the simulator's subsequent internal targets. Include simple models and per-initialization data. The inspections share ancestors and one seed. There is no new utility function or deployment inference.
+
+To regenerate the supplementary native panel, use the original saves, matched openings and early calendar paths. For a learner-only run start with the published arrays and the original fitted predictors and forecasts from [the primary refit](#fit-from-archived-panels).
+
+```bash
+# Native collection only
+python -m "$m.transition_civic" "$TX" --probe "$probe"
+python -m "$m.transition_civic_data" "$TX" --out "$out"
+python -m "$m.transition_civic_data" "$TX" --out "$out" --inspection
+
+# Fitting, frozen predictions and matched evaluation
+python -m "$m.transition_civic_fit" fit "$TX" --out "$out"
+python -m "$m.transition_civic_fit" predict "$TX" --out "$out"
+python -m "$m.transition_civic_report" "$TX" --out "$out"
+```
+
+For stratification, absolute changes at least $10^{-7}$ count for direction. Counts of people and fissions must change by at least one. A forecast with magnitude at most $10^{-7}$ earns no directional credit. When comparing signs and absolute errors always require both native endpoints. The original hold need not have neutral civic policies. Each policy has two isolated endpoints and four pairs with the other policies fixed. The factorial average weights each observed pair equally. The detailed scores also preserve all four backgrounds separately. Count the three policy codes in training, then separately count exact matches to complete **public action records with forecasts**. Full native request digests identify duplicate options within a village. These three notions of overlap are distinct.
+
+## How strong is continuity over 600 years?
+
+This check follows the first calendar deployments. Every tested selector had a geometric population ratio above one relative to continuity at 600 years. To judge that reference, use the **same three** young native-prefix inspection saves and the same clock. Keep all 14 selectors frozen. No training, choice of a preferred script or adaptation to individual worlds.
+
+1. Compare with native first, then the same continuation used in training. Separately run native at every turn as the game baseline. Check the opening against the earlier native replay and the first six steps on the uninterrupted path. The latter changes the entire future policy.
+2. Apply each of the 16 named inspection choices to **every** owner at the opening, retaining each owner's scheduled workforce fraction. Use the common rule on later turns. Reuse an original path only when every owner's actual request matches. The six strategies require new executions because the original profiles rotated labels independently across owners. Compare against every fixed program and the expected population if one of these 16 programs were drawn uniformly for the world. That distribution chooses one common program, not independent programs for each village.
+3. Keep the first crossings of all three thresholds, including the elapsed years and accumulated person-year-weighted welfare. Check ledger continuity, count incomplete comparisons and report ratios by world, including negative outcomes. Incomplete paths never become zero people by imputation. The model forecast and the fixed programs have different access to local heterogeneity. These checks cannot identify the sole cause of a performance difference.
