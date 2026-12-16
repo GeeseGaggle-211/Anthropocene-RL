@@ -400,3 +400,38 @@ def test_fixed_request_supplier_response_excludes_new_actions():
     paired = x.difference(y, z, np.array([0]), np.array([1]), "people", np.array([[True, False]]))
     assert paired["active"] == paired["correct"] == 1
     assert paired["size"] == 10
+
+
+def test_public_fit_artifacts_are_paired_and_labels_stay_masked():
+    from anthropocene_rl.three_graph import transition_fit as f
+
+    panel = f.Panel(f.DEFAULT_OUT, False, False)
+    original = panel.data
+    assert set(k.split("-")[0] for k in original["key"]) == {"73", "79"}
+    assert panel.n == 1283 and panel.town.sum() == 72
+    assert not original["switched"].any()
+    small, scale = panel.supervision("narrow")
+    broad, same = panel.supervision("varied")
+    assert small.shape == broad.shape == (1283, 7, 4, 45)
+    np.testing.assert_equal(scale, same)
+    np.testing.assert_equal(small[:, 0], broad[:, 0])
+    assert not np.isnan(small[..., 0]).any()
+    assert np.isnan(broad[..., t.INDEX["produced"]]).any()
+    assert original["years"].min() > 0
+    visits = d.c.read(f.DEFAULT_OUT / "histories.json.gz")
+    inspection = [row for row in visits if row["checked"]]
+    assert len(inspection) == 36
+    assert sum(len(row["log"]) for row in inspection if row["name"] != "native") == 81
+
+
+def test_positive_livestock_fixture_keeps_prepublication_state():
+    from anthropocene_rl.three_graph import transition_cattle as market
+
+    cattle, _ = market.load(market.f.DEFAULT_OUT, False)
+    y = cattle["y"]
+    assert y.shape == (72, 7, 4, t.D)
+    animals = t.INDEX["animalsTraded"]
+    np.testing.assert_array_equal(y[:, :, 0, animals], np.zeros((72, 7)))
+    assert not y[:, market.OPTIONS.index("low"), 1, animals].any()
+    assert (y[:, market.OPTIONS.index("buy"), 1, animals] > 0).all()
+    assert (y[:, market.OPTIONS.index("sell"), 1, animals] > 0).any()
