@@ -70,7 +70,7 @@ def panels():
     }
 
 
-def histories(panel, prediction):
+def histories(panel, prediction=None):
     if "config" not in panel.b:
         return {"all": np.ones(panel.rows, dtype=bool)}
     grid, first, current, surprise = panel.b["config"].T
@@ -78,10 +78,15 @@ def histories(panel, prediction):
     if not len(order) or order[0] == 0:
         raise ValueError("missing paired supplier condition")
     before = order - 1
-    for x in (grid, first, current, panel.b["key"], panel.b["state"], panel.b["request"]):
+    for i, j in zip(order, before, strict=True):
+        np.testing.assert_equal(panel.edges[i].endpoints, panel.edges[j].endpoints)
+        np.testing.assert_equal(panel.edges[i].recipients, panel.edges[j].recipients)
+    fields = ("key", "state", "request", "opening", "scheduled", "hashes")
+    for x in (grid, first, current, *(panel.b[k] for k in fields)):
         np.testing.assert_equal(x[order], x[before])
     np.testing.assert_equal(surprise[before], 0)
-    np.testing.assert_allclose(prediction[order], prediction[before], atol=2e-5, rtol=2e-5)
+    if prediction is not None:
+        np.testing.assert_allclose(prediction[order], prediction[before], atol=2e-5, rtol=2e-5)
     return {
         "steady": (first == current) & (surprise == 0),
         "changed": (first != current) & (surprise == 0),
@@ -89,34 +94,56 @@ def histories(panel, prediction):
     }
 
 
-def measure(panels, predict, scale, compare):
+def comparisons(name, panel):
+    names = list(panel.b["names"])
+    for plus, minus, targets in INTERVENTIONS[name]:
+        for target in targets:
+            yield names.index(plus), names.index(minus), target
+
+
+def differences(name, panel, levels):
+    return np.stack(
+        [
+            levels[:, i, :, t.INDEX[k]] - levels[:, j, :, t.INDEX[k]]
+            for i, j, k in comparisons(name, panel)
+        ],
+        axis=1,
+    )
+
+
+def forecasts(panels, predict, scale):
+    traces = {}
+    for name, q in panels.items():
+        z = g.predict(predict, q)
+        histories(q, z)
+        raw = t.invert(z, q.b["opening"], q.units, scale)
+        traces["mechanics_" + name] = differences(name, q, raw)
+    return traces
+
+
+def measure(panels, traces, compare):
     """Named differences include real zero effects when orders or physical outcomes agree."""
     results = {}
     for name, q in panels.items():
-        z = g.predict(predict, q)
-        groups = histories(q, z)
-        value = q.b["y"]
-        raw = t.invert(z, q.b["opening"], q.units, scale)
-        names = list(q.b["names"])
+        groups = histories(q)
+        actual = differences(name, q, q.b["y"])
+        forecast = traces["mechanics_" + name]
+        if forecast.shape != actual.shape or not np.isfinite(forecast).all():
+            raise ValueError("invalid intervention trace")
         records = []
-        for plus, minus, targets in INTERVENTIONS[name]:
-            i, j = names.index(plus), names.index(minus)
+        for ix, (i, j, target) in enumerate(comparisons(name, q)):
+            tol = 0.005 if target in t.book.WEIGHTED else 1.0
             for group, mask in groups.items():
-                for target in targets:
-                    k = t.INDEX[target]
-                    tol = 0.005 if target in t.book.WEIGHTED else 1.0
-                    for h, horizon in enumerate(d.H):
-                        actual = value[:, i, h, k] - value[:, j, h, k]
-                        delta = raw[:, i, h, k] - raw[:, j, h, k]
-                        records.append(
-                            dict(
-                                history=group,
-                                major=plus,
-                                minor=minus,
-                                target=target,
-                                horizon=horizon,
-                                **compare(actual, delta, mask, tol),
-                            )
+                for h, horizon in enumerate(d.H):
+                    records.append(
+                        dict(
+                            history=group,
+                            major=str(q.b["names"][i]),
+                            minor=str(q.b["names"][j]),
+                            target=target,
+                            horizon=horizon,
+                            **compare(actual[:, ix, h], forecast[:, ix, h], mask, tol),
                         )
+                    )
         results[name] = dict(digest=q.origin, rows=records)
     return results

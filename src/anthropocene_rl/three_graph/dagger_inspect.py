@@ -305,7 +305,8 @@ def inspect(path, panels, rms, run, mechanics):
         records[label] = record
         for k, x in m.trace(panel, rms, z).items():
             arrays[label + "_" + k] = x
-    records["mechanics"] = econ.measure(mechanics, predict, rms, contrast)
+    arrays.update(econ.forecasts(mechanics, predict, rms))
+    records["mechanics"] = econ.measure(mechanics, arrays, contrast)
     return dict(weights=weights, **records), arrays
 
 

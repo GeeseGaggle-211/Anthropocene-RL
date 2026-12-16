@@ -142,32 +142,14 @@ def history(out, through):
     return models
 
 
-def verify_mechanics(records):
-    def zero(x, links):
-        return np.zeros((*x.shape[:2], len(d.H), d.t.D), dtype=np.float32)
-
+def verify_mechanics(records, bundle):
     panels = ins.econ.panels()
-    control = ins.econ.measure(panels, zero, d.scale(d.old("fit")), ins.contrast)
-    require(records["reference-zero-0-0"]["mechanics"] == control, "changed intervention labels")
-    fields = (
-        "history",
-        "major",
-        "minor",
-        "target",
-        "horizon",
-        "n",
-        "active",
-        "zero",
-        "true",
-        "activeZero",
-        "positive",
-    )
-    for row in records.values():
-        for label, baseline in control.items():
-            study = row["mechanics"][label]
-            require(study["digest"] == baseline["digest"], "changed intervention input")
-            for a, b in zip(study["rows"], baseline["rows"], strict=True):
-                require(all(a[k] == b[k] for k in fields), "inconsistent intervention cohort")
+    for i, (name, row) in enumerate(records.items()):
+        scores = {k: v[i] for k, v in bundle.items() if k.startswith("mechanics_")}
+        if name == "reference-zero-0-0":
+            require(all(not a.any() for a in scores.values()), "invalid constant control")
+        expected = ins.econ.measure(panels, scores, ins.contrast)
+        require(expected == row["mechanics"], "wrong intervention scores")
 
 
 def inspect(out):
@@ -184,7 +166,7 @@ def inspect(out):
         for i, row in enumerate(record["records"].values()):
             require(row["inputs"][label] == panel.origin, "different evaluation roots")
             verify_pairs(panel, trace, i, row[label]["metrics"], domains)
-    verify_mechanics(record["records"])
+    verify_mechanics(record["records"], bundle)
     return record["records"]
 
 

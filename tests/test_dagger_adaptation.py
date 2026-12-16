@@ -83,13 +83,21 @@ def test_hidden_reversal_must_match_inputs_and_predictions():
         "state": np.asarray([2, 1, 1]),
         "request": np.asarray([3, 4, 4]),
     }
-    panel = SimpleNamespace(b=observations)
+    for k in ("scheduled", "opening", "hashes"):
+        observations[k] = np.array([1, 2, 2])
+    edges = [study.d.m.local_edges(np.array([[1, 2, 1]])) for i in range(3)]
+    panel = SimpleNamespace(b=observations, edges=edges)
     z = np.asarray([0, 1, 1])
     result = econ.histories(panel, z)
     np.testing.assert_equal(np.stack(list(result.values())), np.eye(3, dtype=bool))
     with pytest.raises(AssertionError):
         econ.histories(panel, np.asarray([0, 1, 2]))
-    panel.b["state"][2] = 0
+    for k in ("scheduled", "state", "opening", "hashes"):
+        panel.b[k][2] += 1
+        with pytest.raises(AssertionError):
+            econ.histories(panel, z)
+        panel.b[k][2] -= 1
+    panel.edges[2].endpoints[0, 0] += 1
     with pytest.raises(AssertionError):
         econ.histories(panel, z)
 
@@ -111,9 +119,49 @@ def test_mechanics_preserve_true_zero_and_missing_target_support():
     def zero(x, links):
         return np.zeros((*x.shape[:2], *rms.shape))
 
-    rows = econ.measure({"production": panel}, zero, rms, ins.contrast)["production"]["rows"]
+    probes = {"production": panel}
+    raw = econ.forecasts(probes, zero, rms)
+    rows = econ.measure(probes, raw, ins.contrast)["production"]["rows"]
     assert len(rows) == 32
     assert all(r["error"] == r["zero"] and r["sign"] == 0 for r in rows)
     record = next(r for r in rows if r["target"] == "people")
     assert record["n"] == panel.rows - 5 and record["active"] == 0
     assert record["error"] == 0 and record["activeMAE"] is None
+
+    # An asymmetric physical effect must keep its orientation, channel and time.
+    target = study.d.t.INDEX["produced"]
+    panel.b["y"][:, 2, 1, target] = 4
+    panel.b["y"][:, 3, 1, target] = 7
+    value = np.zeros_like(panel.b["y"])
+    value[:, 2, 1, target] = 10
+    value[:, 3, 1, target] = 12
+    raw["mechanics_production"] = econ.differences("production", panel, value)
+    row = econ.measure(probes, raw, ins.contrast)["production"]["rows"][1]
+    assert row["target"] == "produced" and row["horizon"] == 2
+    assert row["predicted"] == 2 and row["true"] == 3 and row["error"] == 1
+    assert row["sign"] == panel.rows
+    raw["mechanics_production"][0, 0, 0] = np.nan
+    with pytest.raises(ValueError):
+        econ.measure(probes, raw, ins.contrast)
+
+
+def test_balanced_mix_can_mislead_when_an_order_aliases_continuity():
+    # Always ask for B. On row one it has the same local order as hold.
+    panel = study.d.Panel(
+        dict(
+            hashes=np.asarray([["a", "a"], ["c", "d"]]),
+            names=np.asarray([["hold", "B"]] * 2),
+            key=np.asarray(["73-Towns-1", "73-Towns-2"]),
+            step=np.asarray([2, 2]),
+            opening=np.asarray([[100], [100]]),
+            y=np.asarray([[100, 100], [100, 110]])[:, :, None, None],
+        ),
+        [],
+        "",
+        True,
+    )
+    z = np.asarray([[0, 0], [0, 1]])
+    result = study.strategy(panel, True, z)
+    assert result["shuffled100"] > result["fixedFloor100"] == result["chosen100"] == 0
+    single = study.strategy(panel, True, z, distinct_only=True)
+    assert single["n"] == 1 and single["shuffled100"] == single["chosen100"]

@@ -112,3 +112,8 @@ The following secondary readouts were added during wave-one collection, after th
 
 Use the previously published definition of each comparison. The joint programs also change the neighbors. The supplier and cattle probes hold contemporaneous peers fixed. Compare absolute errors of predicted differences in physical units at 1, 2, 3 and 6 decisions against predicting zero effect. Keep the signed means and score directions separately on effects of at least one unit, or .005 for rates. Keep missing endpoints missing. A predictor must give the same answer before seeing an unannounced reversal. Report whether gains on broad menus carry over to individual interventions.
 
+
+The review of these secondary checks flagged a bias. A single preferred program can collapse into continuity on one opening and be distinct on another. Tie-breaking then makes the chosen names look state-dependent. Report the same comparison on the subset with all 13 requests distinct alongside the full-menu floors. Distinct requests can still have identical effects. The restricted openings themselves can differ in population or available technologies.
+
+For physical-unit errors use the [archived inverse](../src/anthropocene_rl/three_graph/transition_targets.py) with its limits on stocks, flows and rates. This can collapse infeasible predictions into a tie. Action selection still uses the unbounded standardized forecast. Check graph inputs, opening units and predictions on paired unannounced reversals and retain the predicted differences for independent replay.
+

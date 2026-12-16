@@ -37,7 +37,7 @@ def assignment(cost, chosen, start, stages):
     return out
 
 
-def strategy(panel, town, scores):
+def strategy(panel, town, scores, *, distinct_only=False):
     x = panel.b
     valid = panel.valid()
     y = x["y"][:, :, 0, 0]
@@ -46,6 +46,8 @@ def strategy(panel, town, scores):
     choice = np.where(valid, scores, -np.inf).argmax(1)
     _, complete = d.expert(y, valid)
     rows = complete & (panel.town == town)
+    if distinct_only:
+        rows &= valid.all(1)
     if not rows.any():
         return dict(n=0)
     names = x["names"][rows]
@@ -140,10 +142,12 @@ def adaptation_rows(out, through, final):
     for split, collector, panel, runs, scores in choices(out, through, final):
         for run, score in zip(runs, scores, strict=True):
             for town, domain in ((False, "maps"), (True, "towns")):
-                yield dict(
-                    split=split,
-                    collector=collector,
-                    run=run,
-                    domain=domain,
-                    **strategy(panel, town, score),
-                )
+                for label, restrict in (("all", False), ("distinct", True)):
+                    yield dict(
+                        split=split,
+                        collector=collector,
+                        run=run,
+                        domain=domain,
+                        menu=label,
+                        **strategy(panel, town, score, distinct_only=restrict),
+                    )
