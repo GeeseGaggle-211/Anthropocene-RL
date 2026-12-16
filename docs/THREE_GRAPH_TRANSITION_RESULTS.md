@@ -244,6 +244,29 @@ The best of the 17 settled profiles lost to native on **39 of 54** reached state
 
 In the 36 trade-enabled town pairs the varied networks, ridge and trees all identified the direction of the incoming food difference at settlement two for all 36. Matching **which** of the two actions produced the whole state was harder. The GNN matched 87.5% and the transformer 81.2% on this two-choice test with 50% uniform credit. By six decisions those rates were 57.6% and 60.4% with a steady supplier and 50.0% for both after the switch.
 
+### Does a quote stand in for an entire strategy?
+
+To separate these effects we took continuity and the six varied programs, then [exchanged only their ordinary trade valuations](THREE_GRAPH_STATE_PREDICTION.md#breaking-the-link-between-a-strategy-and-its-prices). All 3,528 joint branches (72 histories × 49 combinations) completed both decisions. On maps we rotated prices across the orders of all villages, preserving the historical joint order on the diagonal. In towns we changed just the buyer's terms. Four map openings offered no distinct price schedules. We retained them. The [audit](../evidence/three-graph-elder/opportunity/transitions/cross-panel.json.gz) records all original and altered requests by hash. On identical inputs the [check](../src/anthropocene_rl/three_graph/transition_cross_report.py#L117-L123) verifies numerical agreement before copying the historical score to avoid a different winner due only to batching.
+
+At decision one, **every one of 34,482 map comparisons and 1,512 town comparisons had exactly the same population, food production and incoming food as its original program**. A model should be able to ignore price for these three immediate outputs while keeping it available for other predictions. Among the seven original programs the actual mean absolute differences from continuity on maps were 51.12 residents and 5,366 food produced.
+
+The first two error columns measure the absolute effect the model attributed to repricing an otherwise fixed program. Next we compared the seven original options to those same seven with the local continuity quote on each. A different predicted winner need not change the population. The fourth column counts the fraction of **all openings** where the new winner changed the realized population. The final column uses regret against the best of these seven. The two payoff tables at this horizon are identical.
+
+| Varied predictor, maps | False residents | False food produced | Winner changed | Population changed | Regret, original → common quote |
+|---|---:|---:|---:|---:|---:|
+| Flat | 2.62 | 859 | 8.6% | 3.5% | 48.25 → 48.99 |
+| GNN | 2.66 | 1,417 | 21.8% | 10.9% | 34.13 → 39.69 |
+| Transformer | 3.52 | 1,517 | 28.3% | 10.7% | 44.95 → 42.69 |
+| Graph + flat | 1.66 | 762 | 8.5% | 4.4% | 39.43 → 39.89 |
+| Attention mean | 1.40 | 1,071 | 14.1% | 5.8% | 33.94 → 33.84 |
+| Ridge | 10.11 | 1,925 | 12.3% | 6.6% | 31.33 → 34.05 |
+| Extra trees | 13.07 | 1,360 | 35.5% | 16.1% | 45.79 → 43.89 |
+| Continuity on ties | 0 | 0 | 0 | 0 | 33.44 → 33.44 |
+
+Under one-strategy training, the GNN and transformer switched winners on 11.6% and 16.6% respectively but had higher original-menu regrets of 82.04 and 57.77. Under varied training the two GNN fits switched on 223 and 135 openings. The two transformers switched on 273 and 192. The absolute realized change averaged 13.20 and 7.49 residents over all map openings respectively, with both gains and losses. The failure is real even where average regret improves. These scores compare local rankings from the joint profiles. The common local quote need not imply a common quote among peers.
+
+**At the second decision, prices start to matter.** On maps, 6,549 price changes moved incoming food by at least one unit. The average absolute change on those cases was 319.79 food units. The varied GNN and transformer had errors of 320.18 and 317.90 and identified 52% and 60% of signs. In the paired towns, 1,377 changes met the threshold with a mean magnitude of 28.34. Errors there were 20.23 and 20.70, and both identified 93.5% of signs. The narrow versions had errors of 27.96 and 28.03 on the towns. The [complete comparison](../evidence/three-graph-elder/opportunity/transitions/cross-scores.json.gz) also scores changes in population and production. This is evidence for teaching **when** a submitted quote can affect a given outcome. It would be a mistake to drop the price inputs.
+
 ### When can the buyer know?
 
 The supplier either continues or changes its schedule in its **second submission**. The buyer sees no advance signal. The supplier's second order changes deliveries at settlement three. At the original observation, identical buyer inputs lead to different three-step incoming food totals on all 576 pairs. With both histories equally likely, the [minimum possible mean absolute error](../evidence/three-graph-elder/opportunity/transitions/unannounced.json) for one shared estimate was 26.91 units at three steps and 97.82 at six. At six the minimum population regret from having to choose one action for both histories averaged .18 people. These are bounds for this constructed pair distribution.

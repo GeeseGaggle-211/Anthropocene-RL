@@ -162,10 +162,23 @@ def price_differences(grid):
 def summary(y, z, amount):
     registered = z[:, Q, Q, 0]
     common = z[:, :, 0, 0]
+    # Compare the two chosen programs against a single payoff table. This
+    # separates a ranking change from later effects of the new terms themselves.
+    a, b = registered.argmax(1), common.argmax(1)
+    row = np.arange(len(y))
+    delta = y[row, b, b, 0] - y[row, a, a, 0]
+    valid = np.isfinite(delta)
     result = dict(
         original=scoring.ranking(y[:, Q, Q, 0], registered),
         neutral=scoring.ranking(y[:, :, 0, 0], common),
-        choiceChanged=int((np.argmax(registered, axis=1) != np.argmax(common, axis=1)).sum()),
+        choiceChanged=int((a != b).sum()),
+        atOriginalTerms=dict(
+            observed=int(valid.sum()),
+            gains=int((delta > 0).sum()),
+            losses=int((delta < 0).sum()),
+            absolute=scoring.mean(abs(delta)),
+            signed=scoring.mean(delta),
+        ),
         observations=len(y),
     )
     for i, field in enumerate(FIELDS):
