@@ -184,12 +184,19 @@ def materialize(path, out, held):
     outlook = np.full((*b["y"].shape[:2], len(BANDS), 2), np.nan)
     seen = np.zeros(len(i), bool)
     inputs = {}
+    original_menus = {
+        entry["key"]: entry["source"]
+        for entry in c.read(out / (study.name(held) + ".json.gz"))["openings"]
+    }
     for key in np.unique(original.data["key"][i]):
         folder = path / "services" / key
         src = folder / "observed.npz"
         meta = c.read(folder / "observed.json.gz")
         start = c.read(path / "crafts" / key / "metadata.json.gz")
-        if meta["sha256"] != d.digest(src) or meta["menu"] != start["digest"]:
+        claimed = start.pop("digest")
+        if meta["sha256"] != d.digest(src) or not (
+            meta["menu"] == claimed == original_menus[key] == w.pc.signature(start)
+        ):
             raise ValueError("different exposure")
         inputs[str(key)] = meta
         with np.load(src, allow_pickle=False) as archive:

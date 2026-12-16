@@ -37,6 +37,8 @@ def fields(y, z):
         result[k] = dict(
             observed=int(ok.sum()),
             level=score.mean(np.abs(truth - estimate)),
+            tripleObserved=int(ok[:, TRIPLE].sum()),
+            tripleLevel=score.mean(np.abs(truth[:, TRIPLE] - estimate[:, TRIPLE])),
             actual=score.mean(truth),
             predicted=score.mean(estimate[ok]),
             triple=step,
@@ -60,9 +62,15 @@ def evaluate(y, z, units, keep):
                 n=int(np.isfinite(x).sum()), error=score.mean(abs(x - e)), zero=score.mean(abs(x))
             )
 
+        novel = [j for j, k in enumerate(data.FIELDS) if k != "housing"]
+        middle = np.abs(a[:, TRIPLE] - b[:, TRIPLE])
         result.append(
             dict(
                 level=score.mean(np.abs(a - b)),
+                tripleObserved=int(np.isfinite(middle).sum()),
+                tripleLevel=score.mean(middle),
+                otherObserved=int(np.isfinite(middle[:, novel]).sum()),
+                otherLevel=score.mean(middle[:, novel]),
                 effect=contrast(slice(1, None), slice(0, 1)),
                 triple=contrast(TRIPLE, 0),
                 addMaterials=contrast(TRIPLE, PARENT),
@@ -108,7 +116,16 @@ def rows(results):
     for name, records in results.items():
         for cohort, values in records.items():
             for h, item in zip(c.HORIZONS, values, strict=True):
-                row = dict(model=name, cohort=cohort, horizon=h, level=item["level"])
+                row = dict(
+                    model=name,
+                    cohort=cohort,
+                    horizon=h,
+                    level=item["level"],
+                    tripleLevel=item["tripleLevel"],
+                    tripleObserved=item["tripleObserved"],
+                    otherLevel=item["otherLevel"],
+                    otherObserved=item["otherObserved"],
+                )
                 for key in ("effect", "triple", "addMaterials"):
                     row.update({key + "_" + field: x for field, x in item[key].items()})
                 for key in (
@@ -121,9 +138,13 @@ def rows(results):
                     "productionYears",
                 ):
                     q = item["fields"][key]
-                    row[key + "_mae"] = q["level"]
-                    row[key + "_triple"] = q["triple"]["error"]
-                    row[key + "_addMaterials"] = q["addMaterials"]["error"]
+                    prefix = {"Housing": "housingOutput", "housing": "housingCoverage"}.get(
+                        key, key
+                    )
+                    row[prefix + "_mae"] = q["level"]
+                    row[prefix + "_tripleLevel"] = q["tripleLevel"]
+                    row[prefix + "_triple"] = q["triple"]["error"]
+                    row[prefix + "_addMaterials"] = q["addMaterials"]["error"]
                 yield row
 
 

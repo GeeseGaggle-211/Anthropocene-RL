@@ -382,7 +382,9 @@ The first experiment changes the opening action and then gives control to the co
 
 ### Same sequences, different forecasters
 
-These nine scripts include the six sustained styles along with continuity, the middle adaptive rule and rotation. Each computes new legal orders from each new observation. Both curricula predict every script's next transition against the same reference. First and later denote decision one versus decisions two through six. The first column of comparisons has 1,791 owner decisions and the later one has 9,381. Removing all later orders unchanged from continuity leaves 8,254 comparisons. The last column scores population direction on the 2,906 material responses among those changed orders.
+These nine scripts include the six sustained styles along with continuity, the middle adaptive rule and rotation. Each computes new legal orders from each new observation. Both curricula predict every script's next transition against the same reference. First and later denote decision one versus decisions two through six. The first column of comparisons has 1,791 owner decisions and the later one has 9,381. Removing later orders whose **local** request was unchanged from continuity leaves 8,254 comparisons. The last column scores population direction on the 2,906 material responses among those changed orders.
+
+Other villages can change what happens at home. In the 1,127 later comparisons with identical local orders, the joint intervention produced 13 material population gains and four losses. The models cannot see simultaneous peer orders.
 
 | Predictor | State error, first → later | Effect error, first → later | Effect error, later changed only | Population sign, later changed only |
 |---|---:|---:|---:|---:|
@@ -403,7 +405,7 @@ Among the 2,906 later changes to population, 2,157 were losses. Always predictin
 
 For every controller use its own forecast on its own sequence. The table gives the expected and actual **one-step** population difference in people per owner relative to reissuing joint continuity from the same state. Each selector maximizes its next population forecast with continuity available. The average estimated gain is therefore nonnegative by construction. The realized gains can have either sign. The first decision always covers the same 199 owners. The later counts reflect each controller's subsequent states.
 
-| Varied selector | First predicted | First realized | Later predicted | Later realized | Later owners | Improved / worsened |
+| Varied selector | First predicted | First realized | Later predicted | Later realized | Later owner decisions | Improved / worsened |
 |---|---:|---:|---:|---:|---:|---:|
 | Flat | +43.60 | +20.83 | +12.67 | −6.25 | 1,036 | 179 / 119 |
 | GNN | +14.35 | +8.88 | +4.75 | −0.68 | 1,025 | 94 / 52 |
@@ -431,7 +433,9 @@ Before using native takeover as a continuation policy, define an explicit rule f
 
 I replayed all 162 original trajectories for [production receipts](../evidence/three-graph-elder/opportunity/transitions/crafts-flows.json.gz) and [service measurements](../evidence/three-graph-elder/opportunity/transitions/crafts-services.csv). The largest population shortfall occurred on the three youngest starts, where residents had little clothing and housing. On the very first decision, native allocated enough labor for 1,503 **recorded** worker-years of extraction and 4,793 of production per world on average. The manual continuity rule had zero and 20. The original varied GNN also had zero and 20. The transformer had 140 and 19.
 
-The table covers the same three young worlds under six decisions of repeated play. Population is the total across worlds. Work columns sum observed worker-years across decisions and average over the three worlds. Nutrition, clothing, housing and annual mortality from exposure are resident-weighted public readings at the sixth boundary. Each row uses the 16-choice menu for the learned selectors.
+The table covers the same three young worlds under six decisions of repeated play. Population is the total across worlds. Work columns sum observed worker-years across decisions and average over the three worlds. Nutrition, clothing, housing and annual mortality from exposure use the public readings at the sixth boundary, weighted by closing linked residents. Each learned selector uses the 16-choice menu.
+
+These local readings describe the **preceding interval**. The simulator [records experienced welfare](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/GenerationalEconomy.cs#L1327-L1330), including average housing coverage. [Local exposure mortality](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/GenerationalEconomy.cs#L1624-L1632) divides exposure deaths by person-years in each local service pool. Averaging those rates by closing residents can differ from pooling deaths and person-years.
 
 | Controller | Population | Extraction | Production | Nutrition | Clothing | Housing | Exposure per year |
 |---|---:|---:|---:|---:|---:|---:|---:|
