@@ -631,8 +631,62 @@ The ceiling changed 532 local orders, priority changed 779 and the combination c
 
 Both encoders learned something about the value of the change, even though their production training never included this quantity rule. Compared with the original varied models, first-step population regret fell from 9.14 to 5.38 for the GNN and 10.56 to 4.79 for the transformer. The forecasts understated both fixed output retained and relief of unmet need. On the 472 changed cases with both service readings, mean housing coverage improved by .085. The GNN predicted .025 and the transformer .034. On the 779 orders where moving the jobs forward after imposing the ceiling changed the request, population fell 86.0 on average. Those models predicted losses of 46.3 and 61.0.
 
-A uniform rule was strong on the first decision. Regret for the full order, priority, ceiling and both was 80.30, 92.29, **2.41** and 84.05 respectively. Applying the ceiling matched the best offered population at 656 openings including ties. Simply maximizing the midpoint of the public assembly forecast scored 74.44. At decision six, these five regrets were 147.74, 145.57, 118.24, 137.01 and 144.24. The low first-step regret of an attention model alone would overstate how much it understood about this chain.
+Applying the same rule throughout the panel was effective at the first decision. Regret for the full order, priority, ceiling and both was 80.30, 92.29, **2.41** and 84.05 respectively. Applying the ceiling matched the best offered population at 656 openings including ties. Simply maximizing the midpoint of the public assembly forecast scored 74.44. At decision six, these five regrets were 147.74, 145.57, 118.24, 137.01 and 144.24. The low first-step regret of an attention model alone would overstate how much it understood about this chain.
 
 The simulator's projected fixed assembly output range contained the receipt at 93.4%, 91.3%, 87.4% and 93.6% of 817 paired readings respectively. The full order produced positive fixed assembly on just 34 of 821 openings. Containment alone can therefore be misleading. The ceiling-only midpoint had 20.57 units of MAE. These bands describe **gross output**. The long-horizon models forecast [closing fixed housing](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/ElderObservation.cs#L357) and coverage. The [scores](../evidence/three-graph-elder/opportunity/transitions/housing-scores.json.gz) keep all three separate.
 
 An archive check caught a reference mismatch during analysis. The quantity experiment scores changes relative to the full production order. The production models encode changes relative to **continuity**. We restored that feature reference and reran all forecasts, verifying the continuity and full-program columns against the earlier archive. The failed run supplied no reported results.
+
+## Do the 45 predictions contain enough about work and services?
+
+We recovered extra measurements from the same 624 production branches. The [replay](THREE_GRAPH_STATE_PREDICTION.md#can-the-frozen-forecasts-explain-work-and-household-services) checked the actual orders and transition ledgers at every step, with 401,826 observed fitting values and 311,475 inspection values. Outputs and worker-years accumulate from the intervention. Household measures describe the most recent interval. We credit a daughter to the founder, exclude a flow once the required public records become incomplete and exclude an incomplete service reading at its own endpoint. No-plan observations have missing previews.
+
+We trained a fixed ridge regression on the original fitting histories to predict these receipts from each model's **frozen outputs**. It saw all four forecasts and differences from continuity. No readout had seen a three-way submission as a labeled production program. For comparison we ran the same procedure on random initializations, plus direct predictors with the public inputs, including extra trees. The [57 checks](../evidence/three-graph-elder/opportunity/transitions/services-scores.json.gz) use the same held-out actions. They test what a linear readout can recover from the forecast vector. The hidden activations may carry additional information.
+
+* **Level** scores only the unseen three-way program for the 613 distinct openings. It averages the 11 extra targets after excluding housing coverage, which is already trained directly. The targets include gross production, extraction and worker-years, clothing coverage and annual exposure mortality. There are 6,619 and 6,672 observed values at the two dates.
+* **Effect** compares the three-way program with continuity, using all 12 targets (7,158 and 7,176 pairs). **Add materials** holds staffing and work orders present (7,161 and 7,188 pairs). The entries below are absolute errors in inverse hyperbolic sine coordinates after clipping predictions to physical bounds. The scales differ from the main 45-target scores.
+* Each cell shows **first → sixth**. A smaller later error on a flow can partly reflect the larger scaling denominator, which uses scheduled time and the number of decisions. The preview features include the eight band endpoints, presence and [the normalized difference between projected output and demand](../src/anthropocene_rl/three_graph/transition_records.py#L545-L553). They include public estimates of household services.
+
+| Features available to the readout | Level | Effect | Add materials |
+|---|---:|---:|---:|
+| Constant | .979 → .640 | 1.146 → .559 | .906 → .405 |
+| Current state only | .886 → .500 | 1.146 → .559 | .906 → .405 |
+| Preview features only | .289 → .391 | .309 → .380 | .259 → .290 |
+| State and request without previews | .437 → .411 | .444 → .378 | .384 → .283 |
+| All public inputs, ridge | **.234** → .413 | **.250** → .364 | **.218** → .281 |
+| All public inputs, extra trees | .411 → .385 | .402 → .386 | .347 → .282 |
+| Untrained GNN outputs | .404 → .410 | .441 → .397 | .379 → .292 |
+| Untrained transformer outputs | .377 → .402 | .418 → .395 | .345 → .284 |
+| One-strategy GNN outputs | .459 → .413 | .466 → .402 | .402 → .289 |
+| One-strategy transformer outputs | .449 → .410 | .467 → .404 | .391 → .290 |
+| Varied GNN outputs | .439 → .414 | .437 → .398 | .375 → .293 |
+| Varied transformer outputs | .458 → .412 | .475 → .408 | .403 → .295 |
+| Production-exposed flat outputs | .424 → .412 | .429 → .398 | .383 → .299 |
+| Production-exposed GNN outputs | .449 → .398 | .457 → .390 | .397 → .285 |
+| Production-exposed transformer outputs | .444 → .406 | .459 → .393 | .393 → .285 |
+| Production-exposed graph + flat outputs | .435 → .400 | .449 → .395 | .391 → .289 |
+| Production-exposed attention mean | .440 → .395 | .450 → .387 | .390 → .283 |
+| Production-exposed ridge outputs | .372 → .445 | .380 → .420 | .302 → .310 |
+| Production-exposed tree outputs | .569 → .429 | .578 → .415 | .501 → .305 |
+
+**Forecasting the original targets can discard details needed for another task.** Both random attention encoders provided a better basis for reading out the 11 omitted first-step targets than their trained counterparts in both paired initializations. These random outputs still have a trained readout. In addition, the public regression has access to many more features, and the trained predictors saw different subsets of the fitting histories. This test does not establish why the difference arose. By decision six the advantage of full public inputs for estimating levels was gone.
+
+In physical units on the triple, first-step extraction errors were 446 worker-years for direct public ridge, 973 from the production-exposed GNN forecasts and 936 from the transformer. For cloth, the errors were 199, 235 and 212 units. Clothing coverage errors were .133, .154 and .175 on 551 complete readings. There were 613 complete physical outputs for these jobs. The [readout table](../evidence/three-graph-elder/opportunity/transitions/services.csv) also includes the other openings and horizons.
+
+### How reliable was the public projection itself?
+
+Across 4,904 first-step orders (613 openings × eight programs) we can compare projected gross output with actual public receipts. This includes repeated consequences of an unchanged decision component. An output range can contain zero frequently on a rare job. A zero upper bound is a miss whenever the simulator produces a positive amount.
+
+| Good | Positive outputs | Positive with a zero upper bound | Inside range | Midpoint MAE | Predicting zero MAE |
+|---|---:|---:|---:|---:|---:|
+| Stone | 3,584 | 0 | 100% | 103.0 | 536.5 |
+| Clay | 1,964 | 0 | 97.6% | 51.2 | 195.6 |
+| Wood | 3,096 | 0 | 100% | 101.0 | 533.2 |
+| Hand tools | 1,829 | 26 | 97.6% | 24.3 | 108.1 |
+| Cloth | 2,817 | 1,679 | 63.6% | 288.5 | 382.9 |
+| Housing material | 2,104 | 33 | 96.2% | 23.4 | 114.6 |
+| Fixed assembly | 699 | 7 | 95.6% | 8.1 | 7.9 |
+
+The missed cloth totaled **67.9% of all cloth volume** on this panel. Of the 1,679 misses, 1,644 produced at least one unit and 1,661 also showed a projected shortfall of plant food. On 1,627 misses with measured nutrition, 1,471 reached .99 or higher. The [public estimate](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/ElderOutlook.cs#L108-L117) approximates gathering and farming from local observations, [reserves meals](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/ElderOutlook.cs#L151-L159) and then [checks inputs](https://github.com/GeeseGaggle-211/Anthropocene/blob/0f021ff6fd07cb8116f4e0afaa704ad0ffe7efa2/Assets/_Anthropocene/Simulation/ElderOutlook.cs#L248-L278), including plant food for cloth. The association is consistent with an upstream food estimate limiting forecast fabric production. It does not establish the binding constraint in every case.
+
+This is a concrete reason to supervise gross receipts and forecast errors alongside future stocks, preserve direct access to the public inputs and never treat a projected zero as an action mask. The experiment made no change to the native forecast.

@@ -158,6 +158,29 @@ def weights(previous, stage, run):
     ]
 
 
+def cloth_misses(panel, keep):
+    """Post hoc association of missing cloth with a projected shortfall of plants."""
+    actual = panel.y[keep, :, 0, data.IX["Cloth"]]
+    upper = panel.bands[keep, :, data.BANDS.index("Cloth"), 1]
+    paired = np.isfinite(actual) & np.isfinite(upper)
+    missing = paired & (upper == 0) & (actual > 0)
+    # asinh preserves both zero and the sign of the projected shortfall.
+    plant = panel.orders[keep, :, f.r.IX["PlantFood"], f.r.ORDER :]
+    gap = (plant[..., 8] > 0) & (plant[..., 5] > 0)
+    nutrition = panel.payload["y"][keep, :, 0, study.t.INDEX["nutrition"]]
+    total = actual[paired].sum()
+    return dict(
+        n=int(paired.sum()),
+        missed=int(missing.sum()),
+        units=float(actual[missing].sum()),
+        share=float(actual[missing].sum() / total) if total else None,
+        atLeastOne=int((missing & (actual >= 1)).sum()),
+        projectedPlantGap=int((gap & missing).sum()),
+        withNutrition=int((missing & np.isfinite(nutrition)).sum()),
+        fed=int((missing & (nutrition >= 0.99)).sum()),
+    )
+
+
 def run(path, out):
     train = study.Panel(out, False)
     test = study.Panel(out, True)
@@ -205,6 +228,9 @@ def run(path, out):
             fitSupport=np.isfinite(train.y).sum((0, 1)).tolist(),
             inspectionSupport=np.isfinite(test.y).sum((0, 1)).tolist(),
             bands={key: direct(test, keep) for key, keep in masks.items() if keep.any()},
+            clothMisses={
+                key: cloth_misses(test, keep) for key, keep in masks.items() if keep.any()
+            },
             results=results,
         ),
     )

@@ -150,6 +150,13 @@ def signature(train, test, source, stage, run):
     return w.pc.signature([train.sha, test.sha, source, code(), stage, run.name])
 
 
+def regression_features(x, method):
+    # sklearn trees compare float32 feature values with double-precision
+    # thresholds. Match the original tree control at both fit and replay.
+    dtype = np.float32 if method == "trees" else np.float64
+    return np.asarray(x, dtype=dtype)
+
+
 def stage_fit(path, out, part, parts):
     f.setup()
     train, test = Panel(out, False), Panel(out, True)
@@ -171,9 +178,8 @@ def stage_fit(path, out, part, parts):
         method = (
             run.kind if stage == CONTROL and run.kind in ("mean", "blind", "trees") else "ridge"
         )
-        # Identical masks and fit rows for every estimator. Cast before feature scaling.
-        model, count = ctl.estimate(a.astype(np.float64), goal, coeff, method, run.seed)
-        z = ctl.predict(model, b.astype(np.float64))
+        model, count = ctl.estimate(regression_features(a, method), goal, coeff, method, run.seed)
+        z = ctl.predict(model, regression_features(b, method))
         if not np.isfinite(z).all() or z.shape != test.y.shape:
             raise ValueError("bad readout")
         np.savez_compressed(
