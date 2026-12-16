@@ -435,3 +435,63 @@ def test_positive_livestock_fixture_keeps_prepublication_state():
     assert not y[:, market.OPTIONS.index("low"), 1, animals].any()
     assert (y[:, market.OPTIONS.index("buy"), 1, animals] > 0).all()
     assert (y[:, market.OPTIONS.index("sell"), 1, animals] > 0).any()
+
+
+def test_payroll_contrasts_require_same_positive_budget_and_donor():
+    from anthropocene_rl.three_graph import transition_reversals as rev
+
+    people = np.zeros((5, 3, len(r.ROLES)), dtype=int)
+    farmer, fisher, other, donor = [
+        r.ROLES.index(k) for k in ("Farmer", "Fisher", "Herder", "Gatherer")
+    ]
+    people[:, :, donor] = people[:, :, other] = 5
+    people[:4, 1, donor] -= 3
+    people[:4, 1, farmer] += 3
+    people[0, 2, donor] -= 3
+    people[1, 2, other] -= 3
+    people[:2, 2, fisher] += 3
+    people[2, 2, donor] -= 2
+    people[2, 2, fisher] += 2
+    people[3, 2, donor] -= 3
+    people[3, 2, other] += 3
+    result = rev.comparable(people, (1, "Farmer"), (2, "Fisher"))
+    np.testing.assert_equal(result, [True, False, False, False, False])
+
+
+def test_constant_ranking_can_look_correct_while_missing_reversals():
+    from anthropocene_rl.three_graph import transition_reversals as rev
+
+    real = np.array([[4.0, -3], [-4.0, 2], [3.0, 2], [np.nan, 2], [0.9, np.nan]])
+    a, b = rev.metrics(real, np.ones_like(real), 1)
+    assert a["n"] == 4 and a["correct"] == 2
+    assert a["auc"] == a["balanced"] == 0.5
+    assert a["fixed"] == a["regret"] == 1.0
+    assert b["reversal"] == {"n": 2, "both": 0}
+    assert b["stable"] == {"n": 1, "both": 1}
+    z, _ = rev.metrics(real, np.zeros_like(real), 1)
+    assert z["ties"] == 3 and z["balanced"] == 0 and z["auc"] == 0.5
+    assert z["regret"] == pytest.approx(11.9 / 8)
+    correct, both = rev.metrics(real, np.nan_to_num(real), 1)
+    assert correct["auc"] == correct["balanced"] == 1
+    assert both["reversal"]["both"] == 2
+    assert rev.metrics(real[:0], real[:0], 1)[0]["auc"] is None
+    assert rev.auc(np.array([2, 3]), np.array([1, 2])) == 0.875
+
+
+def test_prior_archive_is_losslessly_reindexed_around_the_old_reference():
+    from anthropocene_rl.three_graph import transition_transfer as legacy
+
+    with np.load(legacy.f.DEFAULT_OUT.parent / "preview.npz", allow_pickle=False) as archive:
+        panel = {k: archive[k] for k in ("sizes", "slots", "menu")}
+    with np.load(legacy.f.DEFAULT_OUT / "prior-inputs.npz", allow_pickle=False) as archive:
+        raw = dict(archive)
+    rows = []
+    for x, links, ids in legacy.inputs(panel, raw):
+        rows.extend(ids.ravel())
+        assert len(links) == len(x)
+        np.testing.assert_equal(x[:, 0, :, r.INPUT :], 0)
+        np.testing.assert_equal(x[:, :, :, r.STATIC : r.INPUT], raw["request"][ids])
+    assert sorted(rows) == list(range(10424))
+    y = np.array([0.2, 0.5, 0.9])
+    scores = np.array([1.0, -1.0, 1.0])
+    assert legacy.rank(y, scores, 0.7) == pytest.approx([0.55, 0.35, -0.15, 2, 0.5])
