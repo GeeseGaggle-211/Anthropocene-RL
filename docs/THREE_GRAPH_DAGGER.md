@@ -142,3 +142,24 @@ The first collection is identical by construction and counts once. Own starts fr
 
 For a lower-is-better metric write $D,V,O,R$ for DAgger, Visited, Own and Relabel. Compare adding the set loss within source ($D-V$, $R-O$), changing to the DAgger generator within loss ($V-O$, $D-R$) and their interaction $(D-V)-(R-O)$. In wave two the generator comparison within a loss starts from identical weights. In wave three it includes accumulated feedback and training divergence. Changing the collector can change states, other owners' orders, menu availability and survival. This comparison measures the whole distribution change. This factorial provides no additional independent seeds and cannot select a treatment.
 
+
+### Separate coverage check for livestock exchange
+
+Added during the original wave-two collection after auditing training support. The restricted historical menu had no animal trades in 1,038 openings. In 2,376 wave-one menus no order produced a live-animal trade within two decisions. The first scripted wave-two block also had none. Renewing an explicit high cattle bid with traction against a consenting seller in all 60 fit towns produced deliveries in 60 at decision two and traction in five at decision three. This check uses a new exogenous collection and does not change any main learner, branch or inspection fixture. It tests a missing example type and **does not** train a new reward.
+
+Use the same 60, 12 and 36 town split. The [buyer and seller](../src/anthropocene_rl/three_graph/transition_cattle.py) have bilateral cattle policies. Keep all native limits. Alternate initial asks over a balanced ordering of town keys. Submit a high bid requesting draft work for the first two decisions, a medium bid with draft on the third, then high with draft. Against each start keep the seller's ask fixed or switch to the other ask beginning on decision three. The scenario chooses terms exogenously. The predictor never gets the schedule or current simultaneous ask.
+
+| Split | Three bids, food per animal | Two asks |
+|---|---|---|
+| Fit | 100, 170, 230 | 150, 190 |
+| Development | 115, 168, 210 | 155, 180 |
+| Inspection | 105, 173, 215 | 160, 185 |
+
+At decisions 1, 3 and 4 freeze peers, vary the buyer and use the common public continuation rule on each side for the second label. Keep the renewed path separate from the label for a single order. Query the identical first opening once per town, then both paths at decisions three and four. Check identical outcomes up to the switch, identical public inputs and forecasts at the switch, and native replay on all queried commitments. Preserve any refusals or flag a broken fixture. Report actual support through two decisions before fitting and keep the distinction between an acquisition and later use of animals already on hand.
+
+Each visit holds continuity and the six core styles in common. Replace the other six programs (the usual donor or price block) with the three bids, each with and without draft. Score all 19 slots together at evaluation. This estimates the effect of changing the available **examples** on the same cattle-exposed openings. Both curricula see actual herds and previous deliveries. New split grids vary both sides together. They cannot isolate generalization to one side alone.
+
+Train both versions from each original varied initialization with the same 192-update forecast objective, sampling and step size as Scripts-1. Keep the same 144 scripted wave-one map visits and the same 300 town visits per version. Weight the first date twice in the town sampling library so that each date gets one third in expectation. Keep the original 3-to-1 map-to-town balance. Match forecasts by architecture, initialization and draw. Exercise the fixed development monitors against the varied parents. If either set of fits triggers an alarm, report a 75% retention sibling for every neural fit in this check. Keep all results and never change the main roll-in. Also fit the simple controls on both exposure sets.
+
+On paired local histories inspect high versus low bids and middle versus low bids without draft, then high with versus without draft. Report differences in animal trades, herd, traction, food, production and people at both horizons. Use the same physical inversion as the other probes. Count active effects separately, with $10^{-6}$ tolerance on work and one unit on the other quantities. Keep traders with zero deliveries. Closing food is affected by many activities and cannot identify the payment on a sale. This exercise cannot demonstrate the profit from a multi-decision acquisition strategy.
+
