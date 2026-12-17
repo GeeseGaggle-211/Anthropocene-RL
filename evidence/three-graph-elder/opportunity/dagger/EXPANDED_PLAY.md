@@ -1,0 +1,28 @@
+# Reopening production choices during repeated play
+
+## Why follow up?
+
+A short public menu can hide an important control problem. On the [scripted inspection panel](visits/inspection/rotation-0.npz) 55 of 144 map openings offered a Cloth request and none offered AnimalFabric. All 13 proposals on a given opening made the **same** textile requests. Of the 48 early-map openings, just three offered Cloth. On the [wider development menu](union/dev.npz), 14 of 16 early-map openings offered Cloth versus zero with the original 13. We also saw strong differences in the value of new production choices on individual decisions.
+
+[Continuity](../../../../src/anthropocene_rl/three_graph/service_collect.py#L70-L107) requests a repeat of previously realized production adjusted for turn duration. The [six base strategies](../../../../src/anthropocene_rl/three_graph/transition_policies.py#L23-L53) and [six crossed proposals](../../../../src/anthropocene_rl/three_graph/dagger_policies.py#L164-L181) do not add textile work. A village can therefore lose its last textile request. Changing labor can still affect output. Production for export can occur independently. The signed requests and actual deliveries are different evidence.
+
+This is an exploratory follow-up specified **after** seeing the original [13-way play](https://github.com/GeeseGaggle-211/Anthropocene-RL/commit/d5ed87e), the wider unilateral development exercise and the textile support counts. We have started replaying original trajectories to read public service reports and replacing individual decisions with the native planner. We have not played the wider menus. Neither this exercise nor those replays may change any learner, scoring function, original result, reward or gate. All results use seed 83 again. No blind inference, model selection or fitness claim is appropriate.
+
+## Matched comparisons
+
+Use the same [frozen checkpoints](fits.json.gz), [public inputs and selector](../../../../src/anthropocene_rl/three_graph/dagger_live.py) and six-decision starts. Compare the 104 individual neural policies, 26 descriptive within-seed GNN and transformer means, two ridge and four Extra Trees controls on every map, with native, original scripts and continuity as references. Keep the changing and fixed quote history pairs as a separate transfer check. Each owner controlled by a selector, including new owners, gets the expanded menu. Supplier orders follow the unchanged rule. Prefixes are identical until at least one owner changes its request.
+
+| Width | Options in tie order |
+|---|---|
+| 13 | The archived continuity, six economic styles and six crossed proposals. |
+| 19 | Append `staff`, `materials`, `staff-materials`, `work`, `materials-work` and `all-three` from the [production block](../../../../src/anthropocene_rl/three_graph/dagger_policies.py#L181-L210). |
+| 49 | Append donors, prices, subsistence, institutions and investment, in that order. Same programs as the earlier union exercise. Production comes first among additions here to keep the first 19 fixed. |
+
+The [production options](../../../../src/anthropocene_rl/three_graph/transition_crafts.py#L71-L147) can raise staffing to role floors, allocate available workers to visible inputs and raise or initiate work requests. They touch many activities. The experiment measures the effect of a different **deployment menu**, including changed partners and subsequent states. It cannot isolate the benefit of textiles, attribution to a single owner, an effect of width alone or the value of retraining.
+
+1. Regenerate every block from each new public observation. Require common core request hashes. Preserve the original scoring batch by evaluating 13 at a time, always in the original owner order with the seven core options first. Keep the first occurrence of each exact request digest across the menu and the earliest maximum among distinct requests. Distinct requests that share features remain separate. Verify the original selector's choices on common histories. Any first divergence must involve a newly available order. Check for numerical or alias exceptions explicitly. No second attempt after a refusal.
+2. Also run each of the eight staffing, materials and work combinations as a fixed rule on the maps. Include `staff-work` here even though it is outside the expanded selector menu. Reproduce continuity as a check. These references adapt their requests to public conditions. They may change all owners at once.
+3. Use the same native batch submission, audit of submitted labor, calendar, lineage accounting, welfare and food-flow masks as the original histories. Bind the build, opening, width, order, generating weights and joint decisions. Compare choices at slots 13–18 separately from 19–48. Record work requests, positive output and public nutrition, housing and clothing reports. Exclude founding daughters from experienced-rate means and report coverage.
+4. Report matched differences for 19 against 13, 49 against 19 and 49 against 13, both equal starts and pooled by initial population. Separate the three opening ages and the two town partner regimes. Keep each architecture and initialization, simpler baselines, ensembles, failures, actual time, splits, trades and extinction. Compare with the existing native histories. Paired supplier starts share a prefix and maps of different ages share a world. None are independent replication of an optimizer run.
+
+In case of resource pressure, finish the original feedback and native replay obligations first, then all nine map starts before town pairs. Keep any incomplete cohorts visible and separate. No outcome-based stopping or early selection.

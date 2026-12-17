@@ -4,7 +4,7 @@
 
 This is a follow-up to the [DAgger protocol](../../../../docs/THREE_GRAPH_DAGGER.md). We specified it after the original held-out menus, [six-decision tests](live.csv) and their [frozen results](https://github.com/GeeseGaggle-211/Anthropocene-RL/commit/d5ed87e). The feedback replays had already started. None of the substitutions below had run, and we had not scored the feedback panels. The comparison is exploratory. The data cannot train or select a new policy.
 
-The native planner ended ahead of every individual neural policy on all nine matched map starts. On scripted visits, adding first-step winner labels reduced the immediate miss in seven of eight fits but lowered final population in all eight. A full-policy comparison includes different partners, descendants and future states. Here we ask a narrower question. **For this owner and this simultaneous joint decision, how often could even perfect ranking of the 13 orders reach the outcome of giving that owner back to the native planner?**
+The native planner ended ahead of every individual neural policy on all nine matched map starts. On scripted visits, adding first-step winner labels reduced the immediate miss in seven of eight fits but lowered the mean closing-to-opening population ratio across equally weighted map starts in all eight. Summing people reverses that comparison for one pair. A full-policy comparison includes different partners, descendants and future states. Here we ask a narrower question. **For this owner and this simultaneous joint decision, how often could even perfect ranking of the 13 orders reach the outcome of giving that owner back to the native planner?**
 
 ## Matched substitutions
 
