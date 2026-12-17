@@ -163,3 +163,6 @@ Train both versions from each original varied initialization with the same 192-u
 
 On paired local histories inspect high versus low bids and middle versus low bids without draft, then high with versus without draft. Report differences in animal trades, herd, traction, food, production and people at both horizons. Use the same physical inversion as the other probes. Count active effects separately, with $10^{-6}$ tolerance on work and one unit on the other quantities. Keep traders with zero deliveries. Closing food is affected by many activities and cannot identify the payment on a sale. This exercise cannot demonstrate the profit from a multi-decision acquisition strategy.
 
+
+For this comparison the 3-to-1 ratio refers to menus sampled. Withdrawing a redundant proposal can change the number of valid cells in the aggregate neural loss. Report that count by date and curriculum. Simple controls give each menu equal mass within stratum. Record the differences between the high, middle and low bid effects under repriced and fixed histories. In the evaluation summary each recorded menu counts once, so dates 1, 3 and 4 enter in proportions 1:2:2. Report the dates separately. Mark exact repeats of the public state, requests and links after the change. A later date alone does not ensure that the buyer can see the new terms.
+

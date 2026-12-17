@@ -9,6 +9,7 @@ import numpy as np
 
 from . import dagger_feedback as replay
 from . import dagger_gradients as gradients
+from . import dagger_market_fit as market
 
 ins, live, audit = replay.ins, replay.live, replay.audit
 b, c, d, f, g, m = ins.b, ins.c, ins.d, ins.f, ins.g, ins.m
@@ -259,6 +260,7 @@ def main():
                 norm = controls["neural"][run]["trace"][0][-1]
                 stamp = models[run]["stamp"]
                 gradients.validate(record["gradients"], stamp["parent"], stamp, norm)
+        market.verify(args.out, check=verify_pairs)
         results = inspect(args.out)
         for job in ins.tickets((args.out / "monitor" / f"retention-{ins.FINAL}.json.gz").exists()):
             weights = []

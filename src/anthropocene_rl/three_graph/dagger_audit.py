@@ -78,10 +78,10 @@ def trajectory(panel, entries, split, source, wave, *, feedback=False):
     return dict(starts=len(entries), completed=completed, **counts, errors=refused)
 
 
-def verify(panel, source, policy):
+def verify(panel, source, policy, *, width=M):
     x = panel.b
     if (
-        panel.arms != M
+        panel.arms != width
         or not np.array_equal(np.isfinite(x["y"][..., 0]), x["length"][:, :, None] >= np.array(d.H))
         or not np.array_equal(np.isfinite(x["years"]), np.isfinite(x["y"][..., 0]))
     ):

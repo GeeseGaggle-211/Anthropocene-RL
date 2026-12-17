@@ -63,3 +63,18 @@ def test_paired_future_supplier_schedules(client, name):
     for row in paired:
         out = live.endpoint(row)
         assert out["complete"] and out["six"] and out["lived"] > 0
+
+
+def test_renewed_bids_reproduce_the_first_market_fixture(client):
+    import numpy as np
+
+    from anthropocene_rl.three_graph import dagger_market as market
+
+    job, position = market.towns(Path(os.environ["TX"]), "fit")[0]
+    info, rows = market.collect(client, job, "fit", position)
+    q = market.load(d.DEFAULT_OUT, "fit")
+    assert info["key"] == q.b["key"][0]
+    for ix, sample in enumerate(rows):
+        for k in ("joint", "state", "request", "labels", "hashes", "opening", "y", "years"):
+            np.testing.assert_equal(sample[k], q.b[k][ix])
+        np.testing.assert_equal(d.m.local_edges(sample["edge"]).endpoints, q.edges[ix].endpoints)
