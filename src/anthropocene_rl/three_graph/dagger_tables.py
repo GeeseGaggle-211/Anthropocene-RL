@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import math
 from collections import defaultdict
 from pathlib import Path
 
@@ -46,6 +47,23 @@ def write(file, rows):
         out.writeheader()
         out.writerow(head)
         out.writerows(it)
+
+
+def verify_rows(file, rows):
+    """Match evidence columns, order, masks and numerical values after the CSV round trip."""
+    with file.open(newline="", encoding="utf-8") as stream:
+        for index, (actual, expected) in enumerate(
+            zip(csv.DictReader(stream), rows, strict=True), 2
+        ):
+            if list(actual) != list(expected):
+                raise ValueError(f"different columns in {file}")
+            for k, v in expected.items():
+                if isinstance(v, float):
+                    same = math.isclose(float(actual[k]), v, rel_tol=1e-8, abs_tol=1e-9)
+                else:
+                    same = actual[k] == ("" if v is None else str(v))
+                if not same:
+                    raise ValueError(f"different value for {file}, row {index}, {k}")
 
 
 def model(run):

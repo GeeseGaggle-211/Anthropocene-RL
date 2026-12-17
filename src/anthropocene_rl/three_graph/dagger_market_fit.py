@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import csv
 from pathlib import Path
 
 import numpy as np
@@ -421,16 +420,7 @@ def verify(out, final=True, check=None):
         if check is not None:
             for i, stats in enumerate(observed["results"].values()):
                 check(q, scores, i, stats, groups(q))
-        with (folder / (split + ".csv")).open(newline="") as fp:
-            for actual, expected in zip(
-                csv.DictReader(fp), score_rows(q, records, scores["delta"]), strict=True
-            ):
-                for k, v in expected.items():
-                    if isinstance(v, float):
-                        if not np.isclose(float(actual[k]), v, rtol=1e-8, atol=1e-9):
-                            raise ValueError("changed economic prediction metric")
-                    elif actual[k] != ("" if v is None else str(v)):
-                        raise ValueError("changed market evidence")
+        tables.verify_rows(folder / (split + ".csv"), score_rows(q, records, scores["delta"]))
         print("verified market forecasts", split, q.rows)
 
 

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import csv
 from pathlib import Path
 
 import numpy as np
@@ -259,14 +258,7 @@ def verify(out, results):
         ("effects", impacts(panel, data)),
         ("errors", errors(info)),
     ):
-        with (folder / (label + ".csv")).open(newline="") as stream:
-            for actual, expected in zip(csv.DictReader(stream), lines, strict=True):
-                for k, v in expected.items():
-                    if isinstance(v, float):
-                        if not np.isclose(float(actual[k]), v, rtol=1e-8, atol=1e-9):
-                            raise ValueError("different union metrics")
-                    elif actual[k] != ("" if v is None else str(v)):
-                        raise ValueError("different comparison")
+        tables.verify_rows(folder / (label + ".csv"), lines)
     print("verified joint menu", panel.rows, len(info))
 
 

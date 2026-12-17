@@ -10,6 +10,7 @@ import numpy as np
 from . import dagger_feedback as replay
 from . import dagger_gradients as gradients
 from . import dagger_market_fit as market
+from . import dagger_market_readout as readout
 from . import dagger_union_eval as union
 
 ins, live, audit = replay.ins, replay.live, replay.audit
@@ -262,6 +263,7 @@ def main():
                 stamp = models[run]["stamp"]
                 gradients.validate(record["gradients"], stamp["parent"], stamp, norm)
         market.verify(args.out, check=verify_pairs)
+        readout.verify(args.out)
         results = inspect(args.out)
         union.verify(args.out, results)
         for job in ins.tickets((args.out / "monitor" / f"retention-{ins.FINAL}.json.gz").exists()):
