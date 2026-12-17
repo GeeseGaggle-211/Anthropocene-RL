@@ -164,9 +164,7 @@ def verify_mechanics(records, bundle):
 def inspect(out):
     panel_map = ins.panels(out)
     record = c.read(out / "inspection.json.gz")
-    require(record["sha256"] == d.f.data.digest(out / "inspection.npz"), "changed inspection trace")
-    bundle = d.read_array(out / "inspection.npz")
-    require(list(bundle["runs"]) == list(record["records"]), "different comparison list")
+    bundle = ins.read_traces(out, record)
     for label, panel in panel_map.items():
         trace = {
             k.removeprefix(label + "_"): v for k, v in bundle.items() if k.startswith(label + "_")

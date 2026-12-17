@@ -286,3 +286,35 @@ def test_live_collector_contrasts_pair_completions_before_weighting(monkeypatch,
     outcomes = list(tables.live_comparisons(tmp_path))
     assert len(outcomes) == 2 * len(d.KINDS) * len(d.f.SEEDS)
     assert all(r["n"] == 1 and r["own"] == 21 and r["interaction"] == -9 for r in outcomes)
+
+
+def test_inspection_traces_require_the_same_model_order_and_bytes(tmp_path):
+    models = ["a", "b"]
+    rows = {field[0] + "value": np.arange(4).reshape(2, 2) for field in ins.FILES.values()}
+    info = dict(records=dict.fromkeys(models), sha256=ins.save_traces(tmp_path, models, rows))
+    restored = ins.read_traces(tmp_path, info)
+    assert set(restored) == set(rows)
+    for key, x in rows.items():
+        np.testing.assert_equal(x, restored[key])
+    with pytest.raises(ValueError, match="inconsistent predictors"):
+        ins.read_traces(tmp_path, dict(info, records=dict.fromkeys(reversed(models))))
+    (tmp_path / "inspection-old.npz").write_bytes(b"changed")
+    with pytest.raises(ValueError, match="changed inspection"):
+        ins.read_traces(tmp_path, info)
+
+
+def test_transfer_rows_name_actual_generator_separately_from_scoring_pair(monkeypatch, tmp_path):
+    from anthropocene_rl.three_graph import dagger_tables as tables
+
+    cohort = {"maps": {"1": dict(n=2)}}
+    doc = {
+        "flat-73": dict(
+            checks={
+                "own-flat-73-2": dict(panels={"rotation": cohort, "visited": cohort, "own": cohort})
+            }
+        )
+    }
+    monkeypatch.setattr(tables.c, "read", lambda file: doc)
+    results = list(tables.incoming(tmp_path, 1))
+    assert [r["collector"] for r in results] == ["rotation", "flat-73", "own-flat-73"]
+    assert all(row["pair"] == "flat-73" for row in results)

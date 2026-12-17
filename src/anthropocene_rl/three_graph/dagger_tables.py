@@ -90,13 +90,50 @@ def development(out, through):
                     yield row
 
 
+def alarms(out, through):
+    for stage in stages(out, through):
+        if not stage["wave"]:
+            continue
+        for label, names in (
+            ("original", (*d.ARMS, d.RETAIN)),
+            ("additional", (*d.OTHER_SOURCE, d.OWN_RETAIN)),
+        ):
+            subset = {k for k in stage["records"] if k.split("-")[0] in names}
+            if not subset:
+                continue
+            signals = [q for q in stage["alarms"] if q["run"] in subset]
+            yield dict(
+                wave=stage["wave"],
+                retention=stage["retain"],
+                group=label,
+                models=len(subset),
+                flagged=len({q["run"] for q in signals}),
+                alarms=len(signals),
+                **{
+                    f"{p}_{s}_{k}": sum(
+                        (q["panel"], q["domain"], q["metric"]) == (p, s, k) for q in signals
+                    )
+                    for p in g.PANELS
+                    for s in g.DOMAINS
+                    for k in g.FLOORS
+                },
+            )
+
+
 def incoming(out, through):
     for wave in range(1, through + 1):
         data = c.read(out / f"monitor/visits-{wave}.json.gz")
         for source, record in data.items():
             for name, run in record["checks"].items():
                 for panel, groups in run["panels"].items():
-                    yield from metric_rows(panel, name, groups, collector=source, incoming=wave)
+                    collector = {
+                        "rotation": "rotation",
+                        "visited": source,
+                        "own": d.MIRROR + source,
+                    }[panel]
+                    yield from metric_rows(
+                        panel, name, groups, pair=source, collector=collector, incoming=wave
+                    )
 
 
 def frozen(out):
@@ -290,6 +327,7 @@ def main():
     write(root / "adaptation.csv", adaptation.adaptation_rows(root, wave, final))
     write(root / "teacher.csv", adaptation.teacher_rows(root, wave, final))
     if wave:
+        write(root / "alarms.csv", alarms(root, wave))
         write(root / "transfer.csv", incoming(root, wave))
         write(root / "gradients.csv", gradients.rows(root, wave))
     if wave >= 2:

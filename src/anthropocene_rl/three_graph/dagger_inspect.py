@@ -308,6 +308,42 @@ def inspect(path, panels, rms, run, mechanics):
     return dict(weights=weights, **records), arrays
 
 
+FILES = {
+    "inspection.npz": ("cross_", "questions"),
+    "inspection-old.npz": ("old_",),
+    "inspection-labor.npz": ("labor_",),
+    "inspection-mechanics.npz": ("mechanics_",),
+}
+
+
+def save_traces(out, runs, arrays):
+    """Keep large inspection panels independently readable, in identical predictor order."""
+    hashes = {}
+    left = set(arrays)
+    for file, prefixes in FILES.items():
+        subset = {k: v for k, v in arrays.items() if k.startswith(prefixes)}
+        if not subset or any(len(a) != len(runs) for a in subset.values()):
+            raise ValueError("incomplete predictor trace")
+        d.save_array(out / file, runs=runs, **subset)
+        left.difference_update(subset)
+        hashes[file] = d.f.data.digest(out / file)
+    if left:
+        raise ValueError("unexpected trace")
+    return hashes
+
+
+def read_traces(out, record):
+    merged = {}
+    for file in FILES:
+        if record["sha256"][file] != d.f.data.digest(out / file):
+            raise ValueError("changed inspection trace")
+        part = d.read_array(out / file)
+        if list(part.pop("runs")) != list(record["records"]) or set(merged).intersection(part):
+            raise ValueError("inconsistent predictors")
+        merged.update(part)
+    return merged
+
+
 def execute(path, out, retain, part, parts, publish):
     if not publish:
         fixed = panels(out)
@@ -347,10 +383,10 @@ def execute(path, out, retain, part, parts, publish):
             with np.load(path / "inspection" / (run + ".npz"), allow_pickle=False) as store:
                 rows.append(store[name])
         arrays[name] = np.stack(rows)
-    d.save_array(out / "inspection.npz", runs=runs, **arrays)
+    hashes = save_traces(out, runs, arrays)
     c.dump(
         out / "inspection.json.gz",
-        dict(sha256=d.f.data.digest(out / "inspection.npz"), records=reports),
+        dict(sha256=hashes, records=reports),
     )
 
 
