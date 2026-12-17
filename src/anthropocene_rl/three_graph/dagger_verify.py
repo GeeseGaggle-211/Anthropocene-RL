@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
+from . import dagger_coast as coast
 from . import dagger_feedback as replay
 from . import dagger_gradients as gradients
 from . import dagger_market_fit as market
@@ -266,6 +267,7 @@ def main():
         readout.verify(args.out)
         results = inspect(args.out)
         union.verify(args.out, results)
+        coast.verify(args.out)
         for job in ins.tickets((args.out / "monitor" / f"retention-{ins.FINAL}.json.gz").exists()):
             weights = []
             for member in job.members:
