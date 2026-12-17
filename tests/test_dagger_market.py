@@ -84,3 +84,24 @@ def test_unselected_refusal_does_not_change_the_committed_prefix():
     assert refused[0]["events"]
     other[1]["state"] = "changed"
     assert market.committed(refused) != market.committed(other)
+
+
+def test_orientation_keeps_both_directions_and_preserves_hidden_error_floor():
+    panel = market.load(d.DEFAULT_OUT, "dev")
+    z = np.zeros_like(study.differences(panel, panel.b["y"]))
+    z[4::5, 1, 1, 0] = np.where(panel.b["ask"][4::5] > panel.b["ask"][2::5], 3, -3)
+    values = {
+        x["stage"]: x
+        for x in study.metrics(panel, z)
+        if x["target"] == "animalsTraded" and x["major"] == "bid-mid" and x["horizon"] == 2
+    }
+    assert values["repriced-minus-fixed-4"]["predicted"] == 0
+    assert values["higher-minus-lower-4"]["predicted"] == 3
+    assert values["repriced-minus-fixed-3"]["zero"] == values["higher-minus-lower-3"]["zero"]
+    assert values["switch"]["error"] >= values["higher-minus-lower-3"]["zero"] / 2
+
+
+def test_changed_development_inputs_cannot_trigger_retention(tmp_path, monkeypatch):
+    monkeypatch.setattr(study.g, "references", lambda out: ({}, None, {"cross": "different"}))
+    with pytest.raises(ValueError, match="market development inputs"):
+        study.guard(tmp_path, d.DEFAULT_OUT, False)

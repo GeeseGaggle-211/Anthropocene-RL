@@ -213,7 +213,7 @@ def validate(out, metadata, retain):
 
 
 def guard(path, out, retain):
-    panels, rms, _ = g.references(out)
+    panels, rms, inputs = g.references(out)
     parents = c.read(out / "monitor/wave-0.json.gz")["records"]
     records = {}
     alarms = []
@@ -221,6 +221,8 @@ def guard(path, out, retain):
         if kind not in d.KINDS:
             continue
         previous = parents[f.Run(kind, seed, BASE, 0).name]
+        if previous["stamp"]["inputs"] != inputs:
+            raise ValueError("different market development inputs")
         for style in market.STYLES:
             key = name(style, kind, seed, retain)
             predict, meta = predictor(path, style, kind, seed, retain, rms)
@@ -234,7 +236,7 @@ def guard(path, out, retain):
             records[key] = dict(sha256=meta["sha256"], stats=stats)
     c.dump(
         out / "market" / ("retention.json.gz" if retain else "guard.json.gz"),
-        dict(alarms=alarms, records=records),
+        dict(inputs=inputs, alarms=alarms, records=records),
     )
     print(
         len(records), "market comparisons", len(alarms), "flags on", len({a["run"] for a in alarms})
@@ -289,6 +291,19 @@ def metrics(panel, delta):
                             **ins.contrast(left, right, np.ones(len(left), bool), tol),
                         )
                     )
+                    # A signed mean across balanced upward and downward changes can cancel.
+                    direction = np.where(low[treated], -1.0, 1.0)
+                    if not np.array_equal(low[treated], ~low[fixed]):
+                        raise ValueError("seller asks did not cross")
+                    result.append(
+                        dict(
+                            stage=f"higher-minus-lower-{date}",
+                            **common,
+                            **ins.contrast(
+                                left * direction, right * direction, np.ones(len(left), bool), tol
+                            ),
+                        )
+                    )
     return result
 
 
@@ -306,6 +321,7 @@ def repeated(panel):
         for i in range(4, panel.rows, 5)
         if all(np.array_equal(panel.b[k][i], panel.b[k][i - 2]) for k in ("state", "request"))
         and np.array_equal(panel.edges[i].endpoints, panel.edges[i - 2].endpoints)
+        and np.array_equal(panel.edges[i].recipients, panel.edges[i - 2].recipients)
     ]
 
 
@@ -372,6 +388,9 @@ def verify(out, final=True, check=None):
         raise ValueError("incomplete cattle controls")
     for heavy in [False, True] if flagged else [False]:
         doc = c.read(folder / "retention.json.gz") if heavy else guardreport
+        inputs = g.references(out)[2]
+        if doc["inputs"] != inputs or any(v["stamp"]["inputs"] != inputs for v in prior.values()):
+            raise ValueError("different market development inputs")
         ledger = []
         for kind, seed in jobs(heavy):
             if kind not in d.KINDS:
