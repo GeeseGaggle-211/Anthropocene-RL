@@ -1,5 +1,7 @@
 # What the Elder learned about competing resources
 
+The [three-wave curriculum](THREE_GRAPH_DAGGER_RESULTS.md) compares scripted visits, learner visits and the cost of adding immediate-population labels. [Development](THREE_GRAPH_DAGGER_DEVELOPMENT.md) covers regressions and retention checks. [Repeated play](THREE_GRAPH_DAGGER_PLAY.md) follows the same policies and native planner through six consecutive decisions. The [reproduction guide](../evidence/three-graph-elder/opportunity/dagger/README.md) explains the archived labels, forecasts and execution records.
+
 The [next-state study](THREE_GRAPH_TRANSITION_RESULTS.md) tests learning from varied economic strategies, changing trade partners and combinations of production decisions. It follows descendants across physical years and checks predictions in repeated play.
 
 See [what public forecasts teach the Elder](THREE_GRAPH_FORECAST_RESULTS.md)
