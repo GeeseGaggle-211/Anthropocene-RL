@@ -282,7 +282,7 @@ def query_all(client, root, state, parents, orders, nonce, origins, market, choi
         client.drop(snap)
 
 
-def collect(client, job, wave, predictor, *, feedback=False):
+def collect(client, job, wave, predictor, *, feedback=False, extend=None):
     key, info, addr, prior = job
     focal = info["focal"]
     root, initial = c.load_save(client, info, addr, prior)
@@ -315,6 +315,10 @@ def collect(client, job, wave, predictor, *, feedback=False):
             info["index"],
             owners,
         )
+        if extend is not None:
+            if predictor is not None or wave or d.partition(key) != "dev":
+                raise ValueError("expansion only on scripted development visits")
+            choices = {i: extend(client, root, i, views[i], q) for i, q in choices.items()}
         nonce = f"agg/{key}/{wave}/{turn}"
         record = dict(
             turn=turn, group=group, actors=actors, owners=owners, joint=SIGN(orders), events=[]
