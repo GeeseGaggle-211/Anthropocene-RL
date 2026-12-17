@@ -124,3 +124,21 @@ The first flat and graph fits triggered development alarms. This motivated a tra
 
 Report the ratio between weighted expert and supervised gradient norms and their cosine. Also compare the old forecast gradient with the combined gradient, before norm clipping, AdamW or parameter changes. An opposing direction can increase the old loss under a small plain gradient step. The ratios do not describe the size of the AdamW step. The alternative coefficients on this common parent describe local sensitivities, since the replay arms start from other weights after wave one.
 
+
+### Exploratory completion of the feedback comparison
+
+**Timing.** Added 17 December, after committing [all wave-one evidence](https://github.com/GeeseGaggle-211/Anthropocene-RL/commit/93bcd17) and starting the original wave-two collection. No new wave-two fits, supplementary trajectories or final inspection scores had been produced. Wave one triggered 82 primary-program alarms on 44 of 56 fits. DAgger's mean first-decision miss per 100 on crossed development maps rose from 4.19 to 5.09. Visited reached 3.46. On the DAgger training visits themselves the miss fell from 4.61 to 1.07. The 75% retention check gave 4.93 on the development maps. These results motivated a question about the comparison itself. Only the population teacher was determining where the learners went, so Visited did not test the consequences of the forecast-only learners' own choices.
+
+**Add the other data source.** Keep every original condition, save, schedule, seed, target, step count, gradient coefficient, guard and decision rule. The two diagonal cells below generate data for their respective rows. Each cell scores orders on its first population forecast. The two cells off the diagonal use recorded visits. No blending, new weights in the objective, or local selection.
+
+| Who makes the joint decisions? | Forecast supervision | Forecast plus population set supervision |
+|---|---|---|
+| DAgger | Visited | DAgger |
+| Forecast-only learner | Own | Relabel |
+
+The first collection is identical by construction and counts once. Own starts from Visited-1. Relabel starts from DAgger-1. The extra wave-two joint trajectories use Visited-1. The extra wave-three trajectories use Own-2. Continue both new fits from their respective second checkpoints. For each initialization and encoder combine exactly the shared first collection with that row's subsequent collections. Match query scheduling, peer regimes, old draws, new draws and target masks within rows, binding each input to the actual generator. Compare weight identities across rows within each column at the wave-two fork.
+
+**Validation.** Use the same pause thresholds against each added fit's actual parent. Record the original seven arms' flags and the two additional arms' flags separately in the report. Any flag still triggers the earlier DAgger retention diagnostic for all encoders and seeds. In waves two and three it also triggers Own75, the corresponding 75% old-data sibling of Own on the same visits from the same parent. Both outcomes are diagnostic only. Keep the original transfer fingerprints defined relative to earlier scripts and the same source. For Own compare to the shared first wave, earlier scripts and earlier Own visits. Report repeated play on all four cells, including the changing suppliers. Also generate end-inspection menus on Own trajectories, with the same limits and replay checks as for DAgger. Score all four cells within every trajectory source.
+
+For a lower-is-better metric write $D,V,O,R$ for DAgger, Visited, Own and Relabel. Compare adding the set loss within source ($D-V$, $R-O$), changing to the DAgger generator within loss ($V-O$, $D-R$) and their interaction $(D-V)-(R-O)$. In wave two the generator comparison within a loss starts from identical weights. In wave three it includes accumulated feedback and training divergence. Changing the collector can change states, other owners' orders, menu availability and survival. It is a distribution change, not an isolated effect of one type of observation. This factorial provides no additional independent seeds and cannot select a treatment.
+
