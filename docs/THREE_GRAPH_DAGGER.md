@@ -193,3 +193,10 @@ Specified after committing fit and development results at [068e98b](https://gith
 
 Independent review also requested a consistent sign for price changes. Retain changed-minus-fixed and add higher-minus-lower on each pair. For the paired buyer effect at the unannounced switch, a shared prediction $p$ must satisfy $(|y_1-p|+|y_2-p|)/2 \ge |y_1-y_2|/2$. The mean of this bound is half of the paired zero-difference error over jointly observed cases. Apply it at later dates only for pairs whose actor inputs still agree.
 
+
+### Auditing two expensive coastal choices
+
+Exploratory reconstruction after [wave two](https://github.com/GeeseGaggle-211/Anthropocene-RL/commit/22b9edb). The second GNN initialization chose the crossed coastal program on development rows 34 and 37. Both belong to owner 14 in the same age-51 Pangaea start, at decisions two and three. They account for 5,411 of its 6,270 missed people on the 48 map queries. Neither endpoint involved a split. These cases were selected by the observed loss. They cannot estimate its frequency.
+
+On each original frozen joint reproduce all 13 scores' **native labels** without rerunning or updating any network. Compare continuity, adding tool requests alone, moving the same stewards to fishing without the tools, and the complete coastal order. Also replace the steward donor with the same number of farmers in both staffing cases, keeping fishing claims, tool requests and every other field fixed. Require balanced labor, matching non-assignment fields, exact replay of the scripted commitment, identical original label hashes and full reporting of refusals. Use the first-step native ledger to compare harvest, coverage, births, deaths, splits and linked population. Report a difference in signed requests and outcomes. Do not attribute an entire effect to one intermediate rate. This audit never enters a loss or changes later data.
+
