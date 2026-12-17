@@ -18,6 +18,13 @@ SCRIPTS = "rotation"
 SOURCES = (SCRIPTS, *(f"{k}-{s}" for s in d.f.SEEDS for k in d.KINDS))
 
 
+ADDITIONAL = tuple(d.MIRROR + name for name in SOURCES[1:])
+
+
+def sources(wave):
+    return SOURCES + ADDITIONAL if wave in (2, 3) else SOURCES
+
+
 def jobs(path, split):
     for key, record, addr, prior in c.starts(path):
         if prior in ("native", None) and d.partition(key) == split:
@@ -25,7 +32,7 @@ def jobs(path, split):
 
 
 def validate(source, wave, split):
-    if split not in d.SPLITS or source not in SOURCES:
+    if split not in d.SPLITS or source not in sources(wave):
         raise ValueError("unregistered source")
     if split == "fit":
         if wave not in d.WAVES:

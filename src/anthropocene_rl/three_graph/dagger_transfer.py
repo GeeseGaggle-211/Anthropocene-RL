@@ -122,13 +122,23 @@ def inspect_guard(out, wave, retain):
 def assess(path, out, wave, kind, seed, retain, base, scale):
     """Forecast the same visits from each fit, both before and after seeing the wave."""
     source = f"{kind}-{seed}"
-    panels = {k: f.aggregate(path, out, k, wave) for k in (source, b.SCRIPTS)}
+    panels = {k: f.aggregate(path, out, k, wave) for k in f.incoming(source, wave)}
     seen = set(identities(base))
+    primary, alternative = set(), set()
     for old in range(1, wave):
-        for key in panels:
-            seen.update(identities(f.aggregate(path, out, key, old)))
-    cohorts = {k: subsets(q, seen) for k, q in panels.items()}
-    runs = [f.Run(kind, seed, arm, wave) for arm in (*d.ARMS, *([d.RETAIN] if retain else []))]
+        for key in f.incoming(source, old):
+            data = f.aggregate(path, out, key, old)
+            if old == 1 or key == b.SCRIPTS:
+                seen.update(identities(data))
+            elif key == source:
+                primary.update(identities(data))
+            else:
+                alternative.update(identities(data))
+    cohorts = {
+        k: subsets(q, seen | (alternative if k.startswith(d.MIRROR) else primary))
+        for k, q in panels.items()
+    }
+    runs = [f.Run(kind, seed, arm, wave) for arm in d.all_arms(wave, retain)]
     unique = list(dict.fromkeys([r.parent for r in runs] + runs))
     output = {}
     for run in unique:
@@ -141,10 +151,12 @@ def assess(path, out, wave, kind, seed, retain, base, scale):
         measurements = {}
         for key, q in panels.items():
             z = g.predict(score, q)
-            if key == source and run == f.generator(source, wave):
+            if key != b.SCRIPTS and run == f.generator(key, wave):
                 np.testing.assert_allclose(z[:, :, 0, 0], q.b["scores"], rtol=2e-5, atol=2e-5)
             estimates = m.summarize(q, scale, z, cohorts[key], horizons=(1, 2))
-            measurements["visited" if key == source else "rotation"] = estimates
+            measurements[
+                {source: "visited", b.SCRIPTS: "rotation", d.MIRROR + source: "own"}[key]
+            ] = estimates
         output[run.name] = dict(weight=info["sha256"], panels=measurements)
     local = gradients.probe(path, out, wave, kind, seed, base, scale)
     return dict(sources={k: q.origin for k, q in panels.items()}, checks=output, gradients=local)
@@ -176,11 +188,12 @@ def publish(path, out, wave, retain):
             if (f.Run(kind, seed, d.RETAIN, wave).name in data["checks"]) != retain:
                 raise ValueError("unmatched retention study")
             expected = {
-                source: f.aggregate(path, out, source, wave).origin for source in (key, b.SCRIPTS)
+                source: f.aggregate(path, out, source, wave).origin
+                for source in f.incoming(key, wave)
             }
             if expected != data["sources"]:
                 raise ValueError("unexpected incoming distribution")
-            group = [f.Run(kind, seed, a, wave) for a in (*d.ARMS, *([d.RETAIN] if retain else []))]
+            group = [f.Run(kind, seed, a, wave) for a in d.all_arms(wave, retain)]
             required = set(group + [q.parent for q in group])
             if {r.name: f.restore(path, r)[2]["sha256"] for r in required} != {
                 k: y["weight"] for k, y in data["checks"].items()

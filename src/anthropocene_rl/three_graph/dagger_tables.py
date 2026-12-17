@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+from collections import defaultdict
 from pathlib import Path
 
 from . import dagger_adaptation as adaptation
@@ -165,6 +166,118 @@ def live(out):
                 )
 
 
+CELLS = ("dagger", "visited", "relabel", "own")
+
+
+def contrasts(values):
+    if set(values) != set(CELLS):
+        raise ValueError("incomplete collector comparison")
+    dagger, visited, relabel, own = (values[a] for a in CELLS)
+    return dict(
+        **values,
+        labelOnDagger=dagger - visited,
+        labelOnOwn=relabel - own,
+        collectorWithLabel=dagger - relabel,
+        collectorWithoutLabel=visited - own,
+        interaction=(dagger - visited) - (relabel - own),
+    )
+
+
+def comparisons(split, rows):
+    cohorts = defaultdict(dict)
+    for z in rows:
+        if (
+            z["architecture"] not in d.KINDS
+            or int(z["wave"]) < 2
+            or z["training"] not in CELLS
+            or z["decisions"] != "1"
+            or z["domain"] not in g.DOMAINS
+            or z["panel"] not in ("old", "cross", "feedback")
+        ):
+            continue
+        key = (
+            z["wave"],
+            z["architecture"],
+            z["initialization"],
+            z["panel"],
+            z["domain"],
+            z.get("collector", ""),
+        )
+        cohort = cohorts[key]
+        if z["training"] in cohort:
+            raise ValueError("duplicate member in collector comparison")
+        cohort[z["training"]] = z
+    for (wave, kind, seed, panel, domain, collector), group in cohorts.items():
+        if (
+            set(group) != set(CELLS)
+            or len({(r["n"], r["effectN"], r["residents"]) for r in group.values()}) != 1
+        ):
+            raise ValueError("mismatched collector comparison")
+        for metric in ("state", "effect", "regret100", "pooled100"):
+            stats = {k: group[k][metric] for k in CELLS}
+            if all(v is not None for v in stats.values()):
+                yield dict(
+                    split=split,
+                    wave=wave,
+                    architecture=kind,
+                    initialization=seed,
+                    panel=panel,
+                    domain=domain,
+                    collector=collector,
+                    metric=metric,
+                    n=group["dagger"]["n"],
+                    **contrasts(stats),
+                )
+
+
+def live_comparisons(out):
+    data = c.read(out / "live.json.gz")
+    for kind in d.KINDS:
+        for seed in d.f.SEEDS:
+            arms = {a: data["ends"][f"{a}-{kind}-{seed}-{ins.FINAL}"] for a in CELLS}
+            native = data["ends"]["native"]
+            for domain, cohort in data["comparisons"].items():
+                starts = [
+                    i
+                    for i in cohort["starts"]
+                    if native[i]["complete"] and all(x[i]["complete"] for x in arms.values())
+                ]
+                if not starts:
+                    continue
+                for pooled in (False, True):
+                    costs = {}
+                    for name, episodes in arms.items():
+                        miss = [native[i]["population"] - episodes[i]["population"] for i in starts]
+                        size = [native[i]["opening"] for i in starts]
+                        if size != [episodes[i]["opening"] for i in starts] or min(size) <= 0:
+                            raise ValueError("unmatched live starts")
+                        costs[name] = 100 * (
+                            sum(miss) / sum(size)
+                            if pooled
+                            else sum(v / n for v, n in zip(miss, size, strict=True)) / len(size)
+                        )
+                    yield dict(
+                        split="live",
+                        wave=ins.FINAL,
+                        architecture=kind,
+                        initialization=seed,
+                        panel="native",
+                        domain=domain,
+                        collector="",
+                        metric="nativePooled100" if pooled else "native100",
+                        n=len(starts),
+                        **contrasts(costs),
+                    )
+
+
+def factorial(out, through, final):
+    yield from comparisons("dev", development(out, through))
+    if final:
+        yield from comparisons("inspection", frozen(out))
+        yield from comparisons("feedback", feedback(out))
+        yield from live_comparisons(out)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", type=Path, default=d.DEFAULT_OUT)
@@ -179,6 +292,8 @@ def main():
     if wave:
         write(root / "transfer.csv", incoming(root, wave))
         write(root / "gradients.csv", gradients.rows(root, wave))
+    if wave >= 2:
+        write(root / "factorial.csv", factorial(root, wave, final))
     if args.through is None:
         write(root / "inspection.csv", frozen(root))
         write(root / "mechanics.csv", mechanics(root))

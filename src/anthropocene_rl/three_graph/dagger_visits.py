@@ -153,7 +153,7 @@ def main():
     parser.add_argument("path", type=Path)
     parser.add_argument("wave", type=int, choices=(0, *d.WAVES))
     parser.add_argument("--split", choices=d.SPLITS, default="fit")
-    parser.add_argument("--source", nargs="+", choices=b.SOURCES)
+    parser.add_argument("--source", nargs="+", choices=b.sources(max(d.WAVES)))
     parser.add_argument("--out", type=Path, default=d.DEFAULT_OUT)
     parser.add_argument("--probe", type=Path)
     parser.add_argument("--towns", action="store_true")
@@ -169,7 +169,7 @@ def main():
         parser.error("invalid job")
     d.f.setup()
     d.f.data.calendar.check_code()
-    sources = args.source or (b.SOURCES if args.split == "fit" else [b.SCRIPTS])
+    sources = args.source or (b.sources(args.wave) if args.split == "fit" else [b.SCRIPTS])
     if args.publish:
         for source in sources:
             publish(args.root, args.path, args.out, args.split, source, args.wave)

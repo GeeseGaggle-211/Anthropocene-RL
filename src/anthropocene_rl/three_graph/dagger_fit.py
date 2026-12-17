@@ -33,7 +33,7 @@ class Run:
             self.kind not in d.KINDS
             or self.seed not in f.SEEDS
             or self.wave not in (0, *d.WAVES)
-            or self.arm not in (d.BASE if not self.wave else (*d.ARMS, d.RETAIN))
+            or self.arm not in d.all_arms(self.wave)
         ):
             raise ValueError("unregistered fit")
 
@@ -45,11 +45,15 @@ class Run:
     def parent(self):
         if self.wave == 0:
             return None
-        prev = "dagger" if self.arm == d.RETAIN else self.arm
+        prev = {d.RETAIN: "dagger", d.OWN_RETAIN: "own"}.get(self.arm, self.arm)
+        if self.wave == 2:
+            prev = {"own": "visited", "relabel": "dagger"}.get(prev, prev)
         return Run(self.kind, self.seed, prev if self.wave > 1 else "varied", self.wave - 1)
 
     @property
     def source(self):
+        if self.arm in (*d.OTHER_SOURCE, d.OWN_RETAIN):
+            return f"{d.MIRROR}{self.kind}-{self.seed}"
         if self.arm in ("visited", "dagger", d.RETAIN, *d.SHADOW):
             return f"{self.kind}-{self.seed}"
         if self.arm in ("expert", "scripts"):
@@ -58,7 +62,7 @@ class Run:
 
 
 def runs(wave, retain=False):
-    arms = (d.RETAIN,) if retain else d.ARMS if wave else d.BASE
+    arms = d.arms(wave, retain)
     # Keep architectures together between shards.
     return [Run(kind, seed, arm, wave) for arm in arms for seed in f.SEEDS for kind in d.KINDS]
 
@@ -99,7 +103,7 @@ def imitation(z, valid, winner, complete, horizon=0, feature=0):
 def questions(arm):
     if arm == "mechanisms":
         return len(d.TASKS)
-    return int(arm in ("dagger", "expert", "dose", d.RETAIN))
+    return int(arm in ("dagger", "expert", "relabel", "dose", d.RETAIN))
 
 
 def objective(model, pool, rows, n):
@@ -118,8 +122,17 @@ def objective(model, pool, rows, n):
 def generator(source, wave):
     if source == "rotation":
         return None
+    if source.startswith(d.MIRROR):
+        if wave not in (2, 3):
+            raise ValueError("the first learner collection is shared")
+        kind, seed = source.removeprefix(d.MIRROR).split("-")
+        return Run(kind, int(seed), "visited" if wave == 2 else "own", wave - 1)
     kind, seed = source.split("-")
     return Run(kind, int(seed), "varied" if wave == 1 else "dagger", wave - 1)
+
+
+def incoming(source, wave):
+    return (source, "rotation", d.MIRROR + source) if wave >= 2 else (source, "rotation")
 
 
 def aggregate(path, out, source, wave):
@@ -134,7 +147,7 @@ def inputs(path, out, run, source, rms):
     if not run.wave:
         return old, None
     panels = (
-        [aggregate(path, out, run.source, k) for k in range(1, run.wave + 1)]
+        [aggregate(path, out, d.shared_origin(run.source, k), k) for k in range(1, run.wave + 1)]
         if run.source
         else [d.old("fit", "all", source)]
     )
@@ -165,7 +178,7 @@ def fit(path, out, run, source, rms):
         added = new.draw(rng, steps, 8)
     n = questions(run.arm)
     weight = ACTION_WEIGHT / (len(d.TASKS) if run.arm in d.SHADOW else 1)
-    share = 0 if not run.wave else 0.25 if run.arm == d.RETAIN else 0.5
+    share = 0 if not run.wave else 0.25 if run.arm in (d.RETAIN, d.OWN_RETAIN) else 0.5
     setup = dict(
         version=FIT_VERSION,
         run=run.name,

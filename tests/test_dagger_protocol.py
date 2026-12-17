@@ -63,10 +63,16 @@ def test_only_primary_learners_generate_trajectories():
     for wave in d.WAVES:
         for run in f.runs(wave):
             assert run.parent.wave == wave - 1
-            assert run.parent.arm == (run.arm if wave > 1 else "varied")
+            if wave == 2 and run.arm in ("own", "relabel"):
+                assert run.parent.arm == {"own": "visited", "relabel": "dagger"}[run.arm]
+            else:
+                assert run.parent.arm == (run.arm if wave > 1 else "varied")
             if run.source:
                 founder = f.generator(run.source, wave)
-                if run.arm in ("visited", "dagger", *d.SHADOW):
+                if run.arm in ("own", "relabel"):
+                    assert founder.arm == ("visited" if wave == 2 else "own")
+                    assert founder.kind == run.kind and founder.seed == run.seed
+                elif run.arm in ("visited", "dagger", *d.SHADOW):
                     assert founder.arm == ("varied" if wave == 1 else "dagger")
                     assert founder.kind == run.kind and founder.seed == run.seed
                 else:
@@ -350,3 +356,57 @@ def test_gradient_sensitivities_describe_the_weighted_combination():
     record["gram"][0][1][1] = -2.0
     with pytest.raises(ValueError):
         gradients.validate(record, "before", meta)
+
+
+def test_policy_and_data_forks_share_only_the_first_visits():
+    assert len(b.sources(1)) == 9
+    assert len(b.sources(2)) == len(b.sources(3)) == 17
+    assert len(f.runs(1)) == 56 and len(f.runs(2)) == 72
+    assert len(f.runs(1, True)) == 8 and len(f.runs(2, True)) == 16
+    assert [f.questions(k) for k in ("own", "relabel", "own75")] == [0, 1, 0]
+    with pytest.raises(ValueError):
+        b.validate("own-flat-73", 1, "fit")
+    with pytest.raises(ValueError):
+        f.Run("graph", 79, "own", 1)
+    with pytest.raises(ValueError):
+        f.generator("own-graph-79", 1)
+    for wave in (2, 3):
+        learner = f.Run("graph", 79, "own", wave)
+        paired = f.Run("graph", 79, "relabel", wave)
+        assert learner.source == paired.source == "own-graph-79"
+        assert f.generator(learner.source, wave) == learner.parent
+        assert f.generator(learner.source, wave) != paired.parent
+        assert f.Run("graph", 79, "own75", wave).parent == learner.parent
+        assert [d.shared_origin(learner.source, k) for k in range(1, wave + 1)] == [
+            "graph-79",
+            *(["own-graph-79"] * (wave - 1)),
+        ]
+        for a, other in (("own", "visited"), ("relabel", "dagger")):
+            same_parent = (
+                f.Run("graph", 79, a, wave).parent == f.Run("graph", 79, other, wave).parent
+            )
+            assert same_parent == (wave == 2)
+
+
+def test_collector_fork_detects_different_parents_and_aggregate_draws():
+    def record(run):
+        inputs = (
+            [d.shared_origin(run.source, k) for k in range(1, run.wave + 1)] if run.source else []
+        )
+        return dict(stamp=dict(draw="a", old="old", new=inputs, parent=run.parent.name))
+
+    group = {run.name: record(run) for run in f.runs(2)}
+    check = {run.name: record(run) for run in f.runs(2, True)}
+    g.paired(group, group, 2, False)
+    g.paired(check, group, 2, True)
+    changed = copy.deepcopy(group)
+    changed["relabel-flat-73-2"]["stamp"]["parent"] = "x"
+    with pytest.raises(ValueError, match="collector fork"):
+        g.paired(changed, changed, 2, False)
+    changed = copy.deepcopy(group)
+    changed["own-flat-79-2"]["stamp"]["draw"] = "b"
+    with pytest.raises(ValueError, match="replay batches"):
+        g.paired(changed, changed, 2, False)
+    check["own75-transformer-79-2"]["stamp"]["parent"] = "other"
+    with pytest.raises(ValueError, match="retention"):
+        g.paired(check, group, 2, True)

@@ -19,7 +19,9 @@ VERSION = "repeated-cross-v1"
 
 def anchors():
     return [
-        job for job in ins.tickets(False) if job.arm in ("varied", "dagger") and job.kind in d.KINDS
+        job
+        for job in ins.tickets(False)
+        if job.arm in ("varied", "dagger", "own") and job.kind in d.KINDS
     ]
 
 

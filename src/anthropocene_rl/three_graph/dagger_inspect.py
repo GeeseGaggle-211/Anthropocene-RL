@@ -43,9 +43,7 @@ class Ticket:
 
 def tickets(retain=True):
     yield Ticket("reference", ZERO, 0, 0)
-    stages = [(a, 0) for a in d.BASE] + [(a, FINAL) for a in d.ARMS]
-    if retain:
-        stages.append((d.RETAIN, FINAL))
+    stages = [(a, 0) for a in d.BASE] + [(a, FINAL) for a in d.all_arms(FINAL, retain)]
     for arm, wave in stages:
         for seed in d.f.SEEDS:
             for kind in (*d.KINDS, MEAN):

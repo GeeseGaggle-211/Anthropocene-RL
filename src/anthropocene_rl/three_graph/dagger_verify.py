@@ -96,14 +96,8 @@ def monitor(out, wave, retain, panels, previous, visits, primary=None):
             verify_pairs(
                 panel, trace, i, record["stats"][name], {"maps": ~panel.town, "towns": panel.town}
             )
-        if q.arm in (d.RETAIN, *d.SHADOW, "visited", "scripts"):
-            target = "expert" if q.arm == "scripts" else "dagger"
-            comparison = (primary or doc["records"])[f.Run(q.kind, q.seed, target, q.wave).name][
-                "stamp"
-            ]
-            require(
-                all(comparison[k] == stamp[k] for k in ("draw", "old", "new")), "unpaired sampling"
-            )
+    if wave:
+        g.paired(doc["records"], primary or doc["records"], wave, retain)
     require(
         alerts == doc["alarms"] and doc["floors"] == g.FLOORS and doc["relative"] == g.RATIO,
         "changed alarm ledger",
@@ -126,8 +120,10 @@ def history(out, through):
     for wave in range(through + 1):
         if wave:
             support = c.read(out / f"support/fit-{wave}.json.gz")
-            require(list(support) == list(b.SOURCES), "different set of collectors")
-            for source in b.SOURCES:
+            require(list(support) == list(b.sources(wave)), "different set of collectors")
+            for source in b.sources(wave):
+                if source not in visits:
+                    visits[source] = visits[d.shared_origin(source, 1)][:1]
                 parent = f.generator(source, wave)
                 expected = previous[parent.name]["stamp"]["weight"] if parent else None
                 panel = read_visit(out, "fit", wave, source, expected, support[source])
@@ -135,17 +131,21 @@ def history(out, through):
         report = monitor(out, wave, False, panels, previous, visits)
         records = report["records"]
         models.update(records)
+        if report["alarms"]:
+            sibling = monitor(out, wave, True, panels, previous, visits, records)
+            models.update(sibling["records"])
         if wave:
             incoming = c.read(out / f"monitor/visits-{wave}.json.gz")
             for source in b.SOURCES[1:]:
                 parent = f.generator(source, wave)
                 here = records[f"dagger-{source}-{wave}"]["stamp"]
+                expected = {k: visits[k][-1] for k in f.incoming(source, wave)}
+                require(incoming[source]["sources"] == expected, "changed transfer cohort")
+                for key, rec in incoming[source]["checks"].items():
+                    require(models[key]["stamp"]["weight"] == rec["weight"], "changed scorer")
                 gradients.validate(
                     incoming[source]["gradients"], previous[parent.name]["stamp"]["weight"], here
                 )
-        if report["alarms"]:
-            sibling = monitor(out, wave, True, panels, previous, visits, records)
-            models.update(sibling["records"])
         previous = records
         print("verified monitoring through wave", wave, "with", len(report["alarms"]), "alarms")
     return models

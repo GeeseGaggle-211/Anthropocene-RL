@@ -98,7 +98,7 @@ def teacher_rows(out, through, final):
     def cohorts():
         yield "dev", b.SCRIPTS, 0, d.visits(out, b.SCRIPTS, 0, "dev")
         for wave in range(1, through + 1):
-            for source in b.SOURCES:
+            for source in b.sources(wave):
                 meta = c.read(out / "visits" / "fit" / f"{source}-{wave}.json.gz")
                 yield "fit", source, wave, d.visits(out, source, wave, weights=meta["weights"])
         if final:

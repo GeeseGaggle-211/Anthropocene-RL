@@ -100,6 +100,36 @@ def evaluate(path, out, wave, retain, part, parts):
         print("scored", run.name, flush=True)
 
 
+def paired(reports, primary, wave, retain):
+    pairs = (
+        ((d.RETAIN, "dagger"),)
+        if retain
+        else (
+            ("visited", "dagger"),
+            ("scripts", "expert"),
+            ("dose", "dagger"),
+            ("mechanisms", "dagger"),
+        )
+    )
+    if wave >= 2:
+        pairs += ((d.OWN_RETAIN, "own"),) if retain else (("relabel", "own"),)
+    for kind in d.KINDS:
+        for seed in d.f.SEEDS:
+            for a, other in pairs:
+                left = reports[fit.Run(kind, seed, a, wave).name]["stamp"]
+                right = primary[fit.Run(kind, seed, other, wave).name]["stamp"]
+                if any(left[k] != right[k] for k in ("draw", "old", "new")):
+                    raise ValueError("yoked replay batches differ")
+                if retain and left["parent"] != right["parent"]:
+                    raise ValueError("retention check did not start from the same model")
+            if wave == 2 and not retain:
+                for a, other in (("own", "visited"), ("relabel", "dagger")):
+                    left = reports[fit.Run(kind, seed, a, wave).name]["stamp"]
+                    right = reports[fit.Run(kind, seed, other, wave).name]["stamp"]
+                    if left["parent"] != right["parent"] or left["new"][:1] != right["new"][:1]:
+                        raise ValueError("different first wave at the collector fork")
+
+
 def report(path, out, wave, retain):
     _, _, digest = references(out)
     reports = {}
@@ -133,25 +163,7 @@ def report(path, out, wave, retain):
         parallel = (
             c.read(out / "monitor" / f"wave-{wave}.json.gz")["records"] if retain else reports
         )
-        for kind in d.KINDS:
-            for seed in d.f.SEEDS:
-                pair = (
-                    (("retain", "dagger"),)
-                    if retain
-                    else (
-                        ("visited", "dagger"),
-                        ("scripts", "expert"),
-                        ("dose", "dagger"),
-                        ("mechanisms", "dagger"),
-                    )
-                )
-                for first, second in pair:
-                    left = reports[fit.Run(kind, seed, first, wave).name]["stamp"]
-                    right = parallel[fit.Run(kind, seed, second, wave).name]["stamp"]
-                    if any(left[k] != right[k] for k in ("draw", "old", "new")):
-                        raise ValueError("yoked replay batches differ")
-                    if retain and left["parent"] != right["parent"]:
-                        raise ValueError("retention check did not start from the same model")
+        paired(reports, parallel, wave, retain)
     root = out / "monitor" / name(wave, retain)
     runs = list(reports)
     arrays = [d.read_array(path / "guard" / (run + ".json.npz")) for run in runs]

@@ -121,8 +121,8 @@ def test_guard_recomputes_selections_on_development_only(dev):
 
 def test_identity_and_opening_only_ensemble():
     anchors = live.anchors()
-    assert len(anchors) == 16 and len(set(a.name for a in anchors)) == 16
-    assert {job.arm for job in anchors} == {"varied", "dagger"}
+    assert len(anchors) == 24 and len(set(a.name for a in anchors)) == 24
+    assert {job.arm for job in anchors} == {"varied", "dagger", "own"}
     assert set(live.RULES) <= set(live.policies(True))
     ticket = ins.Ticket("visited", ins.MEAN, 73, 3)
     assert [job.kind for job in ticket.members] == ["graph", "transformer"]
@@ -232,3 +232,57 @@ def test_unannounced_change_must_be_invisible_even_if_third_step_fails():
     )
     with pytest.raises(ValueError, match="simultaneous"):
         live.check_pair(history, failed)
+
+
+def test_collector_by_loss_arithmetic_keeps_matched_denominators():
+    from anthropocene_rl.three_graph import dagger_tables as tables
+
+    def sample(arm, amount):
+        return dict(
+            wave="2",
+            training=arm,
+            architecture="graph",
+            initialization="73",
+            panel="cross",
+            domain="maps",
+            decisions="1",
+            n=9,
+            residents=513,
+            effectN=221,
+            pooled100=amount,
+            state=amount,
+            effect=amount,
+            regret100=amount,
+        )
+
+    rows = [sample(k, v) for k, v in dict(dagger=9, visited=3, relabel=5, own=2).items()]
+    answer = list(tables.comparisons("dev", rows))
+    assert len(answer) == 4
+    r = answer[0]
+    assert (r["labelOnDagger"], r["labelOnOwn"]) == (6, 3)
+    assert (r["collectorWithLabel"], r["collectorWithoutLabel"], r["interaction"]) == (4, 1, 3)
+    with pytest.raises(ValueError):
+        list(tables.comparisons("dev", rows[:3]))
+    rows[-1]["residents"] += 1
+    with pytest.raises(ValueError):
+        list(tables.comparisons("dev", rows))
+
+
+def test_live_collector_contrasts_pair_completions_before_weighting(monkeypatch, tmp_path):
+    from anthropocene_rl.three_graph import dagger_tables as tables
+
+    def trial(alive, complete=True):
+        return dict(opening=100, population=alive, complete=complete)
+
+    ends = {"native": {"a": trial(120), "b": trial(20)}}
+    for kind in d.KINDS:
+        for seed in d.f.SEEDS:
+            for name in tables.CELLS:
+                ends[f"{name}-{kind}-{seed}-{ins.FINAL}"] = dict(
+                    a=trial(99 if name == "own" else 90), b=trial(100, name != "relabel")
+                )
+    mock = dict(ends=ends, comparisons={"maps": {"starts": ["a", "b"]}})
+    monkeypatch.setattr(tables.c, "read", lambda file: mock)
+    outcomes = list(tables.live_comparisons(tmp_path))
+    assert len(outcomes) == 2 * len(d.KINDS) * len(d.f.SEEDS)
+    assert all(r["n"] == 1 and r["own"] == 21 and r["interaction"] == -9 for r in outcomes)

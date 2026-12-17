@@ -31,10 +31,30 @@ TASKS = (
     (1, "housing", 0.005),
 )
 RETAIN = "retain"
+OTHER_SOURCE = ("own", "relabel")
+OWN_RETAIN = "own75"
+MIRROR = "own-"
 KINDS = m.ARCHES
 BASE = ("varied", "narrow")
 SPLITS = ("fit", "dev", "inspection")
 DEV_TOWNS = {73: (0, 4, 8, 27, 31, 35), 79: (9, 13, 17, 18, 22, 26)}
+
+
+def arms(wave, retain=False):
+    if not wave:
+        return () if retain else BASE
+    initial = (RETAIN,) if retain else ARMS
+    additions = (OWN_RETAIN,) if retain else OTHER_SOURCE
+    return initial if wave == 1 else initial + additions
+
+
+def all_arms(wave, retain=True):
+    return arms(wave) + (arms(wave, True) if retain else ())
+
+
+def shared_origin(source, wave):
+    """Both learner collectors start from the identical public policy in wave one."""
+    return source.removeprefix(MIRROR) if wave == 1 else source
 
 
 def partition(key):

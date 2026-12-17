@@ -262,7 +262,7 @@ def main():
     parser.add_argument("--split", choices=d.SPLITS, default="fit")
     args = parser.parse_args()
     d.f.setup()
-    sources = b.SOURCES if args.split == "fit" else [b.SCRIPTS]
+    sources = b.sources(args.wave) if args.split == "fit" else [b.SCRIPTS]
     for name in sources:
         b.validate(name, args.wave, args.split)
     rows = {name: run(args.path, args.out, args.split, name, args.wave) for name in sources}
