@@ -1,0 +1,3213 @@
+{
+  "access": {
+    "all": {
+      "owners": 193,
+      "residents": 229207,
+      "people": 231768,
+      "enabled": 160,
+      "no_residents": 0,
+      "no_capability": 33,
+      "no_parties": 0,
+      "unserved_people": 2664
+    },
+    "6": {
+      "owners": 48,
+      "residents": 2206,
+      "people": 3919,
+      "enabled": 15,
+      "no_residents": 0,
+      "no_capability": 33,
+      "no_parties": 0,
+      "unserved_people": 2664
+    },
+    "Continents": {
+      "owners": 68,
+      "residents": 83588,
+      "people": 84829,
+      "enabled": 58,
+      "no_residents": 0,
+      "no_capability": 10,
+      "no_parties": 0,
+      "unserved_people": 732
+    },
+    "21": {
+      "owners": 70,
+      "residents": 64687,
+      "people": 65010,
+      "enabled": 70
+    },
+    "51": {
+      "owners": 75,
+      "residents": 162314,
+      "people": 162839,
+      "enabled": 75
+    },
+    "Pangaea": {
+      "owners": 67,
+      "residents": 70181,
+      "people": 70864,
+      "enabled": 55,
+      "no_residents": 0,
+      "no_capability": 12,
+      "no_parties": 0,
+      "unserved_people": 1008
+    },
+    "Archipelagos": {
+      "owners": 58,
+      "residents": 75438,
+      "people": 76075,
+      "enabled": 47,
+      "no_residents": 0,
+      "no_capability": 11,
+      "no_parties": 0,
+      "unserved_people": 924
+    }
+  },
+  "evidence": [
+    {
+      "origin": {
+        "shape": "Continents",
+        "sha": "77B438CFC7F6AD81E7690EB42DB80D185D37034178CB9EE3BD2F46C091792B28",
+        "t": 6,
+        "initial": {
+          "people": 1231,
+          "parties": 559,
+          "camps": 16,
+          "residents": 16,
+          "stock": 65246.70144880299,
+          "herds": 4,
+          "skills": {
+            "Cultivation": 4,
+            "AnimalHusbandry": 2
+          },
+          "Days": 43800,
+          "Turn": 7
+        },
+        "DailyConsumption": 0.010958904109589041,
+        "DaysPerYear": 365
+      },
+      "build": "c5f17563f27f4b40a08ea8600713f768",
+      "actors": {
+        "0": {
+          "homes": {
+            "settlement:14": {
+              "population": 46,
+              "linked": 83,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": []
+        },
+        "1": {
+          "homes": {
+            "settlement:15": {
+              "population": 57,
+              "linked": 84,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:15"
+          ]
+        },
+        "2": {
+          "homes": {
+            "settlement:16": {
+              "population": 41,
+              "linked": 80,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": []
+        },
+        "3": {
+          "homes": {
+            "settlement:17": {
+              "population": 32,
+              "linked": 76,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": []
+        },
+        "4": {
+          "homes": {
+            "settlement:18": {
+              "population": 56,
+              "linked": 83,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:18"
+          ]
+        },
+        "5": {
+          "homes": {
+            "settlement:19": {
+              "population": 57,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 1,
+          "eligible": []
+        },
+        "6": {
+          "homes": {
+            "settlement:20": {
+              "population": 32,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": [
+            "settlement:20"
+          ]
+        },
+        "7": {
+          "homes": {
+            "settlement:21": {
+              "population": 42,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": []
+        },
+        "8": {
+          "homes": {
+            "settlement:22": {
+              "population": 52,
+              "linked": 80,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": [
+            "settlement:22"
+          ]
+        },
+        "9": {
+          "homes": {
+            "settlement:23": {
+              "population": 46,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": []
+        },
+        "10": {
+          "homes": {
+            "settlement:24": {
+              "population": 19,
+              "linked": 50,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": []
+        },
+        "11": {
+          "homes": {
+            "settlement:25": {
+              "population": 47,
+              "linked": 84,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": [
+            "settlement:25"
+          ]
+        },
+        "12": {
+          "homes": {
+            "settlement:26": {
+              "population": 32,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": [
+            "settlement:26"
+          ]
+        },
+        "13": {
+          "homes": {
+            "settlement:27": {
+              "population": 57,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 1,
+          "eligible": []
+        },
+        "14": {
+          "homes": {
+            "settlement:28": {
+              "population": 47,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": []
+        },
+        "15": {
+          "homes": {
+            "settlement:29": {
+              "population": 9,
+              "linked": 23,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": []
+        }
+      }
+    },
+    {
+      "origin": {
+        "shape": "Continents",
+        "sha": "098F324C166B35739B7EE7674D977AAB882884C6CECC8972054B1BFC7136C733",
+        "t": 21,
+        "initial": {
+          "people": 20006,
+          "parties": 178,
+          "camps": 25,
+          "residents": 25,
+          "stock": 1476458.3035328616,
+          "herds": 257,
+          "skills": {
+            "Toolmaking": 20,
+            "Weaving": 19,
+            "Construction": 21,
+            "Pottery": 9,
+            "Cultivation": 22,
+            "KilnFiring": 2,
+            "Netmaking": 3,
+            "Watercraft": 12,
+            "AnimalHusbandry": 9,
+            "Carpentry": 1,
+            "Dairying": 1
+          },
+          "Days": 148983.4099835028,
+          "Turn": 22
+        },
+        "DailyConsumption": 0.010958904109589041,
+        "DaysPerYear": 365
+      },
+      "build": "c5f17563f27f4b40a08ea8600713f768",
+      "actors": {
+        "0": {
+          "homes": {
+            "settlement:14": {
+              "population": 1426,
+              "linked": 1426,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:14"
+          ]
+        },
+        "1": {
+          "homes": {
+            "settlement:15": {
+              "population": 1520,
+              "linked": 1520,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:15"
+          ]
+        },
+        "2": {
+          "homes": {
+            "settlement:16": {
+              "population": 747,
+              "linked": 747,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:16"
+          ]
+        },
+        "3": {
+          "homes": {
+            "settlement:17": {
+              "population": 1212,
+              "linked": 1212,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:17"
+          ]
+        },
+        "4": {
+          "homes": {
+            "settlement:18": {
+              "population": 800,
+              "linked": 800,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:18"
+          ]
+        },
+        "5": {
+          "homes": {
+            "settlement:19": {
+              "population": 975,
+              "linked": 975,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:19"
+          ]
+        },
+        "6": {
+          "homes": {
+            "settlement:20": {
+              "population": 987,
+              "linked": 989,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:20"
+          ]
+        },
+        "7": {
+          "homes": {
+            "settlement:21": {
+              "population": 671,
+              "linked": 671,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:21"
+          ]
+        },
+        "8": {
+          "homes": {
+            "settlement:22": {
+              "population": 1444,
+              "linked": 1444,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:22"
+          ]
+        },
+        "9": {
+          "homes": {
+            "settlement:23": {
+              "population": 740,
+              "linked": 740,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:23"
+          ]
+        },
+        "10": {
+          "homes": {
+            "settlement:24": {
+              "population": 727,
+              "linked": 727,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:24"
+          ]
+        },
+        "11": {
+          "homes": {
+            "settlement:25": {
+              "population": 1357,
+              "linked": 1357,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:25"
+          ]
+        },
+        "12": {
+          "homes": {
+            "settlement:26": {
+              "population": 280,
+              "linked": 280,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:26"
+          ]
+        },
+        "13": {
+          "homes": {
+            "settlement:27": {
+              "population": 165,
+              "linked": 173,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:27"
+          ]
+        },
+        "14": {
+          "homes": {
+            "settlement:28": {
+              "population": 1511,
+              "linked": 1511,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:28"
+          ]
+        },
+        "15": {
+          "homes": {
+            "settlement:29": {
+              "population": 146,
+              "linked": 146,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:29"
+          ]
+        },
+        "16": {
+          "homes": {
+            "settlement:103": {
+              "population": 1181,
+              "linked": 1185,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:103"
+          ]
+        },
+        "17": {
+          "homes": {
+            "settlement:108": {
+              "population": 369,
+              "linked": 369,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:108"
+          ]
+        },
+        "18": {
+          "homes": {
+            "settlement:111": {
+              "population": 1233,
+              "linked": 1233,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:111"
+          ]
+        },
+        "19": {
+          "homes": {
+            "settlement:113": {
+              "population": 597,
+              "linked": 675,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:113"
+          ]
+        },
+        "20": {
+          "homes": {
+            "settlement:117": {
+              "population": 266,
+              "linked": 283,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:117"
+          ]
+        },
+        "21": {
+          "homes": {
+            "settlement:120": {
+              "population": 1061,
+              "linked": 1095,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:120"
+          ]
+        },
+        "22": {
+          "homes": {
+            "settlement:122": {
+              "population": 120,
+              "linked": 140,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:122"
+          ]
+        },
+        "23": {
+          "homes": {
+            "settlement:128": {
+              "population": 142,
+              "linked": 153,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:128"
+          ]
+        },
+        "24": {
+          "homes": {
+            "settlement:136": {
+              "population": 151,
+              "linked": 155,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:136"
+          ]
+        }
+      }
+    },
+    {
+      "origin": {
+        "shape": "Continents",
+        "sha": "E13507DB7216A2D7610C35D77909A1D150A4E06D8C3DBEA6A5FDAB092B9038BD",
+        "t": 51,
+        "initial": {
+          "people": 63592,
+          "parties": 504,
+          "camps": 27,
+          "residents": 27,
+          "stock": 2632532.0501790266,
+          "herds": 750,
+          "skills": {
+            "Toolmaking": 27,
+            "Weaving": 27,
+            "Construction": 27,
+            "Pottery": 15,
+            "KilnFiring": 13,
+            "Carpentry": 25,
+            "Dairying": 13,
+            "Plough": 22,
+            "AnimalHusbandry": 17,
+            "Cultivation": 27,
+            "Netmaking": 12,
+            "Watercraft": 17,
+            "Irrigation": 1
+          },
+          "Days": 318981.3059985288,
+          "Turn": 52
+        },
+        "DailyConsumption": 0.010958904109589041,
+        "DaysPerYear": 365
+      },
+      "build": "c5f17563f27f4b40a08ea8600713f768",
+      "actors": {
+        "0": {
+          "homes": {
+            "settlement:14": {
+              "population": 8085,
+              "linked": 8085,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:14"
+          ]
+        },
+        "1": {
+          "homes": {
+            "settlement:15": {
+              "population": 4526,
+              "linked": 4526,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:15"
+          ]
+        },
+        "2": {
+          "homes": {
+            "settlement:16": {
+              "population": 879,
+              "linked": 879,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:16"
+          ]
+        },
+        "3": {
+          "homes": {
+            "settlement:17": {
+              "population": 3018,
+              "linked": 3018,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:17"
+          ]
+        },
+        "4": {
+          "homes": {
+            "settlement:18": {
+              "population": 1186,
+              "linked": 1186,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:18"
+          ]
+        },
+        "5": {
+          "homes": {
+            "settlement:19": {
+              "population": 1000,
+              "linked": 1000,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:19"
+          ]
+        },
+        "6": {
+          "homes": {
+            "settlement:20": {
+              "population": 995,
+              "linked": 999,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:20"
+          ]
+        },
+        "7": {
+          "homes": {
+            "settlement:21": {
+              "population": 1111,
+              "linked": 1111,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:21"
+          ]
+        },
+        "8": {
+          "homes": {
+            "settlement:22": {
+              "population": 5079,
+              "linked": 5079,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:22"
+          ]
+        },
+        "9": {
+          "homes": {
+            "settlement:23": {
+              "population": 917,
+              "linked": 917,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:23"
+          ]
+        },
+        "10": {
+          "homes": {
+            "settlement:24": {
+              "population": 1890,
+              "linked": 1890,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:24"
+          ]
+        },
+        "11": {
+          "homes": {
+            "settlement:25": {
+              "population": 1852,
+              "linked": 1852,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:25"
+          ]
+        },
+        "12": {
+          "homes": {
+            "settlement:26": {
+              "population": 999,
+              "linked": 999,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:26"
+          ]
+        },
+        "13": {
+          "homes": {
+            "settlement:27": {
+              "population": 937,
+              "linked": 937,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:27"
+          ]
+        },
+        "14": {
+          "homes": {
+            "settlement:28": {
+              "population": 2200,
+              "linked": 2200,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:28"
+          ]
+        },
+        "15": {
+          "homes": {
+            "settlement:29": {
+              "population": 1919,
+              "linked": 1919,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:29"
+          ]
+        },
+        "16": {
+          "homes": {
+            "settlement:103": {
+              "population": 6287,
+              "linked": 6288,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:103"
+          ]
+        },
+        "17": {
+          "homes": {
+            "settlement:108": {
+              "population": 128,
+              "linked": 128,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:108"
+          ]
+        },
+        "18": {
+          "homes": {
+            "settlement:111": {
+              "population": 3552,
+              "linked": 3552,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:111"
+          ]
+        },
+        "19": {
+          "homes": {
+            "settlement:113": {
+              "population": 5143,
+              "linked": 5568,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:113"
+          ]
+        },
+        "20": {
+          "homes": {
+            "settlement:117": {
+              "population": 460,
+              "linked": 517,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:117"
+          ]
+        },
+        "21": {
+          "homes": {
+            "settlement:120": {
+              "population": 7625,
+              "linked": 7625,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:120"
+          ]
+        },
+        "22": {
+          "homes": {
+            "settlement:122": {
+              "population": 221,
+              "linked": 238,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:122"
+          ]
+        },
+        "23": {
+          "homes": {
+            "settlement:128": {
+              "population": 919,
+              "linked": 919,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:128"
+          ]
+        },
+        "24": {
+          "homes": {
+            "settlement:136": {
+              "population": 532,
+              "linked": 532,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:136"
+          ]
+        },
+        "25": {
+          "homes": {
+            "settlement:144": {
+              "population": 610,
+              "linked": 610,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:144"
+          ]
+        },
+        "26": {
+          "homes": {
+            "settlement:147": {
+              "population": 1018,
+              "linked": 1018,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:147"
+          ]
+        }
+      }
+    },
+    {
+      "origin": {
+        "shape": "Pangaea",
+        "sha": "F2D8AD3FBD62A24556A6FB5D75D742940F507DF76E8C045FC718DA5B6508BE91",
+        "t": 6,
+        "initial": {
+          "people": 1344,
+          "parties": 571,
+          "camps": 16,
+          "residents": 16,
+          "stock": 87546.4265289834,
+          "herds": 10,
+          "skills": {
+            "AnimalHusbandry": 2,
+            "Cultivation": 2
+          },
+          "Days": 43800,
+          "Turn": 7
+        },
+        "DailyConsumption": 0.010958904109589041,
+        "DaysPerYear": 365
+      },
+      "build": "c5f17563f27f4b40a08ea8600713f768",
+      "actors": {
+        "0": {
+          "homes": {
+            "settlement:7": {
+              "population": 36,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 3,
+          "eligible": []
+        },
+        "1": {
+          "homes": {
+            "settlement:8": {
+              "population": 42,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": []
+        },
+        "2": {
+          "homes": {
+            "settlement:9": {
+              "population": 32,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": [
+            "settlement:9"
+          ]
+        },
+        "3": {
+          "homes": {
+            "settlement:10": {
+              "population": 51,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": []
+        },
+        "4": {
+          "homes": {
+            "settlement:11": {
+              "population": 47,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": []
+        },
+        "5": {
+          "homes": {
+            "settlement:12": {
+              "population": 36,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": [
+            "settlement:12"
+          ]
+        },
+        "6": {
+          "homes": {
+            "settlement:13": {
+              "population": 49,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": []
+        },
+        "7": {
+          "homes": {
+            "settlement:14": {
+              "population": 46,
+              "linked": 84,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": [
+            "settlement:14"
+          ]
+        },
+        "8": {
+          "homes": {
+            "settlement:15": {
+              "population": 57,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 1,
+          "eligible": []
+        },
+        "9": {
+          "homes": {
+            "settlement:16": {
+              "population": 46,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": []
+        },
+        "10": {
+          "homes": {
+            "settlement:17": {
+              "population": 47,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": []
+        },
+        "11": {
+          "homes": {
+            "settlement:18": {
+              "population": 57,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 1,
+          "eligible": []
+        },
+        "12": {
+          "homes": {
+            "settlement:19": {
+              "population": 57,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 1,
+          "eligible": []
+        },
+        "13": {
+          "homes": {
+            "settlement:20": {
+              "population": 56,
+              "linked": 84,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:20"
+          ]
+        },
+        "14": {
+          "homes": {
+            "settlement:21": {
+              "population": 57,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 1,
+          "eligible": []
+        },
+        "15": {
+          "homes": {
+            "settlement:22": {
+              "population": 57,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 1,
+          "eligible": []
+        }
+      }
+    },
+    {
+      "origin": {
+        "shape": "Pangaea",
+        "sha": "B073FA16CE50295013D073E62B7150860B7223C8ECA5FCBF934BAC62A6BB712A",
+        "t": 21,
+        "initial": {
+          "people": 22599,
+          "parties": 94,
+          "camps": 24,
+          "residents": 24,
+          "stock": 1288207.570521606,
+          "herds": 198,
+          "skills": {
+            "Construction": 23,
+            "Toolmaking": 24,
+            "Weaving": 24,
+            "Pottery": 8,
+            "Cultivation": 24,
+            "Netmaking": 10,
+            "Watercraft": 18,
+            "AnimalHusbandry": 8,
+            "Dairying": 2,
+            "Irrigation": 2,
+            "KilnFiring": 4
+          },
+          "Days": 148156.33754606437,
+          "Turn": 22
+        },
+        "DailyConsumption": 0.010958904109589041,
+        "DaysPerYear": 365
+      },
+      "build": "c5f17563f27f4b40a08ea8600713f768",
+      "actors": {
+        "0": {
+          "homes": {
+            "settlement:7": {
+              "population": 1086,
+              "linked": 1086,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:7"
+          ]
+        },
+        "1": {
+          "homes": {
+            "settlement:8": {
+              "population": 664,
+              "linked": 664,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:8"
+          ]
+        },
+        "2": {
+          "homes": {
+            "settlement:9": {
+              "population": 1394,
+              "linked": 1394,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:9"
+          ]
+        },
+        "3": {
+          "homes": {
+            "settlement:10": {
+              "population": 603,
+              "linked": 603,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:10"
+          ]
+        },
+        "4": {
+          "homes": {
+            "settlement:11": {
+              "population": 1477,
+              "linked": 1477,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:11"
+          ]
+        },
+        "5": {
+          "homes": {
+            "settlement:12": {
+              "population": 1234,
+              "linked": 1234,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:12"
+          ]
+        },
+        "6": {
+          "homes": {
+            "settlement:13": {
+              "population": 1504,
+              "linked": 1504,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:13"
+          ]
+        },
+        "7": {
+          "homes": {
+            "settlement:14": {
+              "population": 1158,
+              "linked": 1158,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:14"
+          ]
+        },
+        "8": {
+          "homes": {
+            "settlement:15": {
+              "population": 1267,
+              "linked": 1277,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:15"
+          ]
+        },
+        "9": {
+          "homes": {
+            "settlement:16": {
+              "population": 1454,
+              "linked": 1458,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:16"
+          ]
+        },
+        "10": {
+          "homes": {
+            "settlement:17": {
+              "population": 950,
+              "linked": 950,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:17"
+          ]
+        },
+        "11": {
+          "homes": {
+            "settlement:18": {
+              "population": 1551,
+              "linked": 1551,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:18"
+          ]
+        },
+        "12": {
+          "homes": {
+            "settlement:19": {
+              "population": 553,
+              "linked": 553,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:19"
+          ]
+        },
+        "13": {
+          "homes": {
+            "settlement:20": {
+              "population": 284,
+              "linked": 284,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:20"
+          ]
+        },
+        "14": {
+          "homes": {
+            "settlement:21": {
+              "population": 1423,
+              "linked": 1423,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:21"
+          ]
+        },
+        "15": {
+          "homes": {
+            "settlement:22": {
+              "population": 1542,
+              "linked": 1542,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:22"
+          ]
+        },
+        "16": {
+          "homes": {
+            "settlement:96": {
+              "population": 204,
+              "linked": 215,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:96"
+          ]
+        },
+        "17": {
+          "homes": {
+            "settlement:100": {
+              "population": 864,
+              "linked": 864,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:100"
+          ]
+        },
+        "18": {
+          "homes": {
+            "settlement:102": {
+              "population": 167,
+              "linked": 167,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:102"
+          ]
+        },
+        "19": {
+          "homes": {
+            "settlement:106": {
+              "population": 913,
+              "linked": 949,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:106"
+          ]
+        },
+        "20": {
+          "homes": {
+            "settlement:108": {
+              "population": 986,
+              "linked": 1019,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:108"
+          ]
+        },
+        "21": {
+          "homes": {
+            "settlement:115": {
+              "population": 433,
+              "linked": 433,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:115"
+          ]
+        },
+        "22": {
+          "homes": {
+            "settlement:117": {
+              "population": 153,
+              "linked": 153,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:117"
+          ]
+        },
+        "23": {
+          "homes": {
+            "settlement:122": {
+              "population": 641,
+              "linked": 641,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:122"
+          ]
+        }
+      }
+    },
+    {
+      "origin": {
+        "shape": "Pangaea",
+        "sha": "B72E8BB603418FB87CB4B2CB2D3E00C3F50B592FF4A207FF0692F5DAAA65CEBF",
+        "t": 51,
+        "initial": {
+          "people": 46921,
+          "parties": 18,
+          "camps": 27,
+          "residents": 27,
+          "stock": 1058246.8121412247,
+          "herds": 1108,
+          "skills": {
+            "Construction": 27,
+            "Toolmaking": 27,
+            "Weaving": 27,
+            "Pottery": 13,
+            "KilnFiring": 12,
+            "Dairying": 15,
+            "Carpentry": 23,
+            "Plough": 19,
+            "AnimalHusbandry": 15,
+            "Cultivation": 27,
+            "Netmaking": 14,
+            "Watercraft": 21,
+            "Irrigation": 2
+          },
+          "Days": 316627.4193705361,
+          "Turn": 52
+        },
+        "DailyConsumption": 0.010958904109589041,
+        "DaysPerYear": 365
+      },
+      "build": "c5f17563f27f4b40a08ea8600713f768",
+      "actors": {
+        "0": {
+          "homes": {
+            "settlement:7": {
+              "population": 5070,
+              "linked": 5070,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:7"
+          ]
+        },
+        "1": {
+          "homes": {
+            "settlement:8": {
+              "population": 766,
+              "linked": 766,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:8"
+          ]
+        },
+        "2": {
+          "homes": {
+            "settlement:9": {
+              "population": 2176,
+              "linked": 2176,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:9"
+          ]
+        },
+        "3": {
+          "homes": {
+            "settlement:10": {
+              "population": 4139,
+              "linked": 4139,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:10"
+          ]
+        },
+        "4": {
+          "homes": {
+            "settlement:11": {
+              "population": 2006,
+              "linked": 2006,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:11"
+          ]
+        },
+        "5": {
+          "homes": {
+            "settlement:12": {
+              "population": 4142,
+              "linked": 4142,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:12"
+          ]
+        },
+        "6": {
+          "homes": {
+            "settlement:13": {
+              "population": 3275,
+              "linked": 3275,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:13"
+          ]
+        },
+        "7": {
+          "homes": {
+            "settlement:14": {
+              "population": 2704,
+              "linked": 2704,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:14"
+          ]
+        },
+        "8": {
+          "homes": {
+            "settlement:15": {
+              "population": 2023,
+              "linked": 2023,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:15"
+          ]
+        },
+        "9": {
+          "homes": {
+            "settlement:16": {
+              "population": 3012,
+              "linked": 3012,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:16"
+          ]
+        },
+        "10": {
+          "homes": {
+            "settlement:17": {
+              "population": 1224,
+              "linked": 1224,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:17"
+          ]
+        },
+        "11": {
+          "homes": {
+            "settlement:18": {
+              "population": 5424,
+              "linked": 5428,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:18"
+          ]
+        },
+        "12": {
+          "homes": {
+            "settlement:19": {
+              "population": 1028,
+              "linked": 1028,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:19"
+          ]
+        },
+        "13": {
+          "homes": {
+            "settlement:20": {
+              "population": 453,
+              "linked": 453,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:20"
+          ]
+        },
+        "14": {
+          "homes": {
+            "settlement:21": {
+              "population": 1685,
+              "linked": 1685,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:21"
+          ]
+        },
+        "15": {
+          "homes": {
+            "settlement:22": {
+              "population": 1911,
+              "linked": 1911,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:22"
+          ]
+        },
+        "16": {
+          "homes": {
+            "settlement:96": {
+              "population": 68,
+              "linked": 74,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:96"
+          ]
+        },
+        "17": {
+          "homes": {
+            "settlement:100": {
+              "population": 229,
+              "linked": 229,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:100"
+          ]
+        },
+        "18": {
+          "homes": {
+            "settlement:102": {
+              "population": 200,
+              "linked": 200,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:102"
+          ]
+        },
+        "19": {
+          "homes": {
+            "settlement:106": {
+              "population": 995,
+              "linked": 999,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:106"
+          ]
+        },
+        "20": {
+          "homes": {
+            "settlement:108": {
+              "population": 1001,
+              "linked": 1005,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:108"
+          ]
+        },
+        "21": {
+          "homes": {
+            "settlement:115": {
+              "population": 1004,
+              "linked": 1004,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:115"
+          ]
+        },
+        "22": {
+          "homes": {
+            "settlement:117": {
+              "population": 26,
+              "linked": 26,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:117"
+          ]
+        },
+        "23": {
+          "homes": {
+            "settlement:122": {
+              "population": 985,
+              "linked": 985,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:122"
+          ]
+        },
+        "24": {
+          "homes": {
+            "settlement:128": {
+              "population": 202,
+              "linked": 202,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:128"
+          ]
+        },
+        "25": {
+          "homes": {
+            "settlement:135": {
+              "population": 995,
+              "linked": 995,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:135"
+          ]
+        },
+        "26": {
+          "homes": {
+            "settlement:144": {
+              "population": 160,
+              "linked": 160,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:144"
+          ]
+        }
+      }
+    },
+    {
+      "origin": {
+        "shape": "Archipelagos",
+        "sha": "A3CEDCED6CF9D04398DBEEC12742C26EAA8908AF4BD81E370A3CBA6FD9E22B41",
+        "t": 6,
+        "initial": {
+          "people": 1344,
+          "parties": 583,
+          "camps": 16,
+          "residents": 16,
+          "stock": 79289.84277884004,
+          "herds": 9,
+          "skills": {
+            "AnimalHusbandry": 3,
+            "Cultivation": 2
+          },
+          "Days": 43800,
+          "Turn": 7
+        },
+        "DailyConsumption": 0.010958904109589041,
+        "DaysPerYear": 365
+      },
+      "build": "c5f17563f27f4b40a08ea8600713f768",
+      "actors": {
+        "0": {
+          "homes": {
+            "settlement:6": {
+              "population": 57,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 1,
+          "eligible": []
+        },
+        "1": {
+          "homes": {
+            "settlement:7": {
+              "population": 57,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 1,
+          "eligible": []
+        },
+        "2": {
+          "homes": {
+            "settlement:8": {
+              "population": 42,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": []
+        },
+        "3": {
+          "homes": {
+            "settlement:9": {
+              "population": 32,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": [
+            "settlement:9"
+          ]
+        },
+        "4": {
+          "homes": {
+            "settlement:10": {
+              "population": 36,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": [
+            "settlement:10"
+          ]
+        },
+        "5": {
+          "homes": {
+            "settlement:11": {
+              "population": 32,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": [
+            "settlement:11"
+          ]
+        },
+        "6": {
+          "homes": {
+            "settlement:12": {
+              "population": 56,
+              "linked": 84,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:12"
+          ]
+        },
+        "7": {
+          "homes": {
+            "settlement:13": {
+              "population": 46,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": []
+        },
+        "8": {
+          "homes": {
+            "settlement:14": {
+              "population": 36,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": []
+        },
+        "9": {
+          "homes": {
+            "settlement:15": {
+              "population": 56,
+              "linked": 84,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:15"
+          ]
+        },
+        "10": {
+          "homes": {
+            "settlement:16": {
+              "population": 57,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 1,
+          "eligible": []
+        },
+        "11": {
+          "homes": {
+            "settlement:17": {
+              "population": 51,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": []
+        },
+        "12": {
+          "homes": {
+            "settlement:18": {
+              "population": 47,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": []
+        },
+        "13": {
+          "homes": {
+            "settlement:19": {
+              "population": 57,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 1,
+          "eligible": []
+        },
+        "14": {
+          "homes": {
+            "settlement:20": {
+              "population": 57,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 1,
+          "eligible": []
+        },
+        "15": {
+          "homes": {
+            "settlement:21": {
+              "population": 42,
+              "linked": 84,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 0
+            }
+          },
+          "parties": 2,
+          "eligible": []
+        }
+      }
+    },
+    {
+      "origin": {
+        "shape": "Archipelagos",
+        "sha": "DC137E1275865E6709FAE68DFE08C0F91ECAED51412F88A5490B51C7C485B5D7",
+        "t": 21,
+        "initial": {
+          "people": 22405,
+          "parties": 51,
+          "camps": 21,
+          "residents": 21,
+          "stock": 1600844.9635089356,
+          "herds": 316,
+          "skills": {
+            "Construction": 19,
+            "Toolmaking": 19,
+            "Weaving": 19,
+            "Netmaking": 11,
+            "Pottery": 9,
+            "KilnFiring": 2,
+            "Cultivation": 20,
+            "Watercraft": 17,
+            "AnimalHusbandry": 12,
+            "Dairying": 2
+          },
+          "Days": 148156.33754606437,
+          "Turn": 22
+        },
+        "DailyConsumption": 0.010958904109589041,
+        "DaysPerYear": 365
+      },
+      "build": "c5f17563f27f4b40a08ea8600713f768",
+      "actors": {
+        "0": {
+          "homes": {
+            "settlement:6": {
+              "population": 1493,
+              "linked": 1493,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:6"
+          ]
+        },
+        "1": {
+          "homes": {
+            "settlement:7": {
+              "population": 1499,
+              "linked": 1502,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:7"
+          ]
+        },
+        "2": {
+          "homes": {
+            "settlement:8": {
+              "population": 651,
+              "linked": 651,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:8"
+          ]
+        },
+        "3": {
+          "homes": {
+            "settlement:9": {
+              "population": 1301,
+              "linked": 1304,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:9"
+          ]
+        },
+        "4": {
+          "homes": {
+            "settlement:10": {
+              "population": 1393,
+              "linked": 1393,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:10"
+          ]
+        },
+        "5": {
+          "homes": {
+            "settlement:11": {
+              "population": 1105,
+              "linked": 1105,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:11"
+          ]
+        },
+        "6": {
+          "homes": {
+            "settlement:12": {
+              "population": 1563,
+              "linked": 1567,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:12"
+          ]
+        },
+        "7": {
+          "homes": {
+            "settlement:13": {
+              "population": 1497,
+              "linked": 1504,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:13"
+          ]
+        },
+        "8": {
+          "homes": {
+            "settlement:14": {
+              "population": 878,
+              "linked": 878,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:14"
+          ]
+        },
+        "9": {
+          "homes": {
+            "settlement:15": {
+              "population": 1552,
+              "linked": 1556,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:15"
+          ]
+        },
+        "10": {
+          "homes": {
+            "settlement:16": {
+              "population": 279,
+              "linked": 279,
+              "agriculture": 0,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:16"
+          ]
+        },
+        "11": {
+          "homes": {
+            "settlement:17": {
+              "population": 868,
+              "linked": 868,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:17"
+          ]
+        },
+        "12": {
+          "homes": {
+            "settlement:18": {
+              "population": 760,
+              "linked": 760,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:18"
+          ]
+        },
+        "13": {
+          "homes": {
+            "settlement:19": {
+              "population": 1307,
+              "linked": 1307,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:19"
+          ]
+        },
+        "14": {
+          "homes": {
+            "settlement:20": {
+              "population": 791,
+              "linked": 791,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:20"
+          ]
+        },
+        "15": {
+          "homes": {
+            "settlement:21": {
+              "population": 646,
+              "linked": 646,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:21"
+          ]
+        },
+        "16": {
+          "homes": {
+            "settlement:87": {
+              "population": 104,
+              "linked": 120,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:87"
+          ]
+        },
+        "17": {
+          "homes": {
+            "settlement:93": {
+              "population": 1177,
+              "linked": 1180,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 0
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:93"
+          ]
+        },
+        "18": {
+          "homes": {
+            "settlement:100": {
+              "population": 989,
+              "linked": 993,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:100"
+          ]
+        },
+        "19": {
+          "homes": {
+            "settlement:103": {
+              "population": 1317,
+              "linked": 1324,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:103"
+          ]
+        },
+        "20": {
+          "homes": {
+            "settlement:110": {
+              "population": 1184,
+              "linked": 1184,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:110"
+          ]
+        }
+      }
+    },
+    {
+      "origin": {
+        "shape": "Archipelagos",
+        "sha": "57CBCE950C7EFFA5CD29115094094F3F80AF18D2F1B2AC925A5361ABD275744D",
+        "t": 51,
+        "initial": {
+          "people": 52326,
+          "parties": 3,
+          "camps": 21,
+          "residents": 21,
+          "stock": 0.00030308695491677596,
+          "herds": 294,
+          "skills": {
+            "Construction": 21,
+            "Toolmaking": 21,
+            "Weaving": 21,
+            "Netmaking": 21,
+            "Pottery": 11,
+            "KilnFiring": 11,
+            "Dairying": 12,
+            "Carpentry": 20,
+            "Plough": 20,
+            "AnimalHusbandry": 18,
+            "Cultivation": 21,
+            "Watercraft": 21
+          },
+          "Days": 316627.4193705361,
+          "Turn": 52
+        },
+        "DailyConsumption": 0.010958904109589041,
+        "DaysPerYear": 365
+      },
+      "build": "c5f17563f27f4b40a08ea8600713f768",
+      "actors": {
+        "0": {
+          "homes": {
+            "settlement:6": {
+              "population": 2392,
+              "linked": 2392,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:6"
+          ]
+        },
+        "1": {
+          "homes": {
+            "settlement:7": {
+              "population": 3447,
+              "linked": 3447,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:7"
+          ]
+        },
+        "2": {
+          "homes": {
+            "settlement:8": {
+              "population": 753,
+              "linked": 753,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:8"
+          ]
+        },
+        "3": {
+          "homes": {
+            "settlement:9": {
+              "population": 1852,
+              "linked": 1852,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:9"
+          ]
+        },
+        "4": {
+          "homes": {
+            "settlement:10": {
+              "population": 5104,
+              "linked": 5104,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:10"
+          ]
+        },
+        "5": {
+          "homes": {
+            "settlement:11": {
+              "population": 3463,
+              "linked": 3463,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:11"
+          ]
+        },
+        "6": {
+          "homes": {
+            "settlement:12": {
+              "population": 3674,
+              "linked": 3674,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:12"
+          ]
+        },
+        "7": {
+          "homes": {
+            "settlement:13": {
+              "population": 3003,
+              "linked": 3003,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:13"
+          ]
+        },
+        "8": {
+          "homes": {
+            "settlement:14": {
+              "population": 1419,
+              "linked": 1419,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:14"
+          ]
+        },
+        "9": {
+          "homes": {
+            "settlement:15": {
+              "population": 3849,
+              "linked": 3849,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:15"
+          ]
+        },
+        "10": {
+          "homes": {
+            "settlement:16": {
+              "population": 1029,
+              "linked": 1029,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:16"
+          ]
+        },
+        "11": {
+          "homes": {
+            "settlement:17": {
+              "population": 1040,
+              "linked": 1040,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:17"
+          ]
+        },
+        "12": {
+          "homes": {
+            "settlement:18": {
+              "population": 957,
+              "linked": 957,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:18"
+          ]
+        },
+        "13": {
+          "homes": {
+            "settlement:19": {
+              "population": 3802,
+              "linked": 3802,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:19"
+          ]
+        },
+        "14": {
+          "homes": {
+            "settlement:20": {
+              "population": 932,
+              "linked": 932,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:20"
+          ]
+        },
+        "15": {
+          "homes": {
+            "settlement:21": {
+              "population": 763,
+              "linked": 763,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:21"
+          ]
+        },
+        "16": {
+          "homes": {
+            "settlement:87": {
+              "population": 1639,
+              "linked": 1639,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:87"
+          ]
+        },
+        "17": {
+          "homes": {
+            "settlement:93": {
+              "population": 5401,
+              "linked": 5404,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 1,
+          "eligible": [
+            "settlement:93"
+          ]
+        },
+        "18": {
+          "homes": {
+            "settlement:100": {
+              "population": 2837,
+              "linked": 2837,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:100"
+          ]
+        },
+        "19": {
+          "homes": {
+            "settlement:103": {
+              "population": 2414,
+              "linked": 2414,
+              "agriculture": 1,
+              "husbandry": 1,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:103"
+          ]
+        },
+        "20": {
+          "homes": {
+            "settlement:110": {
+              "population": 2553,
+              "linked": 2553,
+              "agriculture": 1,
+              "husbandry": 0,
+              "fishing": 1
+            }
+          },
+          "parties": 0,
+          "eligible": [
+            "settlement:110"
+          ]
+        }
+      }
+    }
+  ],
+  "menus": {
+    "fit": {
+      "openings": 640,
+      "unserved": 88,
+      "changed": {
+        "first_people": 14,
+        "first_food": 88,
+        "first_missing": 49
+      }
+    },
+    "held": {
+      "openings": 384,
+      "unserved": 69,
+      "changed": {
+        "first_people": 13,
+        "first_food": 69,
+        "first_missing": 40
+      }
+    }
+  },
+  "source": {
+    "preview.json": "6e54ed9b21c2f476590fa9ae8a65d2995e17386a03e18b6519adb22fcedc29aa",
+    "forecast-openings.json.gz": "db5739dd839f6255b737edb5a06ad6f4d89287f193adf340274351973b7fdbb2"
+  }
+}

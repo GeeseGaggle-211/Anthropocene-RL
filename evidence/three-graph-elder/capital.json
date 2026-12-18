@@ -1,0 +1,110 @@
+{
+  "train": [
+    41,
+    43
+  ],
+  "validation": 47,
+  "optimizer_seed": 41,
+  "updates_per_model": 96,
+  "torch": "2.14.1+cpu",
+  "train_roots": 24,
+  "validation_roots": 12,
+  "settlements_per_root": 1,
+  "orders_per_root": 6,
+  "outputs_per_order": 3,
+  "models": {
+    "flat_mlp": 2897,
+    "gnn_plus_flat": 247604
+  },
+  "actual_mean_priority_lift_pp": 81.6945,
+  "scores": {
+    "project_mean": {
+      "fill_mae_pp": 41.594,
+      "priority_lift_mae_pp": 81.6945,
+      "fill_by_project_pp": {
+        "Housing": 40.7222,
+        "KilnConstruction": 44.0219,
+        "CanalConstruction": 40.038
+      }
+    },
+    "project_rank_mean": {
+      "fill_mae_pp": 23.5676,
+      "priority_lift_mae_pp": 26.0417,
+      "fill_by_project_pp": {
+        "Housing": 22.0881,
+        "KilnConstruction": 22.1138,
+        "CanalConstruction": 26.501
+      }
+    },
+    "ridge": {
+      "fill_mae_pp": 17.6752,
+      "priority_lift_mae_pp": 24.0482,
+      "fill_by_project_pp": {
+        "Housing": 15.418,
+        "KilnConstruction": 19.0097,
+        "CanalConstruction": 18.5981
+      }
+    },
+    "greedy_budget": {
+      "fill_mae_pp": 3.1591,
+      "priority_lift_mae_pp": 3.2617,
+      "fill_by_project_pp": {
+        "Housing": 4.5508,
+        "KilnConstruction": 2.0114,
+        "CanalConstruction": 2.9151
+      }
+    },
+    "flat_mlp": {
+      "fill_mae_pp": 9.5994,
+      "priority_lift_mae_pp": 11.5385,
+      "fill_by_project_pp": {
+        "Housing": 7.6887,
+        "KilnConstruction": 10.5481,
+        "CanalConstruction": 10.5615
+      }
+    },
+    "gnn_plus_flat": {
+      "fill_mae_pp": 11.3155,
+      "priority_lift_mae_pp": 14.673,
+      "fill_by_project_pp": {
+        "Housing": 8.6172,
+        "KilnConstruction": 11.9358,
+        "CanalConstruction": 13.3934
+      }
+    }
+  },
+  "regimes": {
+    "labor": {
+      "project_mean": 41.2676,
+      "project_rank_mean": 23.1886,
+      "ridge": 17.7993,
+      "greedy_budget": 11.6387,
+      "flat_mlp": 7.5449,
+      "gnn_plus_flat": 11.6911
+    },
+    "materials": {
+      "project_mean": 40.8592,
+      "project_rank_mean": 25.9745,
+      "ridge": 24.5289,
+      "greedy_budget": 0.0,
+      "flat_mlp": 11.6289,
+      "gnn_plus_flat": 12.0222
+    },
+    "mixed": {
+      "project_mean": 41.6279,
+      "project_rank_mean": 23.4576,
+      "ridge": 12.2872,
+      "greedy_budget": 0.9978,
+      "flat_mlp": 10.1863,
+      "gnn_plus_flat": 10.734
+    },
+    "tools": {
+      "project_mean": 42.6215,
+      "project_rank_mean": 21.6497,
+      "ridge": 16.0857,
+      "greedy_budget": 0.0,
+      "flat_mlp": 9.0376,
+      "gnn_plus_flat": 10.8146
+    }
+  }
+}

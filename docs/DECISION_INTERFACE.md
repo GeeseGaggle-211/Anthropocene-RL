@@ -108,3 +108,5 @@ with DecisionClient(command) as client:
 ```
 
 Use the returned fresh parent as the next live root. If a branch fails and the parent can be restored, `ReplayError.parent` holds that root. Discard partial comparisons on error. A world without live owners ends early. Optional `focus` also ends the window when that player leaves the active roster. This endpoint does not evaluate the whole descendant lineage. A step budget or time horizon with survivors is a truncation. A window finishes on a real turn boundary, so inspect elapsed years and overrun before comparing windows. The helper never interpolates a partial turn or supplies a terminal reward.
+
+See [Three-Graph Elder](THREE_GRAPH_ELDER.md) for the optional recurrent graph actor, public observation 1.1 and CPU diagnostic.

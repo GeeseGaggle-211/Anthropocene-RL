@@ -1,0 +1,34 @@
+{
+  "training_worlds": [
+    11,
+    17
+  ],
+  "validation_worlds": [
+    23
+  ],
+  "optimizer_seed": 11,
+  "train_roots": 32,
+  "validation_roots": 16,
+  "updates": {
+    "masked": 24,
+    "paired": 48
+  },
+  "visible_tiles": 352,
+  "tile_food_band_mae": {
+    "model": 0.4135867953300476,
+    "training_median": 0.35227271914482117
+  },
+  "food_per_opening_resident_mae": {
+    "model": 21.006275177001953,
+    "blind_shared_encoder": 49.45718765258789,
+    "persistence_available_roots": 15,
+    "persistence_when_available": 75.20880126953125,
+    "model_same_roots": 21.06407928466797,
+    "fitted_worker_rate": 0.13704252243041992
+  },
+  "full_vs_idle_effect_mae": {
+    "model": 48.58380889892578,
+    "blind": 143.8601531982422,
+    "fitted_worker_rate": 0.3204212188720703
+  }
+}

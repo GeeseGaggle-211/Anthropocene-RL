@@ -19,6 +19,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+diagnostics = [
+  "scikit-learn==1.8.0",
+]
 adapter = [
   "gymnasium==1.2.2",
 ]
@@ -49,6 +52,8 @@ dev = [
   "pytest>=9.1,<10",
   "pytest-cov>=6,<7",
   "ruff>=0.8,<1",
+  # The test suite fits the tree and linear controls on small public fixtures.
+  "scikit-learn==1.8.0",
 ]
 
 [project.scripts]

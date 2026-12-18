@@ -19,6 +19,21 @@ scale-out remains NO-GO. The [next bounded plan](configs/training/autonomous-lea
 is proposed, not executed. All older contracts, datasets and checkpoints remain
 available; the sections below describe their historical bring-up stages.
 
+## Direct Elder pretraining
+
+The opt-in [Three-Graph Elder](docs/THREE_GRAPH_ELDER.md) uses the
+[common simulator interface](docs/DECISION_INTERFACE.md). Start with
+[economic pretraining and DAgger](docs/THREE_GRAPH_DAGGER_RESULTS.md)
+for the three-wave comparison of the GNN, transformer, flat MLP,
+combined network and simpler controls. The
+[native play tests](docs/THREE_GRAPH_DAGGER_PLAY.md) track population,
+welfare, work and trade over six decisions with changing suppliers.
+See [how the models predict economic consequences](docs/THREE_GRAPH_TRANSITION_RESULTS.md)
+and the [shared decoder study](docs/THREE_GRAPH_FORECAST_RESULTS.md)
+for the preceding experiments. The [experiment index](docs/THREE_GRAPH_RESULTS.md)
+links the individual protocols. These local diagnostics leave the
+earlier training gates and default policy unchanged.
+
 ## Frozen Elder v2 handoff
 
 The first PPO bring-up pins:

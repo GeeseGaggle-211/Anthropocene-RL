@@ -1,0 +1,132 @@
+{
+  "seeds": [
+    61,
+    67,
+    71
+  ],
+  "updates": 120,
+  "torch": "2.14.1+cpu",
+  "parameters": {
+    "graph": 234652,
+    "flat": 15745,
+    "combined": 248220
+  },
+  "percentage_points": {
+    "native": {
+      "mix_change": 8.7916,
+      "priority_change": 36.4781,
+      "shared_change": 35.1386
+    },
+    "graph": {
+      "fill_mae": 24.8829,
+      "priority_effect_mae": 36.0612,
+      "mix_effect_mae": 7.7941,
+      "seen": {
+        "fill_mae": 24.8457,
+        "priority_effect_mae": 34.715
+      },
+      "recombined": {
+        "fill_mae": 23.238,
+        "priority_effect_mae": 31.1156
+      },
+      "new_pair": {
+        "fill_mae": 25.7426,
+        "priority_effect_mae": 39.8801
+      },
+      "MHF": 23.1533,
+      "MHC": 26.5382,
+      "MFC": 23.238,
+      "MPH": 22.848,
+      "MKC": 28.6371,
+      "two": {
+        "fill_mae": 24.8671,
+        "drift": 0.0448,
+        "p95_drift": 0.1112
+      },
+      "four": {
+        "fill_mae": 24.8689,
+        "drift": 0.0518,
+        "p95_drift": 0.1492
+      },
+      "shared": {
+        "fill_mae": 31.5034,
+        "effect_mae": 27.5415,
+        "predicted_change": 18.7119
+      }
+    },
+    "flat": {
+      "fill_mae": 29.9228,
+      "priority_effect_mae": 38.2833,
+      "mix_effect_mae": 10.6326,
+      "seen": {
+        "fill_mae": 25.0854,
+        "priority_effect_mae": 35.3816
+      },
+      "recombined": {
+        "fill_mae": 30.535,
+        "priority_effect_mae": 34.2294
+      },
+      "new_pair": {
+        "fill_mae": 34.454,
+        "priority_effect_mae": 43.2121
+      },
+      "MHF": 27.3601,
+      "MHC": 22.8107,
+      "MFC": 30.535,
+      "MPH": 30.5013,
+      "MKC": 38.4068,
+      "two": {
+        "fill_mae": 28.8675,
+        "drift": 7.514,
+        "p95_drift": 16.103
+      },
+      "four": {
+        "fill_mae": 36.0352,
+        "drift": 16.4442,
+        "p95_drift": 30.961
+      },
+      "shared": {
+        "fill_mae": 19.9164,
+        "effect_mae": 31.1501,
+        "predicted_change": 53.1216
+      }
+    },
+    "combined": {
+      "fill_mae": 25.547,
+      "priority_effect_mae": 36.013,
+      "mix_effect_mae": 7.9945,
+      "seen": {
+        "fill_mae": 24.2014,
+        "priority_effect_mae": 33.5349
+      },
+      "recombined": {
+        "fill_mae": 23.1833,
+        "priority_effect_mae": 30.2307
+      },
+      "new_pair": {
+        "fill_mae": 28.0744,
+        "priority_effect_mae": 41.3821
+      },
+      "MHF": 24.0808,
+      "MHC": 24.322,
+      "MFC": 23.1833,
+      "MPH": 27.4554,
+      "MKC": 28.6933,
+      "two": {
+        "fill_mae": 26.2176,
+        "drift": 6.8583,
+        "p95_drift": 13.3892
+      },
+      "four": {
+        "fill_mae": 24.8642,
+        "drift": 6.303,
+        "p95_drift": 15.1491
+      },
+      "shared": {
+        "fill_mae": 28.4495,
+        "effect_mae": 29.0521,
+        "predicted_change": 18.9602
+      }
+    }
+  }
+}

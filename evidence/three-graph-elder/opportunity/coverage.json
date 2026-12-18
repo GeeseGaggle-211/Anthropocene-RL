@@ -1,0 +1,1406 @@
+{
+  "labels": 78,
+  "shared": [
+    "value/AnimalFabric",
+    "value/Cloth"
+  ],
+  "actions": {
+    "CivicFocus": {
+      "fit": [
+        960,
+        3816
+      ],
+      "inspect": [
+        720,
+        2861
+      ],
+      "towns": [
+        3840,
+        28794
+      ]
+    },
+    "Dispatch": {
+      "fit": [
+        312,
+        609
+      ],
+      "inspect": [
+        238,
+        476
+      ],
+      "towns": [
+        1232,
+        0
+      ]
+    },
+    "Economy": {
+      "fit": [
+        232,
+        2312
+      ],
+      "inspect": [
+        171,
+        1704
+      ],
+      "towns": [
+        1280,
+        28794
+      ]
+    },
+    "FissionPolicy": {
+      "fit": [
+        960,
+        3816
+      ],
+      "inspect": [
+        720,
+        2861
+      ],
+      "towns": [
+        3840,
+        28794
+      ]
+    },
+    "ImmigrationPolicy": {
+      "fit": [
+        960,
+        3816
+      ],
+      "inspect": [
+        720,
+        2861
+      ],
+      "towns": [
+        3840,
+        28794
+      ]
+    },
+    "Move": {
+      "fit": [
+        1673,
+        635
+      ],
+      "inspect": [
+        1037,
+        475
+      ],
+      "towns": [
+        7680,
+        0
+      ]
+    },
+    "NoOp": {
+      "fit": [
+        320,
+        260
+      ],
+      "inspect": [
+        240,
+        206
+      ],
+      "towns": [
+        1280,
+        0
+      ]
+    },
+    "activity/administer": {
+      "fit": [
+        152,
+        1437
+      ],
+      "inspect": [
+        121,
+        1162
+      ],
+      "towns": null
+    },
+    "activity/cultivate": {
+      "fit": [
+        212,
+        2038
+      ],
+      "inspect": [
+        157,
+        1521
+      ],
+      "towns": null
+    },
+    "activity/expand": {
+      "fit": [
+        212,
+        1008
+      ],
+      "inspect": [
+        157,
+        733
+      ],
+      "towns": null
+    },
+    "activity/fish": {
+      "fit": [
+        94,
+        874
+      ],
+      "inspect": [
+        89,
+        842
+      ],
+      "towns": null
+    },
+    "activity/gather": {
+      "fit": [
+        232,
+        2301
+      ],
+      "inspect": [
+        171,
+        1697
+      ],
+      "towns": null
+    },
+    "activity/herd": {
+      "fit": [
+        109,
+        1060
+      ],
+      "inspect": [
+        75,
+        729
+      ],
+      "towns": null
+    },
+    "assign/Builder": {
+      "fit": [
+        154,
+        1504
+      ],
+      "inspect": [
+        130,
+        1283
+      ],
+      "towns": [
+        865,
+        8980
+      ]
+    },
+    "assign/Carpenter": {
+      "fit": [
+        96,
+        954
+      ],
+      "inspect": [
+        68,
+        675
+      ],
+      "towns": [
+        871,
+        7711
+      ]
+    },
+    "assign/ClayMiner": {
+      "fit": [
+        75,
+        710
+      ],
+      "inspect": [
+        54,
+        519
+      ],
+      "towns": [
+        855,
+        1338
+      ]
+    },
+    "assign/Craftsperson": {
+      "fit": [
+        232,
+        2119
+      ],
+      "inspect": [
+        171,
+        1581
+      ],
+      "towns": [
+        1280,
+        15537
+      ]
+    },
+    "assign/Farmer": {
+      "fit": [
+        212,
+        2038
+      ],
+      "inspect": [
+        157,
+        1521
+      ],
+      "towns": [
+        1280,
+        28794
+      ]
+    },
+    "assign/Fisher": {
+      "fit": [
+        94,
+        874
+      ],
+      "inspect": [
+        89,
+        842
+      ],
+      "towns": [
+        1280,
+        28794
+      ]
+    },
+    "assign/Gatherer": {
+      "fit": [
+        232,
+        2301
+      ],
+      "inspect": [
+        171,
+        1697
+      ],
+      "towns": [
+        1280,
+        28794
+      ]
+    },
+    "assign/Herder": {
+      "fit": [
+        109,
+        1060
+      ],
+      "inspect": [
+        75,
+        729
+      ],
+      "towns": [
+        1280,
+        28794
+      ]
+    },
+    "assign/Potter": {
+      "fit": [
+        75,
+        726
+      ],
+      "inspect": [
+        54,
+        527
+      ],
+      "towns": [
+        855,
+        2635
+      ]
+    },
+    "assign/Steward": {
+      "fit": [
+        152,
+        1437
+      ],
+      "inspect": [
+        121,
+        1162
+      ],
+      "towns": [
+        1280,
+        2307
+      ]
+    },
+    "assign/Stonecutter": {
+      "fit": [
+        163,
+        1584
+      ],
+      "inspect": [
+        127,
+        1241
+      ],
+      "towns": [
+        867,
+        1413
+      ]
+    },
+    "assign/Toolmaker": {
+      "fit": [
+        163,
+        1600
+      ],
+      "inspect": [
+        127,
+        1253
+      ],
+      "towns": [
+        867,
+        3267
+      ]
+    },
+    "assign/Weaver": {
+      "fit": [
+        158,
+        1553
+      ],
+      "inspect": [
+        125,
+        1239
+      ],
+      "towns": [
+        1048,
+        7298
+      ]
+    },
+    "assign/Woodcutter": {
+      "fit": [
+        96,
+        944
+      ],
+      "inspect": [
+        68,
+        670
+      ],
+      "towns": [
+        871,
+        1362
+      ]
+    },
+    "craft/AnimalFabric": {
+      "fit": [
+        109,
+        194
+      ],
+      "inspect": [
+        75,
+        151
+      ],
+      "towns": [
+        1280,
+        2220
+      ]
+    },
+    "craft/CanalConstruction": {
+      "fit": [
+        1918,
+        65
+      ],
+      "inspect": [
+        1115,
+        30
+      ],
+      "towns": [
+        10936,
+        656
+      ]
+    },
+    "craft/CanalMaintenance": {
+      "fit": [
+        13,
+        22
+      ],
+      "inspect": [
+        4,
+        6
+      ],
+      "towns": [
+        426,
+        578
+      ]
+    },
+    "craft/CivicConstruction": {
+      "fit": [
+        104,
+        237
+      ],
+      "inspect": [
+        94,
+        202
+      ],
+      "towns": [
+        1280,
+        2265
+      ]
+    },
+    "craft/CivicMaintenance": {
+      "fit": [
+        104,
+        194
+      ],
+      "inspect": [
+        94,
+        167
+      ],
+      "towns": [
+        1280,
+        2246
+      ]
+    },
+    "craft/Cloth": {
+      "fit": [
+        228,
+        593
+      ],
+      "inspect": [
+        163,
+        370
+      ],
+      "towns": [
+        1280,
+        2259
+      ]
+    },
+    "craft/FarmTools": {
+      "fit": [
+        212,
+        535
+      ],
+      "inspect": [
+        157,
+        351
+      ],
+      "towns": [
+        1280,
+        6132
+      ]
+    },
+    "craft/FishingTools": {
+      "fit": [
+        77,
+        195
+      ],
+      "inspect": [
+        81,
+        176
+      ],
+      "towns": [
+        1280,
+        5618
+      ]
+    },
+    "craft/HandTools": {
+      "fit": [
+        232,
+        557
+      ],
+      "inspect": [
+        171,
+        413
+      ],
+      "towns": [
+        1280,
+        2220
+      ]
+    },
+    "craft/HerdingTools": {
+      "fit": [
+        109,
+        201
+      ],
+      "inspect": [
+        75,
+        157
+      ],
+      "towns": [
+        1280,
+        6262
+      ]
+    },
+    "craft/Housing": {
+      "fit": [
+        228,
+        548
+      ],
+      "inspect": [
+        163,
+        390
+      ],
+      "towns": [
+        1280,
+        2240
+      ]
+    },
+    "craft/HousingMaterial": {
+      "fit": [
+        228,
+        537
+      ],
+      "inspect": [
+        163,
+        371
+      ],
+      "towns": [
+        1280,
+        6227
+      ]
+    },
+    "craft/KilnConstruction": {
+      "fit": [
+        49,
+        94
+      ],
+      "inspect": [
+        36,
+        82
+      ],
+      "towns": [
+        323,
+        489
+      ]
+    },
+    "craft/KilnPots": {
+      "fit": [
+        59,
+        100
+      ],
+      "inspect": [
+        41,
+        68
+      ],
+      "towns": [
+        431,
+        622
+      ]
+    },
+    "craft/LightHousing": {
+      "fit": [
+        109,
+        192
+      ],
+      "inspect": [
+        75,
+        148
+      ],
+      "towns": [
+        1280,
+        2234
+      ]
+    },
+    "craft/Pots": {
+      "fit": [
+        232,
+        577
+      ],
+      "inspect": [
+        171,
+        423
+      ],
+      "towns": [
+        1280,
+        2052
+      ]
+    },
+    "craft/SanitationConstruction": {
+      "fit": [
+        33,
+        63
+      ],
+      "inspect": [
+        35,
+        81
+      ],
+      "towns": [
+        865,
+        1369
+      ]
+    },
+    "craft/SanitationMaintenance": {
+      "fit": [
+        33,
+        50
+      ],
+      "inspect": [
+        35,
+        60
+      ],
+      "towns": [
+        865,
+        1382
+      ]
+    },
+    "craft/Tools": {
+      "fit": [
+        163,
+        354
+      ],
+      "inspect": [
+        127,
+        256
+      ],
+      "towns": [
+        867,
+        1463
+      ]
+    },
+    "craft/WeirConstruction": {
+      "fit": [
+        0,
+        0
+      ],
+      "inspect": [
+        0,
+        0
+      ],
+      "towns": [
+        213,
+        331
+      ]
+    },
+    "expedition/Clay": {
+      "fit": [
+        450,
+        139
+      ],
+      "inspect": [
+        212,
+        57
+      ],
+      "towns": [
+        1280,
+        1486
+      ]
+    },
+    "expedition/Stone": {
+      "fit": [
+        1070,
+        282
+      ],
+      "inspect": [
+        702,
+        202
+      ],
+      "towns": [
+        1280,
+        1464
+      ]
+    },
+    "expedition/Wood": {
+      "fit": [
+        1282,
+        335
+      ],
+      "inspect": [
+        778,
+        273
+      ],
+      "towns": [
+        1280,
+        1521
+      ]
+    },
+    "extract/Clay": {
+      "fit": [
+        602,
+        948
+      ],
+      "inspect": [
+        228,
+        524
+      ],
+      "towns": [
+        1280,
+        6604
+      ]
+    },
+    "extract/Stone": {
+      "fit": [
+        948,
+        2141
+      ],
+      "inspect": [
+        653,
+        1663
+      ],
+      "towns": [
+        1280,
+        6717
+      ]
+    },
+    "extract/Wood": {
+      "fit": [
+        1274,
+        1974
+      ],
+      "inspect": [
+        782,
+        1423
+      ],
+      "towns": [
+        1280,
+        6673
+      ]
+    },
+    "fish": {
+      "fit": [
+        730,
+        1708
+      ],
+      "inspect": [
+        895,
+        1845
+      ],
+      "towns": [
+        1280,
+        28794
+      ]
+    },
+    "livestock/antelope": {
+      "fit": [
+        109,
+        141
+      ],
+      "inspect": [
+        75,
+        71
+      ],
+      "towns": [
+        1280,
+        1232
+      ]
+    },
+    "livestock/bison": {
+      "fit": [
+        109,
+        144
+      ],
+      "inspect": [
+        75,
+        92
+      ],
+      "towns": [
+        1280,
+        1081
+      ]
+    },
+    "livestock/camel": {
+      "fit": [
+        109,
+        148
+      ],
+      "inspect": [
+        75,
+        103
+      ],
+      "towns": [
+        1280,
+        1409
+      ]
+    },
+    "livestock/cattle": {
+      "fit": [
+        109,
+        385
+      ],
+      "inspect": [
+        75,
+        289
+      ],
+      "towns": [
+        1280,
+        22838
+      ]
+    },
+    "livestock/goat": {
+      "fit": [
+        109,
+        134
+      ],
+      "inspect": [
+        75,
+        89
+      ],
+      "towns": [
+        1280,
+        1130
+      ]
+    },
+    "livestock/horse": {
+      "fit": [
+        109,
+        132
+      ],
+      "inspect": [
+        75,
+        102
+      ],
+      "towns": [
+        1280,
+        1104
+      ]
+    },
+    "party/Fish": {
+      "fit": [
+        1804,
+        278
+      ],
+      "inspect": [
+        1830,
+        246
+      ],
+      "towns": [
+        0,
+        0
+      ]
+    },
+    "party/Hunt": {
+      "fit": [
+        2434,
+        365
+      ],
+      "inspect": [
+        1237,
+        246
+      ],
+      "towns": [
+        0,
+        0
+      ]
+    },
+    "party/Move": {
+      "fit": [
+        2321,
+        439
+      ],
+      "inspect": [
+        1220,
+        301
+      ],
+      "towns": [
+        0,
+        0
+      ]
+    },
+    "party/NoOp": {
+      "fit": [
+        176,
+        448
+      ],
+      "inspect": [
+        125,
+        306
+      ],
+      "towns": [
+        0,
+        0
+      ]
+    },
+    "party/Prospect": {
+      "fit": [
+        2497,
+        448
+      ],
+      "inspect": [
+        1345,
+        306
+      ],
+      "towns": [
+        0,
+        0
+      ]
+    },
+    "party/Reintegrate": {
+      "fit": [
+        61,
+        133
+      ],
+      "inspect": [
+        47,
+        94
+      ],
+      "towns": [
+        0,
+        0
+      ]
+    },
+    "pasture": {
+      "fit": [
+        1495,
+        562
+      ],
+      "inspect": [
+        709,
+        346
+      ],
+      "towns": [
+        21760,
+        14246
+      ]
+    },
+    "value/AnimalFabric": {
+      "fit": [
+        232,
+        0
+      ],
+      "inspect": [
+        171,
+        0
+      ],
+      "towns": [
+        1280,
+        0
+      ]
+    },
+    "value/Clay": {
+      "fit": [
+        232,
+        1913
+      ],
+      "inspect": [
+        171,
+        1397
+      ],
+      "towns": [
+        1280,
+        2640
+      ]
+    },
+    "value/Cloth": {
+      "fit": [
+        232,
+        1880
+      ],
+      "inspect": [
+        171,
+        1410
+      ],
+      "towns": [
+        1280,
+        2160
+      ]
+    },
+    "value/FarmTools": {
+      "fit": [
+        232,
+        1879
+      ],
+      "inspect": [
+        171,
+        1396
+      ],
+      "towns": [
+        1280,
+        2437
+      ]
+    },
+    "value/Food": {
+      "fit": [
+        232,
+        1865
+      ],
+      "inspect": [
+        171,
+        1384
+      ],
+      "towns": [
+        1280,
+        9146
+      ]
+    },
+    "value/HandTools": {
+      "fit": [
+        232,
+        1879
+      ],
+      "inspect": [
+        171,
+        1415
+      ],
+      "towns": [
+        1280,
+        2786
+      ]
+    },
+    "value/HousingMaterial": {
+      "fit": [
+        232,
+        1892
+      ],
+      "inspect": [
+        171,
+        1386
+      ],
+      "towns": [
+        1280,
+        2303
+      ]
+    },
+    "value/LightHousing": {
+      "fit": [
+        232,
+        1923
+      ],
+      "inspect": [
+        171,
+        1391
+      ],
+      "towns": [
+        1280,
+        2245
+      ]
+    },
+    "value/Pots": {
+      "fit": [
+        232,
+        1923
+      ],
+      "inspect": [
+        171,
+        1381
+      ],
+      "towns": [
+        1280,
+        2447
+      ]
+    },
+    "value/Stone": {
+      "fit": [
+        232,
+        1891
+      ],
+      "inspect": [
+        171,
+        1392
+      ],
+      "towns": [
+        1280,
+        2630
+      ]
+    },
+    "value/Wood": {
+      "fit": [
+        232,
+        1880
+      ],
+      "inspect": [
+        171,
+        1380
+      ],
+      "towns": [
+        1280,
+        28794
+      ]
+    }
+  },
+  "work": {
+    "HandTools": {
+      "requested": 250,
+      "positive": 118,
+      "status": {
+        "Filled": 6,
+        "Partial": 112,
+        "Unfilled": 132
+      },
+      "towns_two_turns": 2187
+    },
+    "Pots": {
+      "requested": 236,
+      "positive": 15,
+      "status": {
+        "Filled": 0,
+        "Partial": 15,
+        "Unfilled": 221
+      },
+      "towns_two_turns": 1530
+    },
+    "Cloth": {
+      "requested": 185,
+      "positive": 83,
+      "status": {
+        "Filled": 1,
+        "Partial": 82,
+        "Unfilled": 102
+      },
+      "towns_two_turns": 1801
+    },
+    "FarmTools": {
+      "requested": 183,
+      "positive": 44,
+      "status": {
+        "Filled": 0,
+        "Partial": 44,
+        "Unfilled": 139
+      },
+      "towns_two_turns": 22108
+    },
+    "Housing": {
+      "requested": 195,
+      "positive": 0,
+      "status": {
+        "Filled": 0,
+        "Partial": 0,
+        "Unfilled": 195
+      },
+      "towns_two_turns": 1429
+    },
+    "Tools": {
+      "requested": 125,
+      "positive": 66,
+      "status": {
+        "Filled": 0,
+        "Partial": 66,
+        "Unfilled": 59
+      },
+      "towns_two_turns": 1083
+    },
+    "AnimalFabric": {
+      "requested": 88,
+      "positive": 24,
+      "status": {
+        "Filled": 0,
+        "Partial": 24,
+        "Unfilled": 64
+      },
+      "towns_two_turns": 1747
+    },
+    "LightHousing": {
+      "requested": 67,
+      "positive": 0,
+      "status": {
+        "Filled": 0,
+        "Partial": 0,
+        "Unfilled": 67
+      },
+      "towns_two_turns": 1461
+    },
+    "HerdingTools": {
+      "requested": 94,
+      "positive": 8,
+      "status": {
+        "Filled": 0,
+        "Partial": 8,
+        "Unfilled": 86
+      },
+      "towns_two_turns": 4695
+    },
+    "HousingMaterial": {
+      "requested": 181,
+      "positive": 61,
+      "status": {
+        "Filled": 0,
+        "Partial": 61,
+        "Unfilled": 120
+      },
+      "towns_two_turns": 5291
+    },
+    "FishingTools": {
+      "requested": 60,
+      "positive": 2,
+      "status": {
+        "Filled": 0,
+        "Partial": 2,
+        "Unfilled": 58
+      },
+      "towns_two_turns": 4272
+    },
+    "CanalConstruction": {
+      "requested": 5,
+      "positive": 0,
+      "status": {
+        "Filled": 0,
+        "Partial": 0,
+        "Unfilled": 5
+      },
+      "towns_two_turns": 384
+    },
+    "CanalMaintenance": {
+      "requested": 4,
+      "positive": 0,
+      "status": {
+        "Filled": 0,
+        "Partial": 0,
+        "Unfilled": 4
+      },
+      "towns_two_turns": 179
+    },
+    "CivicConstruction": {
+      "requested": 75,
+      "positive": 0,
+      "status": {
+        "Filled": 0,
+        "Partial": 0,
+        "Unfilled": 75
+      },
+      "towns_two_turns": 1411
+    },
+    "CivicMaintenance": {
+      "requested": 62,
+      "positive": 0,
+      "status": {
+        "Filled": 0,
+        "Partial": 0,
+        "Unfilled": 62
+      },
+      "towns_two_turns": 1366
+    },
+    "SanitationConstruction": {
+      "requested": 18,
+      "positive": 0,
+      "status": {
+        "Filled": 0,
+        "Partial": 0,
+        "Unfilled": 18
+      },
+      "towns_two_turns": 886
+    },
+    "SanitationMaintenance": {
+      "requested": 28,
+      "positive": 0,
+      "status": {
+        "Filled": 0,
+        "Partial": 0,
+        "Unfilled": 28
+      },
+      "towns_two_turns": 829
+    },
+    "KilnConstruction": {
+      "requested": 26,
+      "positive": 0,
+      "status": {
+        "Filled": 0,
+        "Partial": 0,
+        "Unfilled": 26
+      },
+      "towns_two_turns": 319
+    },
+    "KilnPots": {
+      "requested": 32,
+      "positive": 3,
+      "status": {
+        "Filled": 0,
+        "Partial": 3,
+        "Unfilled": 29
+      },
+      "towns_two_turns": 196
+    },
+    "WeirConstruction": {
+      "requested": 0,
+      "positive": 0,
+      "status": {
+        "Filled": 0,
+        "Partial": 0,
+        "Unfilled": 0
+      },
+      "towns_two_turns": 205
+    }
+  },
+  "skills": {
+    "AnimalHusbandry": {
+      "fit": 109,
+      "inspect": 75,
+      "gained_first": 55,
+      "gained_second": 117,
+      "towns_two_turns": null
+    },
+    "Cultivation": {
+      "fit": 212,
+      "inspect": 157,
+      "gained_first": 119,
+      "gained_second": 41,
+      "towns_two_turns": null
+    },
+    "Watercraft": {
+      "fit": 94,
+      "inspect": 89,
+      "gained_first": 90,
+      "gained_second": 94,
+      "towns_two_turns": null
+    },
+    "Toolmaking": {
+      "fit": 163,
+      "inspect": 127,
+      "gained_first": 15,
+      "gained_second": 72,
+      "towns_two_turns": 26
+    },
+    "Pottery": {
+      "fit": 75,
+      "inspect": 54,
+      "gained_first": 2,
+      "gained_second": 68,
+      "towns_two_turns": 0
+    },
+    "Weaving": {
+      "fit": 158,
+      "inspect": 125,
+      "gained_first": 7,
+      "gained_second": 95,
+      "towns_two_turns": 244
+    },
+    "Carpentry": {
+      "fit": 96,
+      "inspect": 68,
+      "gained_first": 2,
+      "gained_second": 67,
+      "towns_two_turns": 148
+    },
+    "Construction": {
+      "fit": 154,
+      "inspect": 130,
+      "gained_first": 0,
+      "gained_second": 37,
+      "towns_two_turns": 1506
+    },
+    "Plough": {
+      "fit": 71,
+      "inspect": 57,
+      "gained_first": 24,
+      "gained_second": 27,
+      "towns_two_turns": 114
+    },
+    "Irrigation": {
+      "fit": 19,
+      "inspect": 4,
+      "gained_first": 0,
+      "gained_second": 6,
+      "towns_two_turns": 1949
+    },
+    "KilnFiring": {
+      "fit": 59,
+      "inspect": 41,
+      "gained_first": 42,
+      "gained_second": 24,
+      "towns_two_turns": 0
+    },
+    "Dairying": {
+      "fit": 83,
+      "inspect": 43,
+      "gained_first": 40,
+      "gained_second": 54,
+      "towns_two_turns": 2306
+    },
+    "Netmaking": {
+      "fit": 50,
+      "inspect": 61,
+      "gained_first": 3,
+      "gained_second": 14,
+      "towns_two_turns": 412
+    },
+    "FishWeirs": {
+      "fit": 0,
+      "inspect": 0,
+      "gained_first": 0,
+      "gained_second": 0,
+      "towns_two_turns": 1503
+    },
+    "Sailing": {
+      "fit": 0,
+      "inspect": 0,
+      "gained_first": 0,
+      "gained_second": 0,
+      "towns_two_turns": null
+    }
+  },
+  "hunts": {
+    "Abstain": [
+      446,
+      304
+    ],
+    "NamedOnly": [
+      365,
+      246
+    ],
+    "Opportunistic": [
+      441,
+      303
+    ]
+  }
+}

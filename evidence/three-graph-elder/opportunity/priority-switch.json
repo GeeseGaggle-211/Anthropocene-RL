@@ -1,0 +1,4415 @@
+{
+  "groups": {
+    "all": {
+      "count": 390,
+      "cases": 120,
+      "quartiles": [
+        0.058824,
+        0.5,
+        0.5,
+        0.666667,
+        0.941176
+      ],
+      "equal": 118,
+      "mean": {
+        "mean": {
+          "gap": 0.1598131,
+          "wrong": 0.5,
+          "all_gap": 0.050851
+        },
+        "nearest": {
+          "gap": 0.0958034,
+          "wrong": 0.3383817,
+          "all_gap": 0.0297658
+        },
+        "ridge": {
+          "gap": 0.1534032,
+          "wrong": 0.5059065,
+          "all_gap": 0.0486642
+        },
+        "interaction": {
+          "gap": 0.1534032,
+          "wrong": 0.5059065,
+          "all_gap": 0.0486642
+        },
+        "trees": {
+          "gap": 0.0474423,
+          "wrong": 0.2169863,
+          "all_gap": 0.016937
+        },
+        "linked_nearest": {
+          "gap": 0.0548272,
+          "wrong": 0.2419984,
+          "all_gap": 0.0192389
+        },
+        "linked_ridge": {
+          "gap": 0.0591558,
+          "wrong": 0.2731316,
+          "all_gap": 0.0210974
+        },
+        "linked_interaction": {
+          "gap": 0.0591558,
+          "wrong": 0.2731316,
+          "all_gap": 0.0210974
+        },
+        "linked_trees": {
+          "gap": 0.0202434,
+          "wrong": 0.1497457,
+          "all_gap": 0.0088367
+        },
+        "graph_pooled_absolute": {
+          "gap": 0.1702361,
+          "wrong": 0.5119568,
+          "all_gap": 0.0541116
+        },
+        "graph_pooled_cost": {
+          "gap": 0.1595022,
+          "wrong": 0.516156,
+          "all_gap": 0.0496668
+        },
+        "flat_pooled_absolute": {
+          "gap": 0.1474589,
+          "wrong": 0.4861036,
+          "all_gap": 0.0443753
+        },
+        "flat_pooled_cost": {
+          "gap": 0.1411608,
+          "wrong": 0.4766749,
+          "all_gap": 0.0441978
+        },
+        "combined_pooled_absolute": {
+          "gap": 0.1465318,
+          "wrong": 0.4879529,
+          "all_gap": 0.044455
+        },
+        "combined_pooled_cost": {
+          "gap": 0.1518705,
+          "wrong": 0.499297,
+          "all_gap": 0.0485932
+        },
+        "graph_unordered_absolute": {
+          "gap": 0.1914102,
+          "wrong": 0.5870716,
+          "all_gap": 0.0599042
+        },
+        "graph_unordered_cost": {
+          "gap": 0.1689356,
+          "wrong": 0.5283503,
+          "all_gap": 0.0558133
+        },
+        "flat_unordered_absolute": {
+          "gap": 0.1422251,
+          "wrong": 0.4783195,
+          "all_gap": 0.0438181
+        },
+        "flat_unordered_cost": {
+          "gap": 0.140643,
+          "wrong": 0.4763101,
+          "all_gap": 0.0455255
+        },
+        "combined_unordered_absolute": {
+          "gap": 0.1539393,
+          "wrong": 0.4972089,
+          "all_gap": 0.0459305
+        },
+        "combined_unordered_cost": {
+          "gap": 0.1457086,
+          "wrong": 0.4862716,
+          "all_gap": 0.046012
+        },
+        "graph_ordered_absolute": {
+          "gap": 0.0256472,
+          "wrong": 0.1743357,
+          "all_gap": 0.0114678
+        },
+        "graph_ordered_cost": {
+          "gap": 0.0185757,
+          "wrong": 0.1595065,
+          "all_gap": 0.0092137
+        },
+        "flat_ordered_absolute": {
+          "gap": 0.0269663,
+          "wrong": 0.1914109,
+          "all_gap": 0.0115216
+        },
+        "flat_ordered_cost": {
+          "gap": 0.0330628,
+          "wrong": 0.2070742,
+          "all_gap": 0.0126877
+        },
+        "combined_ordered_absolute": {
+          "gap": 0.0308076,
+          "wrong": 0.2039469,
+          "all_gap": 0.012643
+        },
+        "combined_ordered_cost": {
+          "gap": 0.0348604,
+          "wrong": 0.2122113,
+          "all_gap": 0.0136506
+        },
+        "individual_nearest": {
+          "gap": 0.0496843,
+          "wrong": 0.2218519,
+          "all_gap": 0.0184953
+        },
+        "individual_ridge": {
+          "gap": 0.0391108,
+          "wrong": 0.211715,
+          "all_gap": 0.0166845
+        },
+        "individual_interaction": {
+          "gap": 0.0391108,
+          "wrong": 0.211715,
+          "all_gap": 0.0166845
+        },
+        "individual_trees": {
+          "gap": 0.0152933,
+          "wrong": 0.1372605,
+          "all_gap": 0.008243
+        },
+        "graph_individual_absolute": {
+          "gap": 0.0238725,
+          "wrong": 0.1653741,
+          "all_gap": 0.0114206
+        },
+        "graph_individual_cost": {
+          "gap": 0.0330088,
+          "wrong": 0.1995689,
+          "all_gap": 0.0125872
+        },
+        "graph_removed_absolute": {
+          "gap": 0.1299391,
+          "wrong": 0.4435985,
+          "all_gap": 0.0415306
+        },
+        "graph_removed_cost": {
+          "gap": 0.1302646,
+          "wrong": 0.4445359,
+          "all_gap": 0.0418588
+        },
+        "flat_individual_absolute": {
+          "gap": 0.0285511,
+          "wrong": 0.1915454,
+          "all_gap": 0.0109992
+        },
+        "flat_individual_cost": {
+          "gap": 0.0356616,
+          "wrong": 0.2115854,
+          "all_gap": 0.0150578
+        },
+        "flat_removed_absolute": {
+          "gap": 0.1303388,
+          "wrong": 0.4447615,
+          "all_gap": 0.04179
+        },
+        "flat_removed_cost": {
+          "gap": 0.1267479,
+          "wrong": 0.4355635,
+          "all_gap": 0.0402643
+        },
+        "combined_individual_absolute": {
+          "gap": 0.0317633,
+          "wrong": 0.2041637,
+          "all_gap": 0.011849
+        },
+        "combined_individual_cost": {
+          "gap": 0.0319417,
+          "wrong": 0.2022501,
+          "all_gap": 0.0120921
+        },
+        "combined_removed_absolute": {
+          "gap": 0.1309817,
+          "wrong": 0.4469146,
+          "all_gap": 0.0419365
+        },
+        "combined_removed_cost": {
+          "gap": 0.1305892,
+          "wrong": 0.4465804,
+          "all_gap": 0.0418532
+        },
+        "opening": {
+          "gap": 0.1249928,
+          "wrong": 0.4028725,
+          "all_gap": 0.0416272
+        },
+        "projected": {
+          "gap": 0.1345948,
+          "wrong": 0.4256098,
+          "all_gap": 0.0441615
+        },
+        "upstream": {
+          "gap": 0.1258072,
+          "wrong": 0.4124616,
+          "all_gap": 0.0419346
+        },
+        "uniform": {
+          "gap": 0.1598131,
+          "wrong": 0.5,
+          "all_gap": 0.050851
+        },
+        "front": {
+          "gap": 0.1303302,
+          "wrong": 0.4447244,
+          "all_gap": 0.0417879
+        },
+        "back": {
+          "gap": 0.189296,
+          "wrong": 0.5552756,
+          "all_gap": 0.0599141
+        },
+        "count": {
+          "gap": 0.0143787,
+          "wrong": 0.103932,
+          "all_gap": 0.0084642
+        },
+        "equal": {
+          "gap": 0.0199794,
+          "wrong": 0.1470418,
+          "all_gap": 0.0101744
+        },
+        "labor_first_rival": {
+          "gap": 0.0640215,
+          "wrong": 0.2910098,
+          "all_gap": 0.0211836
+        },
+        "labor_group": {
+          "gap": 0.0521099,
+          "wrong": 0.260173,
+          "all_gap": 0.017931
+        }
+      },
+      "individual": {
+        "mean": {
+          "gap": 0.1598131,
+          "wrong": 0.5,
+          "all_gap": 0.050851
+        },
+        "nearest": {
+          "gap": 0.0958034,
+          "wrong": 0.3383817,
+          "all_gap": 0.0297658
+        },
+        "ridge": {
+          "gap": 0.1534032,
+          "wrong": 0.5059065,
+          "all_gap": 0.0486642
+        },
+        "interaction": {
+          "gap": 0.1534032,
+          "wrong": 0.5059065,
+          "all_gap": 0.0486642
+        },
+        "trees": {
+          "gap": 0.0474423,
+          "wrong": 0.2169863,
+          "all_gap": 0.016937
+        },
+        "linked_nearest": {
+          "gap": 0.0548272,
+          "wrong": 0.2419984,
+          "all_gap": 0.0192389
+        },
+        "linked_ridge": {
+          "gap": 0.0591558,
+          "wrong": 0.2731316,
+          "all_gap": 0.0210974
+        },
+        "linked_interaction": {
+          "gap": 0.0591558,
+          "wrong": 0.2731316,
+          "all_gap": 0.0210974
+        },
+        "linked_trees": {
+          "gap": 0.0202434,
+          "wrong": 0.1497457,
+          "all_gap": 0.0088367
+        },
+        "graph_pooled_absolute_73": {
+          "gap": 0.1638305,
+          "wrong": 0.5006367,
+          "all_gap": 0.0527537
+        },
+        "graph_pooled_cost_73": {
+          "gap": 0.1652782,
+          "wrong": 0.5293069,
+          "all_gap": 0.0507188
+        },
+        "graph_pooled_absolute_79": {
+          "gap": 0.1766417,
+          "wrong": 0.5232769,
+          "all_gap": 0.0554694
+        },
+        "graph_pooled_cost_79": {
+          "gap": 0.1537261,
+          "wrong": 0.5030051,
+          "all_gap": 0.0486147
+        },
+        "flat_pooled_absolute_73": {
+          "gap": 0.1460346,
+          "wrong": 0.4836972,
+          "all_gap": 0.0439935
+        },
+        "flat_pooled_cost_73": {
+          "gap": 0.1382038,
+          "wrong": 0.4697076,
+          "all_gap": 0.0428134
+        },
+        "flat_pooled_absolute_79": {
+          "gap": 0.1488833,
+          "wrong": 0.4885099,
+          "all_gap": 0.0447571
+        },
+        "flat_pooled_cost_79": {
+          "gap": 0.1441178,
+          "wrong": 0.4836422,
+          "all_gap": 0.0455821
+        },
+        "combined_pooled_absolute_73": {
+          "gap": 0.1484488,
+          "wrong": 0.4894355,
+          "all_gap": 0.0438027
+        },
+        "combined_pooled_cost_73": {
+          "gap": 0.1544483,
+          "wrong": 0.502055,
+          "all_gap": 0.0486336
+        },
+        "combined_pooled_absolute_79": {
+          "gap": 0.1446148,
+          "wrong": 0.4864702,
+          "all_gap": 0.0451072
+        },
+        "combined_pooled_cost_79": {
+          "gap": 0.1492927,
+          "wrong": 0.496539,
+          "all_gap": 0.0485529
+        },
+        "graph_unordered_absolute_73": {
+          "gap": 0.2010112,
+          "wrong": 0.6063349,
+          "all_gap": 0.063184
+        },
+        "graph_unordered_cost_73": {
+          "gap": 0.1815508,
+          "wrong": 0.5488902,
+          "all_gap": 0.0596366
+        },
+        "graph_unordered_absolute_79": {
+          "gap": 0.1818091,
+          "wrong": 0.5678083,
+          "all_gap": 0.0566243
+        },
+        "graph_unordered_cost_79": {
+          "gap": 0.1563204,
+          "wrong": 0.5078105,
+          "all_gap": 0.0519901
+        },
+        "flat_unordered_absolute_73": {
+          "gap": 0.1442194,
+          "wrong": 0.483402,
+          "all_gap": 0.0447517
+        },
+        "flat_unordered_cost_73": {
+          "gap": 0.1436059,
+          "wrong": 0.4809439,
+          "all_gap": 0.0448203
+        },
+        "flat_unordered_absolute_79": {
+          "gap": 0.1402309,
+          "wrong": 0.4732371,
+          "all_gap": 0.0428845
+        },
+        "flat_unordered_cost_79": {
+          "gap": 0.13768,
+          "wrong": 0.4716763,
+          "all_gap": 0.0462306
+        },
+        "combined_unordered_absolute_73": {
+          "gap": 0.1462317,
+          "wrong": 0.4836766,
+          "all_gap": 0.0436096
+        },
+        "combined_unordered_cost_73": {
+          "gap": 0.1435436,
+          "wrong": 0.4810398,
+          "all_gap": 0.0452342
+        },
+        "combined_unordered_absolute_79": {
+          "gap": 0.161647,
+          "wrong": 0.5107413,
+          "all_gap": 0.0482513
+        },
+        "combined_unordered_cost_79": {
+          "gap": 0.1478736,
+          "wrong": 0.4915033,
+          "all_gap": 0.0467898
+        },
+        "graph_ordered_absolute_73": {
+          "gap": 0.0187414,
+          "wrong": 0.1478803,
+          "all_gap": 0.0096905
+        },
+        "graph_ordered_cost_73": {
+          "gap": 0.0182737,
+          "wrong": 0.1576692,
+          "all_gap": 0.0091591
+        },
+        "graph_ordered_absolute_79": {
+          "gap": 0.032553,
+          "wrong": 0.200791,
+          "all_gap": 0.0132451
+        },
+        "graph_ordered_cost_79": {
+          "gap": 0.0188777,
+          "wrong": 0.1613437,
+          "all_gap": 0.0092684
+        },
+        "flat_ordered_absolute_73": {
+          "gap": 0.0247265,
+          "wrong": 0.1832492,
+          "all_gap": 0.0113711
+        },
+        "flat_ordered_cost_73": {
+          "gap": 0.0321183,
+          "wrong": 0.2042116,
+          "all_gap": 0.0124539
+        },
+        "flat_ordered_absolute_79": {
+          "gap": 0.0292062,
+          "wrong": 0.1995726,
+          "all_gap": 0.0116722
+        },
+        "flat_ordered_cost_79": {
+          "gap": 0.0340074,
+          "wrong": 0.2099369,
+          "all_gap": 0.0129215
+        },
+        "combined_ordered_absolute_73": {
+          "gap": 0.0252641,
+          "wrong": 0.1817379,
+          "all_gap": 0.0108064
+        },
+        "combined_ordered_cost_73": {
+          "gap": 0.0311913,
+          "wrong": 0.1993692,
+          "all_gap": 0.0125055
+        },
+        "combined_ordered_absolute_79": {
+          "gap": 0.0363511,
+          "wrong": 0.2261559,
+          "all_gap": 0.0144797
+        },
+        "combined_ordered_cost_79": {
+          "gap": 0.0385296,
+          "wrong": 0.2250535,
+          "all_gap": 0.0147957
+        },
+        "individual_nearest": {
+          "gap": 0.0496843,
+          "wrong": 0.2218519,
+          "all_gap": 0.0184953
+        },
+        "individual_ridge": {
+          "gap": 0.0391108,
+          "wrong": 0.211715,
+          "all_gap": 0.0166845
+        },
+        "individual_interaction": {
+          "gap": 0.0391108,
+          "wrong": 0.211715,
+          "all_gap": 0.0166845
+        },
+        "individual_trees": {
+          "gap": 0.0152933,
+          "wrong": 0.1372605,
+          "all_gap": 0.008243
+        },
+        "graph_individual_absolute_73": {
+          "gap": 0.026342,
+          "wrong": 0.1690835,
+          "all_gap": 0.0126914
+        },
+        "graph_individual_cost_73": {
+          "gap": 0.0335069,
+          "wrong": 0.203426,
+          "all_gap": 0.0129827
+        },
+        "graph_removed_absolute_73": {
+          "gap": 0.1295688,
+          "wrong": 0.4425962,
+          "all_gap": 0.0411457
+        },
+        "graph_removed_cost_73": {
+          "gap": 0.1302246,
+          "wrong": 0.444521,
+          "all_gap": 0.0419351
+        },
+        "graph_individual_absolute_79": {
+          "gap": 0.0214031,
+          "wrong": 0.1616646,
+          "all_gap": 0.0101498
+        },
+        "graph_individual_cost_79": {
+          "gap": 0.0325107,
+          "wrong": 0.1957119,
+          "all_gap": 0.0121916
+        },
+        "graph_removed_absolute_79": {
+          "gap": 0.1303093,
+          "wrong": 0.4446008,
+          "all_gap": 0.0419154
+        },
+        "graph_removed_cost_79": {
+          "gap": 0.1303045,
+          "wrong": 0.4445508,
+          "all_gap": 0.0417824
+        },
+        "flat_individual_absolute_73": {
+          "gap": 0.0244501,
+          "wrong": 0.175749,
+          "all_gap": 0.0098956
+        },
+        "flat_individual_cost_73": {
+          "gap": 0.0328749,
+          "wrong": 0.1986712,
+          "all_gap": 0.0145905
+        },
+        "flat_removed_absolute_73": {
+          "gap": 0.1303474,
+          "wrong": 0.4447985,
+          "all_gap": 0.0417922
+        },
+        "flat_removed_cost_73": {
+          "gap": 0.1289446,
+          "wrong": 0.4410428,
+          "all_gap": 0.0411866
+        },
+        "flat_individual_absolute_79": {
+          "gap": 0.0326521,
+          "wrong": 0.2073419,
+          "all_gap": 0.0121027
+        },
+        "flat_individual_cost_79": {
+          "gap": 0.0384483,
+          "wrong": 0.2244996,
+          "all_gap": 0.0155251
+        },
+        "flat_removed_absolute_79": {
+          "gap": 0.1303302,
+          "wrong": 0.4447244,
+          "all_gap": 0.0417879
+        },
+        "flat_removed_cost_79": {
+          "gap": 0.1245512,
+          "wrong": 0.4300842,
+          "all_gap": 0.0393421
+        },
+        "combined_individual_absolute_73": {
+          "gap": 0.029838,
+          "wrong": 0.1955742,
+          "all_gap": 0.0112858
+        },
+        "combined_individual_cost_73": {
+          "gap": 0.0285072,
+          "wrong": 0.1881637,
+          "all_gap": 0.0112984
+        },
+        "combined_removed_absolute_73": {
+          "gap": 0.1309553,
+          "wrong": 0.4467929,
+          "all_gap": 0.0419133
+        },
+        "combined_removed_cost_73": {
+          "gap": 0.1303302,
+          "wrong": 0.4447244,
+          "all_gap": 0.0417878
+        },
+        "combined_individual_absolute_79": {
+          "gap": 0.0336886,
+          "wrong": 0.2127533,
+          "all_gap": 0.0124122
+        },
+        "combined_individual_cost_79": {
+          "gap": 0.0353761,
+          "wrong": 0.2163364,
+          "all_gap": 0.0128858
+        },
+        "combined_removed_absolute_79": {
+          "gap": 0.1310081,
+          "wrong": 0.4470363,
+          "all_gap": 0.0419597
+        },
+        "combined_removed_cost_79": {
+          "gap": 0.1308481,
+          "wrong": 0.4484364,
+          "all_gap": 0.0419186
+        },
+        "opening": {
+          "gap": 0.1249928,
+          "wrong": 0.4028725,
+          "all_gap": 0.0416272
+        },
+        "projected": {
+          "gap": 0.1345948,
+          "wrong": 0.4256098,
+          "all_gap": 0.0441615
+        },
+        "upstream": {
+          "gap": 0.1258072,
+          "wrong": 0.4124616,
+          "all_gap": 0.0419346
+        },
+        "uniform": {
+          "gap": 0.1598131,
+          "wrong": 0.5,
+          "all_gap": 0.050851
+        },
+        "front": {
+          "gap": 0.1303302,
+          "wrong": 0.4447244,
+          "all_gap": 0.0417879
+        },
+        "back": {
+          "gap": 0.189296,
+          "wrong": 0.5552756,
+          "all_gap": 0.0599141
+        },
+        "count": {
+          "gap": 0.0143787,
+          "wrong": 0.103932,
+          "all_gap": 0.0084642
+        },
+        "equal": {
+          "gap": 0.0199794,
+          "wrong": 0.1470418,
+          "all_gap": 0.0101744
+        },
+        "labor_first_rival": {
+          "gap": 0.0640215,
+          "wrong": 0.2910098,
+          "all_gap": 0.0211836
+        },
+        "labor_group": {
+          "gap": 0.0521099,
+          "wrong": 0.260173,
+          "all_gap": 0.017931
+        }
+      }
+    },
+    "one": {
+      "count": 218,
+      "cases": 117,
+      "quartiles": [
+        0.058824,
+        0.465595,
+        0.5,
+        0.5,
+        0.941176
+      ],
+      "equal": 111,
+      "mean": {
+        "mean": {
+          "gap": 0.1720682,
+          "wrong": 0.5,
+          "all_gap": 0.050851
+        },
+        "nearest": {
+          "gap": 0.102517,
+          "wrong": 0.3184416,
+          "all_gap": 0.0297658
+        },
+        "ridge": {
+          "gap": 0.1492375,
+          "wrong": 0.4698502,
+          "all_gap": 0.0486642
+        },
+        "interaction": {
+          "gap": 0.1492375,
+          "wrong": 0.4698502,
+          "all_gap": 0.0486642
+        },
+        "trees": {
+          "gap": 0.0315874,
+          "wrong": 0.1586958,
+          "all_gap": 0.016937
+        },
+        "linked_nearest": {
+          "gap": 0.0478232,
+          "wrong": 0.1978534,
+          "all_gap": 0.0192389
+        },
+        "linked_ridge": {
+          "gap": 0.0381938,
+          "wrong": 0.2145952,
+          "all_gap": 0.0210974
+        },
+        "linked_interaction": {
+          "gap": 0.0381938,
+          "wrong": 0.2145952,
+          "all_gap": 0.0210974
+        },
+        "linked_trees": {
+          "gap": 0.0128314,
+          "wrong": 0.1119632,
+          "all_gap": 0.0088367
+        },
+        "graph_pooled_absolute": {
+          "gap": 0.1884997,
+          "wrong": 0.5211317,
+          "all_gap": 0.0541116
+        },
+        "graph_pooled_cost": {
+          "gap": 0.1613169,
+          "wrong": 0.4924851,
+          "all_gap": 0.0496668
+        },
+        "flat_pooled_absolute": {
+          "gap": 0.1464829,
+          "wrong": 0.4590243,
+          "all_gap": 0.0443753
+        },
+        "flat_pooled_cost": {
+          "gap": 0.1318529,
+          "wrong": 0.4371727,
+          "all_gap": 0.0441978
+        },
+        "combined_pooled_absolute": {
+          "gap": 0.1458969,
+          "wrong": 0.4647585,
+          "all_gap": 0.044455
+        },
+        "combined_pooled_cost": {
+          "gap": 0.1479159,
+          "wrong": 0.4646645,
+          "all_gap": 0.0485932
+        },
+        "graph_unordered_absolute": {
+          "gap": 0.2130253,
+          "wrong": 0.590132,
+          "all_gap": 0.0599042
+        },
+        "graph_unordered_cost": {
+          "gap": 0.1751569,
+          "wrong": 0.5080428,
+          "all_gap": 0.0558133
+        },
+        "flat_unordered_absolute": {
+          "gap": 0.137151,
+          "wrong": 0.4463621,
+          "all_gap": 0.0438181
+        },
+        "flat_unordered_cost": {
+          "gap": 0.1328948,
+          "wrong": 0.4354816,
+          "all_gap": 0.0455255
+        },
+        "combined_unordered_absolute": {
+          "gap": 0.154441,
+          "wrong": 0.4713975,
+          "all_gap": 0.0459305
+        },
+        "combined_unordered_cost": {
+          "gap": 0.1405358,
+          "wrong": 0.4503577,
+          "all_gap": 0.046012
+        },
+        "graph_ordered_absolute": {
+          "gap": 0.0321323,
+          "wrong": 0.1890147,
+          "all_gap": 0.0114678
+        },
+        "graph_ordered_cost": {
+          "gap": 0.0176691,
+          "wrong": 0.1491846,
+          "all_gap": 0.0092137
+        },
+        "flat_ordered_absolute": {
+          "gap": 0.0177562,
+          "wrong": 0.1530906,
+          "all_gap": 0.0115216
+        },
+        "flat_ordered_cost": {
+          "gap": 0.0285379,
+          "wrong": 0.1865125,
+          "all_gap": 0.0126877
+        },
+        "combined_ordered_absolute": {
+          "gap": 0.02344,
+          "wrong": 0.1715626,
+          "all_gap": 0.012643
+        },
+        "combined_ordered_cost": {
+          "gap": 0.0269244,
+          "wrong": 0.1809797,
+          "all_gap": 0.0136506
+        },
+        "individual_nearest": {
+          "gap": 0.0370484,
+          "wrong": 0.1581063,
+          "all_gap": 0.0184953
+        },
+        "individual_ridge": {
+          "gap": 0.0168123,
+          "wrong": 0.135121,
+          "all_gap": 0.0166845
+        },
+        "individual_interaction": {
+          "gap": 0.0168123,
+          "wrong": 0.135121,
+          "all_gap": 0.0166845
+        },
+        "individual_trees": {
+          "gap": 0.0094282,
+          "wrong": 0.1023759,
+          "all_gap": 0.008243
+        },
+        "graph_individual_absolute": {
+          "gap": 0.0278193,
+          "wrong": 0.1691025,
+          "all_gap": 0.0114206
+        },
+        "graph_individual_cost": {
+          "gap": 0.0391931,
+          "wrong": 0.2047445,
+          "all_gap": 0.0125872
+        },
+        "graph_removed_absolute": {
+          "gap": 0.1803839,
+          "wrong": 0.5126147,
+          "all_gap": 0.0415306
+        },
+        "graph_removed_cost": {
+          "gap": 0.1810574,
+          "wrong": 0.5143623,
+          "all_gap": 0.0418588
+        },
+        "flat_individual_absolute": {
+          "gap": 0.0296788,
+          "wrong": 0.1952079,
+          "all_gap": 0.0109992
+        },
+        "flat_individual_cost": {
+          "gap": 0.0407721,
+          "wrong": 0.2137304,
+          "all_gap": 0.0150578
+        },
+        "flat_removed_absolute": {
+          "gap": 0.1811731,
+          "wrong": 0.5146626,
+          "all_gap": 0.04179
+        },
+        "flat_removed_cost": {
+          "gap": 0.1773952,
+          "wrong": 0.5081368,
+          "all_gap": 0.0402643
+        },
+        "combined_individual_absolute": {
+          "gap": 0.0331343,
+          "wrong": 0.2090419,
+          "all_gap": 0.011849
+        },
+        "combined_individual_cost": {
+          "gap": 0.0329455,
+          "wrong": 0.2017918,
+          "all_gap": 0.0120921
+        },
+        "combined_removed_absolute": {
+          "gap": 0.1819635,
+          "wrong": 0.517151,
+          "all_gap": 0.0419365
+        },
+        "combined_removed_cost": {
+          "gap": 0.1811162,
+          "wrong": 0.51565,
+          "all_gap": 0.0418532
+        },
+        "opening": {
+          "gap": 0.1391505,
+          "wrong": 0.4186598,
+          "all_gap": 0.0416272
+        },
+        "projected": {
+          "gap": 0.1429541,
+          "wrong": 0.4260229,
+          "all_gap": 0.0441615
+        },
+        "upstream": {
+          "gap": 0.1371718,
+          "wrong": 0.4197452,
+          "all_gap": 0.0419346
+        },
+        "uniform": {
+          "gap": 0.1720682,
+          "wrong": 0.5,
+          "all_gap": 0.050851
+        },
+        "front": {
+          "gap": 0.1811577,
+          "wrong": 0.5145963,
+          "all_gap": 0.0417879
+        },
+        "back": {
+          "gap": 0.1629786,
+          "wrong": 0.4854037,
+          "all_gap": 0.0599141
+        },
+        "count": {
+          "gap": 0.017233,
+          "wrong": 0.1086122,
+          "all_gap": 0.0084642
+        },
+        "equal": {
+          "gap": 0.017233,
+          "wrong": 0.1086122,
+          "all_gap": 0.0101744
+        },
+        "labor_first_rival": {
+          "gap": 0.0502468,
+          "wrong": 0.2512568,
+          "all_gap": 0.0211836
+        },
+        "labor_group": {
+          "gap": 0.0502468,
+          "wrong": 0.2512568,
+          "all_gap": 0.017931
+        }
+      },
+      "individual": {
+        "mean": {
+          "gap": 0.1720682,
+          "wrong": 0.5,
+          "all_gap": 0.050851
+        },
+        "nearest": {
+          "gap": 0.102517,
+          "wrong": 0.3184416,
+          "all_gap": 0.0297658
+        },
+        "ridge": {
+          "gap": 0.1492375,
+          "wrong": 0.4698502,
+          "all_gap": 0.0486642
+        },
+        "interaction": {
+          "gap": 0.1492375,
+          "wrong": 0.4698502,
+          "all_gap": 0.0486642
+        },
+        "trees": {
+          "gap": 0.0315874,
+          "wrong": 0.1586958,
+          "all_gap": 0.016937
+        },
+        "linked_nearest": {
+          "gap": 0.0478232,
+          "wrong": 0.1978534,
+          "all_gap": 0.0192389
+        },
+        "linked_ridge": {
+          "gap": 0.0381938,
+          "wrong": 0.2145952,
+          "all_gap": 0.0210974
+        },
+        "linked_interaction": {
+          "gap": 0.0381938,
+          "wrong": 0.2145952,
+          "all_gap": 0.0210974
+        },
+        "linked_trees": {
+          "gap": 0.0128314,
+          "wrong": 0.1119632,
+          "all_gap": 0.0088367
+        },
+        "graph_pooled_absolute_73": {
+          "gap": 0.1758902,
+          "wrong": 0.4969295,
+          "all_gap": 0.0527537
+        },
+        "graph_pooled_cost_73": {
+          "gap": 0.1638221,
+          "wrong": 0.4973202,
+          "all_gap": 0.0507188
+        },
+        "graph_pooled_absolute_79": {
+          "gap": 0.2011092,
+          "wrong": 0.5453338,
+          "all_gap": 0.0554694
+        },
+        "graph_pooled_cost_79": {
+          "gap": 0.1588117,
+          "wrong": 0.48765,
+          "all_gap": 0.0486147
+        },
+        "flat_pooled_absolute_73": {
+          "gap": 0.1409676,
+          "wrong": 0.4480298,
+          "all_gap": 0.0439935
+        },
+        "flat_pooled_cost_73": {
+          "gap": 0.1275402,
+          "wrong": 0.4287318,
+          "all_gap": 0.0428134
+        },
+        "flat_pooled_absolute_79": {
+          "gap": 0.1519982,
+          "wrong": 0.4700188,
+          "all_gap": 0.0447571
+        },
+        "flat_pooled_cost_79": {
+          "gap": 0.1361657,
+          "wrong": 0.4456137,
+          "all_gap": 0.0455821
+        },
+        "combined_pooled_absolute_73": {
+          "gap": 0.1500647,
+          "wrong": 0.4737592,
+          "all_gap": 0.0438027
+        },
+        "combined_pooled_cost_73": {
+          "gap": 0.1505616,
+          "wrong": 0.4660352,
+          "all_gap": 0.0486336
+        },
+        "combined_pooled_absolute_79": {
+          "gap": 0.1417291,
+          "wrong": 0.4557578,
+          "all_gap": 0.0451072
+        },
+        "combined_pooled_cost_79": {
+          "gap": 0.1452702,
+          "wrong": 0.4632937,
+          "all_gap": 0.0485529
+        },
+        "graph_unordered_absolute_73": {
+          "gap": 0.2326583,
+          "wrong": 0.6310183,
+          "all_gap": 0.063184
+        },
+        "graph_unordered_cost_73": {
+          "gap": 0.1980352,
+          "wrong": 0.5451859,
+          "all_gap": 0.0596366
+        },
+        "graph_unordered_absolute_79": {
+          "gap": 0.1933923,
+          "wrong": 0.5492457,
+          "all_gap": 0.0566243
+        },
+        "graph_unordered_cost_79": {
+          "gap": 0.1522785,
+          "wrong": 0.4708996,
+          "all_gap": 0.0519901
+        },
+        "flat_unordered_absolute_73": {
+          "gap": 0.1391707,
+          "wrong": 0.4511981,
+          "all_gap": 0.0447517
+        },
+        "flat_unordered_cost_73": {
+          "gap": 0.1374691,
+          "wrong": 0.4428811,
+          "all_gap": 0.0448203
+        },
+        "flat_unordered_absolute_79": {
+          "gap": 0.1351313,
+          "wrong": 0.4415261,
+          "all_gap": 0.0428845
+        },
+        "flat_unordered_cost_79": {
+          "gap": 0.1283204,
+          "wrong": 0.428082,
+          "all_gap": 0.0462306
+        },
+        "combined_unordered_absolute_73": {
+          "gap": 0.139358,
+          "wrong": 0.4432491,
+          "all_gap": 0.0436096
+        },
+        "combined_unordered_cost_73": {
+          "gap": 0.1366159,
+          "wrong": 0.443958,
+          "all_gap": 0.0452342
+        },
+        "combined_unordered_absolute_79": {
+          "gap": 0.1695241,
+          "wrong": 0.4995459,
+          "all_gap": 0.0482513
+        },
+        "combined_unordered_cost_79": {
+          "gap": 0.1444558,
+          "wrong": 0.4567574,
+          "all_gap": 0.0467898
+        },
+        "graph_ordered_absolute_73": {
+          "gap": 0.0212088,
+          "wrong": 0.1511845,
+          "all_gap": 0.0096905
+        },
+        "graph_ordered_cost_73": {
+          "gap": 0.0173835,
+          "wrong": 0.1443287,
+          "all_gap": 0.0091591
+        },
+        "graph_ordered_absolute_79": {
+          "gap": 0.0430559,
+          "wrong": 0.2268449,
+          "all_gap": 0.0132451
+        },
+        "graph_ordered_cost_79": {
+          "gap": 0.0179546,
+          "wrong": 0.1540405,
+          "all_gap": 0.0092684
+        },
+        "flat_ordered_absolute_73": {
+          "gap": 0.0161238,
+          "wrong": 0.145481,
+          "all_gap": 0.0113711
+        },
+        "flat_ordered_cost_73": {
+          "gap": 0.0296347,
+          "wrong": 0.1881741,
+          "all_gap": 0.0124539
+        },
+        "flat_ordered_absolute_79": {
+          "gap": 0.0193887,
+          "wrong": 0.1607003,
+          "all_gap": 0.0116722
+        },
+        "flat_ordered_cost_79": {
+          "gap": 0.0274411,
+          "wrong": 0.1848509,
+          "all_gap": 0.0129215
+        },
+        "combined_ordered_absolute_73": {
+          "gap": 0.018311,
+          "wrong": 0.1510696,
+          "all_gap": 0.0108064
+        },
+        "combined_ordered_cost_73": {
+          "gap": 0.0234472,
+          "wrong": 0.1682468,
+          "all_gap": 0.0125055
+        },
+        "combined_ordered_absolute_79": {
+          "gap": 0.028569,
+          "wrong": 0.1920556,
+          "all_gap": 0.0144797
+        },
+        "combined_ordered_cost_79": {
+          "gap": 0.0304016,
+          "wrong": 0.1937125,
+          "all_gap": 0.0147957
+        },
+        "individual_nearest": {
+          "gap": 0.0370484,
+          "wrong": 0.1581063,
+          "all_gap": 0.0184953
+        },
+        "individual_ridge": {
+          "gap": 0.0168123,
+          "wrong": 0.135121,
+          "all_gap": 0.0166845
+        },
+        "individual_interaction": {
+          "gap": 0.0168123,
+          "wrong": 0.135121,
+          "all_gap": 0.0166845
+        },
+        "individual_trees": {
+          "gap": 0.0094282,
+          "wrong": 0.1023759,
+          "all_gap": 0.008243
+        },
+        "graph_individual_absolute_73": {
+          "gap": 0.0303041,
+          "wrong": 0.1713436,
+          "all_gap": 0.0126914
+        },
+        "graph_individual_cost_73": {
+          "gap": 0.0409105,
+          "wrong": 0.2134007,
+          "all_gap": 0.0129827
+        },
+        "graph_removed_absolute_73": {
+          "gap": 0.17961,
+          "wrong": 0.5106331,
+          "all_gap": 0.0411457
+        },
+        "graph_removed_cost_73": {
+          "gap": 0.1810031,
+          "wrong": 0.5144388,
+          "all_gap": 0.0419351
+        },
+        "graph_individual_absolute_79": {
+          "gap": 0.0253345,
+          "wrong": 0.1668613,
+          "all_gap": 0.0101498
+        },
+        "graph_individual_cost_79": {
+          "gap": 0.0374758,
+          "wrong": 0.1960882,
+          "all_gap": 0.0121916
+        },
+        "graph_removed_absolute_79": {
+          "gap": 0.1811577,
+          "wrong": 0.5145963,
+          "all_gap": 0.0419154
+        },
+        "graph_removed_cost_79": {
+          "gap": 0.1811118,
+          "wrong": 0.5142857,
+          "all_gap": 0.0417824
+        },
+        "flat_individual_absolute_73": {
+          "gap": 0.026716,
+          "wrong": 0.1837646,
+          "all_gap": 0.0098956
+        },
+        "flat_individual_cost_73": {
+          "gap": 0.0375238,
+          "wrong": 0.1983615,
+          "all_gap": 0.0145905
+        },
+        "flat_removed_absolute_73": {
+          "gap": 0.1811885,
+          "wrong": 0.5147289,
+          "all_gap": 0.0417922
+        },
+        "flat_removed_cost_73": {
+          "gap": 0.1795904,
+          "wrong": 0.5119629,
+          "all_gap": 0.0411866
+        },
+        "flat_individual_absolute_79": {
+          "gap": 0.0326416,
+          "wrong": 0.2066512,
+          "all_gap": 0.0121027
+        },
+        "flat_individual_cost_79": {
+          "gap": 0.0440204,
+          "wrong": 0.2290994,
+          "all_gap": 0.0155251
+        },
+        "flat_removed_absolute_79": {
+          "gap": 0.1811577,
+          "wrong": 0.5145963,
+          "all_gap": 0.0417879
+        },
+        "flat_removed_cost_79": {
+          "gap": 0.1751999,
+          "wrong": 0.5043107,
+          "all_gap": 0.0393421
+        },
+        "combined_individual_absolute_73": {
+          "gap": 0.0319478,
+          "wrong": 0.2050251,
+          "all_gap": 0.0112858
+        },
+        "combined_individual_cost_73": {
+          "gap": 0.0303363,
+          "wrong": 0.1940732,
+          "all_gap": 0.0112984
+        },
+        "combined_removed_absolute_73": {
+          "gap": 0.1821727,
+          "wrong": 0.5180828,
+          "all_gap": 0.0419133
+        },
+        "combined_removed_cost_73": {
+          "gap": 0.1811577,
+          "wrong": 0.5145963,
+          "all_gap": 0.0417878
+        },
+        "combined_individual_absolute_79": {
+          "gap": 0.0343209,
+          "wrong": 0.2130586,
+          "all_gap": 0.0124122
+        },
+        "combined_individual_cost_79": {
+          "gap": 0.0355546,
+          "wrong": 0.2095105,
+          "all_gap": 0.0128858
+        },
+        "combined_removed_absolute_79": {
+          "gap": 0.1817542,
+          "wrong": 0.5162192,
+          "all_gap": 0.0419597
+        },
+        "combined_removed_cost_79": {
+          "gap": 0.1810746,
+          "wrong": 0.5167036,
+          "all_gap": 0.0419186
+        },
+        "opening": {
+          "gap": 0.1391505,
+          "wrong": 0.4186598,
+          "all_gap": 0.0416272
+        },
+        "projected": {
+          "gap": 0.1429541,
+          "wrong": 0.4260229,
+          "all_gap": 0.0441615
+        },
+        "upstream": {
+          "gap": 0.1371718,
+          "wrong": 0.4197452,
+          "all_gap": 0.0419346
+        },
+        "uniform": {
+          "gap": 0.1720682,
+          "wrong": 0.5,
+          "all_gap": 0.050851
+        },
+        "front": {
+          "gap": 0.1811577,
+          "wrong": 0.5145963,
+          "all_gap": 0.0417879
+        },
+        "back": {
+          "gap": 0.1629786,
+          "wrong": 0.4854037,
+          "all_gap": 0.0599141
+        },
+        "count": {
+          "gap": 0.017233,
+          "wrong": 0.1086122,
+          "all_gap": 0.0084642
+        },
+        "equal": {
+          "gap": 0.017233,
+          "wrong": 0.1086122,
+          "all_gap": 0.0101744
+        },
+        "labor_first_rival": {
+          "gap": 0.0502468,
+          "wrong": 0.2512568,
+          "all_gap": 0.0211836
+        },
+        "labor_group": {
+          "gap": 0.0502468,
+          "wrong": 0.2512568,
+          "all_gap": 0.017931
+        }
+      }
+    },
+    "two": {
+      "count": 172,
+      "cases": 107,
+      "quartiles": [
+        0.111111,
+        0.666667,
+        0.666667,
+        0.666667,
+        0.915579
+      ],
+      "equal": 7,
+      "mean": {
+        "mean": {
+          "gap": 0.1442805,
+          "wrong": 0.5,
+          "all_gap": 0.050851
+        },
+        "nearest": {
+          "gap": 0.0872942,
+          "wrong": 0.3636545,
+          "all_gap": 0.0297658
+        },
+        "ridge": {
+          "gap": 0.158683,
+          "wrong": 0.5516057,
+          "all_gap": 0.0486642
+        },
+        "interaction": {
+          "gap": 0.158683,
+          "wrong": 0.5516057,
+          "all_gap": 0.0486642
+        },
+        "trees": {
+          "gap": 0.0675375,
+          "wrong": 0.2908661,
+          "all_gap": 0.016937
+        },
+        "linked_nearest": {
+          "gap": 0.0637045,
+          "wrong": 0.2979496,
+          "all_gap": 0.0192389
+        },
+        "linked_ridge": {
+          "gap": 0.085724,
+          "wrong": 0.347323,
+          "all_gap": 0.0210974
+        },
+        "linked_interaction": {
+          "gap": 0.085724,
+          "wrong": 0.347323,
+          "all_gap": 0.0210974
+        },
+        "linked_trees": {
+          "gap": 0.0296378,
+          "wrong": 0.1976329,
+          "all_gap": 0.0088367
+        },
+        "graph_pooled_absolute": {
+          "gap": 0.1470879,
+          "wrong": 0.5003281,
+          "all_gap": 0.0541116
+        },
+        "graph_pooled_cost": {
+          "gap": 0.1572021,
+          "wrong": 0.5461574,
+          "all_gap": 0.0496668
+        },
+        "flat_pooled_absolute": {
+          "gap": 0.1486961,
+          "wrong": 0.5204249,
+          "all_gap": 0.0443753
+        },
+        "flat_pooled_cost": {
+          "gap": 0.1529579,
+          "wrong": 0.5267416,
+          "all_gap": 0.0441978
+        },
+        "combined_pooled_absolute": {
+          "gap": 0.1473366,
+          "wrong": 0.5173503,
+          "all_gap": 0.044455
+        },
+        "combined_pooled_cost": {
+          "gap": 0.1568827,
+          "wrong": 0.5431917,
+          "all_gap": 0.0485932
+        },
+        "graph_unordered_absolute": {
+          "gap": 0.1640143,
+          "wrong": 0.5831926,
+          "all_gap": 0.0599042
+        },
+        "graph_unordered_cost": {
+          "gap": 0.1610505,
+          "wrong": 0.554089,
+          "all_gap": 0.0558133
+        },
+        "flat_unordered_absolute": {
+          "gap": 0.1486564,
+          "wrong": 0.5188238,
+          "all_gap": 0.0438181
+        },
+        "flat_unordered_cost": {
+          "gap": 0.1504633,
+          "wrong": 0.5280579,
+          "all_gap": 0.0455255
+        },
+        "combined_unordered_absolute": {
+          "gap": 0.1533035,
+          "wrong": 0.5299234,
+          "all_gap": 0.0459305
+        },
+        "combined_unordered_cost": {
+          "gap": 0.1522648,
+          "wrong": 0.5317903,
+          "all_gap": 0.046012
+        },
+        "graph_ordered_absolute": {
+          "gap": 0.0174276,
+          "wrong": 0.1557309,
+          "all_gap": 0.0114678
+        },
+        "graph_ordered_cost": {
+          "gap": 0.0197249,
+          "wrong": 0.1725888,
+          "all_gap": 0.0092137
+        },
+        "flat_ordered_absolute": {
+          "gap": 0.0386396,
+          "wrong": 0.2399796,
+          "all_gap": 0.0115216
+        },
+        "flat_ordered_cost": {
+          "gap": 0.0387979,
+          "wrong": 0.233135,
+          "all_gap": 0.0126877
+        },
+        "combined_ordered_absolute": {
+          "gap": 0.0401455,
+          "wrong": 0.2449922,
+          "all_gap": 0.012643
+        },
+        "combined_ordered_cost": {
+          "gap": 0.0449189,
+          "wrong": 0.2517957,
+          "all_gap": 0.0136506
+        },
+        "individual_nearest": {
+          "gap": 0.0656996,
+          "wrong": 0.3026458,
+          "all_gap": 0.0184953
+        },
+        "individual_ridge": {
+          "gap": 0.0673728,
+          "wrong": 0.3087933,
+          "all_gap": 0.0166845
+        },
+        "individual_interaction": {
+          "gap": 0.0673727,
+          "wrong": 0.3087933,
+          "all_gap": 0.0166845
+        },
+        "individual_trees": {
+          "gap": 0.0227269,
+          "wrong": 0.1814746,
+          "all_gap": 0.008243
+        },
+        "graph_individual_absolute": {
+          "gap": 0.0188702,
+          "wrong": 0.1606485,
+          "all_gap": 0.0114206
+        },
+        "graph_individual_cost": {
+          "gap": 0.0251704,
+          "wrong": 0.1930093,
+          "all_gap": 0.0125872
+        },
+        "graph_removed_absolute": {
+          "gap": 0.0660032,
+          "wrong": 0.3561244,
+          "all_gap": 0.0415306
+        },
+        "graph_removed_cost": {
+          "gap": 0.0658875,
+          "wrong": 0.356035,
+          "all_gap": 0.0418588
+        },
+        "flat_individual_absolute": {
+          "gap": 0.0271218,
+          "wrong": 0.1869035,
+          "all_gap": 0.0109992
+        },
+        "flat_individual_cost": {
+          "gap": 0.0291843,
+          "wrong": 0.2088667,
+          "all_gap": 0.0150578
+        },
+        "flat_removed_absolute": {
+          "gap": 0.0659093,
+          "wrong": 0.3561658,
+          "all_gap": 0.04179
+        },
+        "flat_removed_cost": {
+          "gap": 0.0625555,
+          "wrong": 0.343581,
+          "all_gap": 0.0402643
+        },
+        "combined_individual_absolute": {
+          "gap": 0.0300257,
+          "wrong": 0.197981,
+          "all_gap": 0.011849
+        },
+        "combined_individual_cost": {
+          "gap": 0.0306695,
+          "wrong": 0.2028308,
+          "all_gap": 0.0120921
+        },
+        "combined_removed_absolute": {
+          "gap": 0.0663653,
+          "wrong": 0.357894,
+          "all_gap": 0.0419365
+        },
+        "combined_removed_cost": {
+          "gap": 0.0665491,
+          "wrong": 0.3590388,
+          "all_gap": 0.0418532
+        },
+        "opening": {
+          "gap": 0.1070489,
+          "wrong": 0.382863,
+          "all_gap": 0.0416272
+        },
+        "projected": {
+          "gap": 0.1239999,
+          "wrong": 0.4250863,
+          "all_gap": 0.0441615
+        },
+        "upstream": {
+          "gap": 0.1114032,
+          "wrong": 0.40323,
+          "all_gap": 0.0419346
+        },
+        "uniform": {
+          "gap": 0.1442805,
+          "wrong": 0.5,
+          "all_gap": 0.050851
+        },
+        "front": {
+          "gap": 0.0659093,
+          "wrong": 0.3561658,
+          "all_gap": 0.0417879
+        },
+        "back": {
+          "gap": 0.2226518,
+          "wrong": 0.6438342,
+          "all_gap": 0.0599141
+        },
+        "count": {
+          "gap": 0.010761,
+          "wrong": 0.098,
+          "all_gap": 0.0084642
+        },
+        "equal": {
+          "gap": 0.0234603,
+          "wrong": 0.1957491,
+          "all_gap": 0.0101744
+        },
+        "labor_first_rival": {
+          "gap": 0.08148,
+          "wrong": 0.3413943,
+          "all_gap": 0.0211836
+        },
+        "labor_group": {
+          "gap": 0.0544712,
+          "wrong": 0.2714736,
+          "all_gap": 0.017931
+        }
+      },
+      "individual": {
+        "mean": {
+          "gap": 0.1442805,
+          "wrong": 0.5,
+          "all_gap": 0.050851
+        },
+        "nearest": {
+          "gap": 0.0872942,
+          "wrong": 0.3636545,
+          "all_gap": 0.0297658
+        },
+        "ridge": {
+          "gap": 0.158683,
+          "wrong": 0.5516057,
+          "all_gap": 0.0486642
+        },
+        "interaction": {
+          "gap": 0.158683,
+          "wrong": 0.5516057,
+          "all_gap": 0.0486642
+        },
+        "trees": {
+          "gap": 0.0675375,
+          "wrong": 0.2908661,
+          "all_gap": 0.016937
+        },
+        "linked_nearest": {
+          "gap": 0.0637045,
+          "wrong": 0.2979496,
+          "all_gap": 0.0192389
+        },
+        "linked_ridge": {
+          "gap": 0.085724,
+          "wrong": 0.347323,
+          "all_gap": 0.0210974
+        },
+        "linked_interaction": {
+          "gap": 0.085724,
+          "wrong": 0.347323,
+          "all_gap": 0.0210974
+        },
+        "linked_trees": {
+          "gap": 0.0296378,
+          "wrong": 0.1976329,
+          "all_gap": 0.0088367
+        },
+        "graph_pooled_absolute_73": {
+          "gap": 0.1485454,
+          "wrong": 0.5053352,
+          "all_gap": 0.0527537
+        },
+        "graph_pooled_cost_73": {
+          "gap": 0.1671238,
+          "wrong": 0.5698481,
+          "all_gap": 0.0507188
+        },
+        "graph_pooled_absolute_79": {
+          "gap": 0.1456305,
+          "wrong": 0.4953211,
+          "all_gap": 0.0554694
+        },
+        "graph_pooled_cost_79": {
+          "gap": 0.1472804,
+          "wrong": 0.5224667,
+          "all_gap": 0.0486147
+        },
+        "flat_pooled_absolute_73": {
+          "gap": 0.1524567,
+          "wrong": 0.5289035,
+          "all_gap": 0.0439935
+        },
+        "flat_pooled_cost_73": {
+          "gap": 0.1517193,
+          "wrong": 0.5216421,
+          "all_gap": 0.0428134
+        },
+        "flat_pooled_absolute_79": {
+          "gap": 0.1449354,
+          "wrong": 0.5119464,
+          "all_gap": 0.0447571
+        },
+        "flat_pooled_cost_79": {
+          "gap": 0.1541966,
+          "wrong": 0.5318411,
+          "all_gap": 0.0455821
+        },
+        "combined_pooled_absolute_73": {
+          "gap": 0.1464008,
+          "wrong": 0.5093043,
+          "all_gap": 0.0438027
+        },
+        "combined_pooled_cost_73": {
+          "gap": 0.1593745,
+          "wrong": 0.547708,
+          "all_gap": 0.0486336
+        },
+        "combined_pooled_absolute_79": {
+          "gap": 0.1482723,
+          "wrong": 0.5253963,
+          "all_gap": 0.0451072
+        },
+        "combined_pooled_cost_79": {
+          "gap": 0.154391,
+          "wrong": 0.5386755,
+          "all_gap": 0.0485529
+        },
+        "graph_unordered_absolute_73": {
+          "gap": 0.1609004,
+          "wrong": 0.57505,
+          "all_gap": 0.063184
+        },
+        "graph_unordered_cost_73": {
+          "gap": 0.1606577,
+          "wrong": 0.5535852,
+          "all_gap": 0.0596366
+        },
+        "graph_unordered_absolute_79": {
+          "gap": 0.1671282,
+          "wrong": 0.5913353,
+          "all_gap": 0.0566243
+        },
+        "graph_unordered_cost_79": {
+          "gap": 0.1614433,
+          "wrong": 0.5545929,
+          "all_gap": 0.0519901
+        },
+        "flat_unordered_absolute_73": {
+          "gap": 0.1506184,
+          "wrong": 0.5242185,
+          "all_gap": 0.0447517
+        },
+        "flat_unordered_cost_73": {
+          "gap": 0.1513838,
+          "wrong": 0.5291862,
+          "all_gap": 0.0448203
+        },
+        "flat_unordered_absolute_79": {
+          "gap": 0.1466944,
+          "wrong": 0.513429,
+          "all_gap": 0.0428845
+        },
+        "flat_unordered_cost_79": {
+          "gap": 0.1495428,
+          "wrong": 0.5269296,
+          "all_gap": 0.0462306
+        },
+        "combined_unordered_absolute_73": {
+          "gap": 0.1549438,
+          "wrong": 0.534916,
+          "all_gap": 0.0436096
+        },
+        "combined_unordered_cost_73": {
+          "gap": 0.1523242,
+          "wrong": 0.5280389,
+          "all_gap": 0.0452342
+        },
+        "combined_unordered_absolute_79": {
+          "gap": 0.1516632,
+          "wrong": 0.5249308,
+          "all_gap": 0.0482513
+        },
+        "combined_unordered_cost_79": {
+          "gap": 0.1522054,
+          "wrong": 0.5355417,
+          "all_gap": 0.0467898
+        },
+        "graph_ordered_absolute_73": {
+          "gap": 0.015614,
+          "wrong": 0.1436925,
+          "all_gap": 0.0096905
+        },
+        "graph_ordered_cost_73": {
+          "gap": 0.019402,
+          "wrong": 0.1745776,
+          "all_gap": 0.0091591
+        },
+        "graph_ordered_absolute_79": {
+          "gap": 0.0192413,
+          "wrong": 0.1677692,
+          "all_gap": 0.0132451
+        },
+        "graph_ordered_cost_79": {
+          "gap": 0.0200477,
+          "wrong": 0.1706001,
+          "all_gap": 0.0092684
+        },
+        "flat_ordered_absolute_73": {
+          "gap": 0.0356299,
+          "wrong": 0.2311182,
+          "all_gap": 0.0113711
+        },
+        "flat_ordered_cost_73": {
+          "gap": 0.035266,
+          "wrong": 0.2245382,
+          "all_gap": 0.0124539
+        },
+        "flat_ordered_absolute_79": {
+          "gap": 0.0416493,
+          "wrong": 0.2488411,
+          "all_gap": 0.0116722
+        },
+        "flat_ordered_cost_79": {
+          "gap": 0.0423298,
+          "wrong": 0.2417319,
+          "all_gap": 0.0129215
+        },
+        "combined_ordered_absolute_73": {
+          "gap": 0.0340766,
+          "wrong": 0.2206082,
+          "all_gap": 0.0108064
+        },
+        "combined_ordered_cost_73": {
+          "gap": 0.0410065,
+          "wrong": 0.2388149,
+          "all_gap": 0.0125055
+        },
+        "combined_ordered_absolute_79": {
+          "gap": 0.0462145,
+          "wrong": 0.2693762,
+          "all_gap": 0.0144797
+        },
+        "combined_ordered_cost_79": {
+          "gap": 0.0488314,
+          "wrong": 0.2647764,
+          "all_gap": 0.0147957
+        },
+        "individual_nearest": {
+          "gap": 0.0656996,
+          "wrong": 0.3026458,
+          "all_gap": 0.0184953
+        },
+        "individual_ridge": {
+          "gap": 0.0673728,
+          "wrong": 0.3087933,
+          "all_gap": 0.0166845
+        },
+        "individual_interaction": {
+          "gap": 0.0673727,
+          "wrong": 0.3087933,
+          "all_gap": 0.0166845
+        },
+        "individual_trees": {
+          "gap": 0.0227269,
+          "wrong": 0.1814746,
+          "all_gap": 0.008243
+        },
+        "graph_individual_absolute_73": {
+          "gap": 0.0213202,
+          "wrong": 0.166219,
+          "all_gap": 0.0126914
+        },
+        "graph_individual_cost_73": {
+          "gap": 0.0241232,
+          "wrong": 0.1907835,
+          "all_gap": 0.0129827
+        },
+        "graph_removed_absolute_73": {
+          "gap": 0.0661445,
+          "wrong": 0.3563633,
+          "all_gap": 0.0411457
+        },
+        "graph_removed_cost_73": {
+          "gap": 0.0658658,
+          "wrong": 0.3559041,
+          "all_gap": 0.0419351
+        },
+        "graph_individual_absolute_79": {
+          "gap": 0.0164203,
+          "wrong": 0.155078,
+          "all_gap": 0.0101498
+        },
+        "graph_individual_cost_79": {
+          "gap": 0.0262177,
+          "wrong": 0.195235,
+          "all_gap": 0.0121916
+        },
+        "graph_removed_absolute_79": {
+          "gap": 0.0658619,
+          "wrong": 0.3558855,
+          "all_gap": 0.0419154
+        },
+        "graph_removed_cost_79": {
+          "gap": 0.0659093,
+          "wrong": 0.3561658,
+          "all_gap": 0.0417824
+        },
+        "flat_individual_absolute_73": {
+          "gap": 0.0215781,
+          "wrong": 0.1655897,
+          "all_gap": 0.0098956
+        },
+        "flat_individual_cost_73": {
+          "gap": 0.0269827,
+          "wrong": 0.1990637,
+          "all_gap": 0.0145905
+        },
+        "flat_removed_absolute_73": {
+          "gap": 0.0659093,
+          "wrong": 0.3561658,
+          "all_gap": 0.0417922
+        },
+        "flat_removed_cost_73": {
+          "gap": 0.064754,
+          "wrong": 0.3511556,
+          "all_gap": 0.0411866
+        },
+        "flat_individual_absolute_79": {
+          "gap": 0.0326654,
+          "wrong": 0.2082173,
+          "all_gap": 0.0121027
+        },
+        "flat_individual_cost_79": {
+          "gap": 0.0313859,
+          "wrong": 0.2186696,
+          "all_gap": 0.0155251
+        },
+        "flat_removed_absolute_79": {
+          "gap": 0.0659093,
+          "wrong": 0.3561658,
+          "all_gap": 0.0417879
+        },
+        "flat_removed_cost_79": {
+          "gap": 0.060357,
+          "wrong": 0.3360064,
+          "all_gap": 0.0393421
+        },
+        "combined_individual_absolute_73": {
+          "gap": 0.0271641,
+          "wrong": 0.1835957,
+          "all_gap": 0.0112858
+        },
+        "combined_individual_cost_73": {
+          "gap": 0.026189,
+          "wrong": 0.1806738,
+          "all_gap": 0.0112984
+        },
+        "combined_removed_absolute_73": {
+          "gap": 0.0660402,
+          "wrong": 0.3564371,
+          "all_gap": 0.0419133
+        },
+        "combined_removed_cost_73": {
+          "gap": 0.0659093,
+          "wrong": 0.3561658,
+          "all_gap": 0.0417878
+        },
+        "combined_individual_absolute_79": {
+          "gap": 0.0328872,
+          "wrong": 0.2123663,
+          "all_gap": 0.0124122
+        },
+        "combined_individual_cost_79": {
+          "gap": 0.0351499,
+          "wrong": 0.2249879,
+          "all_gap": 0.0128858
+        },
+        "combined_removed_absolute_79": {
+          "gap": 0.0666903,
+          "wrong": 0.3593509,
+          "all_gap": 0.0419597
+        },
+        "combined_removed_cost_79": {
+          "gap": 0.0671889,
+          "wrong": 0.3619118,
+          "all_gap": 0.0419186
+        },
+        "opening": {
+          "gap": 0.1070489,
+          "wrong": 0.382863,
+          "all_gap": 0.0416272
+        },
+        "projected": {
+          "gap": 0.1239999,
+          "wrong": 0.4250863,
+          "all_gap": 0.0441615
+        },
+        "upstream": {
+          "gap": 0.1114032,
+          "wrong": 0.40323,
+          "all_gap": 0.0419346
+        },
+        "uniform": {
+          "gap": 0.1442805,
+          "wrong": 0.5,
+          "all_gap": 0.050851
+        },
+        "front": {
+          "gap": 0.0659093,
+          "wrong": 0.3561658,
+          "all_gap": 0.0417879
+        },
+        "back": {
+          "gap": 0.2226518,
+          "wrong": 0.6438342,
+          "all_gap": 0.0599141
+        },
+        "count": {
+          "gap": 0.010761,
+          "wrong": 0.098,
+          "all_gap": 0.0084642
+        },
+        "equal": {
+          "gap": 0.0234603,
+          "wrong": 0.1957491,
+          "all_gap": 0.0101744
+        },
+        "labor_first_rival": {
+          "gap": 0.08148,
+          "wrong": 0.3413943,
+          "all_gap": 0.0211836
+        },
+        "labor_group": {
+          "gap": 0.0544712,
+          "wrong": 0.2714736,
+          "all_gap": 0.017931
+        }
+      }
+    },
+    "capital": {
+      "count": 180,
+      "cases": 68,
+      "quartiles": [
+        0.058824,
+        0.440476,
+        0.5,
+        0.666667,
+        0.915579
+      ],
+      "equal": 45,
+      "mean": {
+        "mean": {
+          "gap": 0.1444144,
+          "wrong": 0.5,
+          "all_gap": 0.050851
+        },
+        "nearest": {
+          "gap": 0.089279,
+          "wrong": 0.3423952,
+          "all_gap": 0.0297658
+        },
+        "ridge": {
+          "gap": 0.1760811,
+          "wrong": 0.5858582,
+          "all_gap": 0.0486642
+        },
+        "interaction": {
+          "gap": 0.1760811,
+          "wrong": 0.5858582,
+          "all_gap": 0.0486642
+        },
+        "trees": {
+          "gap": 0.0253264,
+          "wrong": 0.1781529,
+          "all_gap": 0.016937
+        },
+        "linked_nearest": {
+          "gap": 0.0529054,
+          "wrong": 0.2620373,
+          "all_gap": 0.0192389
+        },
+        "linked_ridge": {
+          "gap": 0.0739169,
+          "wrong": 0.3468247,
+          "all_gap": 0.0210974
+        },
+        "linked_interaction": {
+          "gap": 0.0739169,
+          "wrong": 0.3468247,
+          "all_gap": 0.0210974
+        },
+        "linked_trees": {
+          "gap": 0.0233916,
+          "wrong": 0.170351,
+          "all_gap": 0.0088367
+        },
+        "graph_pooled_absolute": {
+          "gap": 0.1541304,
+          "wrong": 0.5145681,
+          "all_gap": 0.0541116
+        },
+        "graph_pooled_cost": {
+          "gap": 0.1905408,
+          "wrong": 0.6201848,
+          "all_gap": 0.0496668
+        },
+        "flat_pooled_absolute": {
+          "gap": 0.1467995,
+          "wrong": 0.5198242,
+          "all_gap": 0.0443753
+        },
+        "flat_pooled_cost": {
+          "gap": 0.1474721,
+          "wrong": 0.520926,
+          "all_gap": 0.0441978
+        },
+        "combined_pooled_absolute": {
+          "gap": 0.1506482,
+          "wrong": 0.5249024,
+          "all_gap": 0.044455
+        },
+        "combined_pooled_cost": {
+          "gap": 0.1556201,
+          "wrong": 0.53064,
+          "all_gap": 0.0485932
+        },
+        "graph_unordered_absolute": {
+          "gap": 0.2363383,
+          "wrong": 0.7368098,
+          "all_gap": 0.0599042
+        },
+        "graph_unordered_cost": {
+          "gap": 0.1909273,
+          "wrong": 0.616746,
+          "all_gap": 0.0558133
+        },
+        "flat_unordered_absolute": {
+          "gap": 0.14256,
+          "wrong": 0.5138435,
+          "all_gap": 0.0438181
+        },
+        "flat_unordered_cost": {
+          "gap": 0.1472475,
+          "wrong": 0.5208653,
+          "all_gap": 0.0455255
+        },
+        "combined_unordered_absolute": {
+          "gap": 0.16026,
+          "wrong": 0.5479287,
+          "all_gap": 0.0459305
+        },
+        "combined_unordered_cost": {
+          "gap": 0.1572412,
+          "wrong": 0.5367128,
+          "all_gap": 0.046012
+        },
+        "graph_ordered_absolute": {
+          "gap": 0.0350225,
+          "wrong": 0.2156124,
+          "all_gap": 0.0114678
+        },
+        "graph_ordered_cost": {
+          "gap": 0.0196151,
+          "wrong": 0.174837,
+          "all_gap": 0.0092137
+        },
+        "flat_ordered_absolute": {
+          "gap": 0.0351256,
+          "wrong": 0.2338246,
+          "all_gap": 0.0115216
+        },
+        "flat_ordered_cost": {
+          "gap": 0.0385744,
+          "wrong": 0.2343203,
+          "all_gap": 0.0126877
+        },
+        "combined_ordered_absolute": {
+          "gap": 0.036555,
+          "wrong": 0.2376512,
+          "all_gap": 0.012643
+        },
+        "combined_ordered_cost": {
+          "gap": 0.0497684,
+          "wrong": 0.2676404,
+          "all_gap": 0.0136506
+        },
+        "individual_nearest": {
+          "gap": 0.045256,
+          "wrong": 0.2352414,
+          "all_gap": 0.0184953
+        },
+        "individual_ridge": {
+          "gap": 0.060684,
+          "wrong": 0.2904106,
+          "all_gap": 0.0166845
+        },
+        "individual_interaction": {
+          "gap": 0.060684,
+          "wrong": 0.2904106,
+          "all_gap": 0.0166845
+        },
+        "individual_trees": {
+          "gap": 0.0184448,
+          "wrong": 0.1613128,
+          "all_gap": 0.008243
+        },
+        "graph_individual_absolute": {
+          "gap": 0.026768,
+          "wrong": 0.1792803,
+          "all_gap": 0.0114206
+        },
+        "graph_individual_cost": {
+          "gap": 0.0431918,
+          "wrong": 0.2297172,
+          "all_gap": 0.0125872
+        },
+        "graph_removed_absolute": {
+          "gap": 0.1369397,
+          "wrong": 0.4808725,
+          "all_gap": 0.0415306
+        },
+        "graph_removed_cost": {
+          "gap": 0.136533,
+          "wrong": 0.4796686,
+          "all_gap": 0.0418588
+        },
+        "flat_individual_absolute": {
+          "gap": 0.0224414,
+          "wrong": 0.1900298,
+          "all_gap": 0.0109992
+        },
+        "flat_individual_cost": {
+          "gap": 0.036736,
+          "wrong": 0.2205147,
+          "all_gap": 0.0150578
+        },
+        "flat_removed_absolute": {
+          "gap": 0.1366753,
+          "wrong": 0.480077,
+          "all_gap": 0.04179
+        },
+        "flat_removed_cost": {
+          "gap": 0.1316319,
+          "wrong": 0.4691924,
+          "all_gap": 0.0402643
+        },
+        "combined_individual_absolute": {
+          "gap": 0.0261852,
+          "wrong": 0.2068358,
+          "all_gap": 0.011849
+        },
+        "combined_individual_cost": {
+          "gap": 0.0301971,
+          "wrong": 0.2133792,
+          "all_gap": 0.0120921
+        },
+        "combined_removed_absolute": {
+          "gap": 0.1374097,
+          "wrong": 0.4825815,
+          "all_gap": 0.0419365
+        },
+        "combined_removed_cost": {
+          "gap": 0.1375466,
+          "wrong": 0.48439,
+          "all_gap": 0.0418532
+        },
+        "opening": {
+          "gap": 0.0761052,
+          "wrong": 0.3223862,
+          "all_gap": 0.0416272
+        },
+        "projected": {
+          "gap": 0.0812423,
+          "wrong": 0.3395467,
+          "all_gap": 0.0441615
+        },
+        "upstream": {
+          "gap": 0.0812423,
+          "wrong": 0.3395467,
+          "all_gap": 0.0419346
+        },
+        "uniform": {
+          "gap": 0.1444144,
+          "wrong": 0.5,
+          "all_gap": 0.050851
+        },
+        "front": {
+          "gap": 0.1366753,
+          "wrong": 0.480077,
+          "all_gap": 0.0417879
+        },
+        "back": {
+          "gap": 0.1521535,
+          "wrong": 0.519923,
+          "all_gap": 0.0599141
+        },
+        "count": {
+          "gap": 0.0158169,
+          "wrong": 0.1222904,
+          "all_gap": 0.0084642
+        },
+        "equal": {
+          "gap": 0.018756,
+          "wrong": 0.1507105,
+          "all_gap": 0.0101744
+        },
+        "labor_first_rival": {
+          "gap": 0.0762684,
+          "wrong": 0.3493862,
+          "all_gap": 0.0211836
+        },
+        "labor_group": {
+          "gap": 0.0520419,
+          "wrong": 0.2845641,
+          "all_gap": 0.017931
+        }
+      },
+      "individual": {
+        "mean": {
+          "gap": 0.1444144,
+          "wrong": 0.5,
+          "all_gap": 0.050851
+        },
+        "nearest": {
+          "gap": 0.089279,
+          "wrong": 0.3423952,
+          "all_gap": 0.0297658
+        },
+        "ridge": {
+          "gap": 0.1760811,
+          "wrong": 0.5858582,
+          "all_gap": 0.0486642
+        },
+        "interaction": {
+          "gap": 0.1760811,
+          "wrong": 0.5858582,
+          "all_gap": 0.0486642
+        },
+        "trees": {
+          "gap": 0.0253264,
+          "wrong": 0.1781529,
+          "all_gap": 0.016937
+        },
+        "linked_nearest": {
+          "gap": 0.0529054,
+          "wrong": 0.2620373,
+          "all_gap": 0.0192389
+        },
+        "linked_ridge": {
+          "gap": 0.0739169,
+          "wrong": 0.3468247,
+          "all_gap": 0.0210974
+        },
+        "linked_interaction": {
+          "gap": 0.0739169,
+          "wrong": 0.3468247,
+          "all_gap": 0.0210974
+        },
+        "linked_trees": {
+          "gap": 0.0233916,
+          "wrong": 0.170351,
+          "all_gap": 0.0088367
+        },
+        "graph_pooled_absolute_73": {
+          "gap": 0.1668136,
+          "wrong": 0.5412986,
+          "all_gap": 0.0527537
+        },
+        "graph_pooled_cost_73": {
+          "gap": 0.1954016,
+          "wrong": 0.6332584,
+          "all_gap": 0.0507188
+        },
+        "graph_pooled_absolute_79": {
+          "gap": 0.1414471,
+          "wrong": 0.4878376,
+          "all_gap": 0.0554694
+        },
+        "graph_pooled_cost_79": {
+          "gap": 0.1856801,
+          "wrong": 0.6071111,
+          "all_gap": 0.0486147
+        },
+        "flat_pooled_absolute_73": {
+          "gap": 0.1469548,
+          "wrong": 0.5185107,
+          "all_gap": 0.0439935
+        },
+        "flat_pooled_cost_73": {
+          "gap": 0.1467879,
+          "wrong": 0.5182231,
+          "all_gap": 0.0428134
+        },
+        "flat_pooled_absolute_79": {
+          "gap": 0.1466441,
+          "wrong": 0.5211377,
+          "all_gap": 0.0447571
+        },
+        "flat_pooled_cost_79": {
+          "gap": 0.1481563,
+          "wrong": 0.5236289,
+          "all_gap": 0.0455821
+        },
+        "combined_pooled_absolute_73": {
+          "gap": 0.1489461,
+          "wrong": 0.5193797,
+          "all_gap": 0.0438027
+        },
+        "combined_pooled_cost_73": {
+          "gap": 0.1540398,
+          "wrong": 0.5234557,
+          "all_gap": 0.0486336
+        },
+        "combined_pooled_absolute_79": {
+          "gap": 0.1523503,
+          "wrong": 0.5304251,
+          "all_gap": 0.0451072
+        },
+        "combined_pooled_cost_79": {
+          "gap": 0.1572005,
+          "wrong": 0.5378243,
+          "all_gap": 0.0485529
+        },
+        "graph_unordered_absolute_73": {
+          "gap": 0.2520311,
+          "wrong": 0.7659842,
+          "all_gap": 0.063184
+        },
+        "graph_unordered_cost_73": {
+          "gap": 0.1976767,
+          "wrong": 0.6276237,
+          "all_gap": 0.0596366
+        },
+        "graph_unordered_absolute_79": {
+          "gap": 0.2206455,
+          "wrong": 0.7076354,
+          "all_gap": 0.0566243
+        },
+        "graph_unordered_cost_79": {
+          "gap": 0.184178,
+          "wrong": 0.6058683,
+          "all_gap": 0.0519901
+        },
+        "flat_unordered_absolute_73": {
+          "gap": 0.142877,
+          "wrong": 0.5144764,
+          "all_gap": 0.0447517
+        },
+        "flat_unordered_cost_73": {
+          "gap": 0.1525686,
+          "wrong": 0.5283396,
+          "all_gap": 0.0448203
+        },
+        "flat_unordered_absolute_79": {
+          "gap": 0.1422429,
+          "wrong": 0.5132106,
+          "all_gap": 0.0428845
+        },
+        "flat_unordered_cost_79": {
+          "gap": 0.1419263,
+          "wrong": 0.513391,
+          "all_gap": 0.0462306
+        },
+        "combined_unordered_absolute_73": {
+          "gap": 0.1578218,
+          "wrong": 0.5441703,
+          "all_gap": 0.0436096
+        },
+        "combined_unordered_cost_73": {
+          "gap": 0.1461653,
+          "wrong": 0.5134779,
+          "all_gap": 0.0452342
+        },
+        "combined_unordered_absolute_79": {
+          "gap": 0.1626982,
+          "wrong": 0.551687,
+          "all_gap": 0.0482513
+        },
+        "combined_unordered_cost_79": {
+          "gap": 0.1683172,
+          "wrong": 0.5599478,
+          "all_gap": 0.0467898
+        },
+        "graph_ordered_absolute_73": {
+          "gap": 0.0270576,
+          "wrong": 0.1831371,
+          "all_gap": 0.0096905
+        },
+        "graph_ordered_cost_73": {
+          "gap": 0.0194375,
+          "wrong": 0.1731718,
+          "all_gap": 0.0091591
+        },
+        "graph_ordered_absolute_79": {
+          "gap": 0.0429873,
+          "wrong": 0.2480877,
+          "all_gap": 0.0132451
+        },
+        "graph_ordered_cost_79": {
+          "gap": 0.0197928,
+          "wrong": 0.1765021,
+          "all_gap": 0.0092684
+        },
+        "flat_ordered_absolute_73": {
+          "gap": 0.0311213,
+          "wrong": 0.2233036,
+          "all_gap": 0.0113711
+        },
+        "flat_ordered_cost_73": {
+          "gap": 0.0324503,
+          "wrong": 0.2111433,
+          "all_gap": 0.0124539
+        },
+        "flat_ordered_absolute_79": {
+          "gap": 0.0391299,
+          "wrong": 0.2443455,
+          "all_gap": 0.0116722
+        },
+        "flat_ordered_cost_79": {
+          "gap": 0.0446985,
+          "wrong": 0.2574974,
+          "all_gap": 0.0129215
+        },
+        "combined_ordered_absolute_73": {
+          "gap": 0.0303483,
+          "wrong": 0.2136786,
+          "all_gap": 0.0108064
+        },
+        "combined_ordered_cost_73": {
+          "gap": 0.0427901,
+          "wrong": 0.2473342,
+          "all_gap": 0.0125055
+        },
+        "combined_ordered_absolute_79": {
+          "gap": 0.0427618,
+          "wrong": 0.2616238,
+          "all_gap": 0.0144797
+        },
+        "combined_ordered_cost_79": {
+          "gap": 0.0567467,
+          "wrong": 0.2879467,
+          "all_gap": 0.0147957
+        },
+        "individual_nearest": {
+          "gap": 0.045256,
+          "wrong": 0.2352414,
+          "all_gap": 0.0184953
+        },
+        "individual_ridge": {
+          "gap": 0.060684,
+          "wrong": 0.2904106,
+          "all_gap": 0.0166845
+        },
+        "individual_interaction": {
+          "gap": 0.060684,
+          "wrong": 0.2904106,
+          "all_gap": 0.0166845
+        },
+        "individual_trees": {
+          "gap": 0.0184448,
+          "wrong": 0.1613128,
+          "all_gap": 0.008243
+        },
+        "graph_individual_absolute_73": {
+          "gap": 0.0273067,
+          "wrong": 0.1767364,
+          "all_gap": 0.0126914
+        },
+        "graph_individual_cost_73": {
+          "gap": 0.0474909,
+          "wrong": 0.249742,
+          "all_gap": 0.0129827
+        },
+        "graph_removed_absolute_73": {
+          "gap": 0.1372494,
+          "wrong": 0.4819359,
+          "all_gap": 0.0411457
+        },
+        "graph_removed_cost_73": {
+          "gap": 0.1364464,
+          "wrong": 0.4796362,
+          "all_gap": 0.0419351
+        },
+        "graph_individual_absolute_79": {
+          "gap": 0.0262293,
+          "wrong": 0.1818242,
+          "all_gap": 0.0101498
+        },
+        "graph_individual_cost_79": {
+          "gap": 0.0388927,
+          "wrong": 0.2096924,
+          "all_gap": 0.0121916
+        },
+        "graph_removed_absolute_79": {
+          "gap": 0.13663,
+          "wrong": 0.4798092,
+          "all_gap": 0.0419154
+        },
+        "graph_removed_cost_79": {
+          "gap": 0.1366196,
+          "wrong": 0.4797009,
+          "all_gap": 0.0417824
+        },
+        "flat_individual_absolute_73": {
+          "gap": 0.0174332,
+          "wrong": 0.1691772,
+          "all_gap": 0.0098956
+        },
+        "flat_individual_cost_73": {
+          "gap": 0.0317373,
+          "wrong": 0.1996642,
+          "all_gap": 0.0145905
+        },
+        "flat_removed_absolute_73": {
+          "gap": 0.1366753,
+          "wrong": 0.480077,
+          "all_gap": 0.0417922
+        },
+        "flat_removed_cost_73": {
+          "gap": 0.1344532,
+          "wrong": 0.4766744,
+          "all_gap": 0.0411866
+        },
+        "flat_individual_absolute_79": {
+          "gap": 0.0274496,
+          "wrong": 0.2108824,
+          "all_gap": 0.0121027
+        },
+        "flat_individual_cost_79": {
+          "gap": 0.0417347,
+          "wrong": 0.2413653,
+          "all_gap": 0.0155251
+        },
+        "flat_removed_absolute_79": {
+          "gap": 0.1366753,
+          "wrong": 0.480077,
+          "all_gap": 0.0417879
+        },
+        "flat_removed_cost_79": {
+          "gap": 0.1288105,
+          "wrong": 0.4617104,
+          "all_gap": 0.0393421
+        },
+        "combined_individual_absolute_73": {
+          "gap": 0.0220281,
+          "wrong": 0.191753,
+          "all_gap": 0.0112858
+        },
+        "combined_individual_cost_73": {
+          "gap": 0.0221858,
+          "wrong": 0.1815307,
+          "all_gap": 0.0112984
+        },
+        "combined_removed_absolute_73": {
+          "gap": 0.1366753,
+          "wrong": 0.480077,
+          "all_gap": 0.0419133
+        },
+        "combined_removed_cost_73": {
+          "gap": 0.1366753,
+          "wrong": 0.480077,
+          "all_gap": 0.0417878
+        },
+        "combined_individual_absolute_79": {
+          "gap": 0.0303423,
+          "wrong": 0.2219186,
+          "all_gap": 0.0124122
+        },
+        "combined_individual_cost_79": {
+          "gap": 0.0382084,
+          "wrong": 0.2452277,
+          "all_gap": 0.0128858
+        },
+        "combined_removed_absolute_79": {
+          "gap": 0.1381441,
+          "wrong": 0.4850861,
+          "all_gap": 0.0419597
+        },
+        "combined_removed_cost_79": {
+          "gap": 0.138418,
+          "wrong": 0.488703,
+          "all_gap": 0.0419186
+        },
+        "opening": {
+          "gap": 0.0761052,
+          "wrong": 0.3223862,
+          "all_gap": 0.0416272
+        },
+        "projected": {
+          "gap": 0.0812423,
+          "wrong": 0.3395467,
+          "all_gap": 0.0441615
+        },
+        "upstream": {
+          "gap": 0.0812423,
+          "wrong": 0.3395467,
+          "all_gap": 0.0419346
+        },
+        "uniform": {
+          "gap": 0.1444144,
+          "wrong": 0.5,
+          "all_gap": 0.050851
+        },
+        "front": {
+          "gap": 0.1366753,
+          "wrong": 0.480077,
+          "all_gap": 0.0417879
+        },
+        "back": {
+          "gap": 0.1521535,
+          "wrong": 0.519923,
+          "all_gap": 0.0599141
+        },
+        "count": {
+          "gap": 0.0158169,
+          "wrong": 0.1222904,
+          "all_gap": 0.0084642
+        },
+        "equal": {
+          "gap": 0.018756,
+          "wrong": 0.1507105,
+          "all_gap": 0.0101744
+        },
+        "labor_first_rival": {
+          "gap": 0.0762684,
+          "wrong": 0.3493862,
+          "all_gap": 0.0211836
+        },
+        "labor_group": {
+          "gap": 0.0520419,
+          "wrong": 0.2845641,
+          "all_gap": 0.017931
+        }
+      }
+    },
+    "tools": {
+      "count": 52,
+      "cases": 13,
+      "quartiles": [
+        0.206092,
+        0.5,
+        0.666667,
+        0.8,
+        0.888889
+      ],
+      "equal": 14,
+      "mean": {
+        "mean": {
+          "gap": 0.2006221,
+          "wrong": 0.5,
+          "all_gap": 0.050851
+        },
+        "nearest": {
+          "gap": 0.0692151,
+          "wrong": 0.2208221,
+          "all_gap": 0.0297658
+        },
+        "ridge": {
+          "gap": 0.0889774,
+          "wrong": 0.2938803,
+          "all_gap": 0.0486642
+        },
+        "interaction": {
+          "gap": 0.0889774,
+          "wrong": 0.2938802,
+          "all_gap": 0.0486642
+        },
+        "trees": {
+          "gap": 0.1116649,
+          "wrong": 0.3159854,
+          "all_gap": 0.016937
+        },
+        "linked_nearest": {
+          "gap": 0.0453768,
+          "wrong": 0.166861,
+          "all_gap": 0.0192389
+        },
+        "linked_ridge": {
+          "gap": 0.0119053,
+          "wrong": 0.1192532,
+          "all_gap": 0.0210974
+        },
+        "linked_interaction": {
+          "gap": 0.0119053,
+          "wrong": 0.1192532,
+          "all_gap": 0.0210974
+        },
+        "linked_trees": {
+          "gap": 0.0358562,
+          "wrong": 0.1859862,
+          "all_gap": 0.0088367
+        },
+        "graph_pooled_absolute": {
+          "gap": 0.2064843,
+          "wrong": 0.4962203,
+          "all_gap": 0.0541116
+        },
+        "graph_pooled_cost": {
+          "gap": 0.0966904,
+          "wrong": 0.2925887,
+          "all_gap": 0.0496668
+        },
+        "flat_pooled_absolute": {
+          "gap": 0.0956696,
+          "wrong": 0.2949279,
+          "all_gap": 0.0443753
+        },
+        "flat_pooled_cost": {
+          "gap": 0.0830303,
+          "wrong": 0.2881405,
+          "all_gap": 0.0441978
+        },
+        "combined_pooled_absolute": {
+          "gap": 0.1175126,
+          "wrong": 0.3497794,
+          "all_gap": 0.044455
+        },
+        "combined_pooled_cost": {
+          "gap": 0.0888367,
+          "wrong": 0.3014978,
+          "all_gap": 0.0485932
+        },
+        "graph_unordered_absolute": {
+          "gap": 0.1839434,
+          "wrong": 0.477691,
+          "all_gap": 0.0599042
+        },
+        "graph_unordered_cost": {
+          "gap": 0.1578919,
+          "wrong": 0.4104001,
+          "all_gap": 0.0558133
+        },
+        "flat_unordered_absolute": {
+          "gap": 0.1020791,
+          "wrong": 0.3225596,
+          "all_gap": 0.0438181
+        },
+        "flat_unordered_cost": {
+          "gap": 0.0930005,
+          "wrong": 0.3064138,
+          "all_gap": 0.0455255
+        },
+        "combined_unordered_absolute": {
+          "gap": 0.1261981,
+          "wrong": 0.3467276,
+          "all_gap": 0.0459305
+        },
+        "combined_unordered_cost": {
+          "gap": 0.085714,
+          "wrong": 0.3004525,
+          "all_gap": 0.046012
+        },
+        "graph_ordered_absolute": {
+          "gap": 0.0113497,
+          "wrong": 0.1163132,
+          "all_gap": 0.0114678
+        },
+        "graph_ordered_cost": {
+          "gap": 0.0064674,
+          "wrong": 0.0848994,
+          "all_gap": 0.0092137
+        },
+        "flat_ordered_absolute": {
+          "gap": 0.0204803,
+          "wrong": 0.1526262,
+          "all_gap": 0.0115216
+        },
+        "flat_ordered_cost": {
+          "gap": 0.0126154,
+          "wrong": 0.1103905,
+          "all_gap": 0.0126877
+        },
+        "combined_ordered_absolute": {
+          "gap": 0.0331566,
+          "wrong": 0.1990042,
+          "all_gap": 0.012643
+        },
+        "combined_ordered_cost": {
+          "gap": 0.0112036,
+          "wrong": 0.1098856,
+          "all_gap": 0.0136506
+        },
+        "individual_nearest": {
+          "gap": 0.0323792,
+          "wrong": 0.1330692,
+          "all_gap": 0.0184953
+        },
+        "individual_ridge": {
+          "gap": 0.0093718,
+          "wrong": 0.1049506,
+          "all_gap": 0.0166845
+        },
+        "individual_interaction": {
+          "gap": 0.0093718,
+          "wrong": 0.1049506,
+          "all_gap": 0.0166845
+        },
+        "individual_trees": {
+          "gap": 0.017496,
+          "wrong": 0.1373724,
+          "all_gap": 0.008243
+        },
+        "graph_individual_absolute": {
+          "gap": 0.0109885,
+          "wrong": 0.1001706,
+          "all_gap": 0.0114206
+        },
+        "graph_individual_cost": {
+          "gap": 0.0094871,
+          "wrong": 0.1025992,
+          "all_gap": 0.0125872
+        },
+        "graph_removed_absolute": {
+          "gap": 0.0897755,
+          "wrong": 0.31073,
+          "all_gap": 0.0415306
+        },
+        "graph_removed_cost": {
+          "gap": 0.0897755,
+          "wrong": 0.31073,
+          "all_gap": 0.0418588
+        },
+        "flat_individual_absolute": {
+          "gap": 0.0259171,
+          "wrong": 0.1658955,
+          "all_gap": 0.0109992
+        },
+        "flat_individual_cost": {
+          "gap": 0.0217797,
+          "wrong": 0.1544216,
+          "all_gap": 0.0150578
+        },
+        "flat_removed_absolute": {
+          "gap": 0.0897755,
+          "wrong": 0.31073,
+          "all_gap": 0.04179
+        },
+        "flat_removed_cost": {
+          "gap": 0.0887888,
+          "wrong": 0.3031333,
+          "all_gap": 0.0402643
+        },
+        "combined_individual_absolute": {
+          "gap": 0.0247771,
+          "wrong": 0.1592489,
+          "all_gap": 0.011849
+        },
+        "combined_individual_cost": {
+          "gap": 0.0119605,
+          "wrong": 0.1067893,
+          "all_gap": 0.0120921
+        },
+        "combined_removed_absolute": {
+          "gap": 0.0897755,
+          "wrong": 0.31073,
+          "all_gap": 0.0419365
+        },
+        "combined_removed_cost": {
+          "gap": 0.0897755,
+          "wrong": 0.31073,
+          "all_gap": 0.0418532
+        },
+        "opening": {
+          "gap": 0.220589,
+          "wrong": 0.5208824,
+          "all_gap": 0.0416272
+        },
+        "projected": {
+          "gap": 0.2485806,
+          "wrong": 0.5729705,
+          "all_gap": 0.0441615
+        },
+        "upstream": {
+          "gap": 0.2006221,
+          "wrong": 0.5,
+          "all_gap": 0.0419346
+        },
+        "uniform": {
+          "gap": 0.2006221,
+          "wrong": 0.5,
+          "all_gap": 0.050851
+        },
+        "front": {
+          "gap": 0.0897755,
+          "wrong": 0.31073,
+          "all_gap": 0.0417879
+        },
+        "back": {
+          "gap": 0.3114687,
+          "wrong": 0.68927,
+          "all_gap": 0.0599141
+        },
+        "count": {
+          "gap": 0.021035,
+          "wrong": 0.1318838,
+          "all_gap": 0.0084642
+        },
+        "equal": {
+          "gap": 0.0373639,
+          "wrong": 0.2056018,
+          "all_gap": 0.0101744
+        },
+        "labor_first_rival": {
+          "gap": 0.0203717,
+          "wrong": 0.1457021,
+          "all_gap": 0.0211836
+        },
+        "labor_group": {
+          "gap": 0.0206816,
+          "wrong": 0.1426256,
+          "all_gap": 0.017931
+        }
+      },
+      "individual": {
+        "mean": {
+          "gap": 0.2006221,
+          "wrong": 0.5,
+          "all_gap": 0.050851
+        },
+        "nearest": {
+          "gap": 0.0692151,
+          "wrong": 0.2208221,
+          "all_gap": 0.0297658
+        },
+        "ridge": {
+          "gap": 0.0889774,
+          "wrong": 0.2938803,
+          "all_gap": 0.0486642
+        },
+        "interaction": {
+          "gap": 0.0889774,
+          "wrong": 0.2938802,
+          "all_gap": 0.0486642
+        },
+        "trees": {
+          "gap": 0.1116649,
+          "wrong": 0.3159854,
+          "all_gap": 0.016937
+        },
+        "linked_nearest": {
+          "gap": 0.0453768,
+          "wrong": 0.166861,
+          "all_gap": 0.0192389
+        },
+        "linked_ridge": {
+          "gap": 0.0119053,
+          "wrong": 0.1192532,
+          "all_gap": 0.0210974
+        },
+        "linked_interaction": {
+          "gap": 0.0119053,
+          "wrong": 0.1192532,
+          "all_gap": 0.0210974
+        },
+        "linked_trees": {
+          "gap": 0.0358562,
+          "wrong": 0.1859862,
+          "all_gap": 0.0088367
+        },
+        "graph_pooled_absolute_73": {
+          "gap": 0.098829,
+          "wrong": 0.2999654,
+          "all_gap": 0.0527537
+        },
+        "graph_pooled_cost_73": {
+          "gap": 0.1208984,
+          "wrong": 0.3334344,
+          "all_gap": 0.0507188
+        },
+        "graph_pooled_absolute_79": {
+          "gap": 0.3141396,
+          "wrong": 0.6924751,
+          "all_gap": 0.0554694
+        },
+        "graph_pooled_cost_79": {
+          "gap": 0.0724823,
+          "wrong": 0.2517431,
+          "all_gap": 0.0486147
+        },
+        "flat_pooled_absolute_73": {
+          "gap": 0.0915357,
+          "wrong": 0.2824736,
+          "all_gap": 0.0439935
+        },
+        "flat_pooled_cost_73": {
+          "gap": 0.0731104,
+          "wrong": 0.2655547,
+          "all_gap": 0.0428134
+        },
+        "flat_pooled_absolute_79": {
+          "gap": 0.0998035,
+          "wrong": 0.3073821,
+          "all_gap": 0.0447571
+        },
+        "flat_pooled_cost_79": {
+          "gap": 0.0929501,
+          "wrong": 0.3107262,
+          "all_gap": 0.0455821
+        },
+        "combined_pooled_absolute_73": {
+          "gap": 0.1201708,
+          "wrong": 0.3714373,
+          "all_gap": 0.0438027
+        },
+        "combined_pooled_cost_73": {
+          "gap": 0.1014424,
+          "wrong": 0.3334038,
+          "all_gap": 0.0486336
+        },
+        "combined_pooled_absolute_79": {
+          "gap": 0.1148544,
+          "wrong": 0.3281215,
+          "all_gap": 0.0451072
+        },
+        "combined_pooled_cost_79": {
+          "gap": 0.076231,
+          "wrong": 0.2695918,
+          "all_gap": 0.0485529
+        },
+        "graph_unordered_absolute_73": {
+          "gap": 0.2030307,
+          "wrong": 0.5117927,
+          "all_gap": 0.063184
+        },
+        "graph_unordered_cost_73": {
+          "gap": 0.2078205,
+          "wrong": 0.4954145,
+          "all_gap": 0.0596366
+        },
+        "graph_unordered_absolute_79": {
+          "gap": 0.1648561,
+          "wrong": 0.4435892,
+          "all_gap": 0.0566243
+        },
+        "graph_unordered_cost_79": {
+          "gap": 0.1079632,
+          "wrong": 0.3253857,
+          "all_gap": 0.0519901
+        },
+        "flat_unordered_absolute_73": {
+          "gap": 0.1144094,
+          "wrong": 0.3467978,
+          "all_gap": 0.0447517
+        },
+        "flat_unordered_cost_73": {
+          "gap": 0.0927307,
+          "wrong": 0.3101837,
+          "all_gap": 0.0448203
+        },
+        "flat_unordered_absolute_79": {
+          "gap": 0.0897489,
+          "wrong": 0.2983214,
+          "all_gap": 0.0428845
+        },
+        "flat_unordered_cost_79": {
+          "gap": 0.0932703,
+          "wrong": 0.3026438,
+          "all_gap": 0.0462306
+        },
+        "combined_unordered_absolute_73": {
+          "gap": 0.0819256,
+          "wrong": 0.2691452,
+          "all_gap": 0.0436096
+        },
+        "combined_unordered_cost_73": {
+          "gap": 0.1070425,
+          "wrong": 0.3450902,
+          "all_gap": 0.0452342
+        },
+        "combined_unordered_absolute_79": {
+          "gap": 0.1704706,
+          "wrong": 0.4243099,
+          "all_gap": 0.0482513
+        },
+        "combined_unordered_cost_79": {
+          "gap": 0.0643856,
+          "wrong": 0.2558147,
+          "all_gap": 0.0467898
+        },
+        "graph_ordered_absolute_73": {
+          "gap": 0.0107237,
+          "wrong": 0.1115605,
+          "all_gap": 0.0096905
+        },
+        "graph_ordered_cost_73": {
+          "gap": 0.0059557,
+          "wrong": 0.0812842,
+          "all_gap": 0.0091591
+        },
+        "graph_ordered_absolute_79": {
+          "gap": 0.0119758,
+          "wrong": 0.121066,
+          "all_gap": 0.0132451
+        },
+        "graph_ordered_cost_79": {
+          "gap": 0.0069791,
+          "wrong": 0.0885146,
+          "all_gap": 0.0092684
+        },
+        "flat_ordered_absolute_73": {
+          "gap": 0.0230335,
+          "wrong": 0.1594902,
+          "all_gap": 0.0113711
+        },
+        "flat_ordered_cost_73": {
+          "gap": 0.0168801,
+          "wrong": 0.1295764,
+          "all_gap": 0.0124539
+        },
+        "flat_ordered_absolute_79": {
+          "gap": 0.017927,
+          "wrong": 0.1457621,
+          "all_gap": 0.0116722
+        },
+        "flat_ordered_cost_79": {
+          "gap": 0.0083506,
+          "wrong": 0.0912046,
+          "all_gap": 0.0129215
+        },
+        "combined_ordered_absolute_73": {
+          "gap": 0.0188122,
+          "wrong": 0.1550108,
+          "all_gap": 0.0108064
+        },
+        "combined_ordered_cost_73": {
+          "gap": 0.0117547,
+          "wrong": 0.1089537,
+          "all_gap": 0.0125055
+        },
+        "combined_ordered_absolute_79": {
+          "gap": 0.0475009,
+          "wrong": 0.2429976,
+          "all_gap": 0.0144797
+        },
+        "combined_ordered_cost_79": {
+          "gap": 0.0106525,
+          "wrong": 0.1108175,
+          "all_gap": 0.0147957
+        },
+        "individual_nearest": {
+          "gap": 0.0323792,
+          "wrong": 0.1330692,
+          "all_gap": 0.0184953
+        },
+        "individual_ridge": {
+          "gap": 0.0093718,
+          "wrong": 0.1049506,
+          "all_gap": 0.0166845
+        },
+        "individual_interaction": {
+          "gap": 0.0093718,
+          "wrong": 0.1049506,
+          "all_gap": 0.0166845
+        },
+        "individual_trees": {
+          "gap": 0.017496,
+          "wrong": 0.1373724,
+          "all_gap": 0.008243
+        },
+        "graph_individual_absolute_73": {
+          "gap": 0.0100493,
+          "wrong": 0.0860571,
+          "all_gap": 0.0126914
+        },
+        "graph_individual_cost_73": {
+          "gap": 0.007972,
+          "wrong": 0.0840771,
+          "all_gap": 0.0129827
+        },
+        "graph_removed_absolute_73": {
+          "gap": 0.0897755,
+          "wrong": 0.31073,
+          "all_gap": 0.0411457
+        },
+        "graph_removed_cost_73": {
+          "gap": 0.0897755,
+          "wrong": 0.31073,
+          "all_gap": 0.0419351
+        },
+        "graph_individual_absolute_79": {
+          "gap": 0.0119277,
+          "wrong": 0.1142842,
+          "all_gap": 0.0101498
+        },
+        "graph_individual_cost_79": {
+          "gap": 0.0110021,
+          "wrong": 0.1211213,
+          "all_gap": 0.0121916
+        },
+        "graph_removed_absolute_79": {
+          "gap": 0.0897755,
+          "wrong": 0.31073,
+          "all_gap": 0.0419154
+        },
+        "graph_removed_cost_79": {
+          "gap": 0.0897755,
+          "wrong": 0.31073,
+          "all_gap": 0.0417824
+        },
+        "flat_individual_absolute_73": {
+          "gap": 0.0312975,
+          "wrong": 0.1835247,
+          "all_gap": 0.0098956
+        },
+        "flat_individual_cost_73": {
+          "gap": 0.0187838,
+          "wrong": 0.1425027,
+          "all_gap": 0.0145905
+        },
+        "flat_removed_absolute_73": {
+          "gap": 0.0897755,
+          "wrong": 0.31073,
+          "all_gap": 0.0417922
+        },
+        "flat_removed_cost_73": {
+          "gap": 0.0882775,
+          "wrong": 0.2989735,
+          "all_gap": 0.0411866
+        },
+        "flat_individual_absolute_79": {
+          "gap": 0.0205367,
+          "wrong": 0.1482662,
+          "all_gap": 0.0121027
+        },
+        "flat_individual_cost_79": {
+          "gap": 0.0247756,
+          "wrong": 0.1663405,
+          "all_gap": 0.0155251
+        },
+        "flat_removed_absolute_79": {
+          "gap": 0.0897755,
+          "wrong": 0.31073,
+          "all_gap": 0.0417879
+        },
+        "flat_removed_cost_79": {
+          "gap": 0.0893002,
+          "wrong": 0.3072931,
+          "all_gap": 0.0393421
+        },
+        "combined_individual_absolute_73": {
+          "gap": 0.0159016,
+          "wrong": 0.1306144,
+          "all_gap": 0.0112858
+        },
+        "combined_individual_cost_73": {
+          "gap": 0.0123554,
+          "wrong": 0.1115477,
+          "all_gap": 0.0112984
+        },
+        "combined_removed_absolute_73": {
+          "gap": 0.0897755,
+          "wrong": 0.31073,
+          "all_gap": 0.0419133
+        },
+        "combined_removed_cost_73": {
+          "gap": 0.0897755,
+          "wrong": 0.31073,
+          "all_gap": 0.0417878
+        },
+        "combined_individual_absolute_79": {
+          "gap": 0.0336526,
+          "wrong": 0.1878835,
+          "all_gap": 0.0124122
+        },
+        "combined_individual_cost_79": {
+          "gap": 0.0115656,
+          "wrong": 0.1020308,
+          "all_gap": 0.0128858
+        },
+        "combined_removed_absolute_79": {
+          "gap": 0.0897755,
+          "wrong": 0.31073,
+          "all_gap": 0.0419597
+        },
+        "combined_removed_cost_79": {
+          "gap": 0.0897755,
+          "wrong": 0.31073,
+          "all_gap": 0.0419186
+        },
+        "opening": {
+          "gap": 0.220589,
+          "wrong": 0.5208824,
+          "all_gap": 0.0416272
+        },
+        "projected": {
+          "gap": 0.2485806,
+          "wrong": 0.5729705,
+          "all_gap": 0.0441615
+        },
+        "upstream": {
+          "gap": 0.2006221,
+          "wrong": 0.5,
+          "all_gap": 0.0419346
+        },
+        "uniform": {
+          "gap": 0.2006221,
+          "wrong": 0.5,
+          "all_gap": 0.050851
+        },
+        "front": {
+          "gap": 0.0897755,
+          "wrong": 0.31073,
+          "all_gap": 0.0417879
+        },
+        "back": {
+          "gap": 0.3114687,
+          "wrong": 0.68927,
+          "all_gap": 0.0599141
+        },
+        "count": {
+          "gap": 0.021035,
+          "wrong": 0.1318838,
+          "all_gap": 0.0084642
+        },
+        "equal": {
+          "gap": 0.0373639,
+          "wrong": 0.2056018,
+          "all_gap": 0.0101744
+        },
+        "labor_first_rival": {
+          "gap": 0.0203717,
+          "wrong": 0.1457021,
+          "all_gap": 0.0211836
+        },
+        "labor_group": {
+          "gap": 0.0206816,
+          "wrong": 0.1426256,
+          "all_gap": 0.017931
+        }
+      }
+    },
+    "unusual": {
+      "count": 143,
+      "cases": 59,
+      "quartiles": [
+        0.058824,
+        0.288547,
+        0.5,
+        0.8,
+        0.941176
+      ],
+      "equal": 7,
+      "mean": {
+        "mean": {
+          "gap": 0.1692775,
+          "wrong": 0.5,
+          "all_gap": 0.050851
+        },
+        "nearest": {
+          "gap": 0.0807493,
+          "wrong": 0.2816216,
+          "all_gap": 0.0297658
+        },
+        "ridge": {
+          "gap": 0.1134596,
+          "wrong": 0.395547,
+          "all_gap": 0.0486642
+        },
+        "interaction": {
+          "gap": 0.1134596,
+          "wrong": 0.395547,
+          "all_gap": 0.0486642
+        },
+        "trees": {
+          "gap": 0.0603664,
+          "wrong": 0.2562459,
+          "all_gap": 0.016937
+        },
+        "linked_nearest": {
+          "gap": 0.0623517,
+          "wrong": 0.2408564,
+          "all_gap": 0.0192389
+        },
+        "linked_ridge": {
+          "gap": 0.0359988,
+          "wrong": 0.2233326,
+          "all_gap": 0.0210974
+        },
+        "linked_interaction": {
+          "gap": 0.0359988,
+          "wrong": 0.2233326,
+          "all_gap": 0.0210974
+        },
+        "linked_trees": {
+          "gap": 0.0323612,
+          "wrong": 0.2063671,
+          "all_gap": 0.0088367
+        },
+        "graph_pooled_absolute": {
+          "gap": 0.1970495,
+          "wrong": 0.5397655,
+          "all_gap": 0.0541116
+        },
+        "graph_pooled_cost": {
+          "gap": 0.1350346,
+          "wrong": 0.4420825,
+          "all_gap": 0.0496668
+        },
+        "flat_pooled_absolute": {
+          "gap": 0.1134377,
+          "wrong": 0.3968854,
+          "all_gap": 0.0443753
+        },
+        "flat_pooled_cost": {
+          "gap": 0.0949283,
+          "wrong": 0.3679505,
+          "all_gap": 0.0441978
+        },
+        "combined_pooled_absolute": {
+          "gap": 0.1227633,
+          "wrong": 0.4211385,
+          "all_gap": 0.044455
+        },
+        "combined_pooled_cost": {
+          "gap": 0.1074948,
+          "wrong": 0.3890674,
+          "all_gap": 0.0485932
+        },
+        "graph_unordered_absolute": {
+          "gap": 0.2074226,
+          "wrong": 0.5870505,
+          "all_gap": 0.0599042
+        },
+        "graph_unordered_cost": {
+          "gap": 0.1625022,
+          "wrong": 0.4953847,
+          "all_gap": 0.0558133
+        },
+        "flat_unordered_absolute": {
+          "gap": 0.1058502,
+          "wrong": 0.3880178,
+          "all_gap": 0.0438181
+        },
+        "flat_unordered_cost": {
+          "gap": 0.097218,
+          "wrong": 0.3739547,
+          "all_gap": 0.0455255
+        },
+        "combined_unordered_absolute": {
+          "gap": 0.1286476,
+          "wrong": 0.4219379,
+          "all_gap": 0.0459305
+        },
+        "combined_unordered_cost": {
+          "gap": 0.1074566,
+          "wrong": 0.3897405,
+          "all_gap": 0.046012
+        },
+        "graph_ordered_absolute": {
+          "gap": 0.0434191,
+          "wrong": 0.2532923,
+          "all_gap": 0.0114678
+        },
+        "graph_ordered_cost": {
+          "gap": 0.0259815,
+          "wrong": 0.198317,
+          "all_gap": 0.0092137
+        },
+        "flat_ordered_absolute": {
+          "gap": 0.0268863,
+          "wrong": 0.1960824,
+          "all_gap": 0.0115216
+        },
+        "flat_ordered_cost": {
+          "gap": 0.0299085,
+          "wrong": 0.1891193,
+          "all_gap": 0.0126877
+        },
+        "combined_ordered_absolute": {
+          "gap": 0.0294608,
+          "wrong": 0.2051627,
+          "all_gap": 0.012643
+        },
+        "combined_ordered_cost": {
+          "gap": 0.0290456,
+          "wrong": 0.1952915,
+          "all_gap": 0.0136506
+        },
+        "individual_nearest": {
+          "gap": 0.0568863,
+          "wrong": 0.2335162,
+          "all_gap": 0.0184953
+        },
+        "individual_ridge": {
+          "gap": 0.0399324,
+          "wrong": 0.235692,
+          "all_gap": 0.0166845
+        },
+        "individual_interaction": {
+          "gap": 0.0399324,
+          "wrong": 0.235692,
+          "all_gap": 0.0166845
+        },
+        "individual_trees": {
+          "gap": 0.0208919,
+          "wrong": 0.1714498,
+          "all_gap": 0.008243
+        },
+        "graph_individual_absolute": {
+          "gap": 0.0339049,
+          "wrong": 0.2173358,
+          "all_gap": 0.0114206
+        },
+        "graph_individual_cost": {
+          "gap": 0.0524094,
+          "wrong": 0.2621828,
+          "all_gap": 0.0125872
+        },
+        "graph_removed_absolute": {
+          "gap": 0.1527582,
+          "wrong": 0.4763015,
+          "all_gap": 0.0415306
+        },
+        "graph_removed_cost": {
+          "gap": 0.1536613,
+          "wrong": 0.4784917,
+          "all_gap": 0.0418588
+        },
+        "flat_individual_absolute": {
+          "gap": 0.024713,
+          "wrong": 0.1879647,
+          "all_gap": 0.0109992
+        },
+        "flat_individual_cost": {
+          "gap": 0.047418,
+          "wrong": 0.2370938,
+          "all_gap": 0.0150578
+        },
+        "flat_removed_absolute": {
+          "gap": 0.1538638,
+          "wrong": 0.4791069,
+          "all_gap": 0.04179
+        },
+        "flat_removed_cost": {
+          "gap": 0.1462351,
+          "wrong": 0.4626213,
+          "all_gap": 0.0402643
+        },
+        "combined_individual_absolute": {
+          "gap": 0.0252274,
+          "wrong": 0.1886014,
+          "all_gap": 0.011849
+        },
+        "combined_individual_cost": {
+          "gap": 0.0298607,
+          "wrong": 0.2030527,
+          "all_gap": 0.0120921
+        },
+        "combined_removed_absolute": {
+          "gap": 0.1541018,
+          "wrong": 0.4809629,
+          "all_gap": 0.0419365
+        },
+        "combined_removed_cost": {
+          "gap": 0.1524919,
+          "wrong": 0.4771204,
+          "all_gap": 0.0418532
+        },
+        "opening": {
+          "gap": 0.1347166,
+          "wrong": 0.3790847,
+          "all_gap": 0.0416272
+        },
+        "projected": {
+          "gap": 0.1533302,
+          "wrong": 0.4142957,
+          "all_gap": 0.0441615
+        },
+        "upstream": {
+          "gap": 0.1242121,
+          "wrong": 0.3701621,
+          "all_gap": 0.0419346
+        },
+        "uniform": {
+          "gap": 0.1692775,
+          "wrong": 0.5,
+          "all_gap": 0.050851
+        },
+        "front": {
+          "gap": 0.1538403,
+          "wrong": 0.4790058,
+          "all_gap": 0.0417879
+        },
+        "back": {
+          "gap": 0.1847146,
+          "wrong": 0.5209942,
+          "all_gap": 0.0599141
+        },
+        "count": {
+          "gap": 0.0385512,
+          "wrong": 0.2664733,
+          "all_gap": 0.0084642
+        },
+        "equal": {
+          "gap": 0.0429057,
+          "wrong": 0.261006,
+          "all_gap": 0.0101744
+        },
+        "labor_first_rival": {
+          "gap": 0.047117,
+          "wrong": 0.2454347,
+          "all_gap": 0.0211836
+        },
+        "labor_group": {
+          "gap": 0.0330986,
+          "wrong": 0.1986808,
+          "all_gap": 0.017931
+        }
+      },
+      "individual": {
+        "mean": {
+          "gap": 0.1692775,
+          "wrong": 0.5,
+          "all_gap": 0.050851
+        },
+        "nearest": {
+          "gap": 0.0807493,
+          "wrong": 0.2816216,
+          "all_gap": 0.0297658
+        },
+        "ridge": {
+          "gap": 0.1134596,
+          "wrong": 0.395547,
+          "all_gap": 0.0486642
+        },
+        "interaction": {
+          "gap": 0.1134596,
+          "wrong": 0.395547,
+          "all_gap": 0.0486642
+        },
+        "trees": {
+          "gap": 0.0603664,
+          "wrong": 0.2562459,
+          "all_gap": 0.016937
+        },
+        "linked_nearest": {
+          "gap": 0.0623517,
+          "wrong": 0.2408564,
+          "all_gap": 0.0192389
+        },
+        "linked_ridge": {
+          "gap": 0.0359988,
+          "wrong": 0.2233326,
+          "all_gap": 0.0210974
+        },
+        "linked_interaction": {
+          "gap": 0.0359988,
+          "wrong": 0.2233326,
+          "all_gap": 0.0210974
+        },
+        "linked_trees": {
+          "gap": 0.0323612,
+          "wrong": 0.2063671,
+          "all_gap": 0.0088367
+        },
+        "graph_pooled_absolute_73": {
+          "gap": 0.1678615,
+          "wrong": 0.4794692,
+          "all_gap": 0.0527537
+        },
+        "graph_pooled_cost_73": {
+          "gap": 0.1359363,
+          "wrong": 0.4436971,
+          "all_gap": 0.0507188
+        },
+        "graph_pooled_absolute_79": {
+          "gap": 0.2262374,
+          "wrong": 0.6000618,
+          "all_gap": 0.0554694
+        },
+        "graph_pooled_cost_79": {
+          "gap": 0.1341329,
+          "wrong": 0.4404679,
+          "all_gap": 0.0486147
+        },
+        "flat_pooled_absolute_73": {
+          "gap": 0.1091417,
+          "wrong": 0.3886211,
+          "all_gap": 0.0439935
+        },
+        "flat_pooled_cost_73": {
+          "gap": 0.0899559,
+          "wrong": 0.3579774,
+          "all_gap": 0.0428134
+        },
+        "flat_pooled_absolute_79": {
+          "gap": 0.1177336,
+          "wrong": 0.4051496,
+          "all_gap": 0.0447571
+        },
+        "flat_pooled_cost_79": {
+          "gap": 0.0999008,
+          "wrong": 0.3779236,
+          "all_gap": 0.0455821
+        },
+        "combined_pooled_absolute_73": {
+          "gap": 0.1359071,
+          "wrong": 0.4489459,
+          "all_gap": 0.0438027
+        },
+        "combined_pooled_cost_73": {
+          "gap": 0.1056292,
+          "wrong": 0.3822489,
+          "all_gap": 0.0486336
+        },
+        "combined_pooled_absolute_79": {
+          "gap": 0.1096196,
+          "wrong": 0.3933312,
+          "all_gap": 0.0451072
+        },
+        "combined_pooled_cost_79": {
+          "gap": 0.1093604,
+          "wrong": 0.3958858,
+          "all_gap": 0.0485529
+        },
+        "graph_unordered_absolute_73": {
+          "gap": 0.2332223,
+          "wrong": 0.6362376,
+          "all_gap": 0.063184
+        },
+        "graph_unordered_cost_73": {
+          "gap": 0.194155,
+          "wrong": 0.5525789,
+          "all_gap": 0.0596366
+        },
+        "graph_unordered_absolute_79": {
+          "gap": 0.1816228,
+          "wrong": 0.5378634,
+          "all_gap": 0.0566243
+        },
+        "graph_unordered_cost_79": {
+          "gap": 0.1308495,
+          "wrong": 0.4381905,
+          "all_gap": 0.0519901
+        },
+        "flat_unordered_absolute_73": {
+          "gap": 0.1045471,
+          "wrong": 0.3855116,
+          "all_gap": 0.0447517
+        },
+        "flat_unordered_cost_73": {
+          "gap": 0.1017833,
+          "wrong": 0.3776115,
+          "all_gap": 0.0448203
+        },
+        "flat_unordered_absolute_79": {
+          "gap": 0.1071534,
+          "wrong": 0.3905239,
+          "all_gap": 0.0428845
+        },
+        "flat_unordered_cost_79": {
+          "gap": 0.0926527,
+          "wrong": 0.3702979,
+          "all_gap": 0.0462306
+        },
+        "combined_unordered_absolute_73": {
+          "gap": 0.1141092,
+          "wrong": 0.3925226,
+          "all_gap": 0.0436096
+        },
+        "combined_unordered_cost_73": {
+          "gap": 0.1008792,
+          "wrong": 0.3802958,
+          "all_gap": 0.0452342
+        },
+        "combined_unordered_absolute_79": {
+          "gap": 0.1431859,
+          "wrong": 0.4513532,
+          "all_gap": 0.0482513
+        },
+        "combined_unordered_cost_79": {
+          "gap": 0.1140339,
+          "wrong": 0.3991853,
+          "all_gap": 0.0467898
+        },
+        "graph_ordered_absolute_73": {
+          "gap": 0.0365895,
+          "wrong": 0.2337499,
+          "all_gap": 0.0096905
+        },
+        "graph_ordered_cost_73": {
+          "gap": 0.0265025,
+          "wrong": 0.1999173,
+          "all_gap": 0.0091591
+        },
+        "graph_ordered_absolute_79": {
+          "gap": 0.0502487,
+          "wrong": 0.2728347,
+          "all_gap": 0.0132451
+        },
+        "graph_ordered_cost_79": {
+          "gap": 0.0254604,
+          "wrong": 0.1967167,
+          "all_gap": 0.0092684
+        },
+        "flat_ordered_absolute_73": {
+          "gap": 0.027663,
+          "wrong": 0.1944108,
+          "all_gap": 0.0113711
+        },
+        "flat_ordered_cost_73": {
+          "gap": 0.03246,
+          "wrong": 0.1905056,
+          "all_gap": 0.0124539
+        },
+        "flat_ordered_absolute_79": {
+          "gap": 0.0261097,
+          "wrong": 0.1977541,
+          "all_gap": 0.0116722
+        },
+        "flat_ordered_cost_79": {
+          "gap": 0.0273571,
+          "wrong": 0.1877331,
+          "all_gap": 0.0129215
+        },
+        "combined_ordered_absolute_73": {
+          "gap": 0.0239825,
+          "wrong": 0.188293,
+          "all_gap": 0.0108064
+        },
+        "combined_ordered_cost_73": {
+          "gap": 0.02602,
+          "wrong": 0.1823051,
+          "all_gap": 0.0125055
+        },
+        "combined_ordered_absolute_79": {
+          "gap": 0.0349392,
+          "wrong": 0.2220324,
+          "all_gap": 0.0144797
+        },
+        "combined_ordered_cost_79": {
+          "gap": 0.0320712,
+          "wrong": 0.208278,
+          "all_gap": 0.0147957
+        },
+        "individual_nearest": {
+          "gap": 0.0568863,
+          "wrong": 0.2335162,
+          "all_gap": 0.0184953
+        },
+        "individual_ridge": {
+          "gap": 0.0399324,
+          "wrong": 0.235692,
+          "all_gap": 0.0166845
+        },
+        "individual_interaction": {
+          "gap": 0.0399324,
+          "wrong": 0.235692,
+          "all_gap": 0.0166845
+        },
+        "individual_trees": {
+          "gap": 0.0208919,
+          "wrong": 0.1714498,
+          "all_gap": 0.008243
+        },
+        "graph_individual_absolute_73": {
+          "gap": 0.0348876,
+          "wrong": 0.218573,
+          "all_gap": 0.0126914
+        },
+        "graph_individual_cost_73": {
+          "gap": 0.0555574,
+          "wrong": 0.269434,
+          "all_gap": 0.0129827
+        },
+        "graph_removed_absolute_73": {
+          "gap": 0.1516761,
+          "wrong": 0.4735971,
+          "all_gap": 0.0411457
+        },
+        "graph_removed_cost_73": {
+          "gap": 0.1535523,
+          "wrong": 0.478451,
+          "all_gap": 0.0419351
+        },
+        "graph_individual_absolute_79": {
+          "gap": 0.0329223,
+          "wrong": 0.2160986,
+          "all_gap": 0.0101498
+        },
+        "graph_individual_cost_79": {
+          "gap": 0.0492613,
+          "wrong": 0.2549317,
+          "all_gap": 0.0121916
+        },
+        "graph_removed_absolute_79": {
+          "gap": 0.1538403,
+          "wrong": 0.4790058,
+          "all_gap": 0.0419154
+        },
+        "graph_removed_cost_79": {
+          "gap": 0.1537703,
+          "wrong": 0.4785324,
+          "all_gap": 0.0417824
+        },
+        "flat_individual_absolute_73": {
+          "gap": 0.0271564,
+          "wrong": 0.201184,
+          "all_gap": 0.0098956
+        },
+        "flat_individual_cost_73": {
+          "gap": 0.0507566,
+          "wrong": 0.2401068,
+          "all_gap": 0.0145905
+        },
+        "flat_removed_absolute_73": {
+          "gap": 0.1538872,
+          "wrong": 0.479208,
+          "all_gap": 0.0417922
+        },
+        "flat_removed_cost_73": {
+          "gap": 0.1504758,
+          "wrong": 0.470901,
+          "all_gap": 0.0411866
+        },
+        "flat_individual_absolute_79": {
+          "gap": 0.0222696,
+          "wrong": 0.1747454,
+          "all_gap": 0.0121027
+        },
+        "flat_individual_cost_79": {
+          "gap": 0.0440795,
+          "wrong": 0.2340807,
+          "all_gap": 0.0155251
+        },
+        "flat_removed_absolute_79": {
+          "gap": 0.1538403,
+          "wrong": 0.4790058,
+          "all_gap": 0.0417879
+        },
+        "flat_removed_cost_79": {
+          "gap": 0.1419944,
+          "wrong": 0.4543416,
+          "all_gap": 0.0393421
+        },
+        "combined_individual_absolute_73": {
+          "gap": 0.0198922,
+          "wrong": 0.1665134,
+          "all_gap": 0.0112858
+        },
+        "combined_individual_cost_73": {
+          "gap": 0.0222409,
+          "wrong": 0.1722826,
+          "all_gap": 0.0112984
+        },
+        "combined_removed_absolute_73": {
+          "gap": 0.1543492,
+          "wrong": 0.4821756,
+          "all_gap": 0.0419133
+        },
+        "combined_removed_cost_73": {
+          "gap": 0.1538403,
+          "wrong": 0.4790058,
+          "all_gap": 0.0417878
+        },
+        "combined_individual_absolute_79": {
+          "gap": 0.0305626,
+          "wrong": 0.2106894,
+          "all_gap": 0.0124122
+        },
+        "combined_individual_cost_79": {
+          "gap": 0.0374804,
+          "wrong": 0.2338228,
+          "all_gap": 0.0128858
+        },
+        "combined_removed_absolute_79": {
+          "gap": 0.1538544,
+          "wrong": 0.4797502,
+          "all_gap": 0.0419597
+        },
+        "combined_removed_cost_79": {
+          "gap": 0.1511434,
+          "wrong": 0.475235,
+          "all_gap": 0.0419186
+        },
+        "opening": {
+          "gap": 0.1347166,
+          "wrong": 0.3790847,
+          "all_gap": 0.0416272
+        },
+        "projected": {
+          "gap": 0.1533302,
+          "wrong": 0.4142957,
+          "all_gap": 0.0441615
+        },
+        "upstream": {
+          "gap": 0.1242121,
+          "wrong": 0.3701621,
+          "all_gap": 0.0419346
+        },
+        "uniform": {
+          "gap": 0.1692775,
+          "wrong": 0.5,
+          "all_gap": 0.050851
+        },
+        "front": {
+          "gap": 0.1538403,
+          "wrong": 0.4790058,
+          "all_gap": 0.0417879
+        },
+        "back": {
+          "gap": 0.1847146,
+          "wrong": 0.5209942,
+          "all_gap": 0.0599141
+        },
+        "count": {
+          "gap": 0.0385512,
+          "wrong": 0.2664733,
+          "all_gap": 0.0084642
+        },
+        "equal": {
+          "gap": 0.0429057,
+          "wrong": 0.261006,
+          "all_gap": 0.0101744
+        },
+        "labor_first_rival": {
+          "gap": 0.047117,
+          "wrong": 0.2454347,
+          "all_gap": 0.0211836
+        },
+        "labor_group": {
+          "gap": 0.0330986,
+          "wrong": 0.1986808,
+          "all_gap": 0.017931
+        }
+      }
+    }
+  },
+  "extreme_switch": 297,
+  "extreme_naive": 295,
+  "example": 229,
+  "funding": {
+    "back": [
+      {
+        "Camp": 21,
+        "Good": "HandTools",
+        "Requested": 90,
+        "Ceiling": 90,
+        "Output": 90,
+        "ExportOutput": 0,
+        "WorkerIntervals": 90,
+        "attempts": [
+          {
+            "Role": "Toolmaker",
+            "Requested": 90,
+            "LaborToolLimit": 90,
+            "MaterialLimit": 90,
+            "FoodLimit": 90,
+            "DependencyLimit": 90,
+            "StorageLimit": 90
+          }
+        ]
+      },
+      {
+        "Camp": 21,
+        "Good": "HousingMaterial",
+        "Requested": 45,
+        "Ceiling": 45,
+        "Output": 45,
+        "ExportOutput": 0,
+        "WorkerIntervals": 2880,
+        "attempts": [
+          {
+            "Role": "Craftsperson",
+            "Requested": 45,
+            "LaborToolLimit": 45,
+            "MaterialLimit": 45,
+            "FoodLimit": 45,
+            "DependencyLimit": 45,
+            "StorageLimit": 45
+          }
+        ]
+      },
+      {
+        "Camp": 21,
+        "Good": "Pots",
+        "Requested": 36,
+        "Ceiling": 36,
+        "Output": 36,
+        "ExportOutput": 0,
+        "WorkerIntervals": 144,
+        "attempts": [
+          {
+            "Role": "Craftsperson",
+            "Requested": 36,
+            "LaborToolLimit": 36,
+            "MaterialLimit": 36,
+            "FoodLimit": 36,
+            "DependencyLimit": 36,
+            "StorageLimit": 36
+          }
+        ]
+      },
+      {
+        "Camp": 21,
+        "Good": "Housing",
+        "Requested": 36,
+        "Ceiling": 36,
+        "Output": 11.07918613389262,
+        "ExportOutput": 0,
+        "WorkerIntervals": 709.0679125691277,
+        "attempts": [
+          {
+            "Role": "Craftsperson",
+            "Requested": 11.07918613389262,
+            "LaborToolLimit": 11.07918613389262,
+            "MaterialLimit": 11.07918613389262,
+            "FoodLimit": 11.07918613389262,
+            "DependencyLimit": 11.07918613389262,
+            "StorageLimit": 11.07918613389262
+          }
+        ]
+      }
+    ],
+    "front": [
+      {
+        "Camp": 21,
+        "Good": "HandTools",
+        "Requested": 90,
+        "Ceiling": 90,
+        "Output": 90,
+        "ExportOutput": 0,
+        "WorkerIntervals": 90,
+        "attempts": [
+          {
+            "Role": "Toolmaker",
+            "Requested": 90,
+            "LaborToolLimit": 90,
+            "MaterialLimit": 90,
+            "FoodLimit": 90,
+            "DependencyLimit": 90,
+            "StorageLimit": 90
+          }
+        ]
+      },
+      {
+        "Camp": 21,
+        "Good": "HousingMaterial",
+        "Requested": 45,
+        "Ceiling": 45,
+        "Output": 45,
+        "ExportOutput": 0,
+        "WorkerIntervals": 2880,
+        "attempts": [
+          {
+            "Role": "Craftsperson",
+            "Requested": 45,
+            "LaborToolLimit": 45,
+            "MaterialLimit": 45,
+            "FoodLimit": 45,
+            "DependencyLimit": 45,
+            "StorageLimit": 45
+          }
+        ]
+      },
+      {
+        "Camp": 21,
+        "Good": "Housing",
+        "Requested": 36,
+        "Ceiling": 36,
+        "Output": 13.32918613389262,
+        "ExportOutput": 0,
+        "WorkerIntervals": 853.0679125691277,
+        "attempts": [
+          {
+            "Role": "Craftsperson",
+            "Requested": 13.32918613389262,
+            "LaborToolLimit": 13.32918613389262,
+            "MaterialLimit": 13.32918613389262,
+            "FoodLimit": 13.32918613389262,
+            "DependencyLimit": 13.32918613389262,
+            "StorageLimit": 13.32918613389262
+          }
+        ]
+      },
+      {
+        "Camp": 21,
+        "Good": "Pots",
+        "Requested": 36,
+        "Ceiling": 36,
+        "Output": 0,
+        "ExportOutput": 0,
+        "WorkerIntervals": 0,
+        "attempts": []
+      }
+    ],
+    "first": [
+      {
+        "Camp": 21,
+        "Good": "Housing",
+        "Requested": 36,
+        "Ceiling": 36,
+        "Output": 0,
+        "ExportOutput": 0,
+        "WorkerIntervals": 0,
+        "attempts": []
+      },
+      {
+        "Camp": 21,
+        "Good": "HandTools",
+        "Requested": 90,
+        "Ceiling": 90,
+        "Output": 90,
+        "ExportOutput": 0,
+        "WorkerIntervals": 90,
+        "attempts": [
+          {
+            "Role": "Toolmaker",
+            "Requested": 90,
+            "LaborToolLimit": 90,
+            "MaterialLimit": 90,
+            "FoodLimit": 90,
+            "DependencyLimit": 90,
+            "StorageLimit": 90
+          }
+        ]
+      },
+      {
+        "Camp": 21,
+        "Good": "HousingMaterial",
+        "Requested": 45,
+        "Ceiling": 45,
+        "Output": 45,
+        "ExportOutput": 0,
+        "WorkerIntervals": 2880,
+        "attempts": [
+          {
+            "Role": "Craftsperson",
+            "Requested": 45,
+            "LaborToolLimit": 45,
+            "MaterialLimit": 45,
+            "FoodLimit": 45,
+            "DependencyLimit": 45,
+            "StorageLimit": 45
+          }
+        ]
+      },
+      {
+        "Camp": 21,
+        "Good": "Pots",
+        "Requested": 36,
+        "Ceiling": 36,
+        "Output": 36,
+        "ExportOutput": 0,
+        "WorkerIntervals": 144,
+        "attempts": [
+          {
+            "Role": "Craftsperson",
+            "Requested": 36,
+            "LaborToolLimit": 36,
+            "MaterialLimit": 36,
+            "FoodLimit": 36,
+            "DependencyLimit": 36,
+            "StorageLimit": 36
+          }
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "dependency": "8e7cd62700e58c0c42c254372fc0e0e2cdadab501308bdbe0306a0d965a6e2d2",
+    "displacement": "4c9badc1bd1b1f412d803eaa660487cd2aa8604d5b0292df8493a21812282c41"
+  }
+}

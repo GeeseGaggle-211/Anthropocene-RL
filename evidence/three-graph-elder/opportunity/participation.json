@@ -1,0 +1,2225 @@
+{
+  "markets": {
+    "repeated": {
+      "n": 480,
+      "old": {
+        "local": 425.23789259,
+        "received": 0.0,
+        "paid": 0.0,
+        "exchange": 0.17118943,
+        "slaughter": 313.625,
+        "shortage": 45.02860661,
+        "people": 171.55416667,
+        "animals": 27.15416667,
+        "food": 280.48927388,
+        "purchase": 0.0,
+        "sold": 0.0
+      },
+      "ordinary": {
+        "local": 425.27400425,
+        "received": 1.64347715,
+        "paid": 2.12585588,
+        "exchange": 0.22030054,
+        "slaughter": 313.625,
+        "shortage": 45.02859263,
+        "people": 171.55416667,
+        "animals": 27.15416667,
+        "food": 282.28484537,
+        "purchase": 0.0,
+        "sold": 0.0
+      },
+      "delta": {
+        "local": 0.03611166,
+        "received": 1.64347715,
+        "paid": 2.12585588,
+        "exchange": 0.04911111,
+        "slaughter": 0.0,
+        "shortage": -1.398e-05,
+        "people": 0.0,
+        "animals": 0.0,
+        "food": 1.79557149,
+        "purchase": 0.0,
+        "sold": 0.0
+      },
+      "changed": {
+        "local": 98,
+        "received": 74,
+        "paid": 74,
+        "exchange": 78,
+        "slaughter": 0,
+        "shortage": 73,
+        "people": 0,
+        "animals": 0,
+        "food": 161,
+        "purchase": 0,
+        "sold": 0
+      },
+      "any": 163,
+      "max_change": {
+        "local": 18.21733807,
+        "received": 36.78925805,
+        "paid": 42.47243676,
+        "exchange": 16.88298125,
+        "slaughter": 0.0,
+        "shortage": 0.02141662,
+        "people": 0.0,
+        "animals": 0.0,
+        "food": 36.78925805,
+        "purchase": 0.0,
+        "sold": 0.0
+      }
+    },
+    "native": {
+      "n": 672,
+      "old": {
+        "local": 394.09477886,
+        "received": 0.0,
+        "paid": 0.0,
+        "exchange": 0.04076289,
+        "slaughter": 986.11607143,
+        "shortage": 4.22134039,
+        "people": 173.67113095,
+        "animals": 31.98958333,
+        "food": 837.47120481,
+        "purchase": 0.0,
+        "sold": 0.0
+      },
+      "ordinary": {
+        "local": 394.26322896,
+        "received": 1.51430247,
+        "paid": 2.14767963,
+        "exchange": -0.05567581,
+        "slaughter": 986.11607143,
+        "shortage": 4.21871285,
+        "people": 173.67113095,
+        "animals": 31.98958333,
+        "food": 838.61591325,
+        "purchase": 0.0,
+        "sold": 0.0
+      },
+      "delta": {
+        "local": 0.1684501,
+        "received": 1.51430247,
+        "paid": 2.14767963,
+        "exchange": -0.0964387,
+        "slaughter": 0.0,
+        "shortage": -0.00262754,
+        "people": 0.0,
+        "animals": 0.0,
+        "food": 1.14470844,
+        "purchase": 0.0,
+        "sold": 0.0
+      },
+      "changed": {
+        "local": 22,
+        "received": 82,
+        "paid": 82,
+        "exchange": 82,
+        "slaughter": 0,
+        "shortage": 22,
+        "people": 0,
+        "animals": 0,
+        "food": 71,
+        "purchase": 0,
+        "sold": 0
+      },
+      "any": 82,
+      "max_change": {
+        "local": 43.1488394,
+        "received": 40.49118167,
+        "paid": 55.1199576,
+        "exchange": 15.57651309,
+        "slaughter": 0.0,
+        "shortage": 0.5604888,
+        "people": 0.0,
+        "animals": 0.0,
+        "food": 79.59122825,
+        "purchase": 0.0,
+        "sold": 0.0
+      }
+    },
+    "direct": {
+      "n": 19022,
+      "old": {
+        "local": 468.59905204,
+        "received": 2.53175077,
+        "paid": 2.92643014,
+        "exchange": 2.54298862,
+        "slaughter": 182.20954684,
+        "shortage": 30.85764788,
+        "people": 172.7663232,
+        "animals": 39.73383451,
+        "food": 82.60217877,
+        "purchase": 0.44800757,
+        "sold": 0.18010724
+      },
+      "ordinary": {
+        "local": 468.59905204,
+        "received": 2.53175077,
+        "paid": 2.92643014,
+        "exchange": 2.54298862,
+        "slaughter": 182.20954684,
+        "shortage": 30.85764788,
+        "people": 172.7663232,
+        "animals": 39.73383451,
+        "food": 82.60217877,
+        "purchase": 0.44800757,
+        "sold": 0.18010724
+      },
+      "delta": {
+        "local": 0.0,
+        "received": 0.0,
+        "paid": 0.0,
+        "exchange": 0.0,
+        "slaughter": 0.0,
+        "shortage": 0.0,
+        "people": 0.0,
+        "animals": 0.0,
+        "food": 0.0,
+        "purchase": 0.0,
+        "sold": 0.0
+      },
+      "changed": {
+        "local": 0,
+        "received": 0,
+        "paid": 0,
+        "exchange": 0,
+        "slaughter": 0,
+        "shortage": 0,
+        "people": 0,
+        "animals": 0,
+        "food": 0,
+        "purchase": 0,
+        "sold": 0
+      },
+      "any": 0,
+      "max_change": {
+        "local": 0.0,
+        "received": 0.0,
+        "paid": 0.0,
+        "exchange": 0.0,
+        "slaughter": 0.0,
+        "shortage": 0.0,
+        "people": 0.0,
+        "animals": 0.0,
+        "food": 0.0,
+        "purchase": 0.0,
+        "sold": 0.0
+      }
+    },
+    "same_view": 672,
+    "same_native": 579,
+    "same_direct": 19022,
+    "final_population": [
+      17188.0,
+      17188.0
+    ],
+    "periods_trading": [
+      0,
+      74
+    ],
+    "by_panel": {
+      "mix": {
+        "native": {
+          "n": 224,
+          "old": {
+            "local": 426.12905648,
+            "received": 0.0,
+            "paid": 0.0,
+            "exchange": 0.04933747,
+            "slaughter": 741.29464286,
+            "shortage": 1.65160374,
+            "people": 166.49553571,
+            "animals": 33.92857143,
+            "food": 671.68804144,
+            "purchase": 0.0,
+            "sold": 0.0
+          },
+          "ordinary": {
+            "local": 426.23410694,
+            "received": 2.74272162,
+            "paid": 3.80730384,
+            "exchange": -0.06341879,
+            "slaughter": 741.29464286,
+            "shortage": 1.64479444,
+            "people": 166.49553571,
+            "animals": 33.92857143,
+            "food": 673.53122477,
+            "purchase": 0.0,
+            "sold": 0.0
+          },
+          "delta": {
+            "local": 0.10505045,
+            "received": 2.74272162,
+            "paid": 3.80730384,
+            "exchange": -0.11275626,
+            "slaughter": 0.0,
+            "shortage": -0.0068093,
+            "people": 0.0,
+            "animals": 0.0,
+            "food": 1.84318332,
+            "purchase": 0.0,
+            "sold": 0.0
+          },
+          "changed": {
+            "local": 14,
+            "received": 45,
+            "paid": 45,
+            "exchange": 45,
+            "slaughter": 0,
+            "shortage": 10,
+            "people": 0,
+            "animals": 0,
+            "food": 39,
+            "purchase": 0,
+            "sold": 0
+          },
+          "any": 45,
+          "max_change": {
+            "local": 38.37330187,
+            "received": 40.49118167,
+            "paid": 55.1199576,
+            "exchange": 11.79879845,
+            "slaughter": 0.0,
+            "shortage": 0.5604888,
+            "people": 0.0,
+            "animals": 0.0,
+            "food": 79.59122825,
+            "purchase": 0.0,
+            "sold": 0.0
+          }
+        },
+        "published": 5081,
+        "same_direct": 5081,
+        "trading": [
+          0,
+          45
+        ]
+      },
+      "fusion": {
+        "native": {
+          "n": 224,
+          "old": {
+            "local": 429.11970947,
+            "received": 0.0,
+            "paid": 0.0,
+            "exchange": 0.04493598,
+            "slaughter": 837.45535714,
+            "shortage": 1.58424275,
+            "people": 168.72321429,
+            "animals": 33.70535714,
+            "food": 767.91635988,
+            "purchase": 0.0,
+            "sold": 0.0
+          },
+          "ordinary": {
+            "local": 429.34552735,
+            "received": 1.4146748,
+            "paid": 2.1767278,
+            "exchange": -0.17287942,
+            "slaughter": 837.45535714,
+            "shortage": 1.58315294,
+            "people": 168.72321429,
+            "animals": 33.70535714,
+            "food": 769.0914079,
+            "purchase": 0.0,
+            "sold": 0.0
+          },
+          "delta": {
+            "local": 0.22581788,
+            "received": 1.4146748,
+            "paid": 2.1767278,
+            "exchange": -0.2178154,
+            "slaughter": 0.0,
+            "shortage": -0.00108981,
+            "people": 0.0,
+            "animals": 0.0,
+            "food": 1.17504802,
+            "purchase": 0.0,
+            "sold": 0.0
+          },
+          "changed": {
+            "local": 4,
+            "received": 25,
+            "paid": 25,
+            "exchange": 25,
+            "slaughter": 0,
+            "shortage": 9,
+            "people": 0,
+            "animals": 0,
+            "food": 21,
+            "purchase": 0,
+            "sold": 0
+          },
+          "any": 25,
+          "max_change": {
+            "local": 43.1488394,
+            "received": 37.11268715,
+            "paid": 54.19221092,
+            "exchange": 15.57651309,
+            "slaughter": 0.0,
+            "shortage": 0.1534865,
+            "people": 0.0,
+            "animals": 0.0,
+            "food": 37.11268715,
+            "purchase": 0.0,
+            "sold": 0.0
+          }
+        },
+        "published": 6960,
+        "same_direct": 6960,
+        "trading": [
+          0,
+          25
+        ]
+      },
+      "frontier": {
+        "native": {
+          "n": 224,
+          "old": {
+            "local": 327.03557062,
+            "received": 0.0,
+            "paid": 0.0,
+            "exchange": 0.02801523,
+            "slaughter": 1379.59821429,
+            "shortage": 9.42817469,
+            "people": 185.79464286,
+            "animals": 28.33482143,
+            "food": 1072.8092131,
+            "purchase": 0.0,
+            "sold": 0.0
+          },
+          "ordinary": {
+            "local": 327.21005259,
+            "received": 0.38551099,
+            "paid": 0.45900725,
+            "exchange": 0.06927078,
+            "slaughter": 1379.59821429,
+            "shortage": 9.42819118,
+            "people": 185.79464286,
+            "animals": 28.33482143,
+            "food": 1073.22510707,
+            "purchase": 0.0,
+            "sold": 0.0
+          },
+          "delta": {
+            "local": 0.17448197,
+            "received": 0.38551099,
+            "paid": 0.45900725,
+            "exchange": 0.04125555,
+            "slaughter": 0.0,
+            "shortage": 1.649e-05,
+            "people": 0.0,
+            "animals": 0.0,
+            "food": 0.41589398,
+            "purchase": 0.0,
+            "sold": 0.0
+          },
+          "changed": {
+            "local": 4,
+            "received": 12,
+            "paid": 12,
+            "exchange": 12,
+            "slaughter": 0,
+            "shortage": 3,
+            "people": 0,
+            "animals": 0,
+            "food": 11,
+            "purchase": 0,
+            "sold": 0
+          },
+          "any": 12,
+          "max_change": {
+            "local": 33.0773771,
+            "received": 19.42936115,
+            "paid": 20.46215123,
+            "exchange": 5.28640754,
+            "slaughter": 0.0,
+            "shortage": 0.00308439,
+            "people": 0.0,
+            "animals": 0.0,
+            "food": 27.76883668,
+            "purchase": 0.0,
+            "sold": 0.0
+          }
+        },
+        "published": 6981,
+        "same_direct": 6981,
+        "trading": [
+          0,
+          12
+        ]
+      }
+    },
+    "ending": {
+      "n": 96,
+      "old": {
+        "local": 462.25876473,
+        "received": 0.0,
+        "paid": 0.0,
+        "exchange": 0.26414297,
+        "slaughter": 67.5,
+        "shortage": 90.5234407,
+        "people": 179.04166667,
+        "animals": 24.4375,
+        "food": 116.98911658,
+        "purchase": 0.0,
+        "sold": 0.0
+      },
+      "ordinary": {
+        "local": 462.67324374,
+        "received": 0.0130507,
+        "paid": 0.01363895,
+        "exchange": 0.26696395,
+        "slaughter": 67.5,
+        "shortage": 90.52360068,
+        "people": 179.04166667,
+        "animals": 24.4375,
+        "food": 118.3686914,
+        "purchase": 0.0,
+        "sold": 0.0
+      },
+      "delta": {
+        "local": 0.41447901,
+        "received": 0.0130507,
+        "paid": 0.01363895,
+        "exchange": 0.00282098,
+        "slaughter": 0.0,
+        "shortage": 0.00015998,
+        "people": 0.0,
+        "animals": 0.0,
+        "food": 1.37957482,
+        "purchase": 0.0,
+        "sold": 0.0
+      },
+      "changed": {
+        "local": 33,
+        "received": 2,
+        "paid": 2,
+        "exchange": 4,
+        "slaughter": 0,
+        "shortage": 19,
+        "people": 0,
+        "animals": 0,
+        "food": 33,
+        "purchase": 0,
+        "sold": 0
+      },
+      "any": 33,
+      "max_change": {
+        "local": 18.21733807,
+        "received": 1.21823196,
+        "paid": 1.21823196,
+        "exchange": 0.30455799,
+        "slaughter": 0.0,
+        "shortage": 0.01486911,
+        "people": 0.0,
+        "animals": 0.0,
+        "food": 30.03487054,
+        "purchase": 0.0,
+        "sold": 0.0
+      }
+    }
+  },
+  "towns": {
+    "native": {
+      "n": 464,
+      "old": {
+        "initial": 161.87931034,
+        "firstPeople": 163.90301724,
+        "firstFood": 842.9473241,
+        "firstHarvest": 842.9473241,
+        "deliveries": 0.0,
+        "imports": 0.0,
+        "exports": 0.0,
+        "harvest": 1740.03047362,
+        "food": 1740.03047362,
+        "consumed": 524.45874431,
+        "people": 165.9375,
+        "mastery": 0.78232759,
+        "sites": 4.47485188
+      },
+      "ordinary": {
+        "initial": 161.87931034,
+        "firstPeople": 163.90301724,
+        "firstFood": 842.9473241,
+        "firstHarvest": 842.9473241,
+        "deliveries": 0.19181034,
+        "imports": 0.53104732,
+        "exports": 0.0,
+        "harvest": 1740.90703827,
+        "food": 1740.90703827,
+        "consumed": 524.46299337,
+        "people": 165.94612069,
+        "mastery": 0.78232759,
+        "sites": 4.49612065
+      },
+      "delta": {
+        "initial": 0.0,
+        "firstPeople": 0.0,
+        "firstFood": -0.0,
+        "firstHarvest": -0.0,
+        "deliveries": 0.19181034,
+        "imports": 0.53104732,
+        "exports": 0.0,
+        "harvest": 0.87656466,
+        "food": 0.87656466,
+        "consumed": 0.00424907,
+        "people": 0.00862069,
+        "mastery": 0.0,
+        "sites": 0.02126877
+      },
+      "changed": {
+        "initial": 0,
+        "firstPeople": 0,
+        "firstFood": 0,
+        "firstHarvest": 0,
+        "deliveries": 72,
+        "imports": 16,
+        "exports": 0,
+        "harvest": 38,
+        "food": 38,
+        "consumed": 21,
+        "people": 4,
+        "mastery": 0,
+        "sites": 17
+      },
+      "any": 72,
+      "max_change": {
+        "initial": 0.0,
+        "firstPeople": 0.0,
+        "firstFood": 0.0,
+        "firstHarvest": 0.0,
+        "deliveries": 2.0,
+        "imports": 45.85302822,
+        "exports": 0.0,
+        "harvest": 102.31890411,
+        "food": 102.31890411,
+        "consumed": 0.71017883,
+        "people": 1.0,
+        "mastery": 0.0,
+        "sites": 6.17200346
+      }
+    },
+    "direct": {
+      "n": 5568,
+      "old": {
+        "initial": 161.87931034,
+        "firstPeople": 163.58135776,
+        "firstFood": 275.50708099,
+        "firstHarvest": 275.50708099,
+        "deliveries": 0.0,
+        "imports": 0.0,
+        "exports": 0.0,
+        "harvest": 1498.87498834,
+        "food": 1498.87498834,
+        "consumed": 523.43276148,
+        "people": 165.5077227,
+        "mastery": 0.67600575,
+        "sites": 3.52748591
+      },
+      "ordinary": {
+        "initial": 161.87931034,
+        "firstPeople": 163.58135776,
+        "firstFood": 275.50708099,
+        "firstHarvest": 275.50708099,
+        "deliveries": 0.25341236,
+        "imports": 0.06460464,
+        "exports": 0.0,
+        "harvest": 1499.85441963,
+        "food": 1499.85441963,
+        "consumed": 523.43903065,
+        "people": 165.51221264,
+        "mastery": 0.6716954,
+        "sites": 3.56434738
+      },
+      "delta": {
+        "initial": 0.0,
+        "firstPeople": 0.0,
+        "firstFood": 0.0,
+        "firstHarvest": 0.0,
+        "deliveries": 0.25341236,
+        "imports": 0.06460464,
+        "exports": 0.0,
+        "harvest": 0.97943129,
+        "food": 0.97943129,
+        "consumed": 0.00626917,
+        "people": 0.00448994,
+        "mastery": -0.00431034,
+        "sites": 0.03686147
+      },
+      "changed": {
+        "initial": 0,
+        "firstPeople": 0,
+        "firstFood": 0,
+        "firstHarvest": 0,
+        "deliveries": 1136,
+        "imports": 18,
+        "exports": 0,
+        "harvest": 463,
+        "food": 463,
+        "consumed": 484,
+        "people": 39,
+        "mastery": 24,
+        "sites": 152
+      },
+      "any": 1136,
+      "max_change": {
+        "initial": 0.0,
+        "firstPeople": 0.0,
+        "firstFood": 0.0,
+        "firstHarvest": 0.0,
+        "deliveries": 2.0,
+        "imports": 46.25056527,
+        "exports": 0.0,
+        "harvest": 172.32657534,
+        "food": 172.32657534,
+        "consumed": 0.84673869,
+        "people": 1.0,
+        "mastery": 1.0,
+        "sites": 20.22510202
+      }
+    },
+    "automatic_deliveries": {
+      "orders": 464,
+      "total": [
+        0.0,
+        89.0
+      ],
+      "active": [
+        0,
+        72
+      ],
+      "changed": 72
+    },
+    "direct_deliveries": {
+      "orders": 5568,
+      "total": [
+        0.0,
+        1411.0
+      ],
+      "active": [
+        0,
+        1136
+      ],
+      "changed": 1136
+    },
+    "by_good": {
+      "Clay": {
+        "orders": 612,
+        "total": [
+          0.0,
+          159.0
+        ],
+        "active": [
+          0,
+          133
+        ],
+        "changed": 133
+      },
+      "Cloth": {
+        "orders": 612,
+        "total": [
+          0.0,
+          135.0
+        ],
+        "active": [
+          0,
+          103
+        ],
+        "changed": 103
+      },
+      "FarmTools": {
+        "orders": 612,
+        "total": [
+          0.0,
+          199.0
+        ],
+        "active": [
+          0,
+          156
+        ],
+        "changed": 156
+      },
+      "Food": {
+        "orders": 648,
+        "total": [
+          0.0,
+          23.0
+        ],
+        "active": [
+          0,
+          18
+        ],
+        "changed": 18
+      },
+      "HandTools": {
+        "orders": 600,
+        "total": [
+          0.0,
+          151.0
+        ],
+        "active": [
+          0,
+          123
+        ],
+        "changed": 123
+      },
+      "HousingMaterial": {
+        "orders": 624,
+        "total": [
+          0.0,
+          216.0
+        ],
+        "active": [
+          0,
+          176
+        ],
+        "changed": 176
+      },
+      "LightHousing": {
+        "orders": 636,
+        "total": [
+          0.0,
+          246.0
+        ],
+        "active": [
+          0,
+          190
+        ],
+        "changed": 190
+      },
+      "Pots": {
+        "orders": 612,
+        "total": [
+          0.0,
+          142.0
+        ],
+        "active": [
+          0,
+          122
+        ],
+        "changed": 122
+      },
+      "Stone": {
+        "orders": 612,
+        "total": [
+          0.0,
+          140.0
+        ],
+        "active": [
+          0,
+          115
+        ],
+        "changed": 115
+      }
+    },
+    "physical_by_good": {
+      "Clay": {
+        "n": 612,
+        "old": {
+          "initial": 155.94117647,
+          "firstPeople": 157.57189542,
+          "firstFood": 281.30510201,
+          "firstHarvest": 281.30510201,
+          "deliveries": 0.0,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 1212.53552101,
+          "food": 1212.53552101,
+          "consumed": 488.72898466,
+          "people": 159.44281046,
+          "mastery": 0.75326797,
+          "sites": 3.22862849
+        },
+        "ordinary": {
+          "initial": 155.94117647,
+          "firstPeople": 157.57189542,
+          "firstFood": 281.30510201,
+          "firstHarvest": 281.30510201,
+          "deliveries": 0.25980392,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 1212.54549361,
+          "food": 1212.54549361,
+          "consumed": 488.728977,
+          "people": 159.44281046,
+          "mastery": 0.75326797,
+          "sites": 3.22819662
+        },
+        "delta": {
+          "initial": 0.0,
+          "firstPeople": 0.0,
+          "firstFood": 0.0,
+          "firstHarvest": 0.0,
+          "deliveries": 0.25980392,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 0.0099726,
+          "food": 0.0099726,
+          "consumed": -7.66e-06,
+          "people": 0.0,
+          "mastery": 0.0,
+          "sites": -0.00043186
+        },
+        "changed": {
+          "initial": 0,
+          "firstPeople": 0,
+          "firstFood": 0,
+          "firstHarvest": 0,
+          "deliveries": 133,
+          "imports": 0,
+          "exports": 0,
+          "harvest": 2,
+          "food": 2,
+          "consumed": 4,
+          "people": 0,
+          "mastery": 0,
+          "sites": 1
+        },
+        "any": 133,
+        "max_change": {
+          "initial": 0.0,
+          "firstPeople": 0.0,
+          "firstFood": 0.0,
+          "firstHarvest": 0.0,
+          "deliveries": 2.0,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 3.05161644,
+          "food": 3.05161644,
+          "consumed": 0.00269618,
+          "people": 0.0,
+          "mastery": 0.0,
+          "sites": 0.2642996
+        }
+      },
+      "Cloth": {
+        "n": 612,
+        "old": {
+          "initial": 171.62745098,
+          "firstPeople": 173.45915033,
+          "firstFood": 261.58742349,
+          "firstHarvest": 261.58742349,
+          "deliveries": 0.0,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 1483.15774147,
+          "food": 1483.15774147,
+          "consumed": 536.89584562,
+          "people": 175.44281046,
+          "mastery": 0.77287582,
+          "sites": 3.3564353
+        },
+        "ordinary": {
+          "initial": 171.62745098,
+          "firstPeople": 173.45915033,
+          "firstFood": 261.58742349,
+          "firstHarvest": 261.58742349,
+          "deliveries": 0.22058824,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 1483.31842946,
+          "food": 1483.31842946,
+          "consumed": 536.89608838,
+          "people": 175.44117647,
+          "mastery": 0.77287582,
+          "sites": 3.35642822
+        },
+        "delta": {
+          "initial": 0.0,
+          "firstPeople": 0.0,
+          "firstFood": 0.0,
+          "firstHarvest": 0.0,
+          "deliveries": 0.22058824,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 0.16068799,
+          "food": 0.16068799,
+          "consumed": 0.00024275,
+          "people": -0.00163399,
+          "mastery": 0.0,
+          "sites": -7.09e-06
+        },
+        "changed": {
+          "initial": 0,
+          "firstPeople": 0,
+          "firstFood": 0,
+          "firstHarvest": 0,
+          "deliveries": 103,
+          "imports": 0,
+          "exports": 0,
+          "harvest": 26,
+          "food": 26,
+          "consumed": 45,
+          "people": 1,
+          "mastery": 0,
+          "sites": 13
+        },
+        "any": 103,
+        "max_change": {
+          "initial": 0.0,
+          "firstPeople": 0.0,
+          "firstFood": 0.0,
+          "firstHarvest": 0.0,
+          "deliveries": 2.0,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 10.77041096,
+          "food": 10.77041096,
+          "consumed": 0.0316974,
+          "people": 1.0,
+          "mastery": 0.0,
+          "sites": 0.19250538
+        }
+      },
+      "FarmTools": {
+        "n": 612,
+        "old": {
+          "initial": 159.88235294,
+          "firstPeople": 161.34477124,
+          "firstFood": 176.68897569,
+          "firstHarvest": 176.68897569,
+          "deliveries": 0.0,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 1187.34801723,
+          "food": 1187.34801723,
+          "consumed": 451.95752257,
+          "people": 162.92647059,
+          "mastery": 0.68954248,
+          "sites": 3.41170017
+        },
+        "ordinary": {
+          "initial": 159.88235294,
+          "firstPeople": 161.34477124,
+          "firstFood": 176.68897569,
+          "firstHarvest": 176.68897569,
+          "deliveries": 0.3251634,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 1187.87692216,
+          "food": 1187.87692216,
+          "consumed": 451.95778648,
+          "people": 162.92647059,
+          "mastery": 0.66666667,
+          "sites": 3.40966247
+        },
+        "delta": {
+          "initial": 0.0,
+          "firstPeople": 0.0,
+          "firstFood": 0.0,
+          "firstHarvest": 0.0,
+          "deliveries": 0.3251634,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 0.52890493,
+          "food": 0.52890493,
+          "consumed": 0.00026391,
+          "people": 0.0,
+          "mastery": -0.02287582,
+          "sites": -0.0020377
+        },
+        "changed": {
+          "initial": 0,
+          "firstPeople": 0,
+          "firstFood": 0,
+          "firstHarvest": 0,
+          "deliveries": 156,
+          "imports": 0,
+          "exports": 0,
+          "harvest": 65,
+          "food": 65,
+          "consumed": 55,
+          "people": 0,
+          "mastery": 14,
+          "sites": 14
+        },
+        "any": 156,
+        "max_change": {
+          "initial": 0.0,
+          "firstPeople": 0.0,
+          "firstFood": 0.0,
+          "firstHarvest": 0.0,
+          "deliveries": 2.0,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 86.1807381,
+          "food": 86.1807381,
+          "consumed": 0.01688352,
+          "people": 0.0,
+          "mastery": 1.0,
+          "sites": 0.89928569
+        }
+      },
+      "Food": {
+        "n": 648,
+        "old": {
+          "initial": 163.35185185,
+          "firstPeople": 165.01697531,
+          "firstFood": 302.57347832,
+          "firstHarvest": 302.57347832,
+          "deliveries": 0.0,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 1748.43240077,
+          "food": 1748.43240077,
+          "consumed": 512.92209837,
+          "people": 166.85493827,
+          "mastery": 0.6558642,
+          "sites": 3.4102054
+        },
+        "ordinary": {
+          "initial": 163.35185185,
+          "firstPeople": 165.01697531,
+          "firstFood": 302.57347832,
+          "firstHarvest": 302.57347832,
+          "deliveries": 0.03549383,
+          "imports": 0.55512138,
+          "exports": 0.0,
+          "harvest": 1748.43240077,
+          "food": 1748.43240077,
+          "consumed": 512.92209837,
+          "people": 166.85493827,
+          "mastery": 0.6558642,
+          "sites": 3.4102054
+        },
+        "delta": {
+          "initial": 0.0,
+          "firstPeople": 0.0,
+          "firstFood": 0.0,
+          "firstHarvest": 0.0,
+          "deliveries": 0.03549383,
+          "imports": 0.55512138,
+          "exports": 0.0,
+          "harvest": 0.0,
+          "food": 0.0,
+          "consumed": 0.0,
+          "people": 0.0,
+          "mastery": 0.0,
+          "sites": 0.0
+        },
+        "changed": {
+          "initial": 0,
+          "firstPeople": 0,
+          "firstFood": 0,
+          "firstHarvest": 0,
+          "deliveries": 18,
+          "imports": 18,
+          "exports": 0,
+          "harvest": 0,
+          "food": 0,
+          "consumed": 0,
+          "people": 0,
+          "mastery": 0,
+          "sites": 0
+        },
+        "any": 18,
+        "max_change": {
+          "initial": 0.0,
+          "firstPeople": 0.0,
+          "firstFood": 0.0,
+          "firstHarvest": 0.0,
+          "deliveries": 2.0,
+          "imports": 46.25056527,
+          "exports": 0.0,
+          "harvest": 0.0,
+          "food": 0.0,
+          "consumed": 0.0,
+          "people": 0.0,
+          "mastery": 0.0,
+          "sites": 0.0
+        }
+      },
+      "HandTools": {
+        "n": 600,
+        "old": {
+          "initial": 160.3,
+          "firstPeople": 162.17166667,
+          "firstFood": 305.72964809,
+          "firstHarvest": 305.72964809,
+          "deliveries": 0.0,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 1697.21787772,
+          "food": 1697.21787772,
+          "consumed": 564.93776662,
+          "people": 164.23666667,
+          "mastery": 0.6,
+          "sites": 4.16151711
+        },
+        "ordinary": {
+          "initial": 160.3,
+          "firstPeople": 162.17166667,
+          "firstFood": 305.72964809,
+          "firstHarvest": 305.72964809,
+          "deliveries": 0.25166667,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 1696.88255471,
+          "food": 1696.88255471,
+          "consumed": 564.9368887,
+          "people": 164.235,
+          "mastery": 0.59833333,
+          "sites": 4.16159945
+        },
+        "delta": {
+          "initial": 0.0,
+          "firstPeople": 0.0,
+          "firstFood": 0.0,
+          "firstHarvest": 0.0,
+          "deliveries": 0.25166667,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": -0.33532301,
+          "food": -0.33532301,
+          "consumed": -0.00087792,
+          "people": -0.00166667,
+          "mastery": -0.00166667,
+          "sites": 8.234e-05
+        },
+        "changed": {
+          "initial": 0,
+          "firstPeople": 0,
+          "firstFood": 0,
+          "firstHarvest": 0,
+          "deliveries": 123,
+          "imports": 0,
+          "exports": 0,
+          "harvest": 74,
+          "food": 74,
+          "consumed": 94,
+          "people": 1,
+          "mastery": 1,
+          "sites": 22
+        },
+        "any": 123,
+        "max_change": {
+          "initial": 0.0,
+          "firstPeople": 0.0,
+          "firstFood": 0.0,
+          "firstHarvest": 0.0,
+          "deliveries": 2.0,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 9.89736549,
+          "food": 9.89736549,
+          "consumed": 0.07382672,
+          "people": 1.0,
+          "mastery": 1.0,
+          "sites": 0.77505074
+        }
+      },
+      "HousingMaterial": {
+        "n": 624,
+        "old": {
+          "initial": 162.92307692,
+          "firstPeople": 164.85416667,
+          "firstFood": 329.48773569,
+          "firstHarvest": 329.48773569,
+          "deliveries": 0.0,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 1723.50478352,
+          "food": 1723.50478352,
+          "consumed": 568.54007436,
+          "people": 166.92628205,
+          "mastery": 0.51602564,
+          "sites": 3.51693327
+        },
+        "ordinary": {
+          "initial": 162.92307692,
+          "firstPeople": 164.85416667,
+          "firstFood": 329.48773569,
+          "firstHarvest": 329.48773569,
+          "deliveries": 0.34615385,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 1726.25139064,
+          "food": 1726.25139064,
+          "consumed": 568.54524112,
+          "people": 166.93429487,
+          "mastery": 0.51602564,
+          "sites": 3.5277026
+        },
+        "delta": {
+          "initial": 0.0,
+          "firstPeople": 0.0,
+          "firstFood": 0.0,
+          "firstHarvest": 0.0,
+          "deliveries": 0.34615385,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 2.74660712,
+          "food": 2.74660712,
+          "consumed": 0.00516677,
+          "people": 0.00801282,
+          "mastery": 0.0,
+          "sites": 0.01076934
+        },
+        "changed": {
+          "initial": 0,
+          "firstPeople": 0,
+          "firstFood": 0,
+          "firstHarvest": 0,
+          "deliveries": 176,
+          "imports": 0,
+          "exports": 0,
+          "harvest": 130,
+          "food": 130,
+          "consumed": 131,
+          "people": 5,
+          "mastery": 0,
+          "sites": 53
+        },
+        "any": 176,
+        "max_change": {
+          "initial": 0.0,
+          "firstPeople": 0.0,
+          "firstFood": 0.0,
+          "firstHarvest": 0.0,
+          "deliveries": 2.0,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 107.70410959,
+          "food": 107.70410959,
+          "consumed": 0.21587921,
+          "people": 1.0,
+          "mastery": 0.0,
+          "sites": 4.65335838
+        }
+      },
+      "LightHousing": {
+        "n": 636,
+        "old": {
+          "initial": 163.01886792,
+          "firstPeople": 164.63522013,
+          "firstFood": 260.39822269,
+          "firstHarvest": 260.39822269,
+          "deliveries": 0.0,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 1670.8264591,
+          "food": 1670.8264591,
+          "consumed": 552.22078694,
+          "people": 166.66194969,
+          "mastery": 0.68867925,
+          "sites": 3.84256492
+        },
+        "ordinary": {
+          "initial": 163.01886792,
+          "firstPeople": 164.63522013,
+          "firstFood": 260.39822269,
+          "firstHarvest": 260.39822269,
+          "deliveries": 0.38679245,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 1676.33896519,
+          "food": 1676.33896519,
+          "consumed": 552.27097569,
+          "people": 166.69654088,
+          "mastery": 0.6745283,
+          "sites": 4.1587191
+        },
+        "delta": {
+          "initial": 0.0,
+          "firstPeople": 0.0,
+          "firstFood": 0.0,
+          "firstHarvest": 0.0,
+          "deliveries": 0.38679245,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 5.51250609,
+          "food": 5.51250609,
+          "consumed": 0.05018875,
+          "people": 0.03459119,
+          "mastery": -0.01415094,
+          "sites": 0.31615417
+        },
+        "changed": {
+          "initial": 0,
+          "firstPeople": 0,
+          "firstFood": 0,
+          "firstHarvest": 0,
+          "deliveries": 190,
+          "imports": 0,
+          "exports": 0,
+          "harvest": 160,
+          "food": 160,
+          "consumed": 150,
+          "people": 32,
+          "mastery": 9,
+          "sites": 46
+        },
+        "any": 190,
+        "max_change": {
+          "initial": 0.0,
+          "firstPeople": 0.0,
+          "firstFood": 0.0,
+          "firstHarvest": 0.0,
+          "deliveries": 2.0,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 172.32657534,
+          "food": 172.32657534,
+          "consumed": 0.84673869,
+          "people": 1.0,
+          "mastery": 1.0,
+          "sites": 20.22510202
+        }
+      },
+      "Pots": {
+        "n": 612,
+        "old": {
+          "initial": 161.78431373,
+          "firstPeople": 163.39869281,
+          "firstFood": 304.28490808,
+          "firstHarvest": 304.28490808,
+          "deliveries": 0.0,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 1443.07109479,
+          "food": 1443.07109479,
+          "consumed": 517.91068934,
+          "people": 165.39869281,
+          "mastery": 0.83333333,
+          "sites": 2.99379043
+        },
+        "ordinary": {
+          "initial": 161.78431373,
+          "firstPeople": 163.39869281,
+          "firstFood": 304.28490808,
+          "firstHarvest": 304.28490808,
+          "deliveries": 0.23202614,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 1443.08259772,
+          "food": 1443.08259772,
+          "consumed": 517.91067013,
+          "people": 165.39869281,
+          "mastery": 0.83333333,
+          "sites": 2.99375614
+        },
+        "delta": {
+          "initial": 0.0,
+          "firstPeople": 0.0,
+          "firstFood": 0.0,
+          "firstHarvest": 0.0,
+          "deliveries": 0.23202614,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 0.01150293,
+          "food": 0.01150293,
+          "consumed": -1.92e-05,
+          "people": 0.0,
+          "mastery": 0.0,
+          "sites": -3.429e-05
+        },
+        "changed": {
+          "initial": 0,
+          "firstPeople": 0,
+          "firstFood": 0,
+          "firstHarvest": 0,
+          "deliveries": 122,
+          "imports": 0,
+          "exports": 0,
+          "harvest": 5,
+          "food": 5,
+          "consumed": 4,
+          "people": 0,
+          "mastery": 0,
+          "sites": 1
+        },
+        "any": 122,
+        "max_change": {
+          "initial": 0.0,
+          "firstPeople": 0.0,
+          "firstFood": 0.0,
+          "firstHarvest": 0.0,
+          "deliveries": 2.0,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 5.11594521,
+          "food": 5.11594521,
+          "consumed": 0.00779473,
+          "people": 0.0,
+          "mastery": 0.0,
+          "sites": 0.02098313
+        }
+      },
+      "Stone": {
+        "n": 612,
+        "old": {
+          "initial": 157.90196078,
+          "firstPeople": 159.60130719,
+          "firstFood": 256.04275322,
+          "firstHarvest": 256.04275322,
+          "deliveries": 0.0,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 1301.84252717,
+          "food": 1301.84252717,
+          "consumed": 516.19978351,
+          "people": 161.50163399,
+          "mastery": 0.57679739,
+          "sites": 3.83277982
+        },
+        "ordinary": {
+          "initial": 157.90196078,
+          "firstPeople": 159.60130719,
+          "firstFood": 256.04275322,
+          "firstHarvest": 256.04275322,
+          "deliveries": 0.22875817,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 1301.8419661,
+          "food": 1301.8419661,
+          "consumed": 516.19977651,
+          "people": 161.50163399,
+          "mastery": 0.57679739,
+          "sites": 3.83104421
+        },
+        "delta": {
+          "initial": 0.0,
+          "firstPeople": 0.0,
+          "firstFood": 0.0,
+          "firstHarvest": 0.0,
+          "deliveries": 0.22875817,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": -0.00056107,
+          "food": -0.00056107,
+          "consumed": -7e-06,
+          "people": 0.0,
+          "mastery": 0.0,
+          "sites": -0.00173561
+        },
+        "changed": {
+          "initial": 0,
+          "firstPeople": 0,
+          "firstFood": 0,
+          "firstHarvest": 0,
+          "deliveries": 115,
+          "imports": 0,
+          "exports": 0,
+          "harvest": 1,
+          "food": 1,
+          "consumed": 1,
+          "people": 0,
+          "mastery": 0,
+          "sites": 2
+        },
+        "any": 115,
+        "max_change": {
+          "initial": 0.0,
+          "firstPeople": 0.0,
+          "firstFood": 0.0,
+          "firstHarvest": 0.0,
+          "deliveries": 2.0,
+          "imports": 0.0,
+          "exports": 0.0,
+          "harvest": 0.34337545,
+          "food": 0.34337545,
+          "consumed": 0.0042846,
+          "people": 0.0,
+          "mastery": 0.0,
+          "sites": 0.81498165
+        }
+      }
+    },
+    "companion": {
+      "n": 5568,
+      "old": {
+        "1_trades": 0.0,
+        "1_buy": 0.0,
+        "1_sell": 0.0,
+        "1_traction": 0.0,
+        "1_fish": 35.5051168,
+        "1_lake": 15.77748328,
+        "1_marine": 15.19206969,
+        "1_wild": 0.0,
+        "1_husbandry": 49.35915182,
+        "2_trades": 0.0,
+        "2_buy": 0.48653017,
+        "2_sell": 0.09518678,
+        "2_traction": 0.0267014,
+        "2_fish": 30.43629514,
+        "2_lake": 14.59375264,
+        "2_marine": 14.88288628,
+        "2_wild": 0.0,
+        "2_husbandry": 49.4605534
+      },
+      "ordinary": {
+        "1_trades": 0.0,
+        "1_buy": 0.0,
+        "1_sell": 0.0,
+        "1_traction": 0.0,
+        "1_fish": 35.5051168,
+        "1_lake": 15.77748328,
+        "1_marine": 15.19206969,
+        "1_wild": 0.0,
+        "1_husbandry": 49.35915182,
+        "2_trades": 0.25341236,
+        "2_buy": 0.48653017,
+        "2_sell": 0.09518678,
+        "2_traction": 0.0267014,
+        "2_fish": 30.57786025,
+        "2_lake": 14.97651753,
+        "2_marine": 15.18605934,
+        "2_wild": 0.0,
+        "2_husbandry": 49.4605534
+      },
+      "delta": {
+        "1_trades": 0.0,
+        "1_buy": 0.0,
+        "1_sell": 0.0,
+        "1_traction": 0.0,
+        "1_fish": 0.0,
+        "1_lake": 0.0,
+        "1_marine": 0.0,
+        "1_wild": 0.0,
+        "1_husbandry": 0.0,
+        "2_trades": 0.25341236,
+        "2_buy": 0.0,
+        "2_sell": 0.0,
+        "2_traction": 0.0,
+        "2_fish": 0.14156511,
+        "2_lake": 0.38276489,
+        "2_marine": 0.30317306,
+        "2_wild": 0.0,
+        "2_husbandry": -0.0
+      },
+      "changed": {
+        "1_trades": 0,
+        "1_buy": 0,
+        "1_sell": 0,
+        "1_traction": 0,
+        "1_fish": 0,
+        "1_lake": 0,
+        "1_marine": 0,
+        "1_wild": 0,
+        "1_husbandry": 0,
+        "2_trades": 1136,
+        "2_buy": 0,
+        "2_sell": 0,
+        "2_traction": 0,
+        "2_fish": 16,
+        "2_lake": 239,
+        "2_marine": 180,
+        "2_wild": 0,
+        "2_husbandry": 4
+      },
+      "any": 1136,
+      "max_change": {
+        "1_trades": 0.0,
+        "1_buy": 0.0,
+        "1_sell": 0.0,
+        "1_traction": 0.0,
+        "1_fish": 0.0,
+        "1_lake": 0.0,
+        "1_marine": 0.0,
+        "1_wild": 0.0,
+        "1_husbandry": 0.0,
+        "2_trades": 2.0,
+        "2_buy": 0.0,
+        "2_sell": 0.0,
+        "2_traction": 0.0,
+        "2_fish": 202.24438356,
+        "2_lake": 172.32657534,
+        "2_marine": 150.87785974,
+        "2_wild": 0.0,
+        "2_husbandry": 7.59e-06
+      }
+    }
+  },
+  "maps": {
+    "native": {
+      "n": 25,
+      "old": {
+        "initial": 1264.76,
+        "firstPeople": 1325.52,
+        "firstFood": 84612.43707104,
+        "firstHarvest": 84612.43707104,
+        "deliveries": 0.0,
+        "imports": 0.0,
+        "exports": 0.0,
+        "harvest": 171381.34140727,
+        "food": 171381.34140727,
+        "consumed": 159771.07105356,
+        "people": 1410.72,
+        "mastery": 0.48,
+        "sites": 1921.51640765
+      },
+      "ordinary": {
+        "initial": 1264.76,
+        "firstPeople": 1325.52,
+        "firstFood": 84612.43707104,
+        "firstHarvest": 84612.43707104,
+        "deliveries": 0.0,
+        "imports": 0.0,
+        "exports": 0.0,
+        "harvest": 171381.34140727,
+        "food": 171381.34140727,
+        "consumed": 159771.07105356,
+        "people": 1410.72,
+        "mastery": 0.48,
+        "sites": 1921.51640765
+      },
+      "delta": {
+        "initial": 0.0,
+        "firstPeople": 0.0,
+        "firstFood": 0.0,
+        "firstHarvest": 0.0,
+        "deliveries": 0.0,
+        "imports": 0.0,
+        "exports": 0.0,
+        "harvest": 0.0,
+        "food": 0.0,
+        "consumed": 0.0,
+        "people": 0.0,
+        "mastery": 0.0,
+        "sites": 0.0
+      },
+      "changed": {
+        "initial": 0,
+        "firstPeople": 0,
+        "firstFood": 0,
+        "firstHarvest": 0,
+        "deliveries": 0,
+        "imports": 0,
+        "exports": 0,
+        "harvest": 0,
+        "food": 0,
+        "consumed": 0,
+        "people": 0,
+        "mastery": 0,
+        "sites": 0
+      },
+      "any": 0,
+      "max_change": {
+        "initial": 0.0,
+        "firstPeople": 0.0,
+        "firstFood": 0.0,
+        "firstHarvest": 0.0,
+        "deliveries": 0.0,
+        "imports": 0.0,
+        "exports": 0.0,
+        "harvest": 0.0,
+        "food": 0.0,
+        "consumed": 0.0,
+        "people": 0.0,
+        "mastery": 0.0,
+        "sites": 0.0
+      }
+    },
+    "direct": {
+      "n": 298,
+      "old": {
+        "initial": 1273.08724832,
+        "firstPeople": 777.5033557,
+        "firstFood": 33459.08365844,
+        "firstHarvest": 33459.08365844,
+        "deliveries": 0.02013423,
+        "imports": 4.57540897,
+        "exports": 0.0,
+        "harvest": 104724.59554724,
+        "food": 104724.59554724,
+        "consumed": 100456.89380097,
+        "people": 974.26845638,
+        "mastery": 0.32214765,
+        "sites": 466.87569253
+      },
+      "ordinary": {
+        "initial": 1273.08724832,
+        "firstPeople": 777.5033557,
+        "firstFood": 33459.08365844,
+        "firstHarvest": 33459.08365844,
+        "deliveries": 0.02013423,
+        "imports": 2.47796144,
+        "exports": 0.0,
+        "harvest": 104718.31152673,
+        "food": 104718.31152673,
+        "consumed": 100456.89380097,
+        "people": 974.28187919,
+        "mastery": 0.32214765,
+        "sites": 466.87569253
+      },
+      "delta": {
+        "initial": 0.0,
+        "firstPeople": 0.0,
+        "firstFood": 0.0,
+        "firstHarvest": 0.0,
+        "deliveries": 0.0,
+        "imports": -2.09744753,
+        "exports": 0.0,
+        "harvest": -6.28402051,
+        "food": -6.28402051,
+        "consumed": 0.0,
+        "people": 0.01342282,
+        "mastery": 0.0,
+        "sites": 0.0
+      },
+      "changed": {
+        "initial": 0,
+        "firstPeople": 0,
+        "firstFood": 0,
+        "firstHarvest": 0,
+        "deliveries": 2,
+        "imports": 3,
+        "exports": 0,
+        "harvest": 6,
+        "food": 6,
+        "consumed": 0,
+        "people": 1,
+        "mastery": 0,
+        "sites": 0
+      },
+      "any": 6,
+      "max_change": {
+        "initial": 0.0,
+        "firstPeople": 0.0,
+        "firstFood": 0.0,
+        "firstHarvest": 0.0,
+        "deliveries": 1.0,
+        "imports": 224.09291009,
+        "exports": 0.0,
+        "harvest": 1747.57275043,
+        "food": 1747.57275043,
+        "consumed": 0.0,
+        "people": 4.0,
+        "mastery": 0.0,
+        "sites": 0.0
+      }
+    },
+    "same_view": 25,
+    "native_deliveries": {
+      "orders": 25,
+      "total": [
+        0.0,
+        0.0
+      ],
+      "active": [
+        0,
+        0
+      ],
+      "changed": 0
+    },
+    "direct_deliveries": {
+      "orders": 298,
+      "total": [
+        6.0,
+        6.0
+      ],
+      "active": [
+        3,
+        4
+      ],
+      "changed": 2
+    },
+    "held": 11,
+    "held_deliveries": {
+      "orders": 132,
+      "total": [
+        6.0,
+        6.0
+      ],
+      "active": [
+        3,
+        4
+      ],
+      "changed": 2
+    }
+  },
+  "wego": {
+    "origins": {
+      "Continents-6": {
+        "people": [
+          4499,
+          4499
+        ],
+        "first_pop_ratio": [
+          1.2380178716490657,
+          1.2380178716490657
+        ],
+        "coverage": [
+          0.7813148848760332,
+          0.7813148848760332
+        ],
+        "trades": [
+          0,
+          0
+        ],
+        "animals": [
+          0,
+          0
+        ],
+        "daughters": [
+          5,
+          5
+        ],
+        "work": [
+          207,
+          207
+        ],
+        "capital": [
+          0,
+          0
+        ],
+        "herd_size": [
+          10,
+          10
+        ]
+      },
+      "Continents-21": {
+        "people": [
+          30077,
+          30077
+        ],
+        "first_pop_ratio": [
+          1.0877236828951315,
+          1.0877236828951315
+        ],
+        "coverage": [
+          0.7422391817064499,
+          0.7422391817064499
+        ],
+        "trades": [
+          0,
+          0
+        ],
+        "animals": [
+          0,
+          0
+        ],
+        "daughters": [
+          2,
+          2
+        ],
+        "work": [
+          971,
+          971
+        ],
+        "capital": [
+          167,
+          167
+        ],
+        "herd_size": [
+          850,
+          850
+        ]
+      },
+      "Continents-51": {
+        "people": [
+          65139,
+          65139
+        ],
+        "first_pop_ratio": [
+          0.9810510756069946,
+          0.9810510756069946
+        ],
+        "coverage": [
+          0.879030316657674,
+          0.879030316657674
+        ],
+        "trades": [
+          0,
+          0
+        ],
+        "animals": [
+          0,
+          0
+        ],
+        "daughters": [
+          0,
+          0
+        ],
+        "work": [
+          1357,
+          1357
+        ],
+        "capital": [
+          392,
+          392
+        ],
+        "herd_size": [
+          891,
+          891
+        ]
+      },
+      "Pangaea-6": {
+        "people": [
+          4624,
+          4624
+        ],
+        "first_pop_ratio": [
+          1.1837797619047619,
+          1.1837797619047619
+        ],
+        "coverage": [
+          0.780969790478568,
+          0.780969790478568
+        ],
+        "trades": [
+          0,
+          0
+        ],
+        "animals": [
+          0,
+          0
+        ],
+        "daughters": [
+          3,
+          3
+        ],
+        "work": [
+          167,
+          167
+        ],
+        "capital": [
+          0,
+          0
+        ],
+        "herd_size": [
+          9,
+          9
+        ]
+      },
+      "Pangaea-21": {
+        "people": [
+          32802,
+          32802
+        ],
+        "first_pop_ratio": [
+          1.0577459179609716,
+          1.0577459179609716
+        ],
+        "coverage": [
+          0.7635392666877912,
+          0.7635392666877912
+        ],
+        "trades": [
+          3,
+          3
+        ],
+        "animals": [
+          0,
+          0
+        ],
+        "daughters": [
+          2,
+          2
+        ],
+        "work": [
+          1023,
+          1023
+        ],
+        "capital": [
+          176,
+          176
+        ],
+        "herd_size": [
+          1077,
+          1077
+        ]
+      },
+      "Pangaea-51": {
+        "people": [
+          47916,
+          47916
+        ],
+        "first_pop_ratio": [
+          0.9919012808763666,
+          0.9919012808763666
+        ],
+        "coverage": [
+          0.9221960622844385,
+          0.9221960622844385
+        ],
+        "trades": [
+          14,
+          14
+        ],
+        "animals": [
+          0,
+          0
+        ],
+        "daughters": [
+          0,
+          0
+        ],
+        "work": [
+          1187,
+          1187
+        ],
+        "capital": [
+          305,
+          305
+        ],
+        "herd_size": [
+          1080,
+          1080
+        ]
+      },
+      "Archipelagos-6": {
+        "people": [
+          4641,
+          4641
+        ],
+        "first_pop_ratio": [
+          1.2046130952380953,
+          1.2046130952380953
+        ],
+        "coverage": [
+          0.8131931104588972,
+          0.8131931104588972
+        ],
+        "trades": [
+          0,
+          0
+        ],
+        "animals": [
+          0,
+          0
+        ],
+        "daughters": [
+          3,
+          3
+        ],
+        "work": [
+          216,
+          216
+        ],
+        "capital": [
+          0,
+          0
+        ],
+        "herd_size": [
+          15,
+          15
+        ]
+      },
+      "Archipelagos-21": {
+        "people": [
+          35071,
+          35071
+        ],
+        "first_pop_ratio": [
+          1.075251060031243,
+          1.075251060031243
+        ],
+        "coverage": [
+          0.7280600498008941,
+          0.7280600498008941
+        ],
+        "trades": [
+          2,
+          2
+        ],
+        "animals": [
+          0,
+          0
+        ],
+        "daughters": [
+          0,
+          0
+        ],
+        "work": [
+          955,
+          955
+        ],
+        "capital": [
+          211,
+          211
+        ],
+        "herd_size": [
+          499,
+          499
+        ]
+      },
+      "Archipelagos-51": {
+        "people": [
+          53573,
+          53573
+        ],
+        "first_pop_ratio": [
+          1.018365630852731,
+          1.018365630852731
+        ],
+        "coverage": [
+          0.9978598170873063,
+          0.9978598170873063
+        ],
+        "trades": [
+          0,
+          0
+        ],
+        "animals": [
+          0,
+          0
+        ],
+        "daughters": [
+          0,
+          0
+        ],
+        "work": [
+          1134,
+          1134
+        ],
+        "capital": [
+          365,
+          365
+        ],
+        "herd_size": [
+          143,
+          143
+        ]
+      }
+    },
+    "totals": {
+      "people": [
+        278342,
+        278342
+      ],
+      "trades": [
+        19,
+        19
+      ],
+      "animals": [
+        0,
+        0
+      ],
+      "daughters": [
+        15,
+        15
+      ],
+      "work": [
+        7217,
+        7217
+      ],
+      "capital": [
+        1616,
+        1616
+      ]
+    }
+  },
+  "source": "90808e05b861b0dde5e0b1653f19ad1b99aab4346c1db15559540b121bedfe46",
+  "sha256": {
+    "common/menu-73-Towns.gz": "1f38ccf1330aa930496d59977d3bdba2538504585ce965b1c182bc0a78107292",
+    "common/menu-79-Towns.gz": "997a813ec49ab19e346725c882041d26417dbc4f17644fe462db30128bb80a38",
+    "common/menu-83-Towns.gz": "32059add1689d63260a7d434c4c95a3f0cde93157adf3aec3bbc7ce9f9e72da1",
+    "participation/73-Continents.gz": "b7531540d44522af6a98a23fb878724abb0d49f2c1da685bd54a9f88a2ab4042",
+    "participation/73-Pangaea.gz": "43e2172d902ee4eb4e712329933f1780d8d3f630cbfbc7800353292b3a6db09b",
+    "participation/79-Continents.gz": "1ae3dc12b4c0056c3d06acfb6db86d7249e3b34f066cde54c84ae44526d52947",
+    "participation/79-Pangaea.gz": "01f8fcf329219175403cf105384ca6bee25408c03dbd70ce64cb6de200d35582",
+    "participation/83-Archipelagos.gz": "153dca76f36ef1496976c2510abdd58aa15db6a58310d4a07a7b5a2e6528d803",
+    "participation/83-Continents.gz": "dbb12beae43a01cf406da805e9541311662ef21669aff530e8fde55aa72d9b2d",
+    "participation/83-Pangaea.gz": "89bf36b99bb5d042a4c5b697e57f7c31f0b41b25a1da53aa14051acb83e9945c",
+    "participation/frontier.jsonl.gz": "64f759e071055953b7373278d3e69219395991ae0835f7c38bf997c249b24dd2",
+    "participation/fusion.jsonl.gz": "c018bc14f5ff0b20e722d87493191318671e25f5f06df072ef82ff7ac17f8aa4",
+    "participation/mix.jsonl.gz": "54de11f3038fb4e4a9ff68d91c52cdc19451649ef13f5bbcd2ed5ae21bea850c",
+    "participation/rolling.jsonl.gz": "add3857594f56b0ddf05e206d418c79b52f0c806cf7e4d90d16cd1601722121f",
+    "union/menu-73-Towns.gz": "8128cbbf2615984c70fbc86637b7dd65d76e8d4d599d51ed807a7bf6a460782b",
+    "union/menu-79-Towns.gz": "95a08390d4cea5541e142ad61c224eb98576cf51edd2baaa8bd7e58f074d7b0b",
+    "union/menu-83-Towns.gz": "293201328c2eb6bc48cc59f9f340b366f29ccc97c9c79c641e4b8dcac03a8c97"
+  }
+}

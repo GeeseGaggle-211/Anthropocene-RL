@@ -1,0 +1,476 @@
+{
+  "source": "787d6c039098b18a69df8b203f817e14c1def2c147f86202f3ae08d5c7a7d586",
+  "comparison": {
+    "prior_mean": {
+      "all": {
+        "original": {
+          "mixed": 94.037061,
+          "top3": 45.216614,
+          "all": 115.288451
+        },
+        "balanced": {
+          "mixed": 93.614741,
+          "top3": 44.264567,
+          "all": 115.288451
+        },
+        "changes": {
+          "changed": 0.017857,
+          "crew_changed": 0.0,
+          "bid_changed": 0.00186,
+          "improved": 0.014881,
+          "worsened": 0.002976
+        }
+      },
+      "mix": {
+        "original": {
+          "mixed": 86.252352,
+          "top3": 30.479219,
+          "all": 108.994782
+        },
+        "balanced": {
+          "mixed": 85.403476,
+          "top3": 30.200314,
+          "all": 108.994782
+        },
+        "changes": {
+          "changed": 0.035714,
+          "crew_changed": 0.0,
+          "bid_changed": 0.0,
+          "improved": 0.03125,
+          "worsened": 0.004464
+        }
+      },
+      "fusion": {
+        "original": {
+          "mixed": 105.694067,
+          "top3": 53.466306,
+          "all": 129.649229
+        },
+        "balanced": {
+          "mixed": 105.275984,
+          "top3": 53.61234,
+          "all": 129.649229
+        },
+        "changes": {
+          "changed": 0.017857,
+          "crew_changed": 0.0,
+          "bid_changed": 0.001488,
+          "improved": 0.013393,
+          "worsened": 0.004464
+        }
+      },
+      "frontier": {
+        "original": {
+          "mixed": 90.164763,
+          "top3": 51.704315,
+          "all": 107.221342
+        },
+        "balanced": {
+          "mixed": 90.164763,
+          "top3": 48.981048,
+          "all": 107.221342
+        },
+        "changes": {
+          "changed": 0.0,
+          "crew_changed": 0.0,
+          "bid_changed": 0.004092,
+          "improved": 0.0,
+          "worsened": 0.0
+        }
+      }
+    },
+    "prior_ridge": {
+      "all": {
+        "original": {
+          "mixed": 57.90233,
+          "top3": 18.887398,
+          "all": 74.423038
+        },
+        "balanced": {
+          "mixed": 57.90233,
+          "top3": 18.887398,
+          "all": 74.423038
+        },
+        "changes": {
+          "changed": 0.0,
+          "crew_changed": 0.0,
+          "bid_changed": 0.0,
+          "improved": 0.0,
+          "worsened": 0.0
+        }
+      },
+      "mix": {
+        "original": {
+          "mixed": 50.481622,
+          "top3": 12.719743,
+          "all": 75.658129
+        },
+        "balanced": {
+          "mixed": 50.481622,
+          "top3": 12.719743,
+          "all": 75.658129
+        },
+        "changes": {
+          "changed": 0.0,
+          "crew_changed": 0.0,
+          "bid_changed": 0.0,
+          "improved": 0.0,
+          "worsened": 0.0
+        }
+      },
+      "fusion": {
+        "original": {
+          "mixed": 69.755398,
+          "top3": 26.013555,
+          "all": 84.734751
+        },
+        "balanced": {
+          "mixed": 69.755398,
+          "top3": 26.013555,
+          "all": 84.734751
+        },
+        "changes": {
+          "changed": 0.0,
+          "crew_changed": 0.0,
+          "bid_changed": 0.0,
+          "improved": 0.0,
+          "worsened": 0.0
+        }
+      },
+      "frontier": {
+        "original": {
+          "mixed": 53.469971,
+          "top3": 17.928896,
+          "all": 62.876233
+        },
+        "balanced": {
+          "mixed": 53.469971,
+          "top3": 17.928896,
+          "all": 62.876233
+        },
+        "changes": {
+          "changed": 0.0,
+          "crew_changed": 0.0,
+          "bid_changed": 0.0,
+          "improved": 0.0,
+          "worsened": 0.0
+        }
+      }
+    },
+    "prior_interaction": {
+      "all": {
+        "original": {
+          "mixed": 22.941138,
+          "top3": 6.314979,
+          "all": 24.813532
+        },
+        "balanced": {
+          "mixed": 22.941138,
+          "top3": 6.333467,
+          "all": 24.85252
+        },
+        "changes": {
+          "changed": 0.0,
+          "crew_changed": 0.0,
+          "bid_changed": 0.0,
+          "improved": 0.0,
+          "worsened": 0.0
+        }
+      },
+      "mix": {
+        "original": {
+          "mixed": 16.652746,
+          "top3": 2.452799,
+          "all": 16.520547
+        },
+        "balanced": {
+          "mixed": 16.652746,
+          "top3": 2.452799,
+          "all": 16.63751
+        },
+        "changes": {
+          "changed": 0.0,
+          "crew_changed": 0.0,
+          "bid_changed": 0.0,
+          "improved": 0.0,
+          "worsened": 0.0
+        }
+      },
+      "fusion": {
+        "original": {
+          "mixed": 27.115351,
+          "top3": 8.533429,
+          "all": 29.849169
+        },
+        "balanced": {
+          "mixed": 27.115351,
+          "top3": 8.533429,
+          "all": 29.849169
+        },
+        "changes": {
+          "changed": 0.0,
+          "crew_changed": 0.0,
+          "bid_changed": 0.0,
+          "improved": 0.0,
+          "worsened": 0.0
+        }
+      },
+      "frontier": {
+        "original": {
+          "mixed": 25.055316,
+          "top3": 7.95871,
+          "all": 28.070881
+        },
+        "balanced": {
+          "mixed": 25.055316,
+          "top3": 8.014173,
+          "all": 28.070881
+        },
+        "changes": {
+          "changed": 0.0,
+          "crew_changed": 0.0,
+          "bid_changed": 0.0,
+          "improved": 0.0,
+          "worsened": 0.0
+        }
+      }
+    },
+    "mean": {
+      "all": {
+        "original": {
+          "mixed": 98.07385,
+          "top3": 50.694688,
+          "all": 121.22276
+        },
+        "balanced": {
+          "mixed": 97.54313,
+          "top3": 50.903023,
+          "all": 121.303217
+        },
+        "changes": {
+          "changed": 0.0625,
+          "crew_changed": 0.011409,
+          "bid_changed": 0.00186,
+          "improved": 0.03869,
+          "worsened": 0.02381
+        }
+      },
+      "mix": {
+        "original": {
+          "mixed": 87.643395,
+          "top3": 36.406007,
+          "all": 112.815543
+        },
+        "balanced": {
+          "mixed": 86.470327,
+          "top3": 36.830435,
+          "all": 112.262398
+        },
+        "changes": {
+          "changed": 0.080357,
+          "crew_changed": 0.0,
+          "bid_changed": 0.0,
+          "improved": 0.058036,
+          "worsened": 0.022321
+        }
+      },
+      "fusion": {
+        "original": {
+          "mixed": 106.600105,
+          "top3": 57.827891,
+          "all": 134.253105
+        },
+        "balanced": {
+          "mixed": 104.752115,
+          "top3": 58.188136,
+          "all": 132.160372
+        },
+        "changes": {
+          "changed": 0.049107,
+          "crew_changed": 0.013393,
+          "bid_changed": 0.001488,
+          "improved": 0.03125,
+          "worsened": 0.017857
+        }
+      },
+      "frontier": {
+        "original": {
+          "mixed": 99.978049,
+          "top3": 57.850167,
+          "all": 116.599632
+        },
+        "balanced": {
+          "mixed": 101.406947,
+          "top3": 57.690496,
+          "all": 119.486881
+        },
+        "changes": {
+          "changed": 0.058036,
+          "crew_changed": 0.020833,
+          "bid_changed": 0.004092,
+          "improved": 0.026786,
+          "worsened": 0.03125
+        }
+      }
+    },
+    "ridge": {
+      "all": {
+        "original": {
+          "mixed": 62.357426,
+          "top3": 20.70314,
+          "all": 82.853879
+        },
+        "balanced": {
+          "mixed": 62.357426,
+          "top3": 20.70314,
+          "all": 82.853879
+        },
+        "changes": {
+          "changed": 0.0,
+          "crew_changed": 0.0,
+          "bid_changed": 0.0,
+          "improved": 0.0,
+          "worsened": 0.0
+        }
+      },
+      "mix": {
+        "original": {
+          "mixed": 50.565976,
+          "top3": 14.433682,
+          "all": 80.373721
+        },
+        "balanced": {
+          "mixed": 50.565976,
+          "top3": 14.433682,
+          "all": 80.373721
+        },
+        "changes": {
+          "changed": 0.0,
+          "crew_changed": 0.0,
+          "bid_changed": 0.0,
+          "improved": 0.0,
+          "worsened": 0.0
+        }
+      },
+      "fusion": {
+        "original": {
+          "mixed": 71.454946,
+          "top3": 27.45015,
+          "all": 92.343415
+        },
+        "balanced": {
+          "mixed": 71.454946,
+          "top3": 27.45015,
+          "all": 92.343415
+        },
+        "changes": {
+          "changed": 0.0,
+          "crew_changed": 0.0,
+          "bid_changed": 0.0,
+          "improved": 0.0,
+          "worsened": 0.0
+        }
+      },
+      "frontier": {
+        "original": {
+          "mixed": 65.051357,
+          "top3": 20.225587,
+          "all": 75.844501
+        },
+        "balanced": {
+          "mixed": 65.051357,
+          "top3": 20.225587,
+          "all": 75.844501
+        },
+        "changes": {
+          "changed": 0.0,
+          "crew_changed": 0.0,
+          "bid_changed": 0.0,
+          "improved": 0.0,
+          "worsened": 0.0
+        }
+      }
+    },
+    "interaction": {
+      "all": {
+        "original": {
+          "mixed": 24.979524,
+          "top3": 6.530698,
+          "all": 26.850313
+        },
+        "balanced": {
+          "mixed": 24.979524,
+          "top3": 6.530698,
+          "all": 26.850313
+        },
+        "changes": {
+          "changed": 0.0,
+          "crew_changed": 0.0,
+          "bid_changed": 0.0,
+          "improved": 0.0,
+          "worsened": 0.0
+        }
+      },
+      "mix": {
+        "original": {
+          "mixed": 17.996016,
+          "top3": 2.56756,
+          "all": 19.561747
+        },
+        "balanced": {
+          "mixed": 17.996016,
+          "top3": 2.56756,
+          "all": 19.561747
+        },
+        "changes": {
+          "changed": 0.0,
+          "crew_changed": 0.0,
+          "bid_changed": 0.0,
+          "improved": 0.0,
+          "worsened": 0.0
+        }
+      },
+      "fusion": {
+        "original": {
+          "mixed": 27.517207,
+          "top3": 8.940757,
+          "all": 29.334793
+        },
+        "balanced": {
+          "mixed": 27.517207,
+          "top3": 8.940757,
+          "all": 29.334793
+        },
+        "changes": {
+          "changed": 0.0,
+          "crew_changed": 0.0,
+          "bid_changed": 0.0,
+          "improved": 0.0,
+          "worsened": 0.0
+        }
+      },
+      "frontier": {
+        "original": {
+          "mixed": 29.425348,
+          "top3": 8.083776,
+          "all": 31.654399
+        },
+        "balanced": {
+          "mixed": 29.425348,
+          "top3": 8.083776,
+          "all": 31.654399
+        },
+        "changes": {
+          "changed": 0.0,
+          "crew_changed": 0.0,
+          "bid_changed": 0.0,
+          "improved": 0.0,
+          "worsened": 0.0
+        }
+      }
+    }
+  },
+  "minimum": 19,
+  "maximum": 26,
+  "roots": 1280
+}

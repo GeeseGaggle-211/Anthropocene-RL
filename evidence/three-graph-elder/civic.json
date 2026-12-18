@@ -1,0 +1,157 @@
+{
+  "novel_required": 0,
+  "familiar_match": 1.0,
+  "roots": 32,
+  "queries": 192,
+  "feasible": 101,
+  "random_one": 0.191719,
+  "random_two": 0.323432,
+  "ridge": {
+    "familiar": {
+      "mae": {
+        "stratification": 0.010881,
+        "complexity": 0.000203,
+        "coverage": 0.110804,
+        "population": 1.313412,
+        "food": 6.202106,
+        "intensity": 0.000126
+      },
+      "policy_effect_mae": 0.00878,
+      "exact": 0.466435,
+      "equivalent": 0.707176
+    },
+    "unseen": {
+      "mae": {
+        "stratification": 0.018333,
+        "complexity": 0.000203,
+        "coverage": 0.110796,
+        "population": 1.313412,
+        "food": 6.202106,
+        "intensity": 0.000126
+      },
+      "policy_effect_mae": 0.022023,
+      "exact": 0.145833,
+      "equivalent": 0.760417
+    },
+    "explore": {
+      "fixed_two_hits": 98,
+      "novel_hits": 0,
+      "one": 0.831683,
+      "two": 1.0,
+      "first_hits": 84,
+      "two_hits": 101,
+      "unseen_trials": 21
+    }
+  },
+  "graph": {
+    "familiar": {
+      "mae": {
+        "stratification": 0.017305,
+        "complexity": 0.004339,
+        "coverage": 0.087563,
+        "population": 3.614306,
+        "food": 20.538202,
+        "intensity": 0.000125
+      },
+      "policy_effect_mae": 0.007741,
+      "exact": 0.340278,
+      "equivalent": 0.47338
+    },
+    "unseen": {
+      "mae": {
+        "stratification": 0.017885,
+        "complexity": 0.004243,
+        "coverage": 0.088315,
+        "population": 4.446011,
+        "food": 20.523835,
+        "intensity": 0.000147
+      },
+      "policy_effect_mae": 0.022249,
+      "exact": 0.0,
+      "equivalent": 0.432292
+    },
+    "explore": {
+      "fixed_two_hits": 96,
+      "novel_hits": 0,
+      "one": 0.831683,
+      "two": 1.0,
+      "first_hits": 84,
+      "two_hits": 101,
+      "unseen_trials": 6
+    }
+  },
+  "flat": {
+    "familiar": {
+      "mae": {
+        "stratification": 0.012302,
+        "complexity": 0.042481,
+        "coverage": 0.104824,
+        "population": 6.163478,
+        "food": 11.822414,
+        "intensity": 0.000142
+      },
+      "policy_effect_mae": 0.007665,
+      "exact": 0.332176,
+      "equivalent": 0.390046
+    },
+    "unseen": {
+      "mae": {
+        "stratification": 0.024995,
+        "complexity": 0.042505,
+        "coverage": 0.10539,
+        "population": 6.697421,
+        "food": 11.735381,
+        "intensity": 0.000144
+      },
+      "policy_effect_mae": 0.026156,
+      "exact": 0.0,
+      "equivalent": 0.114583
+    },
+    "explore": {
+      "fixed_two_hits": 101,
+      "novel_hits": 0,
+      "one": 0.960396,
+      "two": 1.0,
+      "first_hits": 97,
+      "two_hits": 101,
+      "unseen_trials": 14
+    }
+  },
+  "combined": {
+    "familiar": {
+      "mae": {
+        "stratification": 0.024201,
+        "complexity": 0.006427,
+        "coverage": 0.103132,
+        "population": 4.452266,
+        "food": 16.778421,
+        "intensity": 0.000162
+      },
+      "policy_effect_mae": 0.008324,
+      "exact": 0.299769,
+      "equivalent": 0.398148
+    },
+    "unseen": {
+      "mae": {
+        "stratification": 0.022726,
+        "complexity": 0.005835,
+        "coverage": 0.096776,
+        "population": 4.906308,
+        "food": 16.92866,
+        "intensity": 0.000156
+      },
+      "policy_effect_mae": 0.026616,
+      "exact": 0.0,
+      "equivalent": 0.317708
+    },
+    "explore": {
+      "fixed_two_hits": 94,
+      "novel_hits": 0,
+      "one": 0.851485,
+      "two": 1.0,
+      "first_hits": 86,
+      "two_hits": 101,
+      "unseen_trials": 20
+    }
+  }
+}

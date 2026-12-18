@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <StartupObject>CoastalProbe</StartupObject>
+    <ContentRoot Condition="'$(ContentRoot)' == ''">../../artifacts/three_graph/opportunity/r6</ContentRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Deliberately separate from CapitalProbe and the Direct Elder protocol. -->
+    <Compile Include="$(ContentRoot)/Assets/_Anthropocene/Simulation/*.cs" />
+    <Compile Include="$(ContentRoot)/Tools/Headless/FishingEconomyChecks.cs" />
+    <Compile Include="$(ContentRoot)/Tools/Headless/SailingChecks.cs" />
+    <Compile Include="$(ContentRoot)/Tools/Headless/FoodPreservationChecks.cs" />
+  </ItemGroup>
+</Project>

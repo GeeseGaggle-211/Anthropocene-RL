@@ -1,0 +1,21 @@
+{
+  "exact_replay": true,
+  "percentage_points": {
+    "graph": {
+      "priority_response": 20.0076,
+      "mix_response": 7.0492,
+      "clamped_broadcast_drift": 0.0,
+      "competitor_link_sensitivity": 6.1762
+    },
+    "flat": {
+      "priority_response": 26.6893,
+      "mix_response": 2.5358
+    },
+    "combined": {
+      "priority_response": 27.6382,
+      "mix_response": 7.0572,
+      "clamped_broadcast_drift": 6.2925,
+      "competitor_link_sensitivity": 1.0669
+    }
+  }
+}

@@ -1,0 +1,3345 @@
+{
+  "groups": {
+    "all": {
+      "count": 1058,
+      "worlds": 32,
+      "comparisons": {
+        "fixed": {
+          "script": {
+            "hit": 0.879017,
+            "within_tenth": 0.507561,
+            "extra": 87.410167
+          }
+        },
+        "food": {
+          "mean": {
+            "hit": 0.183365,
+            "within_tenth": 0.095463,
+            "extra": 72.653035
+          },
+          "nearest": {
+            "hit": 0.338374,
+            "within_tenth": 0.20983,
+            "extra": 77.468991
+          },
+          "ridge": {
+            "hit": 0.373346,
+            "within_tenth": 0.275992,
+            "extra": 61.74002
+          },
+          "interaction": {
+            "hit": 0.369565,
+            "within_tenth": 0.258034,
+            "extra": 78.985848
+          },
+          "trees": {
+            "hit": 0.336484,
+            "within_tenth": 0.224953,
+            "extra": 81.813527
+          },
+          "linked_ridge": {
+            "hit": 0.327977,
+            "within_tenth": 0.224953,
+            "extra": 87.37196
+          },
+          "graph_plain_shared": {
+            "hit": 0.292533,
+            "within_tenth": 0.162098,
+            "extra": 88.383369
+          },
+          "graph_plain": {
+            "hit": 0.245747,
+            "within_tenth": 0.185255,
+            "extra": 36.177257
+          },
+          "flat_plain_shared": {
+            "hit": 0.338847,
+            "within_tenth": 0.237713,
+            "extra": 65.223825
+          },
+          "flat_plain": {
+            "hit": 0.323251,
+            "within_tenth": 0.26087,
+            "extra": 42.339584
+          },
+          "combined_plain_shared": {
+            "hit": 0.280718,
+            "within_tenth": 0.176276,
+            "extra": 79.361104
+          },
+          "combined_plain": {
+            "hit": 0.31569,
+            "within_tenth": 0.243856,
+            "extra": 40.634801
+          },
+          "graph_distance_shared": {
+            "hit": 0.289698,
+            "within_tenth": 0.170132,
+            "extra": 65.426568
+          },
+          "graph_distance": {
+            "hit": 0.23535,
+            "within_tenth": 0.187146,
+            "extra": 25.307485
+          },
+          "flat_distance_shared": {
+            "hit": 0.298677,
+            "within_tenth": 0.206994,
+            "extra": 66.05193
+          },
+          "flat_distance": {
+            "hit": 0.336011,
+            "within_tenth": 0.274575,
+            "extra": 44.096006
+          },
+          "combined_distance_shared": {
+            "hit": 0.308601,
+            "within_tenth": 0.183365,
+            "extra": 77.445216
+          },
+          "combined_distance": {
+            "hit": 0.310019,
+            "within_tenth": 0.233459,
+            "extra": 48.516965
+          },
+          "graph_linked_shared": {
+            "hit": 0.289225,
+            "within_tenth": 0.161626,
+            "extra": 80.147692
+          },
+          "graph_linked": {
+            "hit": 0.210775,
+            "within_tenth": 0.171078,
+            "extra": 28.015698
+          },
+          "flat_linked_shared": {
+            "hit": 0.370983,
+            "within_tenth": 0.229206,
+            "extra": 77.90143
+          },
+          "flat_linked": {
+            "hit": 0.364839,
+            "within_tenth": 0.274102,
+            "extra": 48.327549
+          },
+          "combined_linked_shared": {
+            "hit": 0.288752,
+            "within_tenth": 0.210775,
+            "extra": 51.143703
+          },
+          "combined_linked": {
+            "hit": 0.308129,
+            "within_tenth": 0.232514,
+            "extra": 53.438919
+          }
+        },
+        "first": {
+          "mean": {
+            "hit": 0.515123,
+            "within_tenth": 0.318526,
+            "extra": 63.222368
+          },
+          "nearest": {
+            "hit": 0.827977,
+            "within_tenth": 0.487713,
+            "extra": 87.20342
+          },
+          "ridge": {
+            "hit": 0.891304,
+            "within_tenth": 0.584121,
+            "extra": 61.87613
+          },
+          "interaction": {
+            "hit": 0.856333,
+            "within_tenth": 0.572779,
+            "extra": 59.141435
+          },
+          "trees": {
+            "hit": 0.876181,
+            "within_tenth": 0.47448,
+            "extra": 83.270283
+          },
+          "linked_ridge": {
+            "hit": 0.902647,
+            "within_tenth": 0.573724,
+            "extra": 76.836293
+          },
+          "graph_plain_shared": {
+            "hit": 0.896975,
+            "within_tenth": 0.568053,
+            "extra": 78.3976
+          },
+          "graph_plain": {
+            "hit": 0.901701,
+            "within_tenth": 0.561909,
+            "extra": 80.003743
+          },
+          "flat_plain_shared": {
+            "hit": 0.900756,
+            "within_tenth": 0.595936,
+            "extra": 69.603042
+          },
+          "flat_plain": {
+            "hit": 0.892722,
+            "within_tenth": 0.587429,
+            "extra": 75.008604
+          },
+          "combined_plain_shared": {
+            "hit": 0.907372,
+            "within_tenth": 0.559546,
+            "extra": 78.247364
+          },
+          "combined_plain": {
+            "hit": 0.905009,
+            "within_tenth": 0.564272,
+            "extra": 80.799549
+          },
+          "graph_distance_shared": {
+            "hit": 0.902647,
+            "within_tenth": 0.570416,
+            "extra": 68.679195
+          },
+          "graph_distance": {
+            "hit": 0.878072,
+            "within_tenth": 0.539225,
+            "extra": 71.302188
+          },
+          "flat_distance_shared": {
+            "hit": 0.897921,
+            "within_tenth": 0.586484,
+            "extra": 71.813045
+          },
+          "flat_distance": {
+            "hit": 0.888469,
+            "within_tenth": 0.570888,
+            "extra": 71.720153
+          },
+          "combined_distance_shared": {
+            "hit": 0.903119,
+            "within_tenth": 0.554348,
+            "extra": 76.615303
+          },
+          "combined_distance": {
+            "hit": 0.882798,
+            "within_tenth": 0.543951,
+            "extra": 79.138411
+          },
+          "graph_linked_shared": {
+            "hit": 0.893195,
+            "within_tenth": 0.500473,
+            "extra": 82.567436
+          },
+          "graph_linked": {
+            "hit": 0.892722,
+            "within_tenth": 0.523629,
+            "extra": 78.190712
+          },
+          "flat_linked_shared": {
+            "hit": 0.907845,
+            "within_tenth": 0.539698,
+            "extra": 80.573
+          },
+          "flat_linked": {
+            "hit": 0.905009,
+            "within_tenth": 0.543478,
+            "extra": 80.005177
+          },
+          "combined_linked_shared": {
+            "hit": 0.901229,
+            "within_tenth": 0.522684,
+            "extra": 78.265773
+          },
+          "combined_linked": {
+            "hit": 0.902174,
+            "within_tenth": 0.537335,
+            "extra": 74.052615
+          }
+        },
+        "practice": {
+          "mean": {
+            "hit": 0.50189,
+            "within_tenth": 0.310019,
+            "extra": 61.164526
+          },
+          "nearest": {
+            "hit": 0.814745,
+            "within_tenth": 0.426276,
+            "extra": 88.078586
+          },
+          "ridge": {
+            "hit": 0.897921,
+            "within_tenth": 0.568998,
+            "extra": 67.94027
+          },
+          "interaction": {
+            "hit": 0.877127,
+            "within_tenth": 0.57656,
+            "extra": 62.649776
+          },
+          "trees": {
+            "hit": 0.904537,
+            "within_tenth": 0.52552,
+            "extra": 84.120563
+          },
+          "linked_ridge": {
+            "hit": 0.918715,
+            "within_tenth": 0.57656,
+            "extra": 67.858803
+          },
+          "graph_plain_shared": {
+            "hit": 0.898866,
+            "within_tenth": 0.573251,
+            "extra": 78.2208
+          },
+          "graph_plain": {
+            "hit": 0.900284,
+            "within_tenth": 0.560964,
+            "extra": 80.861187
+          },
+          "flat_plain_shared": {
+            "hit": 0.914461,
+            "within_tenth": 0.606805,
+            "extra": 71.13258
+          },
+          "flat_plain": {
+            "hit": 0.920132,
+            "within_tenth": 0.608696,
+            "extra": 74.606798
+          },
+          "combined_plain_shared": {
+            "hit": 0.917769,
+            "within_tenth": 0.589319,
+            "extra": 77.763329
+          },
+          "combined_plain": {
+            "hit": 0.916352,
+            "within_tenth": 0.587429,
+            "extra": 77.394317
+          },
+          "graph_distance_shared": {
+            "hit": 0.900284,
+            "within_tenth": 0.570888,
+            "extra": 76.659224
+          },
+          "graph_distance": {
+            "hit": 0.901701,
+            "within_tenth": 0.556238,
+            "extra": 78.505575
+          },
+          "flat_distance_shared": {
+            "hit": 0.910681,
+            "within_tenth": 0.600189,
+            "extra": 70.54872
+          },
+          "flat_distance": {
+            "hit": 0.918242,
+            "within_tenth": 0.595463,
+            "extra": 73.960415
+          },
+          "combined_distance_shared": {
+            "hit": 0.918242,
+            "within_tenth": 0.577032,
+            "extra": 77.371925
+          },
+          "combined_distance": {
+            "hit": 0.915406,
+            "within_tenth": 0.576087,
+            "extra": 76.402683
+          },
+          "graph_linked_shared": {
+            "hit": 0.90879,
+            "within_tenth": 0.556711,
+            "extra": 75.003134
+          },
+          "graph_linked": {
+            "hit": 0.905482,
+            "within_tenth": 0.547259,
+            "extra": 75.25254
+          },
+          "flat_linked_shared": {
+            "hit": 0.922023,
+            "within_tenth": 0.569471,
+            "extra": 78.573157
+          },
+          "flat_linked": {
+            "hit": 0.924858,
+            "within_tenth": 0.561437,
+            "extra": 80.334609
+          },
+          "combined_linked_shared": {
+            "hit": 0.911626,
+            "within_tenth": 0.561437,
+            "extra": 73.429678
+          },
+          "combined_linked": {
+            "hit": 0.904064,
+            "within_tenth": 0.538752,
+            "extra": 77.333276
+          }
+        },
+        "direct": {
+          "mean": {
+            "hit": 0.50189,
+            "within_tenth": 0.305293,
+            "extra": 56.996288
+          },
+          "nearest": {
+            "hit": 0.793951,
+            "within_tenth": 0.453686,
+            "extra": 78.306224
+          },
+          "ridge": {
+            "hit": 0.847826,
+            "within_tenth": 0.599244,
+            "extra": 56.470534
+          },
+          "interaction": {
+            "hit": 0.812854,
+            "within_tenth": 0.568998,
+            "extra": 57.585113
+          },
+          "graph_plain_shared": {
+            "hit": 0.886578,
+            "within_tenth": 0.535917,
+            "extra": 68.401169
+          },
+          "flat_plain_shared": {
+            "hit": 0.875709,
+            "within_tenth": 0.624764,
+            "extra": 58.661116
+          },
+          "combined_plain_shared": {
+            "hit": 0.875709,
+            "within_tenth": 0.57656,
+            "extra": 65.01897
+          },
+          "graph_distance_shared": {
+            "hit": 0.878072,
+            "within_tenth": 0.551512,
+            "extra": 60.015602
+          },
+          "flat_distance_shared": {
+            "hit": 0.869093,
+            "within_tenth": 0.60775,
+            "extra": 58.212655
+          },
+          "combined_distance_shared": {
+            "hit": 0.863422,
+            "within_tenth": 0.567108,
+            "extra": 65.398404
+          },
+          "graph_linked_shared": {
+            "hit": 0.87949,
+            "within_tenth": 0.555293,
+            "extra": 63.159517
+          },
+          "flat_linked_shared": {
+            "hit": 0.876654,
+            "within_tenth": 0.607278,
+            "extra": 57.293288
+          },
+          "combined_linked_shared": {
+            "hit": 0.880907,
+            "within_tenth": 0.627127,
+            "extra": 47.248299
+          }
+        },
+        "rule": {
+          "mean": {
+            "hit": 0.388469,
+            "within_tenth": 0.236295,
+            "extra": 52.133849
+          },
+          "nearest": {
+            "hit": 0.712665,
+            "within_tenth": 0.436673,
+            "extra": 74.11456
+          },
+          "ridge": {
+            "hit": 0.759924,
+            "within_tenth": 0.55482,
+            "extra": 63.66172
+          },
+          "interaction": {
+            "hit": 0.729679,
+            "within_tenth": 0.558601,
+            "extra": 52.841988
+          },
+          "graph_plain_shared": {
+            "hit": 0.791588,
+            "within_tenth": 0.504726,
+            "extra": 61.000111
+          },
+          "flat_plain_shared": {
+            "hit": 0.810491,
+            "within_tenth": 0.595463,
+            "extra": 55.325752
+          },
+          "combined_plain_shared": {
+            "hit": 0.78828,
+            "within_tenth": 0.554348,
+            "extra": 58.845055
+          },
+          "graph_distance_shared": {
+            "hit": 0.772212,
+            "within_tenth": 0.493384,
+            "extra": 55.379694
+          },
+          "flat_distance_shared": {
+            "hit": 0.787335,
+            "within_tenth": 0.578922,
+            "extra": 51.559463
+          },
+          "combined_distance_shared": {
+            "hit": 0.765595,
+            "within_tenth": 0.531664,
+            "extra": 55.824333
+          },
+          "graph_linked_shared": {
+            "hit": 0.774102,
+            "within_tenth": 0.504253,
+            "extra": 56.600746
+          },
+          "flat_linked_shared": {
+            "hit": 0.80104,
+            "within_tenth": 0.572779,
+            "extra": 55.561452
+          },
+          "combined_linked_shared": {
+            "hit": 0.788752,
+            "within_tenth": 0.56758,
+            "extra": 47.283937
+          }
+        }
+      }
+    },
+    "mixed": {
+      "count": 341,
+      "worlds": 32,
+      "comparisons": {
+        "fixed": {
+          "script": {
+            "hit": 0.900293,
+            "within_tenth": 0.527859,
+            "extra": 83.412048
+          }
+        },
+        "food": {
+          "mean": {
+            "hit": 0.181818,
+            "within_tenth": 0.082111,
+            "extra": 75.386828
+          },
+          "nearest": {
+            "hit": 0.375367,
+            "within_tenth": 0.234604,
+            "extra": 68.335339
+          },
+          "ridge": {
+            "hit": 0.372434,
+            "within_tenth": 0.290323,
+            "extra": 53.44977
+          },
+          "interaction": {
+            "hit": 0.334311,
+            "within_tenth": 0.258065,
+            "extra": 57.888555
+          },
+          "trees": {
+            "hit": 0.351906,
+            "within_tenth": 0.26393,
+            "extra": 65.118506
+          },
+          "linked_ridge": {
+            "hit": 0.351906,
+            "within_tenth": 0.252199,
+            "extra": 81.211892
+          },
+          "graph_plain_shared": {
+            "hit": 0.297654,
+            "within_tenth": 0.174487,
+            "extra": 58.297201
+          },
+          "graph_plain": {
+            "hit": 0.255132,
+            "within_tenth": 0.187683,
+            "extra": 40.45636
+          },
+          "flat_plain_shared": {
+            "hit": 0.341642,
+            "within_tenth": 0.233138,
+            "extra": 61.680227
+          },
+          "flat_plain": {
+            "hit": 0.332845,
+            "within_tenth": 0.268328,
+            "extra": 36.204166
+          },
+          "combined_plain_shared": {
+            "hit": 0.306452,
+            "within_tenth": 0.209677,
+            "extra": 62.721475
+          },
+          "combined_plain": {
+            "hit": 0.331378,
+            "within_tenth": 0.272727,
+            "extra": 25.56402
+          },
+          "graph_distance_shared": {
+            "hit": 0.306452,
+            "within_tenth": 0.186217,
+            "extra": 50.090675
+          },
+          "graph_distance": {
+            "hit": 0.243402,
+            "within_tenth": 0.199413,
+            "extra": 21.442319
+          },
+          "flat_distance_shared": {
+            "hit": 0.326979,
+            "within_tenth": 0.253666,
+            "extra": 50.339576
+          },
+          "flat_distance": {
+            "hit": 0.348974,
+            "within_tenth": 0.29912,
+            "extra": 27.784794
+          },
+          "combined_distance_shared": {
+            "hit": 0.319648,
+            "within_tenth": 0.205279,
+            "extra": 68.898624
+          },
+          "combined_distance": {
+            "hit": 0.316716,
+            "within_tenth": 0.255132,
+            "extra": 36.756887
+          },
+          "graph_linked_shared": {
+            "hit": 0.294721,
+            "within_tenth": 0.153959,
+            "extra": 83.704322
+          },
+          "graph_linked": {
+            "hit": 0.227273,
+            "within_tenth": 0.197947,
+            "extra": 19.76762
+          },
+          "flat_linked_shared": {
+            "hit": 0.38563,
+            "within_tenth": 0.268328,
+            "extra": 62.974632
+          },
+          "flat_linked": {
+            "hit": 0.376833,
+            "within_tenth": 0.309384,
+            "extra": 34.678168
+          },
+          "combined_linked_shared": {
+            "hit": 0.309384,
+            "within_tenth": 0.234604,
+            "extra": 45.723504
+          },
+          "combined_linked": {
+            "hit": 0.322581,
+            "within_tenth": 0.26393,
+            "extra": 37.811005
+          }
+        },
+        "first": {
+          "mean": {
+            "hit": 0.516129,
+            "within_tenth": 0.340176,
+            "extra": 57.15541
+          },
+          "nearest": {
+            "hit": 0.832845,
+            "within_tenth": 0.475073,
+            "extra": 87.298648
+          },
+          "ridge": {
+            "hit": 0.914956,
+            "within_tenth": 0.583578,
+            "extra": 67.101266
+          },
+          "interaction": {
+            "hit": 0.879765,
+            "within_tenth": 0.612903,
+            "extra": 57.361126
+          },
+          "trees": {
+            "hit": 0.900293,
+            "within_tenth": 0.498534,
+            "extra": 84.308886
+          },
+          "linked_ridge": {
+            "hit": 0.906158,
+            "within_tenth": 0.56305,
+            "extra": 75.04711
+          },
+          "graph_plain_shared": {
+            "hit": 0.920821,
+            "within_tenth": 0.571848,
+            "extra": 79.006429
+          },
+          "graph_plain": {
+            "hit": 0.922287,
+            "within_tenth": 0.57478,
+            "extra": 81.609606
+          },
+          "flat_plain_shared": {
+            "hit": 0.917889,
+            "within_tenth": 0.611437,
+            "extra": 68.02263
+          },
+          "flat_plain": {
+            "hit": 0.895894,
+            "within_tenth": 0.577713,
+            "extra": 75.600232
+          },
+          "combined_plain_shared": {
+            "hit": 0.92522,
+            "within_tenth": 0.560117,
+            "extra": 80.618166
+          },
+          "combined_plain": {
+            "hit": 0.922287,
+            "within_tenth": 0.561584,
+            "extra": 83.510018
+          },
+          "graph_distance_shared": {
+            "hit": 0.929619,
+            "within_tenth": 0.576246,
+            "extra": 70.571439
+          },
+          "graph_distance": {
+            "hit": 0.848974,
+            "within_tenth": 0.495601,
+            "extra": 79.664237
+          },
+          "flat_distance_shared": {
+            "hit": 0.888563,
+            "within_tenth": 0.576246,
+            "extra": 71.9977
+          },
+          "flat_distance": {
+            "hit": 0.875367,
+            "within_tenth": 0.542522,
+            "extra": 75.232345
+          },
+          "combined_distance_shared": {
+            "hit": 0.91349,
+            "within_tenth": 0.554252,
+            "extra": 78.274387
+          },
+          "combined_distance": {
+            "hit": 0.879765,
+            "within_tenth": 0.533724,
+            "extra": 82.35669
+          },
+          "graph_linked_shared": {
+            "hit": 0.923754,
+            "within_tenth": 0.507331,
+            "extra": 82.512235
+          },
+          "graph_linked": {
+            "hit": 0.920821,
+            "within_tenth": 0.535191,
+            "extra": 76.318403
+          },
+          "flat_linked_shared": {
+            "hit": 0.942815,
+            "within_tenth": 0.546921,
+            "extra": 85.641704
+          },
+          "flat_linked": {
+            "hit": 0.939883,
+            "within_tenth": 0.546921,
+            "extra": 82.164485
+          },
+          "combined_linked_shared": {
+            "hit": 0.914956,
+            "within_tenth": 0.514663,
+            "extra": 77.818091
+          },
+          "combined_linked": {
+            "hit": 0.92522,
+            "within_tenth": 0.521994,
+            "extra": 73.941656
+          }
+        },
+        "practice": {
+          "mean": {
+            "hit": 0.516129,
+            "within_tenth": 0.351906,
+            "extra": 50.902416
+          },
+          "nearest": {
+            "hit": 0.812317,
+            "within_tenth": 0.416422,
+            "extra": 95.238157
+          },
+          "ridge": {
+            "hit": 0.920821,
+            "within_tenth": 0.58651,
+            "extra": 71.410924
+          },
+          "interaction": {
+            "hit": 0.891496,
+            "within_tenth": 0.583578,
+            "extra": 68.839969
+          },
+          "trees": {
+            "hit": 0.917889,
+            "within_tenth": 0.539589,
+            "extra": 77.364773
+          },
+          "linked_ridge": {
+            "hit": 0.938416,
+            "within_tenth": 0.595308,
+            "extra": 66.016388
+          },
+          "graph_plain_shared": {
+            "hit": 0.912023,
+            "within_tenth": 0.579179,
+            "extra": 80.01953
+          },
+          "graph_plain": {
+            "hit": 0.910557,
+            "within_tenth": 0.567449,
+            "extra": 80.464813
+          },
+          "flat_plain_shared": {
+            "hit": 0.91349,
+            "within_tenth": 0.611437,
+            "extra": 72.286432
+          },
+          "flat_plain": {
+            "hit": 0.926686,
+            "within_tenth": 0.615836,
+            "extra": 75.594075
+          },
+          "combined_plain_shared": {
+            "hit": 0.931085,
+            "within_tenth": 0.607038,
+            "extra": 76.570631
+          },
+          "combined_plain": {
+            "hit": 0.928152,
+            "within_tenth": 0.58651,
+            "extra": 78.830343
+          },
+          "graph_distance_shared": {
+            "hit": 0.917889,
+            "within_tenth": 0.561584,
+            "extra": 81.422882
+          },
+          "graph_distance": {
+            "hit": 0.898827,
+            "within_tenth": 0.542522,
+            "extra": 80.814393
+          },
+          "flat_distance_shared": {
+            "hit": 0.894428,
+            "within_tenth": 0.577713,
+            "extra": 72.878095
+          },
+          "flat_distance": {
+            "hit": 0.912023,
+            "within_tenth": 0.583578,
+            "extra": 78.045512
+          },
+          "combined_distance_shared": {
+            "hit": 0.917889,
+            "within_tenth": 0.565982,
+            "extra": 81.46717
+          },
+          "combined_distance": {
+            "hit": 0.912023,
+            "within_tenth": 0.56305,
+            "extra": 79.309899
+          },
+          "graph_linked_shared": {
+            "hit": 0.938416,
+            "within_tenth": 0.545455,
+            "extra": 77.625579
+          },
+          "graph_linked": {
+            "hit": 0.928152,
+            "within_tenth": 0.536657,
+            "extra": 75.377287
+          },
+          "flat_linked_shared": {
+            "hit": 0.953079,
+            "within_tenth": 0.564516,
+            "extra": 81.609815
+          },
+          "flat_linked": {
+            "hit": 0.951613,
+            "within_tenth": 0.555718,
+            "extra": 81.587173
+          },
+          "combined_linked_shared": {
+            "hit": 0.926686,
+            "within_tenth": 0.539589,
+            "extra": 73.465922
+          },
+          "combined_linked": {
+            "hit": 0.926686,
+            "within_tenth": 0.527859,
+            "extra": 76.552978
+          }
+        },
+        "direct": {
+          "mean": {
+            "hit": 0.516129,
+            "within_tenth": 0.322581,
+            "extra": 55.242191
+          },
+          "nearest": {
+            "hit": 0.809384,
+            "within_tenth": 0.434018,
+            "extra": 78.348584
+          },
+          "ridge": {
+            "hit": 0.8739,
+            "within_tenth": 0.607038,
+            "extra": 58.872044
+          },
+          "interaction": {
+            "hit": 0.826979,
+            "within_tenth": 0.595308,
+            "extra": 53.359848
+          },
+          "graph_plain_shared": {
+            "hit": 0.906158,
+            "within_tenth": 0.527859,
+            "extra": 64.773305
+          },
+          "flat_plain_shared": {
+            "hit": 0.894428,
+            "within_tenth": 0.609971,
+            "extra": 67.968883
+          },
+          "combined_plain_shared": {
+            "hit": 0.898827,
+            "within_tenth": 0.561584,
+            "extra": 74.280817
+          },
+          "graph_distance_shared": {
+            "hit": 0.912023,
+            "within_tenth": 0.590909,
+            "extra": 52.72415
+          },
+          "flat_distance_shared": {
+            "hit": 0.888563,
+            "within_tenth": 0.621701,
+            "extra": 58.192933
+          },
+          "combined_distance_shared": {
+            "hit": 0.881232,
+            "within_tenth": 0.568915,
+            "extra": 70.085861
+          },
+          "graph_linked_shared": {
+            "hit": 0.903226,
+            "within_tenth": 0.577713,
+            "extra": 61.274529
+          },
+          "flat_linked_shared": {
+            "hit": 0.917889,
+            "within_tenth": 0.620235,
+            "extra": 55.786396
+          },
+          "combined_linked_shared": {
+            "hit": 0.904692,
+            "within_tenth": 0.651026,
+            "extra": 44.132542
+          }
+        },
+        "rule": {
+          "mean": {
+            "hit": 0.416422,
+            "within_tenth": 0.269795,
+            "extra": 48.228914
+          },
+          "nearest": {
+            "hit": 0.72434,
+            "within_tenth": 0.43695,
+            "extra": 73.346199
+          },
+          "ridge": {
+            "hit": 0.765396,
+            "within_tenth": 0.577713,
+            "extra": 55.907435
+          },
+          "interaction": {
+            "hit": 0.753666,
+            "within_tenth": 0.595308,
+            "extra": 43.971093
+          },
+          "graph_plain_shared": {
+            "hit": 0.818182,
+            "within_tenth": 0.539589,
+            "extra": 52.093434
+          },
+          "flat_plain_shared": {
+            "hit": 0.828446,
+            "within_tenth": 0.592375,
+            "extra": 58.73262
+          },
+          "combined_plain_shared": {
+            "hit": 0.800587,
+            "within_tenth": 0.583578,
+            "extra": 55.391467
+          },
+          "graph_distance_shared": {
+            "hit": 0.806452,
+            "within_tenth": 0.538123,
+            "extra": 49.129648
+          },
+          "flat_distance_shared": {
+            "hit": 0.766862,
+            "within_tenth": 0.590909,
+            "extra": 42.407727
+          },
+          "combined_distance_shared": {
+            "hit": 0.781525,
+            "within_tenth": 0.554252,
+            "extra": 51.81123
+          },
+          "graph_linked_shared": {
+            "hit": 0.758065,
+            "within_tenth": 0.5,
+            "extra": 53.718702
+          },
+          "flat_linked_shared": {
+            "hit": 0.821114,
+            "within_tenth": 0.609971,
+            "extra": 45.428987
+          },
+          "combined_linked_shared": {
+            "hit": 0.806452,
+            "within_tenth": 0.595308,
+            "extra": 40.789367
+          }
+        }
+      }
+    },
+    "fixed_misses": {
+      "count": 128,
+      "worlds": 21,
+      "comparisons": {
+        "fixed": {
+          "script": {
+            "hit": 0.0,
+            "within_tenth": 0.0,
+            "extra": null
+          }
+        },
+        "food": {
+          "mean": {
+            "hit": 0.03125,
+            "within_tenth": 0.015625,
+            "extra": 31.42804
+          },
+          "nearest": {
+            "hit": 0.140625,
+            "within_tenth": 0.09375,
+            "extra": 20.226935
+          },
+          "ridge": {
+            "hit": 0.265625,
+            "within_tenth": 0.234375,
+            "extra": 13.156655
+          },
+          "interaction": {
+            "hit": 0.203125,
+            "within_tenth": 0.15625,
+            "extra": 102.914554
+          },
+          "trees": {
+            "hit": 0.140625,
+            "within_tenth": 0.078125,
+            "extra": 71.073588
+          },
+          "linked_ridge": {
+            "hit": 0.140625,
+            "within_tenth": 0.078125,
+            "extra": 28.682304
+          },
+          "graph_plain_shared": {
+            "hit": 0.289062,
+            "within_tenth": 0.164062,
+            "extra": 70.774973
+          },
+          "graph_plain": {
+            "hit": 0.132812,
+            "within_tenth": 0.109375,
+            "extra": 34.543436
+          },
+          "flat_plain_shared": {
+            "hit": 0.21875,
+            "within_tenth": 0.140625,
+            "extra": 73.312003
+          },
+          "flat_plain": {
+            "hit": 0.125,
+            "within_tenth": 0.078125,
+            "extra": 112.785442
+          },
+          "combined_plain_shared": {
+            "hit": 0.109375,
+            "within_tenth": 0.070312,
+            "extra": 26.355739
+          },
+          "combined_plain": {
+            "hit": 0.101562,
+            "within_tenth": 0.078125,
+            "extra": 59.575885
+          },
+          "graph_distance_shared": {
+            "hit": 0.226562,
+            "within_tenth": 0.132812,
+            "extra": 54.722405
+          },
+          "graph_distance": {
+            "hit": 0.125,
+            "within_tenth": 0.117188,
+            "extra": 3.054936
+          },
+          "flat_distance_shared": {
+            "hit": 0.140625,
+            "within_tenth": 0.109375,
+            "extra": 12.674436
+          },
+          "flat_distance": {
+            "hit": 0.125,
+            "within_tenth": 0.09375,
+            "extra": 99.217573
+          },
+          "combined_distance_shared": {
+            "hit": 0.253906,
+            "within_tenth": 0.183594,
+            "extra": 60.919183
+          },
+          "combined_distance": {
+            "hit": 0.109375,
+            "within_tenth": 0.085938,
+            "extra": 61.718717
+          },
+          "graph_linked_shared": {
+            "hit": 0.25,
+            "within_tenth": 0.140625,
+            "extra": 68.134496
+          },
+          "graph_linked": {
+            "hit": 0.148438,
+            "within_tenth": 0.148438,
+            "extra": 3.776812
+          },
+          "flat_linked_shared": {
+            "hit": 0.183594,
+            "within_tenth": 0.074219,
+            "extra": 107.525064
+          },
+          "flat_linked": {
+            "hit": 0.191406,
+            "within_tenth": 0.144531,
+            "extra": 48.398112
+          },
+          "combined_linked_shared": {
+            "hit": 0.175781,
+            "within_tenth": 0.136719,
+            "extra": 40.464078
+          },
+          "combined_linked": {
+            "hit": 0.09375,
+            "within_tenth": 0.054688,
+            "extra": 117.055541
+          }
+        },
+        "first": {
+          "mean": {
+            "hit": 0.367188,
+            "within_tenth": 0.335938,
+            "extra": 8.286551
+          },
+          "nearest": {
+            "hit": 0.140625,
+            "within_tenth": 0.078125,
+            "extra": 50.687029
+          },
+          "ridge": {
+            "hit": 0.640625,
+            "within_tenth": 0.484375,
+            "extra": 37.33412
+          },
+          "interaction": {
+            "hit": 0.601562,
+            "within_tenth": 0.460938,
+            "extra": 31.014808
+          },
+          "trees": {
+            "hit": 0.453125,
+            "within_tenth": 0.328125,
+            "extra": 43.106009
+          },
+          "linked_ridge": {
+            "hit": 0.5625,
+            "within_tenth": 0.421875,
+            "extra": 19.301337
+          },
+          "graph_plain_shared": {
+            "hit": 0.40625,
+            "within_tenth": 0.296875,
+            "extra": 48.012468
+          },
+          "graph_plain": {
+            "hit": 0.4375,
+            "within_tenth": 0.34375,
+            "extra": 29.132578
+          },
+          "flat_plain_shared": {
+            "hit": 0.5625,
+            "within_tenth": 0.460938,
+            "extra": 28.236324
+          },
+          "flat_plain": {
+            "hit": 0.605469,
+            "within_tenth": 0.480469,
+            "extra": 29.852633
+          },
+          "combined_plain_shared": {
+            "hit": 0.5625,
+            "within_tenth": 0.414062,
+            "extra": 33.238025
+          },
+          "combined_plain": {
+            "hit": 0.546875,
+            "within_tenth": 0.429688,
+            "extra": 24.855249
+          },
+          "graph_distance_shared": {
+            "hit": 0.53125,
+            "within_tenth": 0.375,
+            "extra": 34.357196
+          },
+          "graph_distance": {
+            "hit": 0.542969,
+            "within_tenth": 0.417969,
+            "extra": 21.417842
+          },
+          "flat_distance_shared": {
+            "hit": 0.53125,
+            "within_tenth": 0.414062,
+            "extra": 37.442776
+          },
+          "flat_distance": {
+            "hit": 0.570312,
+            "within_tenth": 0.4375,
+            "extra": 36.703678
+          },
+          "combined_distance_shared": {
+            "hit": 0.546875,
+            "within_tenth": 0.421875,
+            "extra": 23.384049
+          },
+          "combined_distance": {
+            "hit": 0.511719,
+            "within_tenth": 0.371094,
+            "extra": 29.632883
+          },
+          "graph_linked_shared": {
+            "hit": 0.375,
+            "within_tenth": 0.265625,
+            "extra": 33.376291
+          },
+          "graph_linked": {
+            "hit": 0.375,
+            "within_tenth": 0.265625,
+            "extra": 33.177293
+          },
+          "flat_linked_shared": {
+            "hit": 0.398438,
+            "within_tenth": 0.25,
+            "extra": 43.736034
+          },
+          "flat_linked": {
+            "hit": 0.382812,
+            "within_tenth": 0.25,
+            "extra": 43.285761
+          },
+          "combined_linked_shared": {
+            "hit": 0.335938,
+            "within_tenth": 0.21875,
+            "extra": 53.497312
+          },
+          "combined_linked": {
+            "hit": 0.332031,
+            "within_tenth": 0.207031,
+            "extra": 45.880872
+          }
+        },
+        "practice": {
+          "mean": {
+            "hit": 0.320312,
+            "within_tenth": 0.289062,
+            "extra": 7.176162
+          },
+          "nearest": {
+            "hit": 0.21875,
+            "within_tenth": 0.140625,
+            "extra": 50.442451
+          },
+          "ridge": {
+            "hit": 0.625,
+            "within_tenth": 0.46875,
+            "extra": 36.790695
+          },
+          "interaction": {
+            "hit": 0.632812,
+            "within_tenth": 0.476562,
+            "extra": 38.471638
+          },
+          "trees": {
+            "hit": 0.320312,
+            "within_tenth": 0.242188,
+            "extra": 38.193238
+          },
+          "linked_ridge": {
+            "hit": 0.617188,
+            "within_tenth": 0.476562,
+            "extra": 29.389873
+          },
+          "graph_plain_shared": {
+            "hit": 0.460938,
+            "within_tenth": 0.375,
+            "extra": 16.052324
+          },
+          "graph_plain": {
+            "hit": 0.46875,
+            "within_tenth": 0.375,
+            "extra": 17.784283
+          },
+          "flat_plain_shared": {
+            "hit": 0.558594,
+            "within_tenth": 0.449219,
+            "extra": 28.596925
+          },
+          "flat_plain": {
+            "hit": 0.578125,
+            "within_tenth": 0.484375,
+            "extra": 19.416366
+          },
+          "combined_plain_shared": {
+            "hit": 0.511719,
+            "within_tenth": 0.394531,
+            "extra": 18.149535
+          },
+          "combined_plain": {
+            "hit": 0.519531,
+            "within_tenth": 0.433594,
+            "extra": 15.546823
+          },
+          "graph_distance_shared": {
+            "hit": 0.574219,
+            "within_tenth": 0.410156,
+            "extra": 37.889325
+          },
+          "graph_distance": {
+            "hit": 0.566406,
+            "within_tenth": 0.441406,
+            "extra": 24.505029
+          },
+          "flat_distance_shared": {
+            "hit": 0.570312,
+            "within_tenth": 0.421875,
+            "extra": 38.686787
+          },
+          "flat_distance": {
+            "hit": 0.585938,
+            "within_tenth": 0.453125,
+            "extra": 30.358924
+          },
+          "combined_distance_shared": {
+            "hit": 0.589844,
+            "within_tenth": 0.457031,
+            "extra": 25.345801
+          },
+          "combined_distance": {
+            "hit": 0.578125,
+            "within_tenth": 0.460938,
+            "extra": 15.393012
+          },
+          "graph_linked_shared": {
+            "hit": 0.453125,
+            "within_tenth": 0.304688,
+            "extra": 46.472381
+          },
+          "graph_linked": {
+            "hit": 0.414062,
+            "within_tenth": 0.242188,
+            "extra": 46.115283
+          },
+          "flat_linked_shared": {
+            "hit": 0.476562,
+            "within_tenth": 0.28125,
+            "extra": 60.970306
+          },
+          "flat_linked": {
+            "hit": 0.46875,
+            "within_tenth": 0.28125,
+            "extra": 45.952385
+          },
+          "combined_linked_shared": {
+            "hit": 0.40625,
+            "within_tenth": 0.242188,
+            "extra": 59.781178
+          },
+          "combined_linked": {
+            "hit": 0.351562,
+            "within_tenth": 0.21875,
+            "extra": 36.600335
+          }
+        },
+        "direct": {
+          "mean": {
+            "hit": 0.367188,
+            "within_tenth": 0.335938,
+            "extra": 8.286551
+          },
+          "nearest": {
+            "hit": 0.1875,
+            "within_tenth": 0.125,
+            "extra": 38.645068
+          },
+          "ridge": {
+            "hit": 0.578125,
+            "within_tenth": 0.453125,
+            "extra": 29.587354
+          },
+          "interaction": {
+            "hit": 0.476562,
+            "within_tenth": 0.320312,
+            "extra": 53.07816
+          },
+          "graph_plain_shared": {
+            "hit": 0.4375,
+            "within_tenth": 0.265625,
+            "extra": 57.916373
+          },
+          "flat_plain_shared": {
+            "hit": 0.523438,
+            "within_tenth": 0.414062,
+            "extra": 38.390033
+          },
+          "combined_plain_shared": {
+            "hit": 0.445312,
+            "within_tenth": 0.304688,
+            "extra": 56.353656
+          },
+          "graph_distance_shared": {
+            "hit": 0.484375,
+            "within_tenth": 0.335938,
+            "extra": 34.457182
+          },
+          "flat_distance_shared": {
+            "hit": 0.40625,
+            "within_tenth": 0.328125,
+            "extra": 48.617597
+          },
+          "combined_distance_shared": {
+            "hit": 0.433594,
+            "within_tenth": 0.332031,
+            "extra": 38.372904
+          },
+          "graph_linked_shared": {
+            "hit": 0.453125,
+            "within_tenth": 0.320312,
+            "extra": 34.047916
+          },
+          "flat_linked_shared": {
+            "hit": 0.40625,
+            "within_tenth": 0.28125,
+            "extra": 42.026588
+          },
+          "combined_linked_shared": {
+            "hit": 0.421875,
+            "within_tenth": 0.34375,
+            "extra": 44.519325
+          }
+        },
+        "rule": {
+          "mean": {
+            "hit": 0.257812,
+            "within_tenth": 0.210938,
+            "extra": 12.129908
+          },
+          "nearest": {
+            "hit": 0.1875,
+            "within_tenth": 0.125,
+            "extra": 34.846705
+          },
+          "ridge": {
+            "hit": 0.5,
+            "within_tenth": 0.4375,
+            "extra": 27.623213
+          },
+          "interaction": {
+            "hit": 0.40625,
+            "within_tenth": 0.34375,
+            "extra": 53.764467
+          },
+          "graph_plain_shared": {
+            "hit": 0.515625,
+            "within_tenth": 0.398438,
+            "extra": 23.586903
+          },
+          "flat_plain_shared": {
+            "hit": 0.496094,
+            "within_tenth": 0.386719,
+            "extra": 45.894878
+          },
+          "combined_plain_shared": {
+            "hit": 0.398438,
+            "within_tenth": 0.257812,
+            "extra": 48.549687
+          },
+          "graph_distance_shared": {
+            "hit": 0.460938,
+            "within_tenth": 0.34375,
+            "extra": 31.683381
+          },
+          "flat_distance_shared": {
+            "hit": 0.429688,
+            "within_tenth": 0.335938,
+            "extra": 49.337071
+          },
+          "combined_distance_shared": {
+            "hit": 0.453125,
+            "within_tenth": 0.359375,
+            "extra": 30.327726
+          },
+          "graph_linked_shared": {
+            "hit": 0.453125,
+            "within_tenth": 0.304688,
+            "extra": 54.320626
+          },
+          "flat_linked_shared": {
+            "hit": 0.476562,
+            "within_tenth": 0.3125,
+            "extra": 62.041916
+          },
+          "combined_linked_shared": {
+            "hit": 0.40625,
+            "within_tenth": 0.320312,
+            "extra": 45.152942
+          }
+        }
+      }
+    },
+    "dairy": {
+      "count": 252,
+      "worlds": 32,
+      "comparisons": {
+        "fixed": {
+          "script": {
+            "hit": 0.97619,
+            "within_tenth": 0.619048,
+            "extra": 99.730302
+          }
+        },
+        "food": {
+          "mean": {
+            "hit": 0.309524,
+            "within_tenth": 0.119048,
+            "extra": 90.248822
+          },
+          "nearest": {
+            "hit": 0.769841,
+            "within_tenth": 0.531746,
+            "extra": 58.483165
+          },
+          "ridge": {
+            "hit": 0.619048,
+            "within_tenth": 0.388889,
+            "extra": 99.353362
+          },
+          "interaction": {
+            "hit": 0.690476,
+            "within_tenth": 0.460317,
+            "extra": 82.006407
+          },
+          "trees": {
+            "hit": 0.888889,
+            "within_tenth": 0.619048,
+            "extra": 74.911066
+          },
+          "linked_ridge": {
+            "hit": 0.579365,
+            "within_tenth": 0.357143,
+            "extra": 123.873756
+          },
+          "graph_plain_shared": {
+            "hit": 0.527778,
+            "within_tenth": 0.285714,
+            "extra": 87.624155
+          },
+          "graph_plain": {
+            "hit": 0.507937,
+            "within_tenth": 0.380952,
+            "extra": 35.308591
+          },
+          "flat_plain_shared": {
+            "hit": 0.694444,
+            "within_tenth": 0.492063,
+            "extra": 64.250547
+          },
+          "flat_plain": {
+            "hit": 0.710317,
+            "within_tenth": 0.587302,
+            "extra": 37.075488
+          },
+          "combined_plain_shared": {
+            "hit": 0.615079,
+            "within_tenth": 0.373016,
+            "extra": 91.720514
+          },
+          "combined_plain": {
+            "hit": 0.769841,
+            "within_tenth": 0.611111,
+            "extra": 38.185738
+          },
+          "graph_distance_shared": {
+            "hit": 0.480159,
+            "within_tenth": 0.281746,
+            "extra": 68.361497
+          },
+          "graph_distance": {
+            "hit": 0.448413,
+            "within_tenth": 0.337302,
+            "extra": 30.826637
+          },
+          "flat_distance_shared": {
+            "hit": 0.650794,
+            "within_tenth": 0.448413,
+            "extra": 75.613089
+          },
+          "flat_distance": {
+            "hit": 0.666667,
+            "within_tenth": 0.555556,
+            "extra": 39.861805
+          },
+          "combined_distance_shared": {
+            "hit": 0.444444,
+            "within_tenth": 0.27381,
+            "extra": 69.161668
+          },
+          "combined_distance": {
+            "hit": 0.698413,
+            "within_tenth": 0.543651,
+            "extra": 48.142516
+          },
+          "graph_linked_shared": {
+            "hit": 0.40873,
+            "within_tenth": 0.206349,
+            "extra": 86.865761
+          },
+          "graph_linked": {
+            "hit": 0.301587,
+            "within_tenth": 0.242063,
+            "extra": 28.155677
+          },
+          "flat_linked_shared": {
+            "hit": 0.769841,
+            "within_tenth": 0.488095,
+            "extra": 77.032398
+          },
+          "flat_linked": {
+            "hit": 0.734127,
+            "within_tenth": 0.575397,
+            "extra": 40.503461
+          },
+          "combined_linked_shared": {
+            "hit": 0.555556,
+            "within_tenth": 0.392857,
+            "extra": 58.59566
+          },
+          "combined_linked": {
+            "hit": 0.702381,
+            "within_tenth": 0.531746,
+            "extra": 49.841767
+          }
+        },
+        "first": {
+          "mean": {
+            "hit": 0.857143,
+            "within_tenth": 0.460317,
+            "extra": 81.371184
+          },
+          "nearest": {
+            "hit": 0.952381,
+            "within_tenth": 0.603175,
+            "extra": 94.077038
+          },
+          "ridge": {
+            "hit": 0.936508,
+            "within_tenth": 0.52381,
+            "extra": 75.859453
+          },
+          "interaction": {
+            "hit": 0.928571,
+            "within_tenth": 0.603175,
+            "extra": 77.546678
+          },
+          "trees": {
+            "hit": 0.84127,
+            "within_tenth": 0.428571,
+            "extra": 86.588333
+          },
+          "linked_ridge": {
+            "hit": 0.960317,
+            "within_tenth": 0.563492,
+            "extra": 90.912237
+          },
+          "graph_plain_shared": {
+            "hit": 0.952381,
+            "within_tenth": 0.563492,
+            "extra": 97.852149
+          },
+          "graph_plain": {
+            "hit": 0.936508,
+            "within_tenth": 0.555556,
+            "extra": 97.173732
+          },
+          "flat_plain_shared": {
+            "hit": 0.93254,
+            "within_tenth": 0.543651,
+            "extra": 86.232435
+          },
+          "flat_plain": {
+            "hit": 0.896825,
+            "within_tenth": 0.551587,
+            "extra": 99.082541
+          },
+          "combined_plain_shared": {
+            "hit": 0.948413,
+            "within_tenth": 0.539683,
+            "extra": 99.820361
+          },
+          "combined_plain": {
+            "hit": 0.940476,
+            "within_tenth": 0.571429,
+            "extra": 98.752317
+          },
+          "graph_distance_shared": {
+            "hit": 0.952381,
+            "within_tenth": 0.507937,
+            "extra": 85.213445
+          },
+          "graph_distance": {
+            "hit": 0.968254,
+            "within_tenth": 0.488095,
+            "extra": 88.172167
+          },
+          "flat_distance_shared": {
+            "hit": 0.948413,
+            "within_tenth": 0.527778,
+            "extra": 92.593928
+          },
+          "flat_distance": {
+            "hit": 0.896825,
+            "within_tenth": 0.511905,
+            "extra": 94.85152
+          },
+          "combined_distance_shared": {
+            "hit": 0.952381,
+            "within_tenth": 0.547619,
+            "extra": 94.088611
+          },
+          "combined_distance": {
+            "hit": 0.904762,
+            "within_tenth": 0.543651,
+            "extra": 97.163294
+          },
+          "graph_linked_shared": {
+            "hit": 0.920635,
+            "within_tenth": 0.480159,
+            "extra": 90.801714
+          },
+          "graph_linked": {
+            "hit": 0.936508,
+            "within_tenth": 0.503968,
+            "extra": 88.247896
+          },
+          "flat_linked_shared": {
+            "hit": 0.956349,
+            "within_tenth": 0.515873,
+            "extra": 95.901809
+          },
+          "flat_linked": {
+            "hit": 0.956349,
+            "within_tenth": 0.56746,
+            "extra": 91.584669
+          },
+          "combined_linked_shared": {
+            "hit": 0.956349,
+            "within_tenth": 0.555556,
+            "extra": 84.792386
+          },
+          "combined_linked": {
+            "hit": 0.964286,
+            "within_tenth": 0.571429,
+            "extra": 85.837385
+          }
+        },
+        "practice": {
+          "mean": {
+            "hit": 0.904762,
+            "within_tenth": 0.468254,
+            "extra": 82.31193
+          },
+          "nearest": {
+            "hit": 0.896825,
+            "within_tenth": 0.436508,
+            "extra": 88.992198
+          },
+          "ridge": {
+            "hit": 0.968254,
+            "within_tenth": 0.563492,
+            "extra": 85.169607
+          },
+          "interaction": {
+            "hit": 0.97619,
+            "within_tenth": 0.563492,
+            "extra": 90.269511
+          },
+          "trees": {
+            "hit": 0.97619,
+            "within_tenth": 0.555556,
+            "extra": 99.303418
+          },
+          "linked_ridge": {
+            "hit": 1.0,
+            "within_tenth": 0.611111,
+            "extra": 83.115867
+          },
+          "graph_plain_shared": {
+            "hit": 0.968254,
+            "within_tenth": 0.599206,
+            "extra": 92.861182
+          },
+          "graph_plain": {
+            "hit": 0.972222,
+            "within_tenth": 0.579365,
+            "extra": 101.90994
+          },
+          "flat_plain_shared": {
+            "hit": 0.97619,
+            "within_tenth": 0.575397,
+            "extra": 96.990036
+          },
+          "flat_plain": {
+            "hit": 0.980159,
+            "within_tenth": 0.603175,
+            "extra": 94.783094
+          },
+          "combined_plain_shared": {
+            "hit": 0.980159,
+            "within_tenth": 0.607143,
+            "extra": 94.673067
+          },
+          "combined_plain": {
+            "hit": 0.984127,
+            "within_tenth": 0.607143,
+            "extra": 98.253196
+          },
+          "graph_distance_shared": {
+            "hit": 0.964286,
+            "within_tenth": 0.563492,
+            "extra": 97.165996
+          },
+          "graph_distance": {
+            "hit": 0.972222,
+            "within_tenth": 0.547619,
+            "extra": 99.79547
+          },
+          "flat_distance_shared": {
+            "hit": 0.984127,
+            "within_tenth": 0.607143,
+            "extra": 85.988078
+          },
+          "flat_distance": {
+            "hit": 0.988095,
+            "within_tenth": 0.579365,
+            "extra": 95.903456
+          },
+          "combined_distance_shared": {
+            "hit": 0.996032,
+            "within_tenth": 0.611111,
+            "extra": 94.093877
+          },
+          "combined_distance": {
+            "hit": 0.984127,
+            "within_tenth": 0.619048,
+            "extra": 95.86129
+          },
+          "graph_linked_shared": {
+            "hit": 0.97619,
+            "within_tenth": 0.595238,
+            "extra": 93.164195
+          },
+          "graph_linked": {
+            "hit": 0.972222,
+            "within_tenth": 0.583333,
+            "extra": 93.644116
+          },
+          "flat_linked_shared": {
+            "hit": 0.97619,
+            "within_tenth": 0.59127,
+            "extra": 96.279751
+          },
+          "flat_linked": {
+            "hit": 0.984127,
+            "within_tenth": 0.59127,
+            "extra": 96.918543
+          },
+          "combined_linked_shared": {
+            "hit": 0.97619,
+            "within_tenth": 0.623016,
+            "extra": 85.638735
+          },
+          "combined_linked": {
+            "hit": 0.972222,
+            "within_tenth": 0.595238,
+            "extra": 94.391454
+          }
+        },
+        "direct": {
+          "mean": {
+            "hit": 0.801587,
+            "within_tenth": 0.412698,
+            "extra": 65.103773
+          },
+          "nearest": {
+            "hit": 0.873016,
+            "within_tenth": 0.52381,
+            "extra": 82.761607
+          },
+          "ridge": {
+            "hit": 0.849206,
+            "within_tenth": 0.539683,
+            "extra": 88.174208
+          },
+          "interaction": {
+            "hit": 0.896825,
+            "within_tenth": 0.611111,
+            "extra": 71.508158
+          },
+          "graph_plain_shared": {
+            "hit": 0.904762,
+            "within_tenth": 0.571429,
+            "extra": 76.197525
+          },
+          "flat_plain_shared": {
+            "hit": 0.912698,
+            "within_tenth": 0.615079,
+            "extra": 74.827199
+          },
+          "combined_plain_shared": {
+            "hit": 0.936508,
+            "within_tenth": 0.603175,
+            "extra": 84.341392
+          },
+          "graph_distance_shared": {
+            "hit": 0.90873,
+            "within_tenth": 0.603175,
+            "extra": 59.118171
+          },
+          "flat_distance_shared": {
+            "hit": 0.940476,
+            "within_tenth": 0.650794,
+            "extra": 73.172045
+          },
+          "combined_distance_shared": {
+            "hit": 0.90873,
+            "within_tenth": 0.615079,
+            "extra": 63.769883
+          },
+          "graph_linked_shared": {
+            "hit": 0.900794,
+            "within_tenth": 0.535714,
+            "extra": 74.055774
+          },
+          "flat_linked_shared": {
+            "hit": 0.936508,
+            "within_tenth": 0.595238,
+            "extra": 74.571609
+          },
+          "combined_linked_shared": {
+            "hit": 0.936508,
+            "within_tenth": 0.654762,
+            "extra": 55.564183
+          }
+        },
+        "rule": {
+          "mean": {
+            "hit": 0.761905,
+            "within_tenth": 0.396825,
+            "extra": 63.497968
+          },
+          "nearest": {
+            "hit": 0.849206,
+            "within_tenth": 0.531746,
+            "extra": 78.97294
+          },
+          "ridge": {
+            "hit": 0.81746,
+            "within_tenth": 0.563492,
+            "extra": 84.899635
+          },
+          "interaction": {
+            "hit": 0.896825,
+            "within_tenth": 0.634921,
+            "extra": 68.529605
+          },
+          "graph_plain_shared": {
+            "hit": 0.892857,
+            "within_tenth": 0.56746,
+            "extra": 71.394641
+          },
+          "flat_plain_shared": {
+            "hit": 0.896825,
+            "within_tenth": 0.630952,
+            "extra": 73.95471
+          },
+          "combined_plain_shared": {
+            "hit": 0.90873,
+            "within_tenth": 0.615079,
+            "extra": 79.394563
+          },
+          "graph_distance_shared": {
+            "hit": 0.876984,
+            "within_tenth": 0.563492,
+            "extra": 67.059914
+          },
+          "flat_distance_shared": {
+            "hit": 0.880952,
+            "within_tenth": 0.65873,
+            "extra": 68.205094
+          },
+          "combined_distance_shared": {
+            "hit": 0.825397,
+            "within_tenth": 0.587302,
+            "extra": 60.312918
+          },
+          "graph_linked_shared": {
+            "hit": 0.869048,
+            "within_tenth": 0.539683,
+            "extra": 71.566544
+          },
+          "flat_linked_shared": {
+            "hit": 0.916667,
+            "within_tenth": 0.611111,
+            "extra": 70.995011
+          },
+          "combined_linked_shared": {
+            "hit": 0.924603,
+            "within_tenth": 0.654762,
+            "extra": 55.566105
+          }
+        }
+      }
+    },
+    "nets": {
+      "count": 118,
+      "worlds": 32,
+      "comparisons": {
+        "fixed": {
+          "script": {
+            "hit": 0.847458,
+            "within_tenth": 0.271186,
+            "extra": 113.213143
+          }
+        },
+        "food": {
+          "mean": {
+            "hit": 0.237288,
+            "within_tenth": 0.186441,
+            "extra": 57.556578
+          },
+          "nearest": {
+            "hit": 0.237288,
+            "within_tenth": 0.169492,
+            "extra": 77.599934
+          },
+          "ridge": {
+            "hit": 0.338983,
+            "within_tenth": 0.322034,
+            "extra": 18.203516
+          },
+          "interaction": {
+            "hit": 0.237288,
+            "within_tenth": 0.169492,
+            "extra": 107.201187
+          },
+          "trees": {
+            "hit": 0.135593,
+            "within_tenth": 0.118644,
+            "extra": 23.333027
+          },
+          "linked_ridge": {
+            "hit": 0.169492,
+            "within_tenth": 0.152542,
+            "extra": 11.314972
+          },
+          "graph_plain_shared": {
+            "hit": 0.254237,
+            "within_tenth": 0.152542,
+            "extra": 153.722381
+          },
+          "graph_plain": {
+            "hit": 0.144068,
+            "within_tenth": 0.118644,
+            "extra": 47.176137
+          },
+          "flat_plain_shared": {
+            "hit": 0.20339,
+            "within_tenth": 0.169492,
+            "extra": 57.647807
+          },
+          "flat_plain": {
+            "hit": 0.20339,
+            "within_tenth": 0.161017,
+            "extra": 79.725857
+          },
+          "combined_plain_shared": {
+            "hit": 0.177966,
+            "within_tenth": 0.127119,
+            "extra": 61.872551
+          },
+          "combined_plain": {
+            "hit": 0.220339,
+            "within_tenth": 0.177966,
+            "extra": 49.752922
+          },
+          "graph_distance_shared": {
+            "hit": 0.228814,
+            "within_tenth": 0.135593,
+            "extra": 98.334256
+          },
+          "graph_distance": {
+            "hit": 0.127119,
+            "within_tenth": 0.118644,
+            "extra": 9.127454
+          },
+          "flat_distance_shared": {
+            "hit": 0.161017,
+            "within_tenth": 0.127119,
+            "extra": 30.385135
+          },
+          "flat_distance": {
+            "hit": 0.237288,
+            "within_tenth": 0.186441,
+            "extra": 93.645965
+          },
+          "combined_distance_shared": {
+            "hit": 0.20339,
+            "within_tenth": 0.152542,
+            "extra": 49.979903
+          },
+          "combined_distance": {
+            "hit": 0.220339,
+            "within_tenth": 0.177966,
+            "extra": 58.330732
+          },
+          "graph_linked_shared": {
+            "hit": 0.177966,
+            "within_tenth": 0.118644,
+            "extra": 98.420121
+          },
+          "graph_linked": {
+            "hit": 0.118644,
+            "within_tenth": 0.118644,
+            "extra": 4.439157
+          },
+          "flat_linked_shared": {
+            "hit": 0.161017,
+            "within_tenth": 0.110169,
+            "extra": 65.608443
+          },
+          "flat_linked": {
+            "hit": 0.20339,
+            "within_tenth": 0.152542,
+            "extra": 71.268911
+          },
+          "combined_linked_shared": {
+            "hit": 0.144068,
+            "within_tenth": 0.135593,
+            "extra": 10.769783
+          },
+          "combined_linked": {
+            "hit": 0.20339,
+            "within_tenth": 0.152542,
+            "extra": 99.038281
+          }
+        },
+        "first": {
+          "mean": {
+            "hit": 0.474576,
+            "within_tenth": 0.288136,
+            "extra": 90.811155
+          },
+          "nearest": {
+            "hit": 0.847458,
+            "within_tenth": 0.271186,
+            "extra": 113.213143
+          },
+          "ridge": {
+            "hit": 0.830508,
+            "within_tenth": 0.508475,
+            "extra": 52.493295
+          },
+          "interaction": {
+            "hit": 0.762712,
+            "within_tenth": 0.559322,
+            "extra": 48.653387
+          },
+          "trees": {
+            "hit": 0.915254,
+            "within_tenth": 0.40678,
+            "extra": 99.653093
+          },
+          "linked_ridge": {
+            "hit": 0.847458,
+            "within_tenth": 0.491525,
+            "extra": 76.752216
+          },
+          "graph_plain_shared": {
+            "hit": 0.898305,
+            "within_tenth": 0.466102,
+            "extra": 76.728429
+          },
+          "graph_plain": {
+            "hit": 0.898305,
+            "within_tenth": 0.423729,
+            "extra": 86.318849
+          },
+          "flat_plain_shared": {
+            "hit": 0.90678,
+            "within_tenth": 0.516949,
+            "extra": 64.097011
+          },
+          "flat_plain": {
+            "hit": 0.90678,
+            "within_tenth": 0.525424,
+            "extra": 64.94823
+          },
+          "combined_plain_shared": {
+            "hit": 0.898305,
+            "within_tenth": 0.40678,
+            "extra": 86.590642
+          },
+          "combined_plain": {
+            "hit": 0.90678,
+            "within_tenth": 0.423729,
+            "extra": 88.55474
+          },
+          "graph_distance_shared": {
+            "hit": 0.90678,
+            "within_tenth": 0.525424,
+            "extra": 68.715857
+          },
+          "graph_distance": {
+            "hit": 0.90678,
+            "within_tenth": 0.508475,
+            "extra": 67.154472
+          },
+          "flat_distance_shared": {
+            "hit": 0.898305,
+            "within_tenth": 0.457627,
+            "extra": 70.683081
+          },
+          "flat_distance": {
+            "hit": 0.932203,
+            "within_tenth": 0.508475,
+            "extra": 65.438543
+          },
+          "combined_distance_shared": {
+            "hit": 0.872881,
+            "within_tenth": 0.372881,
+            "extra": 89.888488
+          },
+          "combined_distance": {
+            "hit": 0.864407,
+            "within_tenth": 0.330508,
+            "extra": 93.527446
+          },
+          "graph_linked_shared": {
+            "hit": 0.855932,
+            "within_tenth": 0.372881,
+            "extra": 99.530301
+          },
+          "graph_linked": {
+            "hit": 0.822034,
+            "within_tenth": 0.355932,
+            "extra": 112.198849
+          },
+          "flat_linked_shared": {
+            "hit": 0.872881,
+            "within_tenth": 0.40678,
+            "extra": 99.111034
+          },
+          "flat_linked": {
+            "hit": 0.855932,
+            "within_tenth": 0.449153,
+            "extra": 86.757527
+          },
+          "combined_linked_shared": {
+            "hit": 0.855932,
+            "within_tenth": 0.364407,
+            "extra": 102.170141
+          },
+          "combined_linked": {
+            "hit": 0.864407,
+            "within_tenth": 0.398305,
+            "extra": 97.183203
+          }
+        },
+        "practice": {
+          "mean": {
+            "hit": 0.40678,
+            "within_tenth": 0.338983,
+            "extra": 41.454316
+          },
+          "nearest": {
+            "hit": 0.847458,
+            "within_tenth": 0.271186,
+            "extra": 113.213143
+          },
+          "ridge": {
+            "hit": 0.745763,
+            "within_tenth": 0.355932,
+            "extra": 87.475202
+          },
+          "interaction": {
+            "hit": 0.728814,
+            "within_tenth": 0.491525,
+            "extra": 54.012049
+          },
+          "trees": {
+            "hit": 0.864407,
+            "within_tenth": 0.322034,
+            "extra": 110.444665
+          },
+          "linked_ridge": {
+            "hit": 0.813559,
+            "within_tenth": 0.491525,
+            "extra": 69.259401
+          },
+          "graph_plain_shared": {
+            "hit": 0.889831,
+            "within_tenth": 0.398305,
+            "extra": 86.930398
+          },
+          "graph_plain": {
+            "hit": 0.864407,
+            "within_tenth": 0.347458,
+            "extra": 92.615006
+          },
+          "flat_plain_shared": {
+            "hit": 0.90678,
+            "within_tenth": 0.483051,
+            "extra": 66.500277
+          },
+          "flat_plain": {
+            "hit": 0.889831,
+            "within_tenth": 0.457627,
+            "extra": 69.117552
+          },
+          "combined_plain_shared": {
+            "hit": 0.889831,
+            "within_tenth": 0.389831,
+            "extra": 94.832569
+          },
+          "combined_plain": {
+            "hit": 0.881356,
+            "within_tenth": 0.338983,
+            "extra": 99.048179
+          },
+          "graph_distance_shared": {
+            "hit": 0.898305,
+            "within_tenth": 0.423729,
+            "extra": 82.290171
+          },
+          "graph_distance": {
+            "hit": 0.90678,
+            "within_tenth": 0.415254,
+            "extra": 87.93209
+          },
+          "flat_distance_shared": {
+            "hit": 0.898305,
+            "within_tenth": 0.449153,
+            "extra": 72.240457
+          },
+          "flat_distance": {
+            "hit": 0.898305,
+            "within_tenth": 0.398305,
+            "extra": 83.231968
+          },
+          "combined_distance_shared": {
+            "hit": 0.881356,
+            "within_tenth": 0.338983,
+            "extra": 89.148341
+          },
+          "combined_distance": {
+            "hit": 0.864407,
+            "within_tenth": 0.330508,
+            "extra": 91.649347
+          },
+          "graph_linked_shared": {
+            "hit": 0.898305,
+            "within_tenth": 0.364407,
+            "extra": 102.748779
+          },
+          "graph_linked": {
+            "hit": 0.864407,
+            "within_tenth": 0.338983,
+            "extra": 100.240253
+          },
+          "flat_linked_shared": {
+            "hit": 0.864407,
+            "within_tenth": 0.372881,
+            "extra": 93.951976
+          },
+          "flat_linked": {
+            "hit": 0.864407,
+            "within_tenth": 0.338983,
+            "extra": 100.962417
+          },
+          "combined_linked_shared": {
+            "hit": 0.872881,
+            "within_tenth": 0.322034,
+            "extra": 103.681622
+          },
+          "combined_linked": {
+            "hit": 0.855932,
+            "within_tenth": 0.271186,
+            "extra": 111.724799
+          }
+        },
+        "direct": {
+          "mean": {
+            "hit": 0.474576,
+            "within_tenth": 0.288136,
+            "extra": 90.811155
+          },
+          "nearest": {
+            "hit": 0.847458,
+            "within_tenth": 0.355932,
+            "extra": 85.357314
+          },
+          "ridge": {
+            "hit": 0.830508,
+            "within_tenth": 0.508475,
+            "extra": 52.493295
+          },
+          "interaction": {
+            "hit": 0.762712,
+            "within_tenth": 0.559322,
+            "extra": 48.653387
+          },
+          "graph_plain_shared": {
+            "hit": 0.898305,
+            "within_tenth": 0.457627,
+            "extra": 71.826431
+          },
+          "flat_plain_shared": {
+            "hit": 0.889831,
+            "within_tenth": 0.542373,
+            "extra": 56.802928
+          },
+          "combined_plain_shared": {
+            "hit": 0.889831,
+            "within_tenth": 0.449153,
+            "extra": 69.065302
+          },
+          "graph_distance_shared": {
+            "hit": 0.847458,
+            "within_tenth": 0.440678,
+            "extra": 77.467705
+          },
+          "flat_distance_shared": {
+            "hit": 0.864407,
+            "within_tenth": 0.449153,
+            "extra": 74.334357
+          },
+          "combined_distance_shared": {
+            "hit": 0.855932,
+            "within_tenth": 0.449153,
+            "extra": 67.530281
+          },
+          "graph_linked_shared": {
+            "hit": 0.822034,
+            "within_tenth": 0.449153,
+            "extra": 66.296468
+          },
+          "flat_linked_shared": {
+            "hit": 0.847458,
+            "within_tenth": 0.59322,
+            "extra": 51.002481
+          },
+          "combined_linked_shared": {
+            "hit": 0.813559,
+            "within_tenth": 0.440678,
+            "extra": 55.004467
+          }
+        },
+        "rule": {
+          "mean": {
+            "hit": 0.355932,
+            "within_tenth": 0.288136,
+            "extra": 46.2912
+          },
+          "nearest": {
+            "hit": 0.711864,
+            "within_tenth": 0.338983,
+            "extra": 81.448467
+          },
+          "ridge": {
+            "hit": 0.644068,
+            "within_tenth": 0.474576,
+            "extra": 86.987166
+          },
+          "interaction": {
+            "hit": 0.627119,
+            "within_tenth": 0.423729,
+            "extra": 74.297745
+          },
+          "graph_plain_shared": {
+            "hit": 0.694915,
+            "within_tenth": 0.372881,
+            "extra": 65.65201
+          },
+          "flat_plain_shared": {
+            "hit": 0.728814,
+            "within_tenth": 0.525424,
+            "extra": 51.330047
+          },
+          "combined_plain_shared": {
+            "hit": 0.779661,
+            "within_tenth": 0.491525,
+            "extra": 54.402043
+          },
+          "graph_distance_shared": {
+            "hit": 0.728814,
+            "within_tenth": 0.432203,
+            "extra": 54.449792
+          },
+          "flat_distance_shared": {
+            "hit": 0.762712,
+            "within_tenth": 0.440678,
+            "extra": 68.915518
+          },
+          "combined_distance_shared": {
+            "hit": 0.661017,
+            "within_tenth": 0.415254,
+            "extra": 47.016289
+          },
+          "graph_linked_shared": {
+            "hit": 0.720339,
+            "within_tenth": 0.415254,
+            "extra": 70.371479
+          },
+          "flat_linked_shared": {
+            "hit": 0.745763,
+            "within_tenth": 0.567797,
+            "extra": 57.310645
+          },
+          "combined_linked_shared": {
+            "hit": 0.652542,
+            "within_tenth": 0.389831,
+            "extra": 59.559577
+          }
+        }
+      }
+    },
+    "weirs": {
+      "count": 104,
+      "worlds": 15,
+      "comparisons": {
+        "fixed": {
+          "script": {
+            "hit": 0.923077,
+            "within_tenth": 0.634615,
+            "extra": 46.555286
+          }
+        },
+        "food": {
+          "mean": {
+            "hit": 0.192308,
+            "within_tenth": 0.134615,
+            "extra": 26.17265
+          },
+          "nearest": {
+            "hit": 0.480769,
+            "within_tenth": 0.192308,
+            "extra": 115.106132
+          },
+          "ridge": {
+            "hit": 0.788462,
+            "within_tenth": 0.538462,
+            "extra": 52.93973
+          },
+          "interaction": {
+            "hit": 0.634615,
+            "within_tenth": 0.423077,
+            "extra": 59.733844
+          },
+          "trees": {
+            "hit": 0.461538,
+            "within_tenth": 0.269231,
+            "extra": 94.299539
+          },
+          "linked_ridge": {
+            "hit": 0.807692,
+            "within_tenth": 0.576923,
+            "extra": 73.59394
+          },
+          "graph_plain_shared": {
+            "hit": 0.596154,
+            "within_tenth": 0.317308,
+            "extra": 70.390434
+          },
+          "graph_plain": {
+            "hit": 0.615385,
+            "within_tenth": 0.423077,
+            "extra": 47.526456
+          },
+          "flat_plain_shared": {
+            "hit": 0.653846,
+            "within_tenth": 0.413462,
+            "extra": 64.499516
+          },
+          "flat_plain": {
+            "hit": 0.576923,
+            "within_tenth": 0.480769,
+            "extra": 24.327959
+          },
+          "combined_plain_shared": {
+            "hit": 0.625,
+            "within_tenth": 0.375,
+            "extra": 66.594981
+          },
+          "combined_plain": {
+            "hit": 0.423077,
+            "within_tenth": 0.307692,
+            "extra": 38.173179
+          },
+          "graph_distance_shared": {
+            "hit": 0.701923,
+            "within_tenth": 0.336538,
+            "extra": 78.234704
+          },
+          "graph_distance": {
+            "hit": 0.644231,
+            "within_tenth": 0.490385,
+            "extra": 33.251475
+          },
+          "flat_distance_shared": {
+            "hit": 0.596154,
+            "within_tenth": 0.394231,
+            "extra": 51.978739
+          },
+          "flat_distance": {
+            "hit": 0.701923,
+            "within_tenth": 0.586538,
+            "extra": 20.91209
+          },
+          "combined_distance_shared": {
+            "hit": 0.740385,
+            "within_tenth": 0.355769,
+            "extra": 111.523423
+          },
+          "combined_distance": {
+            "hit": 0.509615,
+            "within_tenth": 0.355769,
+            "extra": 36.473778
+          },
+          "graph_linked_shared": {
+            "hit": 0.836538,
+            "within_tenth": 0.432692,
+            "extra": 68.536543
+          },
+          "graph_linked": {
+            "hit": 0.759615,
+            "within_tenth": 0.528846,
+            "extra": 47.126975
+          },
+          "flat_linked_shared": {
+            "hit": 0.663462,
+            "within_tenth": 0.423077,
+            "extra": 70.172304
+          },
+          "flat_linked": {
+            "hit": 0.644231,
+            "within_tenth": 0.471154,
+            "extra": 56.694787
+          },
+          "combined_linked_shared": {
+            "hit": 0.653846,
+            "within_tenth": 0.423077,
+            "extra": 50.350461
+          },
+          "combined_linked": {
+            "hit": 0.423077,
+            "within_tenth": 0.346154,
+            "extra": 26.889273
+          }
+        },
+        "first": {
+          "mean": {
+            "hit": 0.961538,
+            "within_tenth": 0.634615,
+            "extra": 46.919597
+          },
+          "nearest": {
+            "hit": 0.923077,
+            "within_tenth": 0.615385,
+            "extra": 53.271092
+          },
+          "ridge": {
+            "hit": 0.903846,
+            "within_tenth": 0.673077,
+            "extra": 66.917531
+          },
+          "interaction": {
+            "hit": 0.903846,
+            "within_tenth": 0.615385,
+            "extra": 58.320182
+          },
+          "trees": {
+            "hit": 0.923077,
+            "within_tenth": 0.269231,
+            "extra": 115.176208
+          },
+          "linked_ridge": {
+            "hit": 0.884615,
+            "within_tenth": 0.596154,
+            "extra": 81.285243
+          },
+          "graph_plain_shared": {
+            "hit": 0.942308,
+            "within_tenth": 0.673077,
+            "extra": 47.327654
+          },
+          "graph_plain": {
+            "hit": 0.942308,
+            "within_tenth": 0.692308,
+            "extra": 41.007269
+          },
+          "flat_plain_shared": {
+            "hit": 0.923077,
+            "within_tenth": 0.548077,
+            "extra": 69.659634
+          },
+          "flat_plain": {
+            "hit": 0.942308,
+            "within_tenth": 0.567308,
+            "extra": 77.576475
+          },
+          "combined_plain_shared": {
+            "hit": 0.942308,
+            "within_tenth": 0.634615,
+            "extra": 46.293608
+          },
+          "combined_plain": {
+            "hit": 0.961538,
+            "within_tenth": 0.615385,
+            "extra": 61.380996
+          },
+          "graph_distance_shared": {
+            "hit": 0.923077,
+            "within_tenth": 0.576923,
+            "extra": 57.523066
+          },
+          "graph_distance": {
+            "hit": 0.913462,
+            "within_tenth": 0.557692,
+            "extra": 63.538775
+          },
+          "flat_distance_shared": {
+            "hit": 0.913462,
+            "within_tenth": 0.653846,
+            "extra": 51.53884
+          },
+          "flat_distance": {
+            "hit": 0.951923,
+            "within_tenth": 0.557692,
+            "extra": 62.287837
+          },
+          "combined_distance_shared": {
+            "hit": 0.894231,
+            "within_tenth": 0.557692,
+            "extra": 58.563532
+          },
+          "combined_distance": {
+            "hit": 0.951923,
+            "within_tenth": 0.625,
+            "extra": 64.569077
+          },
+          "graph_linked_shared": {
+            "hit": 0.942308,
+            "within_tenth": 0.394231,
+            "extra": 116.046127
+          },
+          "graph_linked": {
+            "hit": 0.951923,
+            "within_tenth": 0.586538,
+            "extra": 77.821273
+          },
+          "flat_linked_shared": {
+            "hit": 0.942308,
+            "within_tenth": 0.586538,
+            "extra": 75.660043
+          },
+          "flat_linked": {
+            "hit": 0.961538,
+            "within_tenth": 0.538462,
+            "extra": 82.637664
+          },
+          "combined_linked_shared": {
+            "hit": 0.923077,
+            "within_tenth": 0.461538,
+            "extra": 82.011738
+          },
+          "combined_linked": {
+            "hit": 0.951923,
+            "within_tenth": 0.557692,
+            "extra": 55.056777
+          }
+        },
+        "practice": {
+          "mean": {
+            "hit": 0.961538,
+            "within_tenth": 0.615385,
+            "extra": 49.964243
+          },
+          "nearest": {
+            "hit": 0.942308,
+            "within_tenth": 0.480769,
+            "extra": 90.66762
+          },
+          "ridge": {
+            "hit": 0.980769,
+            "within_tenth": 0.730769,
+            "extra": 30.153487
+          },
+          "interaction": {
+            "hit": 0.961538,
+            "within_tenth": 0.615385,
+            "extra": 51.715317
+          },
+          "trees": {
+            "hit": 0.923077,
+            "within_tenth": 0.615385,
+            "extra": 55.176889
+          },
+          "linked_ridge": {
+            "hit": 0.961538,
+            "within_tenth": 0.673077,
+            "extra": 49.823255
+          },
+          "graph_plain_shared": {
+            "hit": 0.951923,
+            "within_tenth": 0.730769,
+            "extra": 39.780167
+          },
+          "graph_plain": {
+            "hit": 0.971154,
+            "within_tenth": 0.740385,
+            "extra": 39.790989
+          },
+          "flat_plain_shared": {
+            "hit": 0.961538,
+            "within_tenth": 0.75,
+            "extra": 36.035168
+          },
+          "flat_plain": {
+            "hit": 0.961538,
+            "within_tenth": 0.721154,
+            "extra": 41.703999
+          },
+          "combined_plain_shared": {
+            "hit": 0.961538,
+            "within_tenth": 0.75,
+            "extra": 34.432415
+          },
+          "combined_plain": {
+            "hit": 0.971154,
+            "within_tenth": 0.75,
+            "extra": 31.124573
+          },
+          "graph_distance_shared": {
+            "hit": 0.980769,
+            "within_tenth": 0.711538,
+            "extra": 40.307961
+          },
+          "graph_distance": {
+            "hit": 0.980769,
+            "within_tenth": 0.692308,
+            "extra": 40.426265
+          },
+          "flat_distance_shared": {
+            "hit": 0.980769,
+            "within_tenth": 0.788462,
+            "extra": 28.268518
+          },
+          "flat_distance": {
+            "hit": 0.971154,
+            "within_tenth": 0.769231,
+            "extra": 32.904696
+          },
+          "combined_distance_shared": {
+            "hit": 0.980769,
+            "within_tenth": 0.721154,
+            "extra": 53.236303
+          },
+          "combined_distance": {
+            "hit": 0.980769,
+            "within_tenth": 0.740385,
+            "extra": 36.611841
+          },
+          "graph_linked_shared": {
+            "hit": 0.990385,
+            "within_tenth": 0.788462,
+            "extra": 41.604358
+          },
+          "graph_linked": {
+            "hit": 0.990385,
+            "within_tenth": 0.769231,
+            "extra": 37.657511
+          },
+          "flat_linked_shared": {
+            "hit": 0.961538,
+            "within_tenth": 0.759615,
+            "extra": 50.526698
+          },
+          "flat_linked": {
+            "hit": 0.971154,
+            "within_tenth": 0.75,
+            "extra": 43.626806
+          },
+          "combined_linked_shared": {
+            "hit": 0.990385,
+            "within_tenth": 0.836538,
+            "extra": 37.994776
+          },
+          "combined_linked": {
+            "hit": 0.980769,
+            "within_tenth": 0.817308,
+            "extra": 35.40503
+          }
+        },
+        "direct": {
+          "mean": {
+            "hit": 0.961538,
+            "within_tenth": 0.615385,
+            "extra": 49.260116
+          },
+          "nearest": {
+            "hit": 0.884615,
+            "within_tenth": 0.346154,
+            "extra": 84.74878
+          },
+          "ridge": {
+            "hit": 0.865385,
+            "within_tenth": 0.576923,
+            "extra": 67.764356
+          },
+          "interaction": {
+            "hit": 0.730769,
+            "within_tenth": 0.5,
+            "extra": 64.543584
+          },
+          "graph_plain_shared": {
+            "hit": 0.923077,
+            "within_tenth": 0.442308,
+            "extra": 69.066609
+          },
+          "flat_plain_shared": {
+            "hit": 0.894231,
+            "within_tenth": 0.538462,
+            "extra": 68.757476
+          },
+          "combined_plain_shared": {
+            "hit": 0.913462,
+            "within_tenth": 0.509615,
+            "extra": 78.786439
+          },
+          "graph_distance_shared": {
+            "hit": 0.903846,
+            "within_tenth": 0.413462,
+            "extra": 91.889987
+          },
+          "flat_distance_shared": {
+            "hit": 0.894231,
+            "within_tenth": 0.538462,
+            "extra": 59.527557
+          },
+          "combined_distance_shared": {
+            "hit": 0.865385,
+            "within_tenth": 0.413462,
+            "extra": 108.853941
+          },
+          "graph_linked_shared": {
+            "hit": 0.923077,
+            "within_tenth": 0.451923,
+            "extra": 76.087301
+          },
+          "flat_linked_shared": {
+            "hit": 0.903846,
+            "within_tenth": 0.596154,
+            "extra": 69.264099
+          },
+          "combined_linked_shared": {
+            "hit": 0.884615,
+            "within_tenth": 0.567308,
+            "extra": 54.8285
+          }
+        },
+        "rule": {
+          "mean": {
+            "hit": 0.326923,
+            "within_tenth": 0.25,
+            "extra": 37.450127
+          },
+          "nearest": {
+            "hit": 0.942308,
+            "within_tenth": 0.384615,
+            "extra": 90.27457
+          },
+          "ridge": {
+            "hit": 0.923077,
+            "within_tenth": 0.673077,
+            "extra": 45.603358
+          },
+          "interaction": {
+            "hit": 0.865385,
+            "within_tenth": 0.576923,
+            "extra": 57.783483
+          },
+          "graph_plain_shared": {
+            "hit": 0.932692,
+            "within_tenth": 0.461538,
+            "extra": 85.17743
+          },
+          "flat_plain_shared": {
+            "hit": 0.942308,
+            "within_tenth": 0.596154,
+            "extra": 61.920034
+          },
+          "combined_plain_shared": {
+            "hit": 0.932692,
+            "within_tenth": 0.557692,
+            "extra": 70.946796
+          },
+          "graph_distance_shared": {
+            "hit": 0.951923,
+            "within_tenth": 0.461538,
+            "extra": 82.302368
+          },
+          "flat_distance_shared": {
+            "hit": 0.951923,
+            "within_tenth": 0.596154,
+            "extra": 55.125068
+          },
+          "combined_distance_shared": {
+            "hit": 0.951923,
+            "within_tenth": 0.509615,
+            "extra": 101.865463
+          },
+          "graph_linked_shared": {
+            "hit": 0.971154,
+            "within_tenth": 0.509615,
+            "extra": 72.533124
+          },
+          "flat_linked_shared": {
+            "hit": 0.932692,
+            "within_tenth": 0.625,
+            "extra": 68.351595
+          },
+          "combined_linked_shared": {
+            "hit": 0.903846,
+            "within_tenth": 0.557692,
+            "extra": 63.456269
+          }
+        }
+      }
+    }
+  },
+  "source": "08802c6db9d2485645e24fbcff9adc55503da9ee266217012aee391ce0cd55ed",
+  "counts": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      274,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      134
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      130
+    ],
+    [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      130
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      130
+    ],
+    [
+      0,
+      67,
+      0,
+      0,
+      0,
+      0,
+      0,
+      68,
+      0,
+      0,
+      130
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      130
+    ],
+    [
+      0,
+      0,
+      133,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      148,
+      130
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      130
+    ],
+    [
+      0,
+      0,
+      0,
+      56,
+      0,
+      61,
+      0,
+      0,
+      0,
+      0,
+      130
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      130
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      130
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      130
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      113,
+      0,
+      150,
+      0,
+      0,
+      0,
+      130
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      130
+    ],
+    [
+      0,
+      0,
+      15,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      130
+    ],
+    [
+      0,
+      0,
+      133,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "skills": [
+    "Toolmaking",
+    "Pottery",
+    "Weaving",
+    "Carpentry",
+    "Construction",
+    "Plough",
+    "Irrigation",
+    "KilnFiring",
+    "Dairying",
+    "Netmaking",
+    "FishWeirs"
+  ]
+}

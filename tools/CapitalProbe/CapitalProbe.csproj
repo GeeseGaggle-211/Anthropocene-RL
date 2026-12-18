@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <StartupObject>CapitalProbe</StartupObject>
+    <SimulatorRoot Condition="'$(SimulatorRoot)' == ''">../../../Decision</SimulatorRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(SimulatorRoot)/Assets/_Anthropocene/Simulation/*.cs" />
+    <Compile Include="$(SimulatorRoot)/Tools/DecisionHost/*.cs" />
+    <EmbeddedResource Include="$(SimulatorRoot)/Assets/_Anthropocene/Resources/*OpeningConfig.json" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,1387 @@
+{
+  "paired_supplier": {
+    "unavoidable": 0.061177,
+    "import_floor": 3.332643,
+    "differ": 0.414955
+  },
+  "direct": {
+    "local_oracle": 630.363583,
+    "mixed_oracle": 609.997741,
+    "mixed_random": 112.986376,
+    "top3_random": 62.1198,
+    "grid_random": 85.801633,
+    "full_random": 128.306867,
+    "native_local": 429.119707,
+    "native_food": 767.916361,
+    "native_animals": 33.705357,
+    "native_slaughter": 837.455357,
+    "native_learn": 0.0,
+    "native_received": 0.0,
+    "grid_Farmer": 104.589803,
+    "winner_Farmer": 0.133929,
+    "grid_Herder": 63.867042,
+    "winner_Herder": 0.479167,
+    "grid_Fisher": 46.355513,
+    "winner_Fisher": 0.386905,
+    "grid_Gatherer": 128.394172,
+    "winner_Gatherer": 0.004464,
+    "closed": 1.812277,
+    "low": 1.459891,
+    "high": 3.403405,
+    "random_food": 2101.246767,
+    "random_animals": 6.029335,
+    "random_learn": null,
+    "random_milk": null,
+    "random_net": null,
+    "random_weir": null,
+    "random_traction": 3.611139,
+    "random_grazing": 16.689668,
+    "random_expedition": 4.817227,
+    "random_extraction": 8.494657,
+    "random_livestock": 4.050904,
+    "random_herding": 8.875732,
+    "random_fishing": 10.149256,
+    "random_agriculture": 0.783675
+  },
+  "informative": {
+    "random_food": 223,
+    "random_animals": 222,
+    "random_learn": 0,
+    "random_milk": 0,
+    "random_net": 0,
+    "random_weir": 0,
+    "random_traction": 112,
+    "random_grazing": 224,
+    "random_expedition": 224,
+    "random_extraction": 224,
+    "random_livestock": 201,
+    "random_herding": 206,
+    "random_fishing": 202,
+    "random_agriculture": 189
+  },
+  "mean": {
+    "mean": {
+      "grid": 98.715472,
+      "grid_win": 0.16369,
+      "price": 0.364654,
+      "price_win": 0.87686,
+      "novel_charge": 0.404638,
+      "mixed": 105.694067,
+      "mixed_win": 0.080357,
+      "top3": 53.466306,
+      "all": 129.649228,
+      "all_win": 0.071429,
+      "all_local": 500.714355,
+      "local_contrast": 73.212955,
+      "mixed_costly": 0.65625,
+      "market_contrast": 4.792557,
+      "selected_imports": 3.225176,
+      "sign10": 0.516101,
+      "sign50": 0.531441,
+      "effect_food": 2115.907523,
+      "effect_animals": 5.513514,
+      "effect_learn": null,
+      "effect_milk": null,
+      "effect_net": null,
+      "effect_weir": null,
+      "effect_traction": 3.540972,
+      "effect_grazing": 17.41682,
+      "effect_expedition": 4.469011,
+      "effect_extraction": 6.095815,
+      "effect_livestock": 4.20398,
+      "effect_herding": 9.026477,
+      "effect_fishing": 10.097302,
+      "effect_agriculture": 0.772269
+    },
+    "nearest": {
+      "grid": 40.075561,
+      "grid_win": 0.598214,
+      "price": 0.540806,
+      "price_win": 0.860863,
+      "novel_charge": 0.628711,
+      "mixed": 94.903429,
+      "mixed_win": 0.125,
+      "top3": 46.669565,
+      "all": 89.65458,
+      "all_win": 0.1875,
+      "all_local": 540.709003,
+      "local_contrast": 70.055851,
+      "mixed_costly": 0.558036,
+      "market_contrast": 4.587496,
+      "selected_imports": 3.62644,
+      "sign10": 0.548412,
+      "sign50": 0.565119,
+      "effect_food": 2040.989523,
+      "effect_animals": 5.472973,
+      "effect_learn": null,
+      "effect_milk": null,
+      "effect_net": null,
+      "effect_weir": null,
+      "effect_traction": 3.007532,
+      "effect_grazing": 8.15559,
+      "effect_expedition": 4.110073,
+      "effect_extraction": 4.789553,
+      "effect_livestock": 2.970149,
+      "effect_herding": 6.247648,
+      "effect_fishing": 7.657797,
+      "effect_agriculture": 0.579999
+    },
+    "ridge": {
+      "grid": 46.702607,
+      "grid_win": 0.400298,
+      "price": 0.247842,
+      "price_win": 0.899926,
+      "novel_charge": 0.45516,
+      "mixed": 69.755399,
+      "mixed_win": 0.151786,
+      "top3": 26.013555,
+      "all": 84.734751,
+      "all_win": 0.102679,
+      "all_local": 545.628831,
+      "local_contrast": 69.906678,
+      "mixed_costly": 0.455357,
+      "market_contrast": 5.472257,
+      "selected_imports": 1.376136,
+      "sign10": 0.629512,
+      "sign50": 0.688544,
+      "effect_food": 1881.867688,
+      "effect_animals": 4.581081,
+      "effect_learn": null,
+      "effect_milk": null,
+      "effect_net": null,
+      "effect_weir": null,
+      "effect_traction": 1.873023,
+      "effect_grazing": 2.618802,
+      "effect_expedition": 1.158348,
+      "effect_extraction": 0.011816,
+      "effect_livestock": 1.497512,
+      "effect_herding": 3.209373,
+      "effect_fishing": 3.461893,
+      "effect_agriculture": 0.223535
+    },
+    "interaction": {
+      "grid": 12.192583,
+      "grid_win": 0.729167,
+      "price": 0.253779,
+      "price_win": 0.899926,
+      "novel_charge": 0.43772,
+      "mixed": 27.115355,
+      "mixed_win": 0.34375,
+      "top3": 8.53343,
+      "all": 29.849172,
+      "all_win": 0.330357,
+      "all_local": 600.514411,
+      "local_contrast": 54.577364,
+      "mixed_costly": 0.196429,
+      "market_contrast": 4.503131,
+      "selected_imports": 1.403264,
+      "sign10": 0.776227,
+      "sign50": 0.883633,
+      "effect_food": 91.757271,
+      "effect_animals": 1.108108,
+      "effect_learn": null,
+      "effect_milk": null,
+      "effect_net": null,
+      "effect_weir": null,
+      "effect_traction": 1.676853,
+      "effect_grazing": 0.624244,
+      "effect_expedition": 0.989371,
+      "effect_extraction": 0.016014,
+      "effect_livestock": 1.348259,
+      "effect_herding": 3.305222,
+      "effect_fishing": 3.327883,
+      "effect_agriculture": 0.226747
+    },
+    "trees": {
+      "grid": 23.675178,
+      "grid_win": 0.699405,
+      "price": 0.423451,
+      "price_win": 0.885417,
+      "novel_charge": 0.439393,
+      "mixed": 66.504914,
+      "mixed_win": 0.165179,
+      "top3": 33.993033,
+      "all": 45.127957,
+      "all_win": 0.258929,
+      "all_local": 585.235626,
+      "local_contrast": 63.94586,
+      "mixed_costly": 0.40625,
+      "market_contrast": 4.090715,
+      "selected_imports": 5.854731,
+      "sign10": 0.625479,
+      "sign50": 0.678287,
+      "effect_food": 317.452322,
+      "effect_animals": 1.265766,
+      "effect_learn": null,
+      "effect_milk": null,
+      "effect_net": null,
+      "effect_weir": null,
+      "effect_traction": 1.91721,
+      "effect_grazing": 2.930955,
+      "effect_expedition": 1.775539,
+      "effect_extraction": 0.876013,
+      "effect_livestock": 1.238806,
+      "effect_herding": 4.446119,
+      "effect_fishing": 5.335331,
+      "effect_agriculture": 0.296264
+    },
+    "graph_shared": {
+      "grid": 63.846525,
+      "grid_win": 0.477679,
+      "price": 0.645366,
+      "price_win": 0.844866,
+      "novel_charge": 0.482683,
+      "mixed": 113.696173,
+      "mixed_win": 0.066964,
+      "top3": 60.222723,
+      "all": 116.889894,
+      "all_win": 0.09375,
+      "all_local": 513.473689,
+      "local_contrast": 92.063736,
+      "mixed_costly": 0.609375,
+      "market_contrast": 4.459398,
+      "selected_imports": 7.351952,
+      "sign10": 0.536028,
+      "sign50": 0.556062,
+      "effect_food": 1857.529775,
+      "effect_animals": 3.806306,
+      "effect_learn": null,
+      "effect_milk": null,
+      "effect_net": null,
+      "effect_weir": null,
+      "effect_traction": 2.733077,
+      "effect_grazing": 2.982598,
+      "effect_expedition": 0.878957,
+      "effect_extraction": 0.400892,
+      "effect_livestock": 1.094527,
+      "effect_herding": 3.096377,
+      "effect_fishing": 3.617307,
+      "effect_agriculture": 0.18923
+    },
+    "graph_detached": {
+      "grid": 38.735191,
+      "grid_win": 0.543899,
+      "price": 0.400664,
+      "price_win": 0.884673,
+      "novel_charge": 0.471482,
+      "mixed": 76.487578,
+      "mixed_win": 0.154018,
+      "top3": 37.991911,
+      "all": 83.179556,
+      "all_win": 0.145089,
+      "all_local": 547.184027,
+      "local_contrast": 66.500348,
+      "mixed_costly": 0.5,
+      "market_contrast": 4.429099,
+      "selected_imports": 4.859076,
+      "sign10": 0.601419,
+      "sign50": 0.648383,
+      "effect_food": 1883.018994,
+      "effect_animals": 2.292793,
+      "effect_learn": null,
+      "effect_milk": null,
+      "effect_net": null,
+      "effect_weir": null,
+      "effect_traction": 2.354172,
+      "effect_grazing": 2.720404,
+      "effect_expedition": 0.898665,
+      "effect_extraction": 0.289929,
+      "effect_livestock": 1.129353,
+      "effect_herding": 2.861455,
+      "effect_fishing": 3.449636,
+      "effect_agriculture": 0.201689
+    },
+    "graph_aux": {
+      "grid": 48.609977,
+      "grid_win": 0.561756,
+      "price": 0.644034,
+      "price_win": 0.846354,
+      "novel_charge": 0.484151,
+      "mixed": 88.668721,
+      "mixed_win": 0.098214,
+      "top3": 42.085916,
+      "all": 91.8464,
+      "all_win": 0.145089,
+      "all_local": 538.517183,
+      "local_contrast": 87.750983,
+      "mixed_costly": 0.522321,
+      "market_contrast": 4.237238,
+      "selected_imports": 7.427109,
+      "sign10": 0.579194,
+      "sign50": 0.619895,
+      "effect_food": 679.6768,
+      "effect_animals": 2.328829,
+      "effect_learn": null,
+      "effect_milk": null,
+      "effect_net": null,
+      "effect_weir": null,
+      "effect_traction": 1.721143,
+      "effect_grazing": 2.105974,
+      "effect_expedition": 0.96019,
+      "effect_extraction": 0.306719,
+      "effect_livestock": 1.11194,
+      "effect_herding": 3.112118,
+      "effect_fishing": 3.916146,
+      "effect_agriculture": 0.205313
+    },
+    "graph_joint": {
+      "grid": 28.069343,
+      "grid_win": 0.640625,
+      "price": 0.324346,
+      "price_win": 0.891741,
+      "novel_charge": 0.432094,
+      "mixed": 56.483984,
+      "mixed_win": 0.207589,
+      "top3": 22.614728,
+      "all": 61.763672,
+      "all_win": 0.209821,
+      "all_local": 568.599911,
+      "local_contrast": 62.333919,
+      "mixed_costly": 0.395089,
+      "market_contrast": 4.024098,
+      "selected_imports": 3.977127,
+      "sign10": 0.69394,
+      "sign50": 0.776471,
+      "effect_food": 469.340173,
+      "effect_animals": 1.959459,
+      "effect_learn": null,
+      "effect_milk": null,
+      "effect_net": null,
+      "effect_weir": null,
+      "effect_traction": 1.739024,
+      "effect_grazing": 1.644217,
+      "effect_expedition": 0.892257,
+      "effect_extraction": 0.253071,
+      "effect_livestock": 1.119403,
+      "effect_herding": 2.763743,
+      "effect_fishing": 3.692349,
+      "effect_agriculture": 0.208995
+    },
+    "flat_shared": {
+      "grid": 29.483949,
+      "grid_win": 0.607887,
+      "price": 0.654976,
+      "price_win": 0.842262,
+      "novel_charge": 0.481599,
+      "mixed": 77.725732,
+      "mixed_win": 0.125,
+      "top3": 36.725823,
+      "all": 69.115945,
+      "all_win": 0.15625,
+      "all_local": 561.247638,
+      "local_contrast": 90.351828,
+      "mixed_costly": 0.484375,
+      "market_contrast": 5.421873,
+      "selected_imports": 7.273536,
+      "sign10": 0.559394,
+      "sign50": 0.586815,
+      "effect_food": 1696.543159,
+      "effect_animals": 2.252252,
+      "effect_learn": null,
+      "effect_milk": null,
+      "effect_net": null,
+      "effect_weir": null,
+      "effect_traction": 1.79572,
+      "effect_grazing": 2.904891,
+      "effect_expedition": 0.831863,
+      "effect_extraction": 0.349236,
+      "effect_livestock": 1.139303,
+      "effect_herding": 3.598343,
+      "effect_fishing": 3.439619,
+      "effect_agriculture": 0.188167
+    },
+    "flat_detached": {
+      "grid": 16.196814,
+      "grid_win": 0.706101,
+      "price": 0.427073,
+      "price_win": 0.888021,
+      "novel_charge": 0.478931,
+      "mixed": 56.122371,
+      "mixed_win": 0.1875,
+      "top3": 20.426349,
+      "all": 41.555255,
+      "all_win": 0.283482,
+      "all_local": 588.808327,
+      "local_contrast": 62.225545,
+      "mixed_costly": 0.370536,
+      "market_contrast": 5.760343,
+      "selected_imports": 6.018661,
+      "sign10": 0.666458,
+      "sign50": 0.733935,
+      "effect_food": 1821.956881,
+      "effect_animals": 2.033784,
+      "effect_learn": null,
+      "effect_milk": null,
+      "effect_net": null,
+      "effect_weir": null,
+      "effect_traction": 1.846154,
+      "effect_grazing": 2.862093,
+      "effect_expedition": 0.799934,
+      "effect_extraction": 0.285417,
+      "effect_livestock": 1.149254,
+      "effect_herding": 3.07778,
+      "effect_fishing": 3.186479,
+      "effect_agriculture": 0.183042
+    },
+    "flat_aux": {
+      "grid": 19.872422,
+      "grid_win": 0.706101,
+      "price": 0.648393,
+      "price_win": 0.842076,
+      "novel_charge": 0.483846,
+      "mixed": 61.338497,
+      "mixed_win": 0.205357,
+      "top3": 24.699977,
+      "all": 54.173708,
+      "all_win": 0.223214,
+      "all_local": 576.189875,
+      "local_contrast": 82.186425,
+      "mixed_costly": 0.408482,
+      "market_contrast": 5.20794,
+      "selected_imports": 7.379559,
+      "sign10": 0.626034,
+      "sign50": 0.692339,
+      "effect_food": 475.093304,
+      "effect_animals": 1.961712,
+      "effect_learn": null,
+      "effect_milk": null,
+      "effect_net": null,
+      "effect_weir": null,
+      "effect_traction": 1.660821,
+      "effect_grazing": 1.747002,
+      "effect_expedition": 0.783296,
+      "effect_extraction": 0.297249,
+      "effect_livestock": 1.161692,
+      "effect_herding": 3.237802,
+      "effect_fishing": 3.678295,
+      "effect_agriculture": 0.203991
+    },
+    "flat_joint": {
+      "grid": 9.748578,
+      "grid_win": 0.796131,
+      "price": 0.35734,
+      "price_win": 0.893229,
+      "novel_charge": 0.486215,
+      "mixed": 33.226457,
+      "mixed_win": 0.305804,
+      "top3": 9.834903,
+      "all": 29.89253,
+      "all_win": 0.34375,
+      "all_local": 600.471052,
+      "local_contrast": 48.768204,
+      "mixed_costly": 0.212054,
+      "market_contrast": 5.355236,
+      "selected_imports": 4.265609,
+      "sign10": 0.787887,
+      "sign50": 0.883871,
+      "effect_food": 357.669653,
+      "effect_animals": 1.565315,
+      "effect_learn": null,
+      "effect_milk": null,
+      "effect_net": null,
+      "effect_weir": null,
+      "effect_traction": 1.762692,
+      "effect_grazing": 1.339673,
+      "effect_expedition": 0.735508,
+      "effect_extraction": 0.240391,
+      "effect_livestock": 1.072139,
+      "effect_herding": 3.154014,
+      "effect_fishing": 3.613914,
+      "effect_agriculture": 0.192386
+    },
+    "combined_shared": {
+      "grid": 27.327206,
+      "grid_win": 0.626488,
+      "price": 0.649053,
+      "price_win": 0.84189,
+      "novel_charge": 0.482859,
+      "mixed": 93.723517,
+      "mixed_win": 0.091518,
+      "top3": 41.43369,
+      "all": 86.162935,
+      "all_win": 0.118304,
+      "all_local": 544.200647,
+      "local_contrast": 90.992555,
+      "mixed_costly": 0.582589,
+      "market_contrast": 4.848026,
+      "selected_imports": 7.36901,
+      "sign10": 0.552321,
+      "sign50": 0.572123,
+      "effect_food": 1388.020551,
+      "effect_animals": 2.367117,
+      "effect_learn": null,
+      "effect_milk": null,
+      "effect_net": null,
+      "effect_weir": null,
+      "effect_traction": 2.373334,
+      "effect_grazing": 2.675243,
+      "effect_expedition": 0.903445,
+      "effect_extraction": 0.344972,
+      "effect_livestock": 1.218905,
+      "effect_herding": 3.294502,
+      "effect_fishing": 3.72568,
+      "effect_agriculture": 0.19272
+    },
+    "combined_detached": {
+      "grid": 12.118184,
+      "grid_win": 0.744792,
+      "price": 0.333528,
+      "price_win": 0.890253,
+      "novel_charge": 0.467798,
+      "mixed": 61.468877,
+      "mixed_win": 0.189732,
+      "top3": 18.06117,
+      "all": 41.998177,
+      "all_win": 0.285714,
+      "all_local": 588.365406,
+      "local_contrast": 64.937788,
+      "mixed_costly": 0.417411,
+      "market_contrast": 5.007278,
+      "selected_imports": 3.68455,
+      "sign10": 0.667684,
+      "sign50": 0.740211,
+      "effect_food": 1470.00811,
+      "effect_animals": 1.858108,
+      "effect_learn": null,
+      "effect_milk": null,
+      "effect_net": null,
+      "effect_weir": null,
+      "effect_traction": 2.050844,
+      "effect_grazing": 2.193067,
+      "effect_expedition": 0.859804,
+      "effect_extraction": 0.279832,
+      "effect_livestock": 1.136816,
+      "effect_herding": 3.01541,
+      "effect_fishing": 3.218785,
+      "effect_agriculture": 0.202141
+    },
+    "combined_aux": {
+      "grid": 13.901348,
+      "grid_win": 0.758185,
+      "price": 0.639444,
+      "price_win": 0.845238,
+      "novel_charge": 0.483915,
+      "mixed": 63.227188,
+      "mixed_win": 0.165179,
+      "top3": 26.748941,
+      "all": 63.595296,
+      "all_win": 0.174107,
+      "all_local": 566.768287,
+      "local_contrast": 80.43385,
+      "mixed_costly": 0.421875,
+      "market_contrast": 4.235738,
+      "selected_imports": 6.993826,
+      "sign10": 0.622599,
+      "sign50": 0.671376,
+      "effect_food": 352.638551,
+      "effect_animals": 2.20045,
+      "effect_learn": null,
+      "effect_milk": null,
+      "effect_net": null,
+      "effect_weir": null,
+      "effect_traction": 1.956665,
+      "effect_grazing": 1.519729,
+      "effect_expedition": 0.902542,
+      "effect_extraction": 0.238993,
+      "effect_livestock": 1.216418,
+      "effect_herding": 3.222714,
+      "effect_fishing": 3.525979,
+      "effect_agriculture": 0.195107
+    },
+    "combined_joint": {
+      "grid": 7.059841,
+      "grid_win": 0.817708,
+      "price": 0.356901,
+      "price_win": 0.889695,
+      "novel_charge": 0.461056,
+      "mixed": 30.51636,
+      "mixed_win": 0.308036,
+      "top3": 9.703342,
+      "all": 25.58416,
+      "all_win": 0.366071,
+      "all_local": 604.779422,
+      "local_contrast": 48.352338,
+      "mixed_costly": 0.200893,
+      "market_contrast": 4.260848,
+      "selected_imports": 3.659636,
+      "sign10": 0.782484,
+      "sign50": 0.877968,
+      "effect_food": 324.419269,
+      "effect_animals": 1.301802,
+      "effect_learn": null,
+      "effect_milk": null,
+      "effect_net": null,
+      "effect_weir": null,
+      "effect_traction": 1.916773,
+      "effect_grazing": 1.132675,
+      "effect_expedition": 0.847114,
+      "effect_extraction": 0.204094,
+      "effect_livestock": 0.995025,
+      "effect_herding": 2.735934,
+      "effect_fishing": 3.402542,
+      "effect_agriculture": 0.196791
+    }
+  },
+  "tails": {
+    "mean": {
+      "grid": 212.57718,
+      "mixed": 247.79898,
+      "all": 295.68223,
+      "price": 1.29196
+    },
+    "nearest": {
+      "grid": 135.02906,
+      "mixed": 235.12776,
+      "all": 238.02759,
+      "price": 1.82176
+    },
+    "ridge": {
+      "grid": 124.4257,
+      "mixed": 186.41832,
+      "all": 192.99044,
+      "price": 0.86557
+    },
+    "interaction": {
+      "grid": 37.71669,
+      "mixed": 84.83331,
+      "all": 78.59501,
+      "price": 1.00892
+    },
+    "trees": {
+      "grid": 73.28657,
+      "mixed": 171.90082,
+      "all": 129.16577,
+      "price": 1.36612
+    },
+    "graph_shared": {
+      "grid": 190.38477,
+      "mixed": 282.1171,
+      "all": 303.50441,
+      "price": 2.31027
+    },
+    "graph_detached": {
+      "grid": 114.27354,
+      "mixed": 170.04144,
+      "all": 209.81992,
+      "price": 1.28289
+    },
+    "graph_aux": {
+      "grid": 160.32195,
+      "mixed": 212.25646,
+      "all": 233.64113,
+      "price": 2.31027
+    },
+    "graph_joint": {
+      "grid": 92.70594,
+      "mixed": 139.747,
+      "all": 148.42249,
+      "price": 1.13717
+    },
+    "flat_shared": {
+      "grid": 81.87376,
+      "mixed": 181.77154,
+      "all": 162.12312,
+      "price": 2.31027
+    },
+    "flat_detached": {
+      "grid": 52.97483,
+      "mixed": 137.60168,
+      "all": 117.28935,
+      "price": 1.53025
+    },
+    "flat_aux": {
+      "grid": 63.59578,
+      "mixed": 135.42438,
+      "all": 134.52927,
+      "price": 2.31027
+    },
+    "flat_joint": {
+      "grid": 39.26265,
+      "mixed": 93.30736,
+      "all": 79.41212,
+      "price": 1.10291
+    },
+    "combined_shared": {
+      "grid": 83.68556,
+      "mixed": 203.34,
+      "all": 199.33336,
+      "price": 2.31027
+    },
+    "combined_detached": {
+      "grid": 47.28594,
+      "mixed": 134.98054,
+      "all": 103.39542,
+      "price": 1.12745
+    },
+    "combined_aux": {
+      "grid": 45.62992,
+      "mixed": 132.03901,
+      "all": 138.99626,
+      "price": 2.25055
+    },
+    "combined_joint": {
+      "grid": 24.97373,
+      "mixed": 75.33907,
+      "all": 68.73701,
+      "price": 1.30973
+    }
+  },
+  "by_init": {
+    "graph_shared_73": {
+      "grid": 63.867042,
+      "mixed": 118.067847,
+      "all": 120.564848,
+      "price": 0.647322,
+      "top3": 64.63712
+    },
+    "graph_detached_73": {
+      "grid": 38.06306,
+      "mixed": 84.249284,
+      "all": 84.144668,
+      "price": 0.518466,
+      "top3": 40.79897
+    },
+    "graph_aux_73": {
+      "grid": 43.909809,
+      "mixed": 82.816735,
+      "all": 83.564261,
+      "price": 0.645415,
+      "top3": 38.983999
+    },
+    "graph_joint_73": {
+      "grid": 17.634438,
+      "mixed": 44.820064,
+      "all": 46.361706,
+      "price": 0.308695,
+      "top3": 16.09513
+    },
+    "graph_shared_79": {
+      "grid": 63.826008,
+      "mixed": 109.324498,
+      "all": 113.21494,
+      "price": 0.64341,
+      "top3": 55.808325
+    },
+    "graph_detached_79": {
+      "grid": 39.407322,
+      "mixed": 68.725873,
+      "all": 82.214443,
+      "price": 0.282862,
+      "top3": 35.184852
+    },
+    "graph_aux_79": {
+      "grid": 53.310146,
+      "mixed": 94.520707,
+      "all": 100.128539,
+      "price": 0.642653,
+      "top3": 45.187833
+    },
+    "graph_joint_79": {
+      "grid": 38.504247,
+      "mixed": 68.147904,
+      "all": 77.165638,
+      "price": 0.339997,
+      "top3": 29.134325
+    },
+    "flat_shared_73": {
+      "grid": 29.506856,
+      "mixed": 82.02029,
+      "all": 76.98522,
+      "price": 0.663,
+      "top3": 36.345523
+    },
+    "flat_detached_73": {
+      "grid": 15.210183,
+      "mixed": 62.088567,
+      "all": 41.625906,
+      "price": 0.432927,
+      "top3": 22.961013
+    },
+    "flat_aux_73": {
+      "grid": 17.517769,
+      "mixed": 58.934002,
+      "all": 53.407247,
+      "price": 0.649571,
+      "top3": 23.085971
+    },
+    "flat_joint_73": {
+      "grid": 10.088529,
+      "mixed": 34.405807,
+      "all": 30.541138,
+      "price": 0.389801,
+      "top3": 12.29011
+    },
+    "flat_shared_79": {
+      "grid": 29.461042,
+      "mixed": 73.431173,
+      "all": 61.24667,
+      "price": 0.646952,
+      "top3": 37.106123
+    },
+    "flat_detached_79": {
+      "grid": 17.183444,
+      "mixed": 50.156175,
+      "all": 41.484605,
+      "price": 0.421219,
+      "top3": 17.891685
+    },
+    "flat_aux_79": {
+      "grid": 22.227075,
+      "mixed": 63.742991,
+      "all": 54.940169,
+      "price": 0.647215,
+      "top3": 26.313984
+    },
+    "flat_joint_79": {
+      "grid": 9.408627,
+      "mixed": 32.047107,
+      "all": 29.243923,
+      "price": 0.32488,
+      "top3": 7.379696
+    },
+    "combined_shared_73": {
+      "grid": 29.572881,
+      "mixed": 90.433268,
+      "all": 94.237937,
+      "price": 0.644988,
+      "top3": 38.855577
+    },
+    "combined_detached_73": {
+      "grid": 15.167289,
+      "mixed": 68.277854,
+      "all": 44.19257,
+      "price": 0.297014,
+      "top3": 18.827615
+    },
+    "combined_aux_73": {
+      "grid": 13.323571,
+      "mixed": 68.527083,
+      "all": 69.360681,
+      "price": 0.637313,
+      "top3": 27.389062
+    },
+    "combined_joint_73": {
+      "grid": 7.137578,
+      "mixed": 29.738641,
+      "all": 23.972097,
+      "price": 0.36857,
+      "top3": 9.453939
+    },
+    "combined_shared_79": {
+      "grid": 25.08153,
+      "mixed": 97.013767,
+      "all": 78.087933,
+      "price": 0.653117,
+      "top3": 44.011804
+    },
+    "combined_detached_79": {
+      "grid": 9.06908,
+      "mixed": 54.6599,
+      "all": 39.803784,
+      "price": 0.370042,
+      "top3": 17.294725
+    },
+    "combined_aux_79": {
+      "grid": 14.479124,
+      "mixed": 57.927292,
+      "all": 57.82991,
+      "price": 0.641576,
+      "top3": 26.108819
+    },
+    "combined_joint_79": {
+      "grid": 6.982104,
+      "mixed": 31.294079,
+      "all": 27.196224,
+      "price": 0.345232,
+      "top3": 9.952745
+    }
+  },
+  "paired": {
+    "graph_joint-shared": {
+      "grid": [
+        -35.77718,
+        -46.65186,
+        -24.74128
+      ],
+      "mixed": [
+        -57.21219,
+        -69.84727,
+        -44.63616
+      ],
+      "price": [
+        -0.32102,
+        -0.46066,
+        -0.19768
+      ],
+      "all": [
+        -55.12622,
+        -68.55639,
+        -41.6603
+      ],
+      "top3": [
+        -37.60799,
+        -47.2083,
+        -28.31014
+      ]
+    },
+    "graph_joint-aux": {
+      "grid": [
+        -20.54063,
+        -29.02814,
+        -12.12927
+      ],
+      "mixed": [
+        -32.18474,
+        -42.13751,
+        -23.04897
+      ],
+      "price": [
+        -0.31969,
+        -0.45925,
+        -0.19336
+      ],
+      "all": [
+        -30.08273,
+        -41.25727,
+        -19.55666
+      ],
+      "top3": [
+        -19.47119,
+        -26.55723,
+        -13.15284
+      ]
+    },
+    "graph_detached-shared": {
+      "grid": [
+        -25.11133,
+        -36.00824,
+        -15.07641
+      ],
+      "mixed": [
+        -37.20859,
+        -48.51902,
+        -26.05794
+      ],
+      "price": [
+        -0.2447,
+        -0.34942,
+        -0.14686
+      ],
+      "all": [
+        -33.71034,
+        -43.69403,
+        -23.53886
+      ],
+      "top3": [
+        -22.23081,
+        -30.38317,
+        -14.43894
+      ]
+    },
+    "graph_joint-trees": {
+      "grid": [
+        4.39416,
+        -3.57267,
+        12.27218
+      ],
+      "mixed": [
+        -10.02093,
+        -22.36632,
+        1.6897
+      ],
+      "price": [
+        -0.0991,
+        -0.2127,
+        0.00874
+      ],
+      "all": [
+        16.63572,
+        5.31775,
+        27.80896
+      ],
+      "top3": [
+        -11.37831,
+        -19.08873,
+        -4.04159
+      ]
+    },
+    "graph_joint-interaction": {
+      "grid": [
+        15.87676,
+        9.54353,
+        22.50571
+      ],
+      "mixed": [
+        29.36863,
+        21.51275,
+        37.54974
+      ],
+      "price": [
+        0.07057,
+        -0.01882,
+        0.16476
+      ],
+      "all": [
+        31.9145,
+        22.8746,
+        41.74209
+      ],
+      "top3": [
+        14.0813,
+        10.19966,
+        17.94535
+      ]
+    },
+    "graph_joint-flat_joint": {
+      "grid": [
+        18.32076,
+        12.3573,
+        24.63657
+      ],
+      "mixed": [
+        23.25753,
+        16.09362,
+        31.1802
+      ],
+      "price": [
+        -0.03299,
+        -0.11671,
+        0.04179
+      ],
+      "all": [
+        31.87114,
+        23.27755,
+        41.2987
+      ],
+      "top3": [
+        12.77982,
+        8.80492,
+        16.97224
+      ]
+    },
+    "flat_joint-shared": {
+      "grid": [
+        -19.73537,
+        -26.86635,
+        -12.76372
+      ],
+      "mixed": [
+        -44.49927,
+        -54.41151,
+        -34.91101
+      ],
+      "price": [
+        -0.29764,
+        -0.41863,
+        -0.18792
+      ],
+      "all": [
+        -39.22341,
+        -50.00521,
+        -29.84497
+      ],
+      "top3": [
+        -26.89092,
+        -33.64838,
+        -20.7151
+      ]
+    },
+    "flat_joint-aux": {
+      "grid": [
+        -10.12384,
+        -15.51942,
+        -5.3824
+      ],
+      "mixed": [
+        -28.11204,
+        -36.5298,
+        -20.98993
+      ],
+      "price": [
+        -0.29105,
+        -0.41304,
+        -0.18276
+      ],
+      "all": [
+        -24.28118,
+        -32.13065,
+        -16.74422
+      ],
+      "top3": [
+        -14.86507,
+        -18.98513,
+        -10.82679
+      ]
+    },
+    "flat_detached-shared": {
+      "grid": [
+        -13.28714,
+        -19.68894,
+        -7.41225
+      ],
+      "mixed": [
+        -21.60336,
+        -30.85807,
+        -13.45641
+      ],
+      "price": [
+        -0.2279,
+        -0.3172,
+        -0.14388
+      ],
+      "all": [
+        -27.56069,
+        -37.16697,
+        -19.25943
+      ],
+      "top3": [
+        -16.29947,
+        -22.00791,
+        -10.98424
+      ]
+    },
+    "flat_joint-trees": {
+      "grid": [
+        -13.9266,
+        -20.93821,
+        -7.15289
+      ],
+      "mixed": [
+        -33.27846,
+        -44.77995,
+        -22.40814
+      ],
+      "price": [
+        -0.06611,
+        -0.18089,
+        0.04038
+      ],
+      "all": [
+        -15.23543,
+        -24.04062,
+        -6.93733
+      ],
+      "top3": [
+        -24.15813,
+        -31.90858,
+        -16.8056
+      ]
+    },
+    "flat_joint-interaction": {
+      "grid": [
+        -2.44401,
+        -7.47628,
+        2.12613
+      ],
+      "mixed": [
+        6.1111,
+        0.13944,
+        12.50754
+      ],
+      "price": [
+        0.10356,
+        0.00823,
+        0.21414
+      ],
+      "all": [
+        0.04336,
+        -7.16933,
+        6.7666
+      ],
+      "top3": [
+        1.30147,
+        -2.08917,
+        4.46507
+      ]
+    },
+    "flat_joint-flat_joint": {
+      "grid": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mixed": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "price": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "all": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "top3": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "combined_joint-shared": {
+      "grid": [
+        -20.26736,
+        -27.04359,
+        -13.67641
+      ],
+      "mixed": [
+        -63.20716,
+        -73.72141,
+        -53.24638
+      ],
+      "price": [
+        -0.29215,
+        -0.42518,
+        -0.16388
+      ],
+      "all": [
+        -60.57878,
+        -70.5895,
+        -51.2313
+      ],
+      "top3": [
+        -31.73035,
+        -39.27727,
+        -24.75893
+      ]
+    },
+    "combined_joint-aux": {
+      "grid": [
+        -6.84151,
+        -10.95384,
+        -3.07386
+      ],
+      "mixed": [
+        -32.71083,
+        -40.64231,
+        -25.16057
+      ],
+      "price": [
+        -0.28254,
+        -0.41358,
+        -0.15698
+      ],
+      "all": [
+        -38.01114,
+        -46.52456,
+        -29.97745
+      ],
+      "top3": [
+        -17.0456,
+        -21.1783,
+        -12.84892
+      ]
+    },
+    "combined_detached-shared": {
+      "grid": [
+        -15.20902,
+        -21.05541,
+        -9.86582
+      ],
+      "mixed": [
+        -32.25464,
+        -41.51762,
+        -23.23513
+      ],
+      "price": [
+        -0.31552,
+        -0.45352,
+        -0.18558
+      ],
+      "all": [
+        -44.16476,
+        -54.48073,
+        -34.2221
+      ],
+      "top3": [
+        -23.37252,
+        -30.72321,
+        -16.57959
+      ]
+    },
+    "combined_joint-trees": {
+      "grid": [
+        -16.61534,
+        -23.16729,
+        -10.15949
+      ],
+      "mixed": [
+        -35.98855,
+        -47.57373,
+        -25.0372
+      ],
+      "price": [
+        -0.06655,
+        -0.17275,
+        0.03771
+      ],
+      "all": [
+        -19.5438,
+        -27.90844,
+        -11.86809
+      ],
+      "top3": [
+        -24.28969,
+        -32.51717,
+        -16.28625
+      ]
+    },
+    "combined_joint-interaction": {
+      "grid": [
+        -5.13274,
+        -10.14883,
+        -0.8281
+      ],
+      "mixed": [
+        3.401,
+        -2.44426,
+        9.12493
+      ],
+      "price": [
+        0.10312,
+        0.01896,
+        0.19626
+      ],
+      "all": [
+        -4.26501,
+        -11.3333,
+        2.50831
+      ],
+      "top3": [
+        1.16991,
+        -1.85454,
+        3.74379
+      ]
+    },
+    "combined_joint-flat_joint": {
+      "grid": [
+        -2.68874,
+        -5.62266,
+        -0.13153
+      ],
+      "mixed": [
+        -2.7101,
+        -7.43898,
+        1.5387
+      ],
+      "price": [
+        -0.00044,
+        -0.07561,
+        0.0698
+      ],
+      "all": [
+        -4.30837,
+        -8.68024,
+        -0.34126
+      ],
+      "top3": [
+        -0.13156,
+        -2.69041,
+        2.30923
+      ]
+    }
+  }
+}

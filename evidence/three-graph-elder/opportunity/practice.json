@@ -1,0 +1,5301 @@
+{
+  "worlds": 32,
+  "openings": 384,
+  "proposals": 27648,
+  "distinct": 23100,
+  "groups": {
+    "all": {
+      "openings": 384,
+      "decisive": 1058,
+      "later": 798,
+      "mixed_orders": 627,
+      "available": 1058,
+      "random_hit": 0.195101,
+      "random_later": 0.203913,
+      "random_irregular": 0.455502,
+      "random_food": 125.722315,
+      "random_count": 1.418186,
+      "no_trade": [
+        4.842772,
+        1.25989,
+        0.157206
+      ],
+      "native_hit": 0.665406,
+      "native_later": 0.740602,
+      "native_count": 1.940104,
+      "max_count": 1.955729,
+      "native_food": 432.515005,
+      "max_food": 526.7792,
+      "positive_cost": 673,
+      "mean_cost": 55.392222,
+      "outcomes": {
+        "mean": {
+          "food": 138.066239,
+          "count": 0.575521,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.041775,
+          "price_1.5": 0.157206
+        },
+        "nearest": {
+          "food": 70.286538,
+          "count": 0.489583,
+          "price_0.25": 0.467194,
+          "price_0.75": 1.267489,
+          "price_1.5": 0.157206
+        },
+        "ridge": {
+          "food": 79.811772,
+          "count": 0.479167,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.326792,
+          "price_1.5": 0.001231
+        },
+        "interaction": {
+          "food": 75.694905,
+          "count": 0.497396,
+          "price_0.25": 0.799002,
+          "price_0.75": 1.827827,
+          "price_1.5": 0.181905
+        },
+        "trees": {
+          "food": 76.291208,
+          "count": 0.348958,
+          "price_0.25": 0.857464,
+          "price_0.75": 0.958072,
+          "price_1.5": 0.158196
+        },
+        "linked_ridge": {
+          "food": 82.469212,
+          "count": 0.382812,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.326792,
+          "price_1.5": 0.001231
+        },
+        "graph_plain_shared": {
+          "food": 77.162617,
+          "count": 0.449219,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.408572,
+          "price_1.5": 0.157206
+        },
+        "graph_plain": {
+          "food": 48.617086,
+          "count": 0.446615,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.021957,
+          "price_1.5": 0.157206
+        },
+        "flat_plain_shared": {
+          "food": 69.914589,
+          "count": 0.371094,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.613798,
+          "price_1.5": 0.157567
+        },
+        "flat_plain": {
+          "food": 34.15144,
+          "count": 0.380208,
+          "price_0.25": 0.430429,
+          "price_0.75": 1.465784,
+          "price_1.5": 0.156679
+        },
+        "combined_plain_shared": {
+          "food": 79.921733,
+          "count": 0.398438,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.58214,
+          "price_1.5": 0.157052
+        },
+        "combined_plain": {
+          "food": 39.822459,
+          "count": 0.378906,
+          "price_0.25": 0.434316,
+          "price_0.75": 1.004639,
+          "price_1.5": 0.157128
+        },
+        "graph_distance_shared": {
+          "food": 76.837433,
+          "count": 0.434896,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.486027,
+          "price_1.5": 0.157206
+        },
+        "graph_distance": {
+          "food": 41.039878,
+          "count": 0.411458,
+          "price_0.25": 0.42863,
+          "price_0.75": 0.927675,
+          "price_1.5": 0.157206
+        },
+        "flat_distance_shared": {
+          "food": 60.431101,
+          "count": 0.391927,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.899882,
+          "price_1.5": 0.157368
+        },
+        "flat_distance": {
+          "food": 33.618704,
+          "count": 0.411458,
+          "price_0.25": 0.429965,
+          "price_0.75": 1.485829,
+          "price_1.5": 0.155808
+        },
+        "combined_distance_shared": {
+          "food": 79.05372,
+          "count": 0.445312,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.446606,
+          "price_1.5": 0.157694
+        },
+        "combined_distance": {
+          "food": 46.989154,
+          "count": 0.415365,
+          "price_0.25": 0.428827,
+          "price_0.75": 1.164137,
+          "price_1.5": 0.163679
+        },
+        "graph_linked_shared": {
+          "food": 72.36133,
+          "count": 0.352865,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.357604,
+          "price_1.5": 0.155553
+        },
+        "graph_linked": {
+          "food": 51.537327,
+          "count": 0.351562,
+          "price_0.25": 0.42863,
+          "price_0.75": 0.980908,
+          "price_1.5": 0.157206
+        },
+        "flat_linked_shared": {
+          "food": 73.307234,
+          "count": 0.34375,
+          "price_0.25": 0.428835,
+          "price_0.75": 1.808135,
+          "price_1.5": 0.157706
+        },
+        "flat_linked": {
+          "food": 42.495995,
+          "count": 0.339844,
+          "price_0.25": 0.43804,
+          "price_0.75": 1.4234,
+          "price_1.5": 0.154516
+        },
+        "combined_linked_shared": {
+          "food": 59.94911,
+          "count": 0.335938,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.615623,
+          "price_1.5": 0.157206
+        },
+        "combined_linked": {
+          "food": 46.073659,
+          "count": 0.358073,
+          "price_0.25": 0.428971,
+          "price_0.75": 1.110989,
+          "price_1.5": 0.157206
+        }
+      },
+      "learning": {
+        "mean": {
+          "hit": 0.515123,
+          "via_practice": 0.50189,
+          "final": 0.452381,
+          "irregular": 0.515152,
+          "centered_mae": 0.204922
+        },
+        "nearest": {
+          "hit": 0.827977,
+          "via_practice": 0.814745,
+          "final": 0.749373,
+          "irregular": 0.559809,
+          "centered_mae": 0.149848
+        },
+        "ridge": {
+          "hit": 0.891304,
+          "via_practice": 0.897921,
+          "final": 0.868421,
+          "irregular": 0.811802,
+          "centered_mae": 0.158159
+        },
+        "interaction": {
+          "hit": 0.856333,
+          "via_practice": 0.877127,
+          "final": 0.822055,
+          "irregular": 0.77193,
+          "centered_mae": 0.161035
+        },
+        "trees": {
+          "hit": 0.876181,
+          "via_practice": 0.904537,
+          "final": 0.865915,
+          "irregular": 0.76236,
+          "centered_mae": 0.101362
+        },
+        "linked_ridge": {
+          "hit": 0.902647,
+          "via_practice": 0.918715,
+          "final": 0.883459,
+          "irregular": 0.819777,
+          "centered_mae": 0.123948
+        },
+        "graph_plain_shared": {
+          "hit": 0.896975,
+          "via_practice": 0.898866,
+          "final": 0.849624,
+          "irregular": 0.811802,
+          "centered_mae": 0.148349
+        },
+        "graph_plain": {
+          "hit": 0.901701,
+          "via_practice": 0.900284,
+          "final": 0.879073,
+          "irregular": 0.814992,
+          "centered_mae": 0.146229
+        },
+        "flat_plain_shared": {
+          "hit": 0.900756,
+          "via_practice": 0.914461,
+          "final": 0.853383,
+          "irregular": 0.823764,
+          "centered_mae": 0.115981
+        },
+        "flat_plain": {
+          "hit": 0.892722,
+          "via_practice": 0.920132,
+          "final": 0.870927,
+          "irregular": 0.819777,
+          "centered_mae": 0.114153
+        },
+        "combined_plain_shared": {
+          "hit": 0.907372,
+          "via_practice": 0.917769,
+          "final": 0.859023,
+          "irregular": 0.807815,
+          "centered_mae": 0.114897
+        },
+        "combined_plain": {
+          "hit": 0.905009,
+          "via_practice": 0.916352,
+          "final": 0.871554,
+          "irregular": 0.8126,
+          "centered_mae": 0.112933
+        },
+        "graph_distance_shared": {
+          "hit": 0.902647,
+          "via_practice": 0.900284,
+          "final": 0.840226,
+          "irregular": 0.799841,
+          "centered_mae": 0.131809
+        },
+        "graph_distance": {
+          "hit": 0.878072,
+          "via_practice": 0.901701,
+          "final": 0.857143,
+          "irregular": 0.798246,
+          "centered_mae": 0.130741
+        },
+        "flat_distance_shared": {
+          "hit": 0.897921,
+          "via_practice": 0.910681,
+          "final": 0.835213,
+          "irregular": 0.803828,
+          "centered_mae": 0.113164
+        },
+        "flat_distance": {
+          "hit": 0.888469,
+          "via_practice": 0.918242,
+          "final": 0.860276,
+          "irregular": 0.808612,
+          "centered_mae": 0.113432
+        },
+        "combined_distance_shared": {
+          "hit": 0.903119,
+          "via_practice": 0.918242,
+          "final": 0.843358,
+          "irregular": 0.807815,
+          "centered_mae": 0.113948
+        },
+        "combined_distance": {
+          "hit": 0.882798,
+          "via_practice": 0.915406,
+          "final": 0.871554,
+          "irregular": 0.796651,
+          "centered_mae": 0.1132
+        },
+        "graph_linked_shared": {
+          "hit": 0.893195,
+          "via_practice": 0.90879,
+          "final": 0.876566,
+          "irregular": 0.854864,
+          "centered_mae": 0.101806
+        },
+        "graph_linked": {
+          "hit": 0.892722,
+          "via_practice": 0.905482,
+          "final": 0.870301,
+          "irregular": 0.844498,
+          "centered_mae": 0.102459
+        },
+        "flat_linked_shared": {
+          "hit": 0.907845,
+          "via_practice": 0.922023,
+          "final": 0.875313,
+          "irregular": 0.865231,
+          "centered_mae": 0.103667
+        },
+        "flat_linked": {
+          "hit": 0.905009,
+          "via_practice": 0.924858,
+          "final": 0.870927,
+          "irregular": 0.870016,
+          "centered_mae": 0.10199
+        },
+        "combined_linked_shared": {
+          "hit": 0.901229,
+          "via_practice": 0.911626,
+          "final": 0.85213,
+          "irregular": 0.871611,
+          "centered_mae": 0.10354
+        },
+        "combined_linked": {
+          "hit": 0.902174,
+          "via_practice": 0.904064,
+          "final": 0.869048,
+          "irregular": 0.85008,
+          "centered_mae": 0.098235
+        }
+      },
+      "threshold": {
+        "mean": {
+          "rule": 0.388469,
+          "rule_cost": 70.755227,
+          "rule_error": 0.062995,
+          "direct": 0.50189,
+          "direct_cost": 75.156502,
+          "direct_error": 0.06203
+        },
+        "nearest": {
+          "rule": 0.712665,
+          "rule_cost": 124.878399,
+          "rule_error": 0.037082,
+          "direct": 0.793951,
+          "direct_cost": 128.600343,
+          "direct_error": 0.046957
+        },
+        "ridge": {
+          "rule": 0.759924,
+          "rule_cost": 114.661018,
+          "rule_error": 0.040264,
+          "direct": 0.847826,
+          "direct_cost": 110.707922,
+          "direct_error": 0.034445
+        },
+        "interaction": {
+          "rule": 0.729679,
+          "rule_cost": 101.993717,
+          "rule_error": 0.05302,
+          "direct": 0.812854,
+          "direct_cost": 110.642433,
+          "direct_error": 0.039912
+        },
+        "graph_plain_shared": {
+          "rule": 0.791588,
+          "rule_cost": 108.6762,
+          "rule_error": 0.035999,
+          "direct": 0.886578,
+          "direct_cost": 118.699624,
+          "direct_error": 0.057949
+        },
+        "flat_plain_shared": {
+          "rule": 0.810491,
+          "rule_cost": 107.569835,
+          "rule_error": 0.036251,
+          "direct": 0.875709,
+          "direct_cost": 110.650535,
+          "direct_error": 0.021959
+        },
+        "combined_plain_shared": {
+          "rule": 0.78828,
+          "rule_cost": 110.08712,
+          "rule_error": 0.04215,
+          "direct": 0.875709,
+          "direct_cost": 116.984597,
+          "direct_error": 0.021715
+        },
+        "graph_distance_shared": {
+          "rule": 0.772212,
+          "rule_cost": 101.7976,
+          "rule_error": 0.039378,
+          "direct": 0.878072,
+          "direct_cost": 110.258271,
+          "direct_error": 0.025527
+        },
+        "flat_distance_shared": {
+          "rule": 0.787335,
+          "rule_cost": 102.524996,
+          "rule_error": 0.035931,
+          "direct": 0.869093,
+          "direct_cost": 110.358016,
+          "direct_error": 0.020586
+        },
+        "combined_distance_shared": {
+          "rule": 0.765595,
+          "rule_cost": 106.958372,
+          "rule_error": 0.04448,
+          "direct": 0.863422,
+          "direct_cost": 116.417125,
+          "direct_error": 0.020909
+        },
+        "graph_linked_shared": {
+          "rule": 0.774102,
+          "rule_cost": 104.672515,
+          "rule_error": 0.032812,
+          "direct": 0.87949,
+          "direct_cost": 117.754224,
+          "direct_error": 0.018839
+        },
+        "flat_linked_shared": {
+          "rule": 0.80104,
+          "rule_cost": 103.369621,
+          "rule_error": 0.029642,
+          "direct": 0.876654,
+          "direct_cost": 109.660105,
+          "direct_error": 0.018365
+        },
+        "combined_linked_shared": {
+          "rule": 0.788752,
+          "rule_cost": 96.183416,
+          "rule_error": 0.029281,
+          "direct": 0.880907,
+          "direct_cost": 99.046009,
+          "direct_error": 0.018096
+        }
+      }
+    },
+    "familiar": {
+      "openings": 256,
+      "decisive": 717,
+      "later": 537,
+      "mixed_orders": 429,
+      "available": 717,
+      "random_hit": 0.192817,
+      "random_later": 0.200445,
+      "random_irregular": 0.450816,
+      "random_food": 128.60656,
+      "random_count": 1.432617,
+      "no_trade": [
+        4.852769,
+        1.260344,
+        0.155492
+      ],
+      "native_hit": 0.65272,
+      "native_later": 0.729981,
+      "native_count": 1.914062,
+      "max_count": 1.972656,
+      "native_food": 437.332642,
+      "max_food": 530.029973,
+      "positive_cost": 443,
+      "mean_cost": 57.250279,
+      "outcomes": {
+        "mean": {
+          "food": 140.0774,
+          "count": 0.589844,
+          "price_0.25": 0.428327,
+          "price_0.75": 1.038958,
+          "price_1.5": 0.155492
+        },
+        "nearest": {
+          "food": 74.495133,
+          "count": 0.496094,
+          "price_0.25": 0.452007,
+          "price_0.75": 1.207835,
+          "price_1.5": 0.155492
+        },
+        "ridge": {
+          "food": 82.893953,
+          "count": 0.476562,
+          "price_0.25": 0.428327,
+          "price_0.75": 1.318677,
+          "price_1.5": 0.001455
+        },
+        "interaction": {
+          "food": 80.045218,
+          "count": 0.503906,
+          "price_0.25": 0.801868,
+          "price_0.75": 1.829216,
+          "price_1.5": 0.180231
+        },
+        "trees": {
+          "food": 79.781489,
+          "count": 0.316406,
+          "price_0.25": 0.869096,
+          "price_0.75": 0.990381,
+          "price_1.5": 0.156977
+        },
+        "linked_ridge": {
+          "food": 84.843332,
+          "count": 0.347656,
+          "price_0.25": 0.428327,
+          "price_0.75": 1.318677,
+          "price_1.5": 0.001455
+        },
+        "graph_plain_shared": {
+          "food": 84.224886,
+          "count": 0.419922,
+          "price_0.25": 0.428327,
+          "price_0.75": 1.399365,
+          "price_1.5": 0.155492
+        },
+        "graph_plain": {
+          "food": 51.090052,
+          "count": 0.412109,
+          "price_0.25": 0.428327,
+          "price_0.75": 1.063326,
+          "price_1.5": 0.155492
+        },
+        "flat_plain_shared": {
+          "food": 70.914309,
+          "count": 0.353516,
+          "price_0.25": 0.428327,
+          "price_0.75": 1.610949,
+          "price_1.5": 0.155726
+        },
+        "flat_plain": {
+          "food": 37.028839,
+          "count": 0.332031,
+          "price_0.25": 0.430996,
+          "price_0.75": 1.467471,
+          "price_1.5": 0.155492
+        },
+        "combined_plain_shared": {
+          "food": 82.530182,
+          "count": 0.371094,
+          "price_0.25": 0.428327,
+          "price_0.75": 1.589473,
+          "price_1.5": 0.155885
+        },
+        "combined_plain": {
+          "food": 45.544575,
+          "count": 0.357422,
+          "price_0.25": 0.43059,
+          "price_0.75": 1.011949,
+          "price_1.5": 0.154888
+        },
+        "graph_distance_shared": {
+          "food": 81.498105,
+          "count": 0.390625,
+          "price_0.25": 0.428327,
+          "price_0.75": 1.476401,
+          "price_1.5": 0.155492
+        },
+        "graph_distance": {
+          "food": 43.089173,
+          "count": 0.367188,
+          "price_0.25": 0.428327,
+          "price_0.75": 0.938976,
+          "price_1.5": 0.155492
+        },
+        "flat_distance_shared": {
+          "food": 66.331431,
+          "count": 0.347656,
+          "price_0.25": 0.428327,
+          "price_0.75": 1.905974,
+          "price_1.5": 0.155741
+        },
+        "flat_distance": {
+          "food": 39.232506,
+          "count": 0.355469,
+          "price_0.25": 0.430116,
+          "price_0.75": 1.473216,
+          "price_1.5": 0.154186
+        },
+        "combined_distance_shared": {
+          "food": 81.080802,
+          "count": 0.392578,
+          "price_0.25": 0.428327,
+          "price_0.75": 1.443671,
+          "price_1.5": 0.15607
+        },
+        "combined_distance": {
+          "food": 52.10991,
+          "count": 0.345703,
+          "price_0.25": 0.428451,
+          "price_0.75": 1.152102,
+          "price_1.5": 0.161605
+        },
+        "graph_linked_shared": {
+          "food": 74.680693,
+          "count": 0.316406,
+          "price_0.25": 0.428327,
+          "price_0.75": 1.341268,
+          "price_1.5": 0.155492
+        },
+        "graph_linked": {
+          "food": 56.387361,
+          "count": 0.304688,
+          "price_0.25": 0.428327,
+          "price_0.75": 0.979617,
+          "price_1.5": 0.155492
+        },
+        "flat_linked_shared": {
+          "food": 79.516675,
+          "count": 0.308594,
+          "price_0.25": 0.428635,
+          "price_0.75": 1.81745,
+          "price_1.5": 0.156242
+        },
+        "flat_linked": {
+          "food": 47.768714,
+          "count": 0.328125,
+          "price_0.25": 0.437021,
+          "price_0.75": 1.408752,
+          "price_1.5": 0.15325
+        },
+        "combined_linked_shared": {
+          "food": 67.49532,
+          "count": 0.289062,
+          "price_0.25": 0.428327,
+          "price_0.75": 1.615419,
+          "price_1.5": 0.155492
+        },
+        "combined_linked": {
+          "food": 51.906364,
+          "count": 0.310547,
+          "price_0.25": 0.428589,
+          "price_0.75": 1.104642,
+          "price_1.5": 0.155492
+        }
+      },
+      "learning": {
+        "mean": {
+          "hit": 0.514644,
+          "via_practice": 0.495119,
+          "final": 0.445065,
+          "irregular": 0.515152,
+          "centered_mae": 0.203044
+        },
+        "nearest": {
+          "hit": 0.825662,
+          "via_practice": 0.8159,
+          "final": 0.748603,
+          "irregular": 0.543124,
+          "centered_mae": 0.147014
+        },
+        "ridge": {
+          "hit": 0.880056,
+          "via_practice": 0.887029,
+          "final": 0.869646,
+          "irregular": 0.822844,
+          "centered_mae": 0.155994
+        },
+        "interaction": {
+          "hit": 0.845188,
+          "via_practice": 0.870293,
+          "final": 0.815642,
+          "irregular": 0.771562,
+          "centered_mae": 0.159501
+        },
+        "trees": {
+          "hit": 0.864714,
+          "via_practice": 0.898187,
+          "final": 0.852886,
+          "irregular": 0.757576,
+          "centered_mae": 0.096916
+        },
+        "linked_ridge": {
+          "hit": 0.900976,
+          "via_practice": 0.909344,
+          "final": 0.878957,
+          "irregular": 0.825175,
+          "centered_mae": 0.123337
+        },
+        "graph_plain_shared": {
+          "hit": 0.885635,
+          "via_practice": 0.892608,
+          "final": 0.849162,
+          "irregular": 0.806527,
+          "centered_mae": 0.143905
+        },
+        "graph_plain": {
+          "hit": 0.891911,
+          "via_practice": 0.895397,
+          "final": 0.878957,
+          "irregular": 0.819347,
+          "centered_mae": 0.140493
+        },
+        "flat_plain_shared": {
+          "hit": 0.892608,
+          "via_practice": 0.914923,
+          "final": 0.851024,
+          "irregular": 0.828671,
+          "centered_mae": 0.110861
+        },
+        "flat_plain": {
+          "hit": 0.891213,
+          "via_practice": 0.917015,
+          "final": 0.864991,
+          "irregular": 0.82634,
+          "centered_mae": 0.109474
+        },
+        "combined_plain_shared": {
+          "hit": 0.898884,
+          "via_practice": 0.911437,
+          "final": 0.858473,
+          "irregular": 0.810023,
+          "centered_mae": 0.110594
+        },
+        "combined_plain": {
+          "hit": 0.896792,
+          "via_practice": 0.910739,
+          "final": 0.866853,
+          "irregular": 0.808858,
+          "centered_mae": 0.108537
+        },
+        "graph_distance_shared": {
+          "hit": 0.889819,
+          "via_practice": 0.891911,
+          "final": 0.835196,
+          "irregular": 0.79021,
+          "centered_mae": 0.128222
+        },
+        "graph_distance": {
+          "hit": 0.891911,
+          "via_practice": 0.903068,
+          "final": 0.860335,
+          "irregular": 0.799534,
+          "centered_mae": 0.125918
+        },
+        "flat_distance_shared": {
+          "hit": 0.902371,
+          "via_practice": 0.91841,
+          "final": 0.851024,
+          "irregular": 0.81352,
+          "centered_mae": 0.108715
+        },
+        "flat_distance": {
+          "hit": 0.8947,
+          "via_practice": 0.921199,
+          "final": 0.862197,
+          "irregular": 0.822844,
+          "centered_mae": 0.108769
+        },
+        "combined_distance_shared": {
+          "hit": 0.898187,
+          "via_practice": 0.91841,
+          "final": 0.846369,
+          "irregular": 0.81352,
+          "centered_mae": 0.109504
+        },
+        "combined_distance": {
+          "hit": 0.88424,
+          "via_practice": 0.917015,
+          "final": 0.873371,
+          "irregular": 0.824009,
+          "centered_mae": 0.108501
+        },
+        "graph_linked_shared": {
+          "hit": 0.878661,
+          "via_practice": 0.8947,
+          "final": 0.857542,
+          "irregular": 0.853147,
+          "centered_mae": 0.101508
+        },
+        "graph_linked": {
+          "hit": 0.879358,
+          "via_practice": 0.8947,
+          "final": 0.853818,
+          "irregular": 0.841492,
+          "centered_mae": 0.102254
+        },
+        "flat_linked_shared": {
+          "hit": 0.891213,
+          "via_practice": 0.907252,
+          "final": 0.86406,
+          "irregular": 0.850816,
+          "centered_mae": 0.102094
+        },
+        "flat_linked": {
+          "hit": 0.888424,
+          "via_practice": 0.912134,
+          "final": 0.858473,
+          "irregular": 0.86014,
+          "centered_mae": 0.099895
+        },
+        "combined_linked_shared": {
+          "hit": 0.8947,
+          "via_practice": 0.904463,
+          "final": 0.841713,
+          "irregular": 0.878788,
+          "centered_mae": 0.102719
+        },
+        "combined_linked": {
+          "hit": 0.891213,
+          "via_practice": 0.893305,
+          "final": 0.86406,
+          "irregular": 0.847319,
+          "centered_mae": 0.096854
+        }
+      },
+      "threshold": {
+        "mean": {
+          "rule": 0.375174,
+          "rule_cost": 74.354071,
+          "rule_error": 0.065091,
+          "direct": 0.495119,
+          "direct_cost": 77.861402,
+          "direct_error": 0.063074
+        },
+        "nearest": {
+          "rule": 0.707113,
+          "rule_cost": 126.436385,
+          "rule_error": 0.035999,
+          "direct": 0.786611,
+          "direct_cost": 130.703447,
+          "direct_error": 0.046722
+        },
+        "ridge": {
+          "rule": 0.757322,
+          "rule_cost": 118.267488,
+          "rule_error": 0.039471,
+          "direct": 0.835425,
+          "direct_cost": 109.934482,
+          "direct_error": 0.034901
+        },
+        "interaction": {
+          "rule": 0.718271,
+          "rule_cost": 107.990439,
+          "rule_error": 0.051139,
+          "direct": 0.806137,
+          "direct_cost": 115.34437,
+          "direct_error": 0.039956
+        },
+        "graph_plain_shared": {
+          "rule": 0.77894,
+          "rule_cost": 115.531968,
+          "rule_error": 0.035635,
+          "direct": 0.877266,
+          "direct_cost": 122.67779,
+          "direct_error": 0.059072
+        },
+        "flat_plain_shared": {
+          "rule": 0.801953,
+          "rule_cost": 108.558314,
+          "rule_error": 0.036548,
+          "direct": 0.866806,
+          "direct_cost": 108.481907,
+          "direct_error": 0.021427
+        },
+        "combined_plain_shared": {
+          "rule": 0.782427,
+          "rule_cost": 113.013926,
+          "rule_error": 0.042682,
+          "direct": 0.864714,
+          "direct_cost": 114.472421,
+          "direct_error": 0.021746
+        },
+        "graph_distance_shared": {
+          "rule": 0.755927,
+          "rule_cost": 107.763346,
+          "rule_error": 0.038845,
+          "direct": 0.861925,
+          "direct_cost": 115.322468,
+          "direct_error": 0.024848
+        },
+        "flat_distance_shared": {
+          "rule": 0.797071,
+          "rule_cost": 110.177357,
+          "rule_error": 0.036324,
+          "direct": 0.859833,
+          "direct_cost": 113.333393,
+          "direct_error": 0.019933
+        },
+        "combined_distance_shared": {
+          "rule": 0.75802,
+          "rule_cost": 112.304851,
+          "rule_error": 0.044986,
+          "direct": 0.854951,
+          "direct_cost": 116.725994,
+          "direct_error": 0.020489
+        },
+        "graph_linked_shared": {
+          "rule": 0.781729,
+          "rule_cost": 108.871516,
+          "rule_error": 0.031869,
+          "direct": 0.868201,
+          "direct_cost": 120.552447,
+          "direct_error": 0.019314
+        },
+        "flat_linked_shared": {
+          "rule": 0.791492,
+          "rule_cost": 109.988651,
+          "rule_error": 0.030707,
+          "direct": 0.857043,
+          "direct_cost": 111.831437,
+          "direct_error": 0.01828
+        },
+        "combined_linked_shared": {
+          "rule": 0.780335,
+          "rule_cost": 103.065513,
+          "rule_error": 0.029833,
+          "direct": 0.869596,
+          "direct_cost": 103.082855,
+          "direct_error": 0.018344
+        }
+      }
+    },
+    "mixed": {
+      "openings": 128,
+      "decisive": 341,
+      "later": 261,
+      "mixed_orders": 198,
+      "available": 341,
+      "random_hit": 0.199902,
+      "random_later": 0.211047,
+      "random_irregular": 0.465657,
+      "random_food": 119.953827,
+      "random_count": 1.389323,
+      "no_trade": [
+        4.822778,
+        1.258983,
+        0.160633
+      ],
+      "native_hit": 0.692082,
+      "native_later": 0.762452,
+      "native_count": 1.992188,
+      "max_count": 1.921875,
+      "native_food": 422.879729,
+      "max_food": 520.277656,
+      "positive_cost": 230,
+      "mean_cost": 51.485397,
+      "outcomes": {
+        "mean": {
+          "food": 134.043918,
+          "count": 0.546875,
+          "price_0.25": 0.429236,
+          "price_0.75": 1.04741,
+          "price_1.5": 0.160633
+        },
+        "nearest": {
+          "food": 61.869348,
+          "count": 0.476562,
+          "price_0.25": 0.497568,
+          "price_0.75": 1.386799,
+          "price_1.5": 0.160633
+        },
+        "ridge": {
+          "food": 73.647409,
+          "count": 0.484375,
+          "price_0.25": 0.429236,
+          "price_0.75": 1.343022,
+          "price_1.5": 0.000783
+        },
+        "interaction": {
+          "food": 66.99428,
+          "count": 0.484375,
+          "price_0.25": 0.793269,
+          "price_0.75": 1.825049,
+          "price_1.5": 0.185252
+        },
+        "trees": {
+          "food": 69.310646,
+          "count": 0.414062,
+          "price_0.25": 0.834199,
+          "price_0.75": 0.893453,
+          "price_1.5": 0.160633
+        },
+        "linked_ridge": {
+          "food": 77.72097,
+          "count": 0.453125,
+          "price_0.25": 0.429236,
+          "price_0.75": 1.343022,
+          "price_1.5": 0.000783
+        },
+        "graph_plain_shared": {
+          "food": 63.03808,
+          "count": 0.507812,
+          "price_0.25": 0.429236,
+          "price_0.75": 1.426986,
+          "price_1.5": 0.160633
+        },
+        "graph_plain": {
+          "food": 43.671154,
+          "count": 0.515625,
+          "price_0.25": 0.429236,
+          "price_0.75": 0.939219,
+          "price_1.5": 0.160633
+        },
+        "flat_plain_shared": {
+          "food": 67.915148,
+          "count": 0.40625,
+          "price_0.25": 0.429236,
+          "price_0.75": 1.619496,
+          "price_1.5": 0.161249
+        },
+        "flat_plain": {
+          "food": 28.396644,
+          "count": 0.476562,
+          "price_0.25": 0.429293,
+          "price_0.75": 1.46241,
+          "price_1.5": 0.159053
+        },
+        "combined_plain_shared": {
+          "food": 74.704836,
+          "count": 0.453125,
+          "price_0.25": 0.429236,
+          "price_0.75": 1.567475,
+          "price_1.5": 0.159385
+        },
+        "combined_plain": {
+          "food": 28.378228,
+          "count": 0.421875,
+          "price_0.25": 0.441767,
+          "price_0.75": 0.99002,
+          "price_1.5": 0.161607
+        },
+        "graph_distance_shared": {
+          "food": 67.51609,
+          "count": 0.523438,
+          "price_0.25": 0.429236,
+          "price_0.75": 1.505279,
+          "price_1.5": 0.160633
+        },
+        "graph_distance": {
+          "food": 36.941286,
+          "count": 0.5,
+          "price_0.25": 0.429236,
+          "price_0.75": 0.905074,
+          "price_1.5": 0.160633
+        },
+        "flat_distance_shared": {
+          "food": 48.63044,
+          "count": 0.480469,
+          "price_0.25": 0.429236,
+          "price_0.75": 1.887699,
+          "price_1.5": 0.160622
+        },
+        "flat_distance": {
+          "food": 22.391099,
+          "count": 0.523438,
+          "price_0.25": 0.429665,
+          "price_0.75": 1.511054,
+          "price_1.5": 0.159053
+        },
+        "combined_distance_shared": {
+          "food": 74.999555,
+          "count": 0.550781,
+          "price_0.25": 0.429236,
+          "price_0.75": 1.452475,
+          "price_1.5": 0.160941
+        },
+        "combined_distance": {
+          "food": 36.747641,
+          "count": 0.554688,
+          "price_0.25": 0.429577,
+          "price_0.75": 1.188208,
+          "price_1.5": 0.167827
+        },
+        "graph_linked_shared": {
+          "food": 67.722605,
+          "count": 0.425781,
+          "price_0.25": 0.429236,
+          "price_0.75": 1.390276,
+          "price_1.5": 0.155676
+        },
+        "graph_linked": {
+          "food": 41.837259,
+          "count": 0.445312,
+          "price_0.25": 0.429236,
+          "price_0.75": 0.98349,
+          "price_1.5": 0.160633
+        },
+        "flat_linked_shared": {
+          "food": 60.888351,
+          "count": 0.414062,
+          "price_0.25": 0.429236,
+          "price_0.75": 1.789505,
+          "price_1.5": 0.160633
+        },
+        "flat_linked": {
+          "food": 31.950558,
+          "count": 0.363281,
+          "price_0.25": 0.44008,
+          "price_0.75": 1.452695,
+          "price_1.5": 0.157048
+        },
+        "combined_linked_shared": {
+          "food": 44.85669,
+          "count": 0.429688,
+          "price_0.25": 0.429236,
+          "price_0.75": 1.616029,
+          "price_1.5": 0.160633
+        },
+        "combined_linked": {
+          "food": 34.408247,
+          "count": 0.453125,
+          "price_0.25": 0.429735,
+          "price_0.75": 1.123684,
+          "price_1.5": 0.160633
+        }
+      },
+      "learning": {
+        "mean": {
+          "hit": 0.516129,
+          "via_practice": 0.516129,
+          "final": 0.467433,
+          "irregular": 0.515152,
+          "centered_mae": 0.20887
+        },
+        "nearest": {
+          "hit": 0.832845,
+          "via_practice": 0.812317,
+          "final": 0.750958,
+          "irregular": 0.59596,
+          "centered_mae": 0.155808
+        },
+        "ridge": {
+          "hit": 0.914956,
+          "via_practice": 0.920821,
+          "final": 0.8659,
+          "irregular": 0.787879,
+          "centered_mae": 0.162712
+        },
+        "interaction": {
+          "hit": 0.879765,
+          "via_practice": 0.891496,
+          "final": 0.835249,
+          "irregular": 0.772727,
+          "centered_mae": 0.164259
+        },
+        "trees": {
+          "hit": 0.900293,
+          "via_practice": 0.917889,
+          "final": 0.89272,
+          "irregular": 0.772727,
+          "centered_mae": 0.11071
+        },
+        "linked_ridge": {
+          "hit": 0.906158,
+          "via_practice": 0.938416,
+          "final": 0.89272,
+          "irregular": 0.808081,
+          "centered_mae": 0.125233
+        },
+        "graph_plain_shared": {
+          "hit": 0.920821,
+          "via_practice": 0.912023,
+          "final": 0.850575,
+          "irregular": 0.823232,
+          "centered_mae": 0.157693
+        },
+        "graph_plain": {
+          "hit": 0.922287,
+          "via_practice": 0.910557,
+          "final": 0.87931,
+          "irregular": 0.805556,
+          "centered_mae": 0.15829
+        },
+        "flat_plain_shared": {
+          "hit": 0.917889,
+          "via_practice": 0.91349,
+          "final": 0.858238,
+          "irregular": 0.813131,
+          "centered_mae": 0.126747
+        },
+        "flat_plain": {
+          "hit": 0.895894,
+          "via_practice": 0.926686,
+          "final": 0.883142,
+          "irregular": 0.805556,
+          "centered_mae": 0.12399
+        },
+        "combined_plain_shared": {
+          "hit": 0.92522,
+          "via_practice": 0.931085,
+          "final": 0.860153,
+          "irregular": 0.80303,
+          "centered_mae": 0.123944
+        },
+        "combined_plain": {
+          "hit": 0.922287,
+          "via_practice": 0.928152,
+          "final": 0.881226,
+          "irregular": 0.820707,
+          "centered_mae": 0.122177
+        },
+        "graph_distance_shared": {
+          "hit": 0.929619,
+          "via_practice": 0.917889,
+          "final": 0.850575,
+          "irregular": 0.820707,
+          "centered_mae": 0.139353
+        },
+        "graph_distance": {
+          "hit": 0.848974,
+          "via_practice": 0.898827,
+          "final": 0.850575,
+          "irregular": 0.795455,
+          "centered_mae": 0.140883
+        },
+        "flat_distance_shared": {
+          "hit": 0.888563,
+          "via_practice": 0.894428,
+          "final": 0.802682,
+          "irregular": 0.782828,
+          "centered_mae": 0.122519
+        },
+        "flat_distance": {
+          "hit": 0.875367,
+          "via_practice": 0.912023,
+          "final": 0.856322,
+          "irregular": 0.777778,
+          "centered_mae": 0.123237
+        },
+        "combined_distance_shared": {
+          "hit": 0.91349,
+          "via_practice": 0.917889,
+          "final": 0.837165,
+          "irregular": 0.795455,
+          "centered_mae": 0.123293
+        },
+        "combined_distance": {
+          "hit": 0.879765,
+          "via_practice": 0.912023,
+          "final": 0.867816,
+          "irregular": 0.737374,
+          "centered_mae": 0.123079
+        },
+        "graph_linked_shared": {
+          "hit": 0.923754,
+          "via_practice": 0.938416,
+          "final": 0.915709,
+          "irregular": 0.858586,
+          "centered_mae": 0.102433
+        },
+        "graph_linked": {
+          "hit": 0.920821,
+          "via_practice": 0.928152,
+          "final": 0.904215,
+          "irregular": 0.85101,
+          "centered_mae": 0.102888
+        },
+        "flat_linked_shared": {
+          "hit": 0.942815,
+          "via_practice": 0.953079,
+          "final": 0.898467,
+          "irregular": 0.896465,
+          "centered_mae": 0.106974
+        },
+        "flat_linked": {
+          "hit": 0.939883,
+          "via_practice": 0.951613,
+          "final": 0.896552,
+          "irregular": 0.891414,
+          "centered_mae": 0.106394
+        },
+        "combined_linked_shared": {
+          "hit": 0.914956,
+          "via_practice": 0.926686,
+          "final": 0.873563,
+          "irregular": 0.856061,
+          "centered_mae": 0.105268
+        },
+        "combined_linked": {
+          "hit": 0.92522,
+          "via_practice": 0.926686,
+          "final": 0.87931,
+          "irregular": 0.856061,
+          "centered_mae": 0.10114
+        }
+      },
+      "threshold": {
+        "mean": {
+          "rule": 0.416422,
+          "rule_cost": 63.937699,
+          "rule_error": 0.058966,
+          "direct": 0.516129,
+          "direct_cost": 69.700595,
+          "direct_error": 0.060022
+        },
+        "nearest": {
+          "rule": 0.72434,
+          "rule_cost": 121.680426,
+          "rule_error": 0.039164,
+          "direct": 0.809384,
+          "direct_cost": 124.302695,
+          "direct_error": 0.047409
+        },
+        "ridge": {
+          "rule": 0.765396,
+          "rule_cost": 107.157901,
+          "rule_error": 0.041789,
+          "direct": 0.8739,
+          "direct_cost": 112.262587,
+          "direct_error": 0.033569
+        },
+        "interaction": {
+          "rule": 0.753666,
+          "rule_cost": 89.976938,
+          "rule_error": 0.056635,
+          "direct": 0.826979,
+          "direct_cost": 101.00513,
+          "direct_error": 0.039826
+        },
+        "graph_plain_shared": {
+          "rule": 0.818182,
+          "rule_cost": 94.952377,
+          "rule_error": 0.036698,
+          "direct": 0.906158,
+          "direct_cost": 110.601674,
+          "direct_error": 0.055789
+        },
+        "flat_plain_shared": {
+          "rule": 0.828446,
+          "rule_cost": 105.557887,
+          "rule_error": 0.035679,
+          "direct": 0.894428,
+          "direct_cost": 115.06956,
+          "direct_error": 0.02298
+        },
+        "combined_plain_shared": {
+          "rule": 0.800587,
+          "rule_cost": 104.072694,
+          "rule_error": 0.041127,
+          "direct": 0.898827,
+          "direct_cost": 122.066322,
+          "direct_error": 0.021655
+        },
+        "graph_distance_shared": {
+          "rule": 0.806452,
+          "rule_cost": 90.039657,
+          "rule_error": 0.040403,
+          "direct": 0.912023,
+          "direct_cost": 100.195009,
+          "direct_error": 0.026833
+        },
+        "flat_distance_shared": {
+          "rule": 0.766862,
+          "rule_cost": 85.801002,
+          "rule_error": 0.035176,
+          "direct": 0.888563,
+          "direct_cost": 104.304155,
+          "direct_error": 0.021839
+        },
+        "combined_distance_shared": {
+          "rule": 0.781525,
+          "rule_cost": 96.054766,
+          "rule_error": 0.043507,
+          "direct": 0.881232,
+          "direct_cost": 115.787052,
+          "direct_error": 0.021717
+        },
+        "graph_linked_shared": {
+          "rule": 0.758065,
+          "rule_cost": 95.567911,
+          "rule_error": 0.034624,
+          "direct": 0.903226,
+          "direct_cost": 112.098725,
+          "direct_error": 0.017926
+        },
+        "flat_linked_shared": {
+          "rule": 0.821114,
+          "rule_cost": 89.954266,
+          "rule_error": 0.027594,
+          "direct": 0.917889,
+          "direct_cost": 105.397218,
+          "direct_error": 0.018527
+        },
+        "combined_linked_shared": {
+          "rule": 0.806452,
+          "rule_cost": 82.181476,
+          "rule_error": 0.028219,
+          "direct": 0.904692,
+          "direct_cost": 90.887261,
+          "direct_error": 0.017619
+        }
+      }
+    },
+    "near": {
+      "openings": 192,
+      "decisive": 859,
+      "later": 599,
+      "mixed_orders": 482,
+      "available": 859,
+      "random_hit": 0.213815,
+      "random_later": 0.226396,
+      "random_irregular": 0.46473,
+      "random_food": 129.844542,
+      "random_count": 2.184028,
+      "no_trade": [
+        4.842772,
+        1.25989,
+        0.157206
+      ],
+      "native_hit": 0.694994,
+      "native_later": 0.811352,
+      "native_count": 3.239583,
+      "max_count": 3.140625,
+      "native_food": 445.612564,
+      "max_food": 532.548527,
+      "positive_cost": 544,
+      "mean_cost": 52.981593,
+      "outcomes": {
+        "mean": {
+          "food": 141.307784,
+          "count": 0.838542,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.041775,
+          "price_1.5": 0.157206
+        },
+        "nearest": {
+          "food": 71.531665,
+          "count": 0.645833,
+          "price_0.25": 0.456259,
+          "price_0.75": 1.280551,
+          "price_1.5": 0.157206
+        },
+        "ridge": {
+          "food": 80.831,
+          "count": 0.635417,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.326792,
+          "price_1.5": 0.001231
+        },
+        "interaction": {
+          "food": 77.163039,
+          "count": 0.635417,
+          "price_0.25": 0.799002,
+          "price_0.75": 1.827827,
+          "price_1.5": 0.181905
+        },
+        "trees": {
+          "food": 81.443927,
+          "count": 0.442708,
+          "price_0.25": 0.913429,
+          "price_0.75": 0.958135,
+          "price_1.5": 0.156574
+        },
+        "linked_ridge": {
+          "food": 84.272598,
+          "count": 0.473958,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.326792,
+          "price_1.5": 0.001231
+        },
+        "graph_plain_shared": {
+          "food": 78.217683,
+          "count": 0.533854,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.408572,
+          "price_1.5": 0.157206
+        },
+        "graph_plain": {
+          "food": 51.033122,
+          "count": 0.539062,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.021957,
+          "price_1.5": 0.157206
+        },
+        "flat_plain_shared": {
+          "food": 81.862014,
+          "count": 0.408854,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.622675,
+          "price_1.5": 0.157567
+        },
+        "flat_plain": {
+          "food": 35.521579,
+          "count": 0.416667,
+          "price_0.25": 0.432189,
+          "price_0.75": 1.470107,
+          "price_1.5": 0.156503
+        },
+        "combined_plain_shared": {
+          "food": 77.618917,
+          "count": 0.432292,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.612144,
+          "price_1.5": 0.158018
+        },
+        "combined_plain": {
+          "food": 39.449782,
+          "count": 0.440104,
+          "price_0.25": 0.440002,
+          "price_0.75": 0.990418,
+          "price_1.5": 0.156094
+        },
+        "graph_distance_shared": {
+          "food": 78.895756,
+          "count": 0.546875,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.486027,
+          "price_1.5": 0.157206
+        },
+        "graph_distance": {
+          "food": 44.285886,
+          "count": 0.5,
+          "price_0.25": 0.42863,
+          "price_0.75": 0.927675,
+          "price_1.5": 0.157206
+        },
+        "flat_distance_shared": {
+          "food": 73.507364,
+          "count": 0.463542,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.933745,
+          "price_1.5": 0.157556
+        },
+        "flat_distance": {
+          "food": 33.378751,
+          "count": 0.473958,
+          "price_0.25": 0.43045,
+          "price_0.75": 1.497345,
+          "price_1.5": 0.155448
+        },
+        "combined_distance_shared": {
+          "food": 81.887491,
+          "count": 0.53125,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.518922,
+          "price_1.5": 0.157567
+        },
+        "combined_distance": {
+          "food": 49.587405,
+          "count": 0.492188,
+          "price_0.25": 0.429023,
+          "price_0.75": 1.090315,
+          "price_1.5": 0.16129
+        },
+        "graph_linked_shared": {
+          "food": 74.326433,
+          "count": 0.416667,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.357604,
+          "price_1.5": 0.155553
+        },
+        "graph_linked": {
+          "food": 54.784899,
+          "count": 0.419271,
+          "price_0.25": 0.42863,
+          "price_0.75": 0.980908,
+          "price_1.5": 0.157206
+        },
+        "flat_linked_shared": {
+          "food": 77.983518,
+          "count": 0.421875,
+          "price_0.25": 0.42904,
+          "price_0.75": 1.786978,
+          "price_1.5": 0.157779
+        },
+        "flat_linked": {
+          "food": 42.908523,
+          "count": 0.419271,
+          "price_0.25": 0.44024,
+          "price_0.75": 1.433838,
+          "price_1.5": 0.153181
+        },
+        "combined_linked_shared": {
+          "food": 66.26957,
+          "count": 0.421875,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.585727,
+          "price_1.5": 0.157206
+        },
+        "combined_linked": {
+          "food": 49.936497,
+          "count": 0.432292,
+          "price_0.25": 0.429146,
+          "price_0.75": 1.060905,
+          "price_1.5": 0.157206
+        }
+      },
+      "learning": {
+        "mean": {
+          "hit": 0.520373,
+          "via_practice": 0.511059,
+          "final": 0.432387,
+          "irregular": 0.5,
+          "centered_mae": 0.211481
+        },
+        "nearest": {
+          "hit": 0.855646,
+          "via_practice": 0.853318,
+          "final": 0.786311,
+          "irregular": 0.616183,
+          "centered_mae": 0.148146
+        },
+        "ridge": {
+          "hit": 0.91851,
+          "via_practice": 0.91851,
+          "final": 0.883139,
+          "irregular": 0.815353,
+          "centered_mae": 0.160439
+        },
+        "interaction": {
+          "hit": 0.874272,
+          "via_practice": 0.895227,
+          "final": 0.846411,
+          "irregular": 0.773859,
+          "centered_mae": 0.162096
+        },
+        "trees": {
+          "hit": 0.922002,
+          "via_practice": 0.923166,
+          "final": 0.884808,
+          "irregular": 0.79668,
+          "centered_mae": 0.090448
+        },
+        "linked_ridge": {
+          "hit": 0.931315,
+          "via_practice": 0.931315,
+          "final": 0.911519,
+          "irregular": 0.8361,
+          "centered_mae": 0.120819
+        },
+        "graph_plain_shared": {
+          "hit": 0.915017,
+          "via_practice": 0.913853,
+          "final": 0.854758,
+          "irregular": 0.821577,
+          "centered_mae": 0.150806
+        },
+        "graph_plain": {
+          "hit": 0.923166,
+          "via_practice": 0.913853,
+          "final": 0.882304,
+          "irregular": 0.817427,
+          "centered_mae": 0.147331
+        },
+        "flat_plain_shared": {
+          "hit": 0.937136,
+          "via_practice": 0.933644,
+          "final": 0.883139,
+          "irregular": 0.862033,
+          "centered_mae": 0.109241
+        },
+        "flat_plain": {
+          "hit": 0.944121,
+          "via_practice": 0.939464,
+          "final": 0.890651,
+          "irregular": 0.872407,
+          "centered_mae": 0.105369
+        },
+        "combined_plain_shared": {
+          "hit": 0.933644,
+          "via_practice": 0.93539,
+          "final": 0.89399,
+          "irregular": 0.857884,
+          "centered_mae": 0.107162
+        },
+        "combined_plain": {
+          "hit": 0.941793,
+          "via_practice": 0.93248,
+          "final": 0.886477,
+          "irregular": 0.870332,
+          "centered_mae": 0.103581
+        },
+        "graph_distance_shared": {
+          "hit": 0.923749,
+          "via_practice": 0.92142,
+          "final": 0.853088,
+          "irregular": 0.823651,
+          "centered_mae": 0.131571
+        },
+        "graph_distance": {
+          "hit": 0.896391,
+          "via_practice": 0.916764,
+          "final": 0.860601,
+          "irregular": 0.815353,
+          "centered_mae": 0.129594
+        },
+        "flat_distance_shared": {
+          "hit": 0.929569,
+          "via_practice": 0.926077,
+          "final": 0.868114,
+          "irregular": 0.839212,
+          "centered_mae": 0.106468
+        },
+        "flat_distance": {
+          "hit": 0.941793,
+          "via_practice": 0.933644,
+          "final": 0.880634,
+          "irregular": 0.854772,
+          "centered_mae": 0.105002
+        },
+        "combined_distance_shared": {
+          "hit": 0.934226,
+          "via_practice": 0.931898,
+          "final": 0.868948,
+          "irregular": 0.855809,
+          "centered_mae": 0.107617
+        },
+        "combined_distance": {
+          "hit": 0.931315,
+          "via_practice": 0.930151,
+          "final": 0.883139,
+          "irregular": 0.848548,
+          "centered_mae": 0.105552
+        },
+        "graph_linked_shared": {
+          "hit": 0.920838,
+          "via_practice": 0.922002,
+          "final": 0.875626,
+          "irregular": 0.873444,
+          "centered_mae": 0.09746
+        },
+        "graph_linked": {
+          "hit": 0.919092,
+          "via_practice": 0.917346,
+          "final": 0.873957,
+          "irregular": 0.864108,
+          "centered_mae": 0.09795
+        },
+        "flat_linked_shared": {
+          "hit": 0.933062,
+          "via_practice": 0.937718,
+          "final": 0.892321,
+          "irregular": 0.886929,
+          "centered_mae": 0.096965
+        },
+        "flat_linked": {
+          "hit": 0.933062,
+          "via_practice": 0.9383,
+          "final": 0.876461,
+          "irregular": 0.88278,
+          "centered_mae": 0.094299
+        },
+        "combined_linked_shared": {
+          "hit": 0.929569,
+          "via_practice": 0.92142,
+          "final": 0.869783,
+          "irregular": 0.872407,
+          "centered_mae": 0.098241
+        },
+        "combined_linked": {
+          "hit": 0.927241,
+          "via_practice": 0.919092,
+          "final": 0.882304,
+          "irregular": 0.875519,
+          "centered_mae": 0.091417
+        }
+      },
+      "threshold": {
+        "mean": {
+          "rule": 0.376019,
+          "rule_cost": 65.683764,
+          "rule_error": 0.112841,
+          "direct": 0.508731,
+          "direct_cost": 70.485987,
+          "direct_error": 0.092335
+        },
+        "nearest": {
+          "rule": 0.734575,
+          "rule_cost": 112.75385,
+          "rule_error": 0.061719,
+          "direct": 0.83702,
+          "direct_cost": 124.612135,
+          "direct_error": 0.042825
+        },
+        "ridge": {
+          "rule": 0.75553,
+          "rule_cost": 100.290596,
+          "rule_error": 0.070654,
+          "direct": 0.881257,
+          "direct_cost": 102.728692,
+          "direct_error": 0.043598
+        },
+        "interaction": {
+          "rule": 0.72759,
+          "rule_cost": 95.19817,
+          "rule_error": 0.09655,
+          "direct": 0.839348,
+          "direct_cost": 104.412117,
+          "direct_error": 0.052617
+        },
+        "graph_plain_shared": {
+          "rule": 0.791036,
+          "rule_cost": 98.414701,
+          "rule_error": 0.061148,
+          "direct": 0.919674,
+          "direct_cost": 115.082654,
+          "direct_error": 0.07366
+        },
+        "flat_plain_shared": {
+          "rule": 0.811409,
+          "rule_cost": 97.807202,
+          "rule_error": 0.062273,
+          "direct": 0.908615,
+          "direct_cost": 100.979608,
+          "direct_error": 0.031254
+        },
+        "combined_plain_shared": {
+          "rule": 0.787544,
+          "rule_cost": 97.858762,
+          "rule_error": 0.073786,
+          "direct": 0.893481,
+          "direct_cost": 105.767545,
+          "direct_error": 0.029163
+        },
+        "graph_distance_shared": {
+          "rule": 0.769499,
+          "rule_cost": 91.598222,
+          "rule_error": 0.068949,
+          "direct": 0.902794,
+          "direct_cost": 102.661532,
+          "direct_error": 0.037619
+        },
+        "flat_distance_shared": {
+          "rule": 0.776484,
+          "rule_cost": 95.280967,
+          "rule_error": 0.061417,
+          "direct": 0.89057,
+          "direct_cost": 102.37921,
+          "direct_error": 0.028592
+        },
+        "combined_distance_shared": {
+          "rule": 0.750873,
+          "rule_cost": 96.321581,
+          "rule_error": 0.078597,
+          "direct": 0.892899,
+          "direct_cost": 104.655361,
+          "direct_error": 0.029314
+        },
+        "graph_linked_shared": {
+          "rule": 0.773574,
+          "rule_cost": 100.524692,
+          "rule_error": 0.056085,
+          "direct": 0.902794,
+          "direct_cost": 109.07069,
+          "direct_error": 0.028701
+        },
+        "flat_linked_shared": {
+          "rule": 0.798021,
+          "rule_cost": 96.764767,
+          "rule_error": 0.050786,
+          "direct": 0.899302,
+          "direct_cost": 100.273975,
+          "direct_error": 0.0263
+        },
+        "combined_linked_shared": {
+          "rule": 0.785215,
+          "rule_cost": 89.216268,
+          "rule_error": 0.048888,
+          "direct": 0.902212,
+          "direct_cost": 90.148603,
+          "direct_error": 0.026258
+        }
+      }
+    },
+    "far": {
+      "openings": 192,
+      "decisive": 199,
+      "later": 199,
+      "mixed_orders": 145,
+      "available": 199,
+      "random_hit": 0.114322,
+      "random_later": 0.136237,
+      "random_irregular": 0.424828,
+      "random_food": 121.600088,
+      "random_count": 0.652344,
+      "no_trade": [
+        4.842772,
+        1.25989,
+        0.157206
+      ],
+      "native_hit": 0.537688,
+      "native_later": 0.527638,
+      "native_count": 0.640625,
+      "max_count": 0.770833,
+      "native_food": 419.417445,
+      "max_food": 521.009874,
+      "positive_cost": 129,
+      "mean_cost": 65.797899,
+      "outcomes": {
+        "mean": {
+          "food": 134.824694,
+          "count": 0.3125,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.041775,
+          "price_1.5": 0.157206
+        },
+        "nearest": {
+          "food": 69.04141,
+          "count": 0.333333,
+          "price_0.25": 0.478129,
+          "price_0.75": 1.254428,
+          "price_1.5": 0.157206
+        },
+        "ridge": {
+          "food": 78.792544,
+          "count": 0.322917,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.326792,
+          "price_1.5": 0.001231
+        },
+        "interaction": {
+          "food": 74.226772,
+          "count": 0.359375,
+          "price_0.25": 0.799002,
+          "price_0.75": 1.827827,
+          "price_1.5": 0.181905
+        },
+        "trees": {
+          "food": 71.138488,
+          "count": 0.255208,
+          "price_0.25": 0.801498,
+          "price_0.75": 0.958008,
+          "price_1.5": 0.159817
+        },
+        "linked_ridge": {
+          "food": 80.665825,
+          "count": 0.291667,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.326792,
+          "price_1.5": 0.001231
+        },
+        "graph_plain_shared": {
+          "food": 76.107551,
+          "count": 0.364583,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.408572,
+          "price_1.5": 0.157206
+        },
+        "graph_plain": {
+          "food": 46.20105,
+          "count": 0.354167,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.021957,
+          "price_1.5": 0.157206
+        },
+        "flat_plain_shared": {
+          "food": 57.967163,
+          "count": 0.333333,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.604922,
+          "price_1.5": 0.157567
+        },
+        "flat_plain": {
+          "food": 32.781302,
+          "count": 0.34375,
+          "price_0.25": 0.428668,
+          "price_0.75": 1.461461,
+          "price_1.5": 0.156855
+        },
+        "combined_plain_shared": {
+          "food": 82.224549,
+          "count": 0.364583,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.552136,
+          "price_1.5": 0.156085
+        },
+        "combined_plain": {
+          "food": 40.195136,
+          "count": 0.317708,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.01886,
+          "price_1.5": 0.158162
+        },
+        "graph_distance_shared": {
+          "food": 74.779111,
+          "count": 0.322917,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.486027,
+          "price_1.5": 0.157206
+        },
+        "graph_distance": {
+          "food": 37.793869,
+          "count": 0.322917,
+          "price_0.25": 0.42863,
+          "price_0.75": 0.927675,
+          "price_1.5": 0.157206
+        },
+        "flat_distance_shared": {
+          "food": 47.354838,
+          "count": 0.320312,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.86602,
+          "price_1.5": 0.15718
+        },
+        "flat_distance": {
+          "food": 33.858656,
+          "count": 0.348958,
+          "price_0.25": 0.429481,
+          "price_0.75": 1.474312,
+          "price_1.5": 0.156169
+        },
+        "combined_distance_shared": {
+          "food": 76.219949,
+          "count": 0.359375,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.374289,
+          "price_1.5": 0.157821
+        },
+        "combined_distance": {
+          "food": 44.390902,
+          "count": 0.338542,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.237959,
+          "price_1.5": 0.166068
+        },
+        "graph_linked_shared": {
+          "food": 70.396228,
+          "count": 0.289062,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.357604,
+          "price_1.5": 0.155553
+        },
+        "graph_linked": {
+          "food": 48.289755,
+          "count": 0.283854,
+          "price_0.25": 0.42863,
+          "price_0.75": 0.980908,
+          "price_1.5": 0.157206
+        },
+        "flat_linked_shared": {
+          "food": 68.630949,
+          "count": 0.265625,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.829292,
+          "price_1.5": 0.157633
+        },
+        "flat_linked": {
+          "food": 42.083467,
+          "count": 0.260417,
+          "price_0.25": 0.435841,
+          "price_0.75": 1.412962,
+          "price_1.5": 0.155852
+        },
+        "combined_linked_shared": {
+          "food": 53.62865,
+          "count": 0.25,
+          "price_0.25": 0.42863,
+          "price_0.75": 1.645518,
+          "price_1.5": 0.157206
+        },
+        "combined_linked": {
+          "food": 42.21082,
+          "count": 0.283854,
+          "price_0.25": 0.428796,
+          "price_0.75": 1.161073,
+          "price_1.5": 0.157206
+        }
+      },
+      "learning": {
+        "mean": {
+          "hit": 0.492462,
+          "via_practice": 0.462312,
+          "final": 0.512563,
+          "irregular": 0.565517,
+          "centered_mae": 0.176608
+        },
+        "nearest": {
+          "hit": 0.708543,
+          "via_practice": 0.648241,
+          "final": 0.638191,
+          "irregular": 0.372414,
+          "centered_mae": 0.157194
+        },
+        "ridge": {
+          "hit": 0.773869,
+          "via_practice": 0.809045,
+          "final": 0.824121,
+          "irregular": 0.8,
+          "centered_mae": 0.148318
+        },
+        "interaction": {
+          "hit": 0.778894,
+          "via_practice": 0.798995,
+          "final": 0.748744,
+          "irregular": 0.765517,
+          "centered_mae": 0.156457
+        },
+        "trees": {
+          "hit": 0.678392,
+          "via_practice": 0.824121,
+          "final": 0.809045,
+          "irregular": 0.648276,
+          "centered_mae": 0.148474
+        },
+        "linked_ridge": {
+          "hit": 0.778894,
+          "via_practice": 0.864322,
+          "final": 0.798995,
+          "irregular": 0.765517,
+          "centered_mae": 0.137454
+        },
+        "graph_plain_shared": {
+          "hit": 0.819095,
+          "via_practice": 0.834171,
+          "final": 0.834171,
+          "irregular": 0.77931,
+          "centered_mae": 0.137741
+        },
+        "graph_plain": {
+          "hit": 0.809045,
+          "via_practice": 0.841709,
+          "final": 0.869347,
+          "irregular": 0.806897,
+          "centered_mae": 0.141472
+        },
+        "flat_plain_shared": {
+          "hit": 0.743719,
+          "via_practice": 0.831658,
+          "final": 0.763819,
+          "irregular": 0.696552,
+          "centered_mae": 0.145076
+        },
+        "flat_plain": {
+          "hit": 0.670854,
+          "via_practice": 0.836683,
+          "final": 0.811558,
+          "irregular": 0.644828,
+          "centered_mae": 0.15207
+        },
+        "combined_plain_shared": {
+          "hit": 0.79397,
+          "via_practice": 0.841709,
+          "final": 0.753769,
+          "irregular": 0.641379,
+          "centered_mae": 0.148288
+        },
+        "combined_plain": {
+          "hit": 0.746231,
+          "via_practice": 0.846734,
+          "final": 0.826633,
+          "irregular": 0.62069,
+          "centered_mae": 0.153302
+        },
+        "graph_distance_shared": {
+          "hit": 0.811558,
+          "via_practice": 0.809045,
+          "final": 0.801508,
+          "irregular": 0.72069,
+          "centered_mae": 0.132838
+        },
+        "graph_distance": {
+          "hit": 0.798995,
+          "via_practice": 0.836683,
+          "final": 0.846734,
+          "irregular": 0.741379,
+          "centered_mae": 0.135693
+        },
+        "flat_distance_shared": {
+          "hit": 0.761307,
+          "via_practice": 0.844221,
+          "final": 0.736181,
+          "irregular": 0.686207,
+          "centered_mae": 0.142071
+        },
+        "flat_distance": {
+          "hit": 0.658291,
+          "via_practice": 0.851759,
+          "final": 0.798995,
+          "irregular": 0.655172,
+          "centered_mae": 0.149821
+        },
+        "combined_distance_shared": {
+          "hit": 0.768844,
+          "via_practice": 0.859296,
+          "final": 0.766332,
+          "irregular": 0.648276,
+          "centered_mae": 0.141276
+        },
+        "combined_distance": {
+          "hit": 0.673367,
+          "via_practice": 0.851759,
+          "final": 0.836683,
+          "irregular": 0.624138,
+          "centered_mae": 0.146213
+        },
+        "graph_linked_shared": {
+          "hit": 0.773869,
+          "via_practice": 0.851759,
+          "final": 0.879397,
+          "irregular": 0.793103,
+          "centered_mae": 0.120566
+        },
+        "graph_linked": {
+          "hit": 0.778894,
+          "via_practice": 0.854271,
+          "final": 0.859296,
+          "irregular": 0.77931,
+          "centered_mae": 0.121919
+        },
+        "flat_linked_shared": {
+          "hit": 0.798995,
+          "via_practice": 0.854271,
+          "final": 0.824121,
+          "irregular": 0.793103,
+          "centered_mae": 0.132596
+        },
+        "flat_linked": {
+          "hit": 0.78392,
+          "via_practice": 0.866834,
+          "final": 0.854271,
+          "irregular": 0.827586,
+          "centered_mae": 0.135188
+        },
+        "combined_linked_shared": {
+          "hit": 0.778894,
+          "via_practice": 0.869347,
+          "final": 0.798995,
+          "irregular": 0.868966,
+          "centered_mae": 0.126414
+        },
+        "combined_linked": {
+          "hit": 0.79397,
+          "via_practice": 0.839196,
+          "final": 0.829146,
+          "irregular": 0.765517,
+          "centered_mae": 0.127669
+        }
+      },
+      "threshold": {
+        "mean": {
+          "rule": 0.442211,
+          "rule_cost": 89.369804,
+          "rule_error": 0.01315,
+          "direct": 0.472362,
+          "direct_cost": 96.869426,
+          "direct_error": 0.031724
+        },
+        "nearest": {
+          "rule": 0.61809,
+          "rule_cost": 187.078319,
+          "rule_error": 0.012445,
+          "direct": 0.60804,
+          "direct_cost": 152.298871,
+          "direct_error": 0.051088
+        },
+        "ridge": {
+          "rule": 0.778894,
+          "rule_cost": 174.831362,
+          "rule_error": 0.009875,
+          "direct": 0.703518,
+          "direct_cost": 153.852754,
+          "direct_error": 0.025292
+        },
+        "interaction": {
+          "rule": 0.738693,
+          "rule_cost": 130.886346,
+          "rule_error": 0.009489,
+          "direct": 0.698492,
+          "direct_cost": 142.959397,
+          "direct_error": 0.027207
+        },
+        "graph_plain_shared": {
+          "rule": 0.79397,
+          "rule_cost": 152.807137,
+          "rule_error": 0.010849,
+          "direct": 0.743719,
+          "direct_cost": 138.006422,
+          "direct_error": 0.042238
+        },
+        "flat_plain_shared": {
+          "rule": 0.806533,
+          "rule_cost": 149.96582,
+          "rule_error": 0.010228,
+          "direct": 0.733668,
+          "direct_cost": 162.350253,
+          "direct_error": 0.012663
+        },
+        "combined_plain_shared": {
+          "rule": 0.791457,
+          "rule_cost": 162.610829,
+          "rule_error": 0.010513,
+          "direct": 0.798995,
+          "direct_cost": 171.129798,
+          "direct_error": 0.014267
+        },
+        "graph_distance_shared": {
+          "rule": 0.78392,
+          "rule_cost": 145.014196,
+          "rule_error": 0.009808,
+          "direct": 0.771357,
+          "direct_cost": 148.637883,
+          "direct_error": 0.013435
+        },
+        "flat_distance_shared": {
+          "rule": 0.834171,
+          "rule_cost": 131.632026,
+          "rule_error": 0.010446,
+          "direct": 0.776382,
+          "direct_cost": 149.864723,
+          "direct_error": 0.012579
+        },
+        "combined_distance_shared": {
+          "rule": 0.829146,
+          "rule_cost": 148.538558,
+          "rule_error": 0.010362,
+          "direct": 0.736181,
+          "direct_cost": 177.995779,
+          "direct_error": 0.012503
+        },
+        "graph_linked_shared": {
+          "rule": 0.776382,
+          "rule_cost": 122.51218,
+          "rule_error": 0.009539,
+          "direct": 0.778894,
+          "direct_cost": 161.199905,
+          "direct_error": 0.008977
+        },
+        "flat_linked_shared": {
+          "rule": 0.81407,
+          "rule_cost": 131.317941,
+          "rule_error": 0.008498,
+          "direct": 0.778894,
+          "direct_cost": 156.439366,
+          "direct_error": 0.010429
+        },
+        "combined_linked_shared": {
+          "rule": 0.80402,
+          "rule_cost": 125.5543,
+          "rule_error": 0.009674,
+          "direct": 0.788945,
+          "direct_cost": 142.966322,
+          "direct_error": 0.009934
+        }
+      }
+    }
+  },
+  "skills": {
+    "Toolmaking": {
+      "known": 220,
+      "first": 34,
+      "late": 34,
+      "possible": 34,
+      "mastery_disagreements": 24,
+      "susceptible": 6,
+      "classification_floor": 0.002033,
+      "random": 0.10049,
+      "native": 0.794118,
+      "mean_cost": 113.395129,
+      "max_cost": 585.350464,
+      "positive_cost": 31,
+      "methods": {
+        "mean": {
+          "hit": 0.0,
+          "via_practice": 0.0,
+          "mae": 0.177314
+        },
+        "nearest": {
+          "hit": 0.058824,
+          "via_practice": 0.058824,
+          "mae": 0.176381
+        },
+        "ridge": {
+          "hit": 0.794118,
+          "via_practice": 0.676471,
+          "mae": 0.175931
+        },
+        "interaction": {
+          "hit": 0.558824,
+          "via_practice": 0.558824,
+          "mae": 0.176488
+        },
+        "trees": {
+          "hit": 0.647059,
+          "via_practice": 0.764706,
+          "mae": 0.171211
+        },
+        "linked_ridge": {
+          "hit": 0.852941,
+          "via_practice": 0.852941,
+          "mae": 0.172843
+        },
+        "graph_plain_shared": {
+          "hit": 0.514706,
+          "via_practice": 0.514706,
+          "mae": 0.175566
+        },
+        "graph_plain": {
+          "hit": 0.764706,
+          "via_practice": 0.676471,
+          "mae": 0.175019
+        },
+        "flat_plain_shared": {
+          "hit": 0.705882,
+          "via_practice": 0.764706,
+          "mae": 0.174228
+        },
+        "flat_plain": {
+          "hit": 0.720588,
+          "via_practice": 0.75,
+          "mae": 0.173604
+        },
+        "combined_plain_shared": {
+          "hit": 0.588235,
+          "via_practice": 0.617647,
+          "mae": 0.173432
+        },
+        "combined_plain": {
+          "hit": 0.617647,
+          "via_practice": 0.617647,
+          "mae": 0.172789
+        },
+        "graph_distance_shared": {
+          "hit": 0.558824,
+          "via_practice": 0.5,
+          "mae": 0.174849
+        },
+        "graph_distance": {
+          "hit": 0.647059,
+          "via_practice": 0.573529,
+          "mae": 0.174068
+        },
+        "flat_distance_shared": {
+          "hit": 0.794118,
+          "via_practice": 0.661765,
+          "mae": 0.173393
+        },
+        "flat_distance": {
+          "hit": 0.808824,
+          "via_practice": 0.691176,
+          "mae": 0.172712
+        },
+        "combined_distance_shared": {
+          "hit": 0.705882,
+          "via_practice": 0.691176,
+          "mae": 0.172866
+        },
+        "combined_distance": {
+          "hit": 0.691176,
+          "via_practice": 0.720588,
+          "mae": 0.172417
+        },
+        "graph_linked_shared": {
+          "hit": 0.823529,
+          "via_practice": 0.617647,
+          "mae": 0.169885
+        },
+        "graph_linked": {
+          "hit": 0.808824,
+          "via_practice": 0.647059,
+          "mae": 0.169978
+        },
+        "flat_linked_shared": {
+          "hit": 0.823529,
+          "via_practice": 0.75,
+          "mae": 0.171471
+        },
+        "flat_linked": {
+          "hit": 0.779412,
+          "via_practice": 0.794118,
+          "mae": 0.172472
+        },
+        "combined_linked_shared": {
+          "hit": 0.867647,
+          "via_practice": 0.794118,
+          "mae": 0.17079
+        },
+        "combined_linked": {
+          "hit": 0.823529,
+          "via_practice": 0.735294,
+          "mae": 0.172528
+        }
+      }
+    },
+    "Pottery": {
+      "known": 164,
+      "first": 60,
+      "late": 60,
+      "possible": 60,
+      "mastery_disagreements": 234,
+      "susceptible": 60,
+      "classification_floor": 0.014773,
+      "random": 0.054167,
+      "native": 0.783333,
+      "mean_cost": 138.471116,
+      "max_cost": 724.302643,
+      "positive_cost": 59,
+      "methods": {
+        "mean": {
+          "hit": 0.033333,
+          "via_practice": 0.033333,
+          "mae": 0.101329
+        },
+        "nearest": {
+          "hit": 0.9,
+          "via_practice": 0.866667,
+          "mae": 0.08253
+        },
+        "ridge": {
+          "hit": 1.0,
+          "via_practice": 0.966667,
+          "mae": 0.089724
+        },
+        "interaction": {
+          "hit": 0.9,
+          "via_practice": 0.783333,
+          "mae": 0.08928
+        },
+        "trees": {
+          "hit": 1.0,
+          "via_practice": 0.966667,
+          "mae": 0.070251
+        },
+        "linked_ridge": {
+          "hit": 1.0,
+          "via_practice": 1.0,
+          "mae": 0.078372
+        },
+        "graph_plain_shared": {
+          "hit": 1.0,
+          "via_practice": 0.9,
+          "mae": 0.082295
+        },
+        "graph_plain": {
+          "hit": 0.983333,
+          "via_practice": 0.858333,
+          "mae": 0.087646
+        },
+        "flat_plain_shared": {
+          "hit": 0.925,
+          "via_practice": 0.9,
+          "mae": 0.076046
+        },
+        "flat_plain": {
+          "hit": 0.833333,
+          "via_practice": 0.95,
+          "mae": 0.078841
+        },
+        "combined_plain_shared": {
+          "hit": 0.95,
+          "via_practice": 0.966667,
+          "mae": 0.071826
+        },
+        "combined_plain": {
+          "hit": 0.875,
+          "via_practice": 0.958333,
+          "mae": 0.075207
+        },
+        "graph_distance_shared": {
+          "hit": 0.95,
+          "via_practice": 0.883333,
+          "mae": 0.081846
+        },
+        "graph_distance": {
+          "hit": 0.733333,
+          "via_practice": 0.808333,
+          "mae": 0.086277
+        },
+        "flat_distance_shared": {
+          "hit": 0.891667,
+          "via_practice": 0.908333,
+          "mae": 0.076269
+        },
+        "flat_distance": {
+          "hit": 0.808333,
+          "via_practice": 0.966667,
+          "mae": 0.078113
+        },
+        "combined_distance_shared": {
+          "hit": 0.866667,
+          "via_practice": 0.85,
+          "mae": 0.073853
+        },
+        "combined_distance": {
+          "hit": 0.808333,
+          "via_practice": 0.866667,
+          "mae": 0.076224
+        },
+        "graph_linked_shared": {
+          "hit": 1.0,
+          "via_practice": 0.975,
+          "mae": 0.061263
+        },
+        "graph_linked": {
+          "hit": 1.0,
+          "via_practice": 0.95,
+          "mae": 0.060581
+        },
+        "flat_linked_shared": {
+          "hit": 0.991667,
+          "via_practice": 0.983333,
+          "mae": 0.066187
+        },
+        "flat_linked": {
+          "hit": 1.0,
+          "via_practice": 1.0,
+          "mae": 0.070655
+        },
+        "combined_linked_shared": {
+          "hit": 1.0,
+          "via_practice": 0.966667,
+          "mae": 0.058127
+        },
+        "combined_linked": {
+          "hit": 0.991667,
+          "via_practice": 0.983333,
+          "mae": 0.058979
+        }
+      }
+    },
+    "Weaving": {
+      "known": 180,
+      "first": 108,
+      "late": 108,
+      "possible": 108,
+      "mastery_disagreements": 0,
+      "susceptible": 0,
+      "classification_floor": 0.0,
+      "random": 0.121142,
+      "native": 0.907407,
+      "mean_cost": 80.556482,
+      "max_cost": 374.925781,
+      "positive_cost": 100,
+      "methods": {
+        "mean": {
+          "hit": 0.037037,
+          "via_practice": 0.074074,
+          "mae": 0.208349
+        },
+        "nearest": {
+          "hit": 0.925926,
+          "via_practice": 0.888889,
+          "mae": 0.143856
+        },
+        "ridge": {
+          "hit": 0.925926,
+          "via_practice": 0.925926,
+          "mae": 0.159435
+        },
+        "interaction": {
+          "hit": 0.907407,
+          "via_practice": 0.888889,
+          "mae": 0.162506
+        },
+        "trees": {
+          "hit": 0.925926,
+          "via_practice": 0.925926,
+          "mae": 0.095876
+        },
+        "linked_ridge": {
+          "hit": 0.962963,
+          "via_practice": 0.925926,
+          "mae": 0.128487
+        },
+        "graph_plain_shared": {
+          "hit": 0.953704,
+          "via_practice": 0.962963,
+          "mae": 0.140176
+        },
+        "graph_plain": {
+          "hit": 0.944444,
+          "via_practice": 0.953704,
+          "mae": 0.14752
+        },
+        "flat_plain_shared": {
+          "hit": 0.962963,
+          "via_practice": 0.962963,
+          "mae": 0.09859
+        },
+        "flat_plain": {
+          "hit": 0.962963,
+          "via_practice": 0.962963,
+          "mae": 0.103115
+        },
+        "combined_plain_shared": {
+          "hit": 0.962963,
+          "via_practice": 0.944444,
+          "mae": 0.096366
+        },
+        "combined_plain": {
+          "hit": 0.935185,
+          "via_practice": 0.944444,
+          "mae": 0.099562
+        },
+        "graph_distance_shared": {
+          "hit": 0.925926,
+          "via_practice": 0.925926,
+          "mae": 0.130932
+        },
+        "graph_distance": {
+          "hit": 0.916667,
+          "via_practice": 0.962963,
+          "mae": 0.138008
+        },
+        "flat_distance_shared": {
+          "hit": 0.935185,
+          "via_practice": 0.962963,
+          "mae": 0.097641
+        },
+        "flat_distance": {
+          "hit": 0.944444,
+          "via_practice": 0.962963,
+          "mae": 0.103081
+        },
+        "combined_distance_shared": {
+          "hit": 0.962963,
+          "via_practice": 0.962963,
+          "mae": 0.099436
+        },
+        "combined_distance": {
+          "hit": 0.925926,
+          "via_practice": 0.962963,
+          "mae": 0.10537
+        },
+        "graph_linked_shared": {
+          "hit": 0.925926,
+          "via_practice": 0.925926,
+          "mae": 0.10422
+        },
+        "graph_linked": {
+          "hit": 0.925926,
+          "via_practice": 0.925926,
+          "mae": 0.108189
+        },
+        "flat_linked_shared": {
+          "hit": 0.925926,
+          "via_practice": 0.925926,
+          "mae": 0.09426
+        },
+        "flat_linked": {
+          "hit": 0.925926,
+          "via_practice": 0.925926,
+          "mae": 0.095053
+        },
+        "combined_linked_shared": {
+          "hit": 0.925926,
+          "via_practice": 0.925926,
+          "mae": 0.102621
+        },
+        "combined_linked": {
+          "hit": 0.925926,
+          "via_practice": 0.925926,
+          "mae": 0.09618
+        }
+      }
+    },
+    "Carpentry": {
+      "known": 176,
+      "first": 42,
+      "late": 36,
+      "possible": 42,
+      "mastery_disagreements": 0,
+      "susceptible": 0,
+      "classification_floor": 0.0,
+      "random": 0.051587,
+      "native": 0.190476,
+      "mean_cost": 156.559615,
+      "max_cost": 599.755737,
+      "positive_cost": 40,
+      "methods": {
+        "mean": {
+          "hit": 0.0,
+          "via_practice": 0.0,
+          "mae": 0.097269
+        },
+        "nearest": {
+          "hit": 0.761905,
+          "via_practice": 0.857143,
+          "mae": 0.080977
+        },
+        "ridge": {
+          "hit": 0.761905,
+          "via_practice": 0.809524,
+          "mae": 0.090038
+        },
+        "interaction": {
+          "hit": 0.666667,
+          "via_practice": 0.904762,
+          "mae": 0.094744
+        },
+        "trees": {
+          "hit": 0.952381,
+          "via_practice": 0.952381,
+          "mae": 0.052633
+        },
+        "linked_ridge": {
+          "hit": 0.857143,
+          "via_practice": 0.809524,
+          "mae": 0.081948
+        },
+        "graph_plain_shared": {
+          "hit": 0.952381,
+          "via_practice": 0.904762,
+          "mae": 0.078092
+        },
+        "graph_plain": {
+          "hit": 0.904762,
+          "via_practice": 0.880952,
+          "mae": 0.080933
+        },
+        "flat_plain_shared": {
+          "hit": 0.952381,
+          "via_practice": 0.952381,
+          "mae": 0.064395
+        },
+        "flat_plain": {
+          "hit": 0.952381,
+          "via_practice": 0.928571,
+          "mae": 0.066542
+        },
+        "combined_plain_shared": {
+          "hit": 0.952381,
+          "via_practice": 0.928571,
+          "mae": 0.064341
+        },
+        "combined_plain": {
+          "hit": 0.952381,
+          "via_practice": 0.928571,
+          "mae": 0.062913
+        },
+        "graph_distance_shared": {
+          "hit": 0.952381,
+          "via_practice": 0.928571,
+          "mae": 0.078377
+        },
+        "graph_distance": {
+          "hit": 0.690476,
+          "via_practice": 0.904762,
+          "mae": 0.080702
+        },
+        "flat_distance_shared": {
+          "hit": 0.952381,
+          "via_practice": 0.952381,
+          "mae": 0.061893
+        },
+        "flat_distance": {
+          "hit": 0.952381,
+          "via_practice": 0.928571,
+          "mae": 0.067896
+        },
+        "combined_distance_shared": {
+          "hit": 0.952381,
+          "via_practice": 0.952381,
+          "mae": 0.066248
+        },
+        "combined_distance": {
+          "hit": 0.952381,
+          "via_practice": 0.952381,
+          "mae": 0.068315
+        },
+        "graph_linked_shared": {
+          "hit": 0.952381,
+          "via_practice": 0.952381,
+          "mae": 0.067914
+        },
+        "graph_linked": {
+          "hit": 0.928571,
+          "via_practice": 0.952381,
+          "mae": 0.06976
+        },
+        "flat_linked_shared": {
+          "hit": 0.952381,
+          "via_practice": 0.952381,
+          "mae": 0.071039
+        },
+        "flat_linked": {
+          "hit": 0.928571,
+          "via_practice": 0.952381,
+          "mae": 0.071574
+        },
+        "combined_linked_shared": {
+          "hit": 0.952381,
+          "via_practice": 0.952381,
+          "mae": 0.066356
+        },
+        "combined_linked": {
+          "hit": 0.952381,
+          "via_practice": 0.952381,
+          "mae": 0.06536
+        }
+      }
+    },
+    "Construction": {
+      "known": 176,
+      "first": 112,
+      "late": 112,
+      "possible": 112,
+      "mastery_disagreements": 0,
+      "susceptible": 0,
+      "classification_floor": 0.0,
+      "random": 0.111607,
+      "native": 0.910714,
+      "mean_cost": 40.286032,
+      "max_cost": 200.418213,
+      "positive_cost": 88,
+      "methods": {
+        "mean": {
+          "hit": 0.625,
+          "via_practice": 0.392857,
+          "mae": 0.181631
+        },
+        "nearest": {
+          "hit": 0.642857,
+          "via_practice": 0.625,
+          "mae": 0.155979
+        },
+        "ridge": {
+          "hit": 0.839286,
+          "via_practice": 0.839286,
+          "mae": 0.172201
+        },
+        "interaction": {
+          "hit": 0.839286,
+          "via_practice": 0.857143,
+          "mae": 0.177333
+        },
+        "trees": {
+          "hit": 0.767857,
+          "via_practice": 0.785714,
+          "mae": 0.13447
+        },
+        "linked_ridge": {
+          "hit": 0.857143,
+          "via_practice": 0.875,
+          "mae": 0.127213
+        },
+        "graph_plain_shared": {
+          "hit": 0.8125,
+          "via_practice": 0.848214,
+          "mae": 0.139605
+        },
+        "graph_plain": {
+          "hit": 0.821429,
+          "via_practice": 0.839286,
+          "mae": 0.14805
+        },
+        "flat_plain_shared": {
+          "hit": 0.866071,
+          "via_practice": 0.839286,
+          "mae": 0.128512
+        },
+        "flat_plain": {
+          "hit": 0.866071,
+          "via_practice": 0.866071,
+          "mae": 0.132267
+        },
+        "combined_plain_shared": {
+          "hit": 0.839286,
+          "via_practice": 0.866071,
+          "mae": 0.129088
+        },
+        "combined_plain": {
+          "hit": 0.848214,
+          "via_practice": 0.848214,
+          "mae": 0.13203
+        },
+        "graph_distance_shared": {
+          "hit": 0.866071,
+          "via_practice": 0.848214,
+          "mae": 0.135408
+        },
+        "graph_distance": {
+          "hit": 0.803571,
+          "via_practice": 0.848214,
+          "mae": 0.14242
+        },
+        "flat_distance_shared": {
+          "hit": 0.803571,
+          "via_practice": 0.8125,
+          "mae": 0.128034
+        },
+        "flat_distance": {
+          "hit": 0.830357,
+          "via_practice": 0.821429,
+          "mae": 0.132646
+        },
+        "combined_distance_shared": {
+          "hit": 0.875,
+          "via_practice": 0.866071,
+          "mae": 0.128644
+        },
+        "combined_distance": {
+          "hit": 0.830357,
+          "via_practice": 0.839286,
+          "mae": 0.135504
+        },
+        "graph_linked_shared": {
+          "hit": 0.785714,
+          "via_practice": 0.785714,
+          "mae": 0.11613
+        },
+        "graph_linked": {
+          "hit": 0.794643,
+          "via_practice": 0.794643,
+          "mae": 0.116734
+        },
+        "flat_linked_shared": {
+          "hit": 0.821429,
+          "via_practice": 0.848214,
+          "mae": 0.112957
+        },
+        "flat_linked": {
+          "hit": 0.794643,
+          "via_practice": 0.830357,
+          "mae": 0.11367
+        },
+        "combined_linked_shared": {
+          "hit": 0.758929,
+          "via_practice": 0.776786,
+          "mae": 0.119242
+        },
+        "combined_linked": {
+          "hit": 0.758929,
+          "via_practice": 0.767857,
+          "mae": 0.118219
+        }
+      }
+    },
+    "Plough": {
+      "known": 0,
+      "first": 36,
+      "late": 40,
+      "possible": 36,
+      "mastery_disagreements": 0,
+      "susceptible": 0,
+      "classification_floor": 0.0,
+      "random": 0.069444,
+      "native": 0.333333,
+      "mean_cost": 169.212339,
+      "max_cost": 599.755737,
+      "positive_cost": 34,
+      "methods": {
+        "mean": {
+          "hit": 0.0,
+          "via_practice": 0.0,
+          "mae": 0.12631
+        },
+        "nearest": {
+          "hit": 0.944444,
+          "via_practice": 0.944444,
+          "mae": 0.102889
+        },
+        "ridge": {
+          "hit": 0.833333,
+          "via_practice": 0.944444,
+          "mae": 0.115166
+        },
+        "interaction": {
+          "hit": 0.833333,
+          "via_practice": 0.944444,
+          "mae": 0.11726
+        },
+        "trees": {
+          "hit": 0.944444,
+          "via_practice": 0.944444,
+          "mae": 0.07754
+        },
+        "linked_ridge": {
+          "hit": 0.944444,
+          "via_practice": 0.944444,
+          "mae": 0.067273
+        },
+        "graph_plain_shared": {
+          "hit": 0.944444,
+          "via_practice": 0.944444,
+          "mae": 0.104075
+        },
+        "graph_plain": {
+          "hit": 0.944444,
+          "via_practice": 0.944444,
+          "mae": 0.103098
+        },
+        "flat_plain_shared": {
+          "hit": 0.861111,
+          "via_practice": 0.944444,
+          "mae": 0.097249
+        },
+        "flat_plain": {
+          "hit": 0.833333,
+          "via_practice": 0.916667,
+          "mae": 0.100258
+        },
+        "combined_plain_shared": {
+          "hit": 0.916667,
+          "via_practice": 0.944444,
+          "mae": 0.09186
+        },
+        "combined_plain": {
+          "hit": 0.916667,
+          "via_practice": 0.944444,
+          "mae": 0.090914
+        },
+        "graph_distance_shared": {
+          "hit": 0.944444,
+          "via_practice": 0.944444,
+          "mae": 0.100295
+        },
+        "graph_distance": {
+          "hit": 0.944444,
+          "via_practice": 0.944444,
+          "mae": 0.098092
+        },
+        "flat_distance_shared": {
+          "hit": 0.888889,
+          "via_practice": 0.916667,
+          "mae": 0.093088
+        },
+        "flat_distance": {
+          "hit": 0.861111,
+          "via_practice": 0.944444,
+          "mae": 0.096876
+        },
+        "combined_distance_shared": {
+          "hit": 0.916667,
+          "via_practice": 0.944444,
+          "mae": 0.090961
+        },
+        "combined_distance": {
+          "hit": 0.916667,
+          "via_practice": 0.944444,
+          "mae": 0.08931
+        },
+        "graph_linked_shared": {
+          "hit": 0.944444,
+          "via_practice": 0.944444,
+          "mae": 0.078042
+        },
+        "graph_linked": {
+          "hit": 0.944444,
+          "via_practice": 0.944444,
+          "mae": 0.074767
+        },
+        "flat_linked_shared": {
+          "hit": 0.916667,
+          "via_practice": 0.944444,
+          "mae": 0.083831
+        },
+        "flat_linked": {
+          "hit": 0.944444,
+          "via_practice": 0.944444,
+          "mae": 0.08728
+        },
+        "combined_linked_shared": {
+          "hit": 0.944444,
+          "via_practice": 0.944444,
+          "mae": 0.077638
+        },
+        "combined_linked": {
+          "hit": 0.944444,
+          "via_practice": 0.944444,
+          "mae": 0.076053
+        }
+      }
+    },
+    "Irrigation": {
+      "known": 0,
+      "first": 142,
+      "late": 142,
+      "possible": 142,
+      "mastery_disagreements": 0,
+      "susceptible": 0,
+      "classification_floor": 0.0,
+      "random": 0.172535,
+      "native": 0.873239,
+      "mean_cost": 37.752531,
+      "max_cost": 266.073853,
+      "positive_cost": 98,
+      "methods": {
+        "mean": {
+          "hit": 0.619718,
+          "via_practice": 0.633803,
+          "mae": 0.250601
+        },
+        "nearest": {
+          "hit": 0.71831,
+          "via_practice": 0.732394,
+          "mae": 0.191327
+        },
+        "ridge": {
+          "hit": 0.901408,
+          "via_practice": 0.901408,
+          "mae": 0.153507
+        },
+        "interaction": {
+          "hit": 0.84507,
+          "via_practice": 0.859155,
+          "mae": 0.156256
+        },
+        "trees": {
+          "hit": 0.873239,
+          "via_practice": 0.859155,
+          "mae": 0.128294
+        },
+        "linked_ridge": {
+          "hit": 0.84507,
+          "via_practice": 0.887324,
+          "mae": 0.134766
+        },
+        "graph_plain_shared": {
+          "hit": 0.816901,
+          "via_practice": 0.823944,
+          "mae": 0.151929
+        },
+        "graph_plain": {
+          "hit": 0.852113,
+          "via_practice": 0.84507,
+          "mae": 0.147746
+        },
+        "flat_plain_shared": {
+          "hit": 0.873239,
+          "via_practice": 0.866197,
+          "mae": 0.130509
+        },
+        "flat_plain": {
+          "hit": 0.887324,
+          "via_practice": 0.880282,
+          "mae": 0.133922
+        },
+        "combined_plain_shared": {
+          "hit": 0.873239,
+          "via_practice": 0.866197,
+          "mae": 0.135192
+        },
+        "combined_plain": {
+          "hit": 0.887324,
+          "via_practice": 0.866197,
+          "mae": 0.140611
+        },
+        "graph_distance_shared": {
+          "hit": 0.866197,
+          "via_practice": 0.852113,
+          "mae": 0.131738
+        },
+        "graph_distance": {
+          "hit": 0.873239,
+          "via_practice": 0.852113,
+          "mae": 0.132988
+        },
+        "flat_distance_shared": {
+          "hit": 0.887324,
+          "via_practice": 0.859155,
+          "mae": 0.129179
+        },
+        "flat_distance": {
+          "hit": 0.859155,
+          "via_practice": 0.873239,
+          "mae": 0.136698
+        },
+        "combined_distance_shared": {
+          "hit": 0.887324,
+          "via_practice": 0.859155,
+          "mae": 0.134904
+        },
+        "combined_distance": {
+          "hit": 0.880282,
+          "via_practice": 0.880282,
+          "mae": 0.137929
+        },
+        "graph_linked_shared": {
+          "hit": 0.838028,
+          "via_practice": 0.84507,
+          "mae": 0.130626
+        },
+        "graph_linked": {
+          "hit": 0.838028,
+          "via_practice": 0.852113,
+          "mae": 0.131218
+        },
+        "flat_linked_shared": {
+          "hit": 0.859155,
+          "via_practice": 0.894366,
+          "mae": 0.125324
+        },
+        "flat_linked": {
+          "hit": 0.866197,
+          "via_practice": 0.894366,
+          "mae": 0.126613
+        },
+        "combined_linked_shared": {
+          "hit": 0.859155,
+          "via_practice": 0.852113,
+          "mae": 0.130098
+        },
+        "combined_linked": {
+          "hit": 0.84507,
+          "via_practice": 0.838028,
+          "mae": 0.129033
+        }
+      }
+    },
+    "KilnFiring": {
+      "known": 0,
+      "first": 50,
+      "late": 50,
+      "possible": 50,
+      "mastery_disagreements": 294,
+      "susceptible": 50,
+      "classification_floor": 0.010634,
+      "random": 0.081667,
+      "native": 0.92,
+      "mean_cost": 96.435583,
+      "max_cost": 646.291992,
+      "positive_cost": 49,
+      "methods": {
+        "mean": {
+          "hit": 0.18,
+          "via_practice": 0.22,
+          "mae": 0.146855
+        },
+        "nearest": {
+          "hit": 0.88,
+          "via_practice": 0.88,
+          "mae": 0.124627
+        },
+        "ridge": {
+          "hit": 0.88,
+          "via_practice": 0.9,
+          "mae": 0.118891
+        },
+        "interaction": {
+          "hit": 0.9,
+          "via_practice": 0.88,
+          "mae": 0.119838
+        },
+        "trees": {
+          "hit": 0.9,
+          "via_practice": 0.9,
+          "mae": 0.10387
+        },
+        "linked_ridge": {
+          "hit": 0.84,
+          "via_practice": 0.86,
+          "mae": 0.09068
+        },
+        "graph_plain_shared": {
+          "hit": 0.87,
+          "via_practice": 0.87,
+          "mae": 0.115891
+        },
+        "graph_plain": {
+          "hit": 0.84,
+          "via_practice": 0.84,
+          "mae": 0.11596
+        },
+        "flat_plain_shared": {
+          "hit": 0.79,
+          "via_practice": 0.79,
+          "mae": 0.112409
+        },
+        "flat_plain": {
+          "hit": 0.84,
+          "via_practice": 0.82,
+          "mae": 0.109258
+        },
+        "combined_plain_shared": {
+          "hit": 0.9,
+          "via_practice": 0.9,
+          "mae": 0.094706
+        },
+        "combined_plain": {
+          "hit": 0.9,
+          "via_practice": 0.9,
+          "mae": 0.097553
+        },
+        "graph_distance_shared": {
+          "hit": 0.84,
+          "via_practice": 0.85,
+          "mae": 0.113268
+        },
+        "graph_distance": {
+          "hit": 0.82,
+          "via_practice": 0.8,
+          "mae": 0.112789
+        },
+        "flat_distance_shared": {
+          "hit": 0.81,
+          "via_practice": 0.81,
+          "mae": 0.109662
+        },
+        "flat_distance": {
+          "hit": 0.82,
+          "via_practice": 0.82,
+          "mae": 0.104497
+        },
+        "combined_distance_shared": {
+          "hit": 0.85,
+          "via_practice": 0.86,
+          "mae": 0.095347
+        },
+        "combined_distance": {
+          "hit": 0.84,
+          "via_practice": 0.86,
+          "mae": 0.095366
+        },
+        "graph_linked_shared": {
+          "hit": 0.9,
+          "via_practice": 0.9,
+          "mae": 0.089637
+        },
+        "graph_linked": {
+          "hit": 0.88,
+          "via_practice": 0.9,
+          "mae": 0.088925
+        },
+        "flat_linked_shared": {
+          "hit": 0.88,
+          "via_practice": 0.94,
+          "mae": 0.097109
+        },
+        "flat_linked": {
+          "hit": 0.88,
+          "via_practice": 0.93,
+          "mae": 0.09503
+        },
+        "combined_linked_shared": {
+          "hit": 0.9,
+          "via_practice": 0.91,
+          "mae": 0.087561
+        },
+        "combined_linked": {
+          "hit": 0.88,
+          "via_practice": 0.91,
+          "mae": 0.088796
+        }
+      }
+    },
+    "Dairying": {
+      "known": 0,
+      "first": 252,
+      "late": 56,
+      "possible": 252,
+      "mastery_disagreements": 0,
+      "susceptible": 0,
+      "classification_floor": 0.0,
+      "random": 0.203373,
+      "native": 0.738095,
+      "mean_cost": 21.725053,
+      "max_cost": 583.112183,
+      "positive_cost": 54,
+      "methods": {
+        "mean": {
+          "hit": 0.857143,
+          "via_practice": 0.904762,
+          "mae": 0.230277
+        },
+        "nearest": {
+          "hit": 0.952381,
+          "via_practice": 0.896825,
+          "mae": 0.165103
+        },
+        "ridge": {
+          "hit": 0.936508,
+          "via_practice": 0.968254,
+          "mae": 0.163456
+        },
+        "interaction": {
+          "hit": 0.928571,
+          "via_practice": 0.97619,
+          "mae": 0.168091
+        },
+        "trees": {
+          "hit": 0.84127,
+          "via_practice": 0.97619,
+          "mae": 0.088954
+        },
+        "linked_ridge": {
+          "hit": 0.960317,
+          "via_practice": 1.0,
+          "mae": 0.117623
+        },
+        "graph_plain_shared": {
+          "hit": 0.952381,
+          "via_practice": 0.968254,
+          "mae": 0.176909
+        },
+        "graph_plain": {
+          "hit": 0.936508,
+          "via_practice": 0.972222,
+          "mae": 0.168828
+        },
+        "flat_plain_shared": {
+          "hit": 0.93254,
+          "via_practice": 0.97619,
+          "mae": 0.115338
+        },
+        "flat_plain": {
+          "hit": 0.896825,
+          "via_practice": 0.980159,
+          "mae": 0.11762
+        },
+        "combined_plain_shared": {
+          "hit": 0.948413,
+          "via_practice": 0.980159,
+          "mae": 0.120008
+        },
+        "combined_plain": {
+          "hit": 0.940476,
+          "via_practice": 0.984127,
+          "mae": 0.117011
+        },
+        "graph_distance_shared": {
+          "hit": 0.952381,
+          "via_practice": 0.964286,
+          "mae": 0.133679
+        },
+        "graph_distance": {
+          "hit": 0.968254,
+          "via_practice": 0.972222,
+          "mae": 0.130226
+        },
+        "flat_distance_shared": {
+          "hit": 0.948413,
+          "via_practice": 0.984127,
+          "mae": 0.111439
+        },
+        "flat_distance": {
+          "hit": 0.896825,
+          "via_practice": 0.988095,
+          "mae": 0.117562
+        },
+        "combined_distance_shared": {
+          "hit": 0.952381,
+          "via_practice": 0.996032,
+          "mae": 0.113938
+        },
+        "combined_distance": {
+          "hit": 0.904762,
+          "via_practice": 0.984127,
+          "mae": 0.115905
+        },
+        "graph_linked_shared": {
+          "hit": 0.920635,
+          "via_practice": 0.97619,
+          "mae": 0.082023
+        },
+        "graph_linked": {
+          "hit": 0.936508,
+          "via_practice": 0.972222,
+          "mae": 0.080491
+        },
+        "flat_linked_shared": {
+          "hit": 0.956349,
+          "via_practice": 0.97619,
+          "mae": 0.093519
+        },
+        "flat_linked": {
+          "hit": 0.956349,
+          "via_practice": 0.984127,
+          "mae": 0.09328
+        },
+        "combined_linked_shared": {
+          "hit": 0.956349,
+          "via_practice": 0.97619,
+          "mae": 0.086208
+        },
+        "combined_linked": {
+          "hit": 0.964286,
+          "via_practice": 0.972222,
+          "mae": 0.087578
+        }
+      }
+    },
+    "Netmaking": {
+      "known": 0,
+      "first": 118,
+      "late": 118,
+      "possible": 118,
+      "mastery_disagreements": 0,
+      "susceptible": 0,
+      "classification_floor": 0.0,
+      "random": 0.122881,
+      "native": 0.254237,
+      "mean_cost": 37.239527,
+      "max_cost": 174.253906,
+      "positive_cost": 84,
+      "methods": {
+        "mean": {
+          "hit": 0.474576,
+          "via_practice": 0.40678,
+          "mae": 0.201842
+        },
+        "nearest": {
+          "hit": 0.847458,
+          "via_practice": 0.847458,
+          "mae": 0.155044
+        },
+        "ridge": {
+          "hit": 0.830508,
+          "via_practice": 0.745763,
+          "mae": 0.164127
+        },
+        "interaction": {
+          "hit": 0.762712,
+          "via_practice": 0.728814,
+          "mae": 0.166663
+        },
+        "trees": {
+          "hit": 0.915254,
+          "via_practice": 0.864407,
+          "mae": 0.105766
+        },
+        "linked_ridge": {
+          "hit": 0.847458,
+          "via_practice": 0.813559,
+          "mae": 0.116205
+        },
+        "graph_plain_shared": {
+          "hit": 0.898305,
+          "via_practice": 0.889831,
+          "mae": 0.142946
+        },
+        "graph_plain": {
+          "hit": 0.898305,
+          "via_practice": 0.864407,
+          "mae": 0.140442
+        },
+        "flat_plain_shared": {
+          "hit": 0.90678,
+          "via_practice": 0.90678,
+          "mae": 0.117161
+        },
+        "flat_plain": {
+          "hit": 0.90678,
+          "via_practice": 0.889831,
+          "mae": 0.11841
+        },
+        "combined_plain_shared": {
+          "hit": 0.898305,
+          "via_practice": 0.889831,
+          "mae": 0.11616
+        },
+        "combined_plain": {
+          "hit": 0.90678,
+          "via_practice": 0.881356,
+          "mae": 0.121876
+        },
+        "graph_distance_shared": {
+          "hit": 0.90678,
+          "via_practice": 0.898305,
+          "mae": 0.122062
+        },
+        "graph_distance": {
+          "hit": 0.90678,
+          "via_practice": 0.90678,
+          "mae": 0.121518
+        },
+        "flat_distance_shared": {
+          "hit": 0.898305,
+          "via_practice": 0.898305,
+          "mae": 0.116671
+        },
+        "flat_distance": {
+          "hit": 0.932203,
+          "via_practice": 0.898305,
+          "mae": 0.116731
+        },
+        "combined_distance_shared": {
+          "hit": 0.872881,
+          "via_practice": 0.881356,
+          "mae": 0.116495
+        },
+        "combined_distance": {
+          "hit": 0.864407,
+          "via_practice": 0.864407,
+          "mae": 0.121085
+        },
+        "graph_linked_shared": {
+          "hit": 0.855932,
+          "via_practice": 0.898305,
+          "mae": 0.10323
+        },
+        "graph_linked": {
+          "hit": 0.822034,
+          "via_practice": 0.864407,
+          "mae": 0.104198
+        },
+        "flat_linked_shared": {
+          "hit": 0.872881,
+          "via_practice": 0.864407,
+          "mae": 0.108435
+        },
+        "flat_linked": {
+          "hit": 0.855932,
+          "via_practice": 0.864407,
+          "mae": 0.109422
+        },
+        "combined_linked_shared": {
+          "hit": 0.855932,
+          "via_practice": 0.872881,
+          "mae": 0.103536
+        },
+        "combined_linked": {
+          "hit": 0.864407,
+          "via_practice": 0.855932,
+          "mae": 0.101908
+        }
+      }
+    },
+    "FishWeirs": {
+      "known": 0,
+      "first": 104,
+      "late": 42,
+      "possible": 104,
+      "mastery_disagreements": 0,
+      "susceptible": 0,
+      "classification_floor": 0.0,
+      "random": 0.722756,
+      "native": 0.230769,
+      "mean_cost": 4.907398,
+      "max_cost": 47.52832,
+      "positive_cost": 36,
+      "methods": {
+        "mean": {
+          "hit": 0.961538,
+          "via_practice": 0.961538,
+          "mae": 0.27353
+        },
+        "nearest": {
+          "hit": 0.923077,
+          "via_practice": 0.942308,
+          "mae": 0.136335
+        },
+        "ridge": {
+          "hit": 0.903846,
+          "via_practice": 0.980769,
+          "mae": 0.223402
+        },
+        "interaction": {
+          "hit": 0.903846,
+          "via_practice": 0.961538,
+          "mae": 0.223075
+        },
+        "trees": {
+          "hit": 0.923077,
+          "via_practice": 0.923077,
+          "mae": 0.081532
+        },
+        "linked_ridge": {
+          "hit": 0.884615,
+          "via_practice": 0.961538,
+          "mae": 0.187938
+        },
+        "graph_plain_shared": {
+          "hit": 0.942308,
+          "via_practice": 0.951923,
+          "mae": 0.186805
+        },
+        "graph_plain": {
+          "hit": 0.942308,
+          "via_practice": 0.971154,
+          "mae": 0.172903
+        },
+        "flat_plain_shared": {
+          "hit": 0.923077,
+          "via_practice": 0.961538,
+          "mae": 0.133966
+        },
+        "flat_plain": {
+          "hit": 0.942308,
+          "via_practice": 0.961538,
+          "mae": 0.093209
+        },
+        "combined_plain_shared": {
+          "hit": 0.942308,
+          "via_practice": 0.961538,
+          "mae": 0.121144
+        },
+        "combined_plain": {
+          "hit": 0.961538,
+          "via_practice": 0.971154,
+          "mae": 0.085851
+        },
+        "graph_distance_shared": {
+          "hit": 0.923077,
+          "via_practice": 0.980769,
+          "mae": 0.191626
+        },
+        "graph_distance": {
+          "hit": 0.913462,
+          "via_practice": 0.980769,
+          "mae": 0.170894
+        },
+        "flat_distance_shared": {
+          "hit": 0.913462,
+          "via_practice": 0.980769,
+          "mae": 0.122541
+        },
+        "flat_distance": {
+          "hit": 0.951923,
+          "via_practice": 0.971154,
+          "mae": 0.087388
+        },
+        "combined_distance_shared": {
+          "hit": 0.894231,
+          "via_practice": 0.980769,
+          "mae": 0.121748
+        },
+        "combined_distance": {
+          "hit": 0.951923,
+          "via_practice": 0.980769,
+          "mae": 0.084988
+        },
+        "graph_linked_shared": {
+          "hit": 0.942308,
+          "via_practice": 0.990385,
+          "mae": 0.11974
+        },
+        "graph_linked": {
+          "hit": 0.951923,
+          "via_practice": 0.990385,
+          "mae": 0.124506
+        },
+        "flat_linked_shared": {
+          "hit": 0.942308,
+          "via_practice": 0.961538,
+          "mae": 0.115689
+        },
+        "flat_linked": {
+          "hit": 0.961538,
+          "via_practice": 0.971154,
+          "mae": 0.091426
+        },
+        "combined_linked_shared": {
+          "hit": 0.923077,
+          "via_practice": 0.990385,
+          "mae": 0.129206
+        },
+        "combined_linked": {
+          "hit": 0.951923,
+          "via_practice": 0.980769,
+          "mae": 0.082308
+        }
+      }
+    }
+  },
+  "matched_work": {
+    "HandTools": {
+      "output": 384,
+      "gained": [
+        32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lost": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Pots": {
+      "output": 384,
+      "gained": [
+        0,
+        60,
+        0,
+        0,
+        0,
+        0,
+        0,
+        48,
+        0,
+        0,
+        0
+      ],
+      "lost": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Cloth": {
+      "output": 384,
+      "gained": [
+        0,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        100,
+        0
+      ],
+      "lost": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FarmTools": {
+      "output": 384,
+      "gained": [
+        0,
+        0,
+        0,
+        40,
+        0,
+        34,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lost": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "HerdingTools": {
+      "output": 384,
+      "gained": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lost": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "HousingMaterial": {
+      "output": 384,
+      "gained": [
+        0,
+        0,
+        0,
+        0,
+        82,
+        0,
+        92,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lost": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FishingTools": {
+      "output": 384,
+      "gained": [
+        0,
+        0,
+        14,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        12,
+        0
+      ],
+      "lost": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "cloth_fishing": {
+    "gained": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      100,
+      90
+    ],
+    "lost": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "received": 9676,
+  "by_init": {
+    "graph_plain_shared_73": {
+      "food": 61.944535,
+      "hit": 0.897921,
+      "mixed": 0.920821
+    },
+    "graph_plain_73": {
+      "food": 41.03006,
+      "hit": 0.907372,
+      "mixed": 0.926686
+    },
+    "graph_plain_shared_79": {
+      "food": 92.380699,
+      "hit": 0.89603,
+      "mixed": 0.920821
+    },
+    "graph_plain_79": {
+      "food": 56.204112,
+      "hit": 0.89603,
+      "mixed": 0.917889
+    },
+    "flat_plain_shared_73": {
+      "food": 72.270115,
+      "hit": 0.891304,
+      "mixed": 0.909091
+    },
+    "flat_plain_73": {
+      "food": 27.153482,
+      "hit": 0.899811,
+      "mixed": 0.900293
+    },
+    "flat_plain_shared_79": {
+      "food": 67.559063,
+      "hit": 0.910208,
+      "mixed": 0.926686
+    },
+    "flat_plain_79": {
+      "food": 41.149398,
+      "hit": 0.885633,
+      "mixed": 0.891496
+    },
+    "combined_plain_shared_73": {
+      "food": 71.7586,
+      "hit": 0.905482,
+      "mixed": 0.923754
+    },
+    "combined_plain_73": {
+      "food": 42.562717,
+      "hit": 0.903592,
+      "mixed": 0.914956
+    },
+    "combined_plain_shared_79": {
+      "food": 88.084866,
+      "hit": 0.909263,
+      "mixed": 0.926686
+    },
+    "combined_plain_79": {
+      "food": 37.082201,
+      "hit": 0.906427,
+      "mixed": 0.929619
+    },
+    "graph_distance_shared_73": {
+      "food": 61.85632,
+      "hit": 0.900756,
+      "mixed": 0.932551
+    },
+    "graph_distance_73": {
+      "food": 43.062665,
+      "hit": 0.890359,
+      "mixed": 0.900293
+    },
+    "graph_distance_shared_79": {
+      "food": 91.818547,
+      "hit": 0.904537,
+      "mixed": 0.926686
+    },
+    "graph_distance_79": {
+      "food": 39.017091,
+      "hit": 0.865784,
+      "mixed": 0.797654
+    },
+    "flat_distance_shared_73": {
+      "food": 61.481247,
+      "hit": 0.878072,
+      "mixed": 0.86217
+    },
+    "flat_distance_73": {
+      "food": 30.843382,
+      "hit": 0.880907,
+      "mixed": 0.868035
+    },
+    "flat_distance_shared_79": {
+      "food": 59.380955,
+      "hit": 0.917769,
+      "mixed": 0.914956
+    },
+    "flat_distance_79": {
+      "food": 36.394025,
+      "hit": 0.89603,
+      "mixed": 0.882698
+    },
+    "combined_distance_shared_73": {
+      "food": 75.005644,
+      "hit": 0.900756,
+      "mixed": 0.917889
+    },
+    "combined_distance_73": {
+      "food": 59.157751,
+      "hit": 0.889414,
+      "mixed": 0.894428
+    },
+    "combined_distance_shared_79": {
+      "food": 83.101795,
+      "hit": 0.905482,
+      "mixed": 0.909091
+    },
+    "combined_distance_79": {
+      "food": 34.820557,
+      "hit": 0.876181,
+      "mixed": 0.865103
+    },
+    "graph_linked_shared_73": {
+      "food": 72.991008,
+      "hit": 0.898866,
+      "mixed": 0.923754
+    },
+    "graph_linked_73": {
+      "food": 52.6117,
+      "hit": 0.899811,
+      "mixed": 0.923754
+    },
+    "graph_linked_shared_79": {
+      "food": 71.731653,
+      "hit": 0.887524,
+      "mixed": 0.923754
+    },
+    "graph_linked_79": {
+      "food": 50.462954,
+      "hit": 0.885633,
+      "mixed": 0.917889
+    },
+    "flat_linked_shared_73": {
+      "food": 82.129366,
+      "hit": 0.904537,
+      "mixed": 0.932551
+    },
+    "flat_linked_73": {
+      "food": 31.043667,
+      "hit": 0.898866,
+      "mixed": 0.932551
+    },
+    "flat_linked_shared_79": {
+      "food": 64.485101,
+      "hit": 0.911153,
+      "mixed": 0.953079
+    },
+    "flat_linked_79": {
+      "food": 53.948323,
+      "hit": 0.911153,
+      "mixed": 0.947214
+    },
+    "combined_linked_shared_73": {
+      "food": 56.583696,
+      "hit": 0.893195,
+      "mixed": 0.917889
+    },
+    "combined_linked_73": {
+      "food": 52.53473,
+      "hit": 0.908318,
+      "mixed": 0.941349
+    },
+    "combined_linked_shared_79": {
+      "food": 63.314525,
+      "hit": 0.909263,
+      "mixed": 0.912023
+    },
+    "combined_linked_79": {
+      "food": 39.612587,
+      "hit": 0.89603,
+      "mixed": 0.909091
+    }
+  },
+  "original": {
+    "73-mix": {
+      "available": [
+        4,
+        0,
+        54,
+        4,
+        104,
+        4,
+        133,
+        0,
+        56,
+        70,
+        40
+      ],
+      "sensitive": [
+        4,
+        0,
+        54,
+        3,
+        104,
+        3,
+        133,
+        0,
+        1,
+        70,
+        3
+      ],
+      "native": [
+        20,
+        0,
+        63,
+        7,
+        123,
+        1,
+        208,
+        0,
+        51,
+        33,
+        9
+      ]
+    },
+    "79-mix": {
+      "available": [
+        13,
+        0,
+        46,
+        5,
+        114,
+        5,
+        146,
+        0,
+        49,
+        71,
+        32
+      ],
+      "sensitive": [
+        13,
+        0,
+        46,
+        3,
+        114,
+        5,
+        145,
+        0,
+        3,
+        71,
+        4
+      ],
+      "native": [
+        27,
+        0,
+        56,
+        11,
+        132,
+        3,
+        219,
+        0,
+        43,
+        31,
+        13
+      ]
+    },
+    "83-mix": {
+      "available": [
+        5,
+        0,
+        14,
+        2,
+        42,
+        0,
+        42,
+        0,
+        22,
+        24,
+        14
+      ],
+      "sensitive": [
+        5,
+        0,
+        14,
+        2,
+        42,
+        0,
+        42,
+        0,
+        3,
+        24,
+        1
+      ],
+      "native": [
+        6,
+        0,
+        18,
+        3,
+        47,
+        0,
+        69,
+        0,
+        18,
+        9,
+        1
+      ]
+    },
+    "83-fusion": {
+      "available": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitive": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "83-frontier": {
+      "available": [
+        26,
+        0,
+        18,
+        0,
+        45,
+        2,
+        40,
+        0,
+        16,
+        26,
+        12
+      ],
+      "sensitive": [
+        26,
+        0,
+        18,
+        0,
+        45,
+        2,
+        39,
+        0,
+        3,
+        26,
+        1
+      ],
+      "native": [
+        30,
+        0,
+        18,
+        0,
+        49,
+        1,
+        69,
+        0,
+        14,
+        12,
+        6
+      ]
+    }
+  },
+  "training": {
+    "graph_plain_73": {
+      "history": [
+        [
+          0.881331205368042,
+          0.641991138458252,
+          0.8543744683265686
+        ],
+        [
+          0.6958315968513489,
+          0.478559672832489,
+          0.6732427477836609
+        ],
+        [
+          0.6310142874717712,
+          0.4253818690776825,
+          0.6088854074478149
+        ],
+        [
+          0.6084545850753784,
+          0.40336641669273376,
+          0.5802788734436035
+        ],
+        [
+          0.5919604897499084,
+          0.3920527696609497,
+          0.5598714351654053
+        ],
+        [
+          0.5617115497589111,
+          0.3710455298423767,
+          0.5339801907539368
+        ],
+        [
+          0.5388840436935425,
+          0.3536410331726074,
+          0.5071996450424194
+        ],
+        [
+          0.5177502632141113,
+          0.33722859621047974,
+          0.4840241074562073
+        ]
+      ],
+      "parameters": 478577
+    },
+    "graph_plain_79": {
+      "history": [
+        [
+          0.8734792470932007,
+          0.6287013292312622,
+          0.8386940956115723
+        ],
+        [
+          0.6877602934837341,
+          0.4722633361816406,
+          0.6658681631088257
+        ],
+        [
+          0.6285145282745361,
+          0.4232063889503479,
+          0.6042726039886475
+        ],
+        [
+          0.6022946834564209,
+          0.4002949595451355,
+          0.5739098787307739
+        ],
+        [
+          0.5844561457633972,
+          0.3861261010169983,
+          0.5526704788208008
+        ],
+        [
+          0.5542398691177368,
+          0.3649751543998718,
+          0.523139476776123
+        ],
+        [
+          0.5363816022872925,
+          0.349919855594635,
+          0.5011800527572632
+        ],
+        [
+          0.518339216709137,
+          0.33644112944602966,
+          0.484223872423172
+        ]
+      ],
+      "parameters": 478577
+    },
+    "flat_plain_73": {
+      "history": [
+        [
+          0.7729663848876953,
+          0.6052302122116089,
+          0.7972671389579773
+        ],
+        [
+          0.5134015679359436,
+          0.41279906034469604,
+          0.5461735129356384
+        ],
+        [
+          0.43077847361564636,
+          0.35145679116249084,
+          0.4698789715766907
+        ],
+        [
+          0.39108508825302124,
+          0.3214544951915741,
+          0.42779552936553955
+        ],
+        [
+          0.35456913709640503,
+          0.29287779331207275,
+          0.385514497756958
+        ],
+        [
+          0.3198888301849365,
+          0.2640955448150635,
+          0.33723336458206177
+        ],
+        [
+          0.28937339782714844,
+          0.2369350641965866,
+          0.29734981060028076
+        ],
+        [
+          0.25657492876052856,
+          0.2116379290819168,
+          0.2670656740665436
+        ]
+      ],
+      "parameters": 154198
+    },
+    "flat_plain_79": {
+      "history": [
+        [
+          0.778723955154419,
+          0.6104754209518433,
+          0.8026180863380432
+        ],
+        [
+          0.5156669020652771,
+          0.4161545932292938,
+          0.5454947352409363
+        ],
+        [
+          0.4292231500148773,
+          0.35191142559051514,
+          0.4685613512992859
+        ],
+        [
+          0.38650766015052795,
+          0.3191665709018707,
+          0.42401018738746643
+        ],
+        [
+          0.34859415888786316,
+          0.28828877210617065,
+          0.3772236704826355
+        ],
+        [
+          0.3183981478214264,
+          0.2609660029411316,
+          0.33795613050460815
+        ],
+        [
+          0.2858681380748749,
+          0.23608237504959106,
+          0.30169957876205444
+        ],
+        [
+          0.2557517886161804,
+          0.2120705097913742,
+          0.26940441131591797
+        ]
+      ],
+      "parameters": 154198
+    },
+    "combined_plain_73": {
+      "history": [
+        [
+          0.8749996423721313,
+          0.6427863836288452,
+          0.8523206114768982
+        ],
+        [
+          0.6195613145828247,
+          0.46166667342185974,
+          0.6212320327758789
+        ],
+        [
+          0.49704551696777344,
+          0.38234394788742065,
+          0.5154381990432739
+        ],
+        [
+          0.4453532099723816,
+          0.3475060760974884,
+          0.4731278419494629
+        ],
+        [
+          0.40575242042541504,
+          0.31885504722595215,
+          0.4366730749607086
+        ],
+        [
+          0.3783957362174988,
+          0.29797399044036865,
+          0.4017286002635956
+        ],
+        [
+          0.3435319662094116,
+          0.27518218755722046,
+          0.36406493186950684
+        ],
+        [
+          0.3141777515411377,
+          0.2527589201927185,
+          0.33540648221969604
+        ]
+      ],
+      "parameters": 493809
+    },
+    "combined_plain_79": {
+      "history": [
+        [
+          0.8800690174102783,
+          0.6435201168060303,
+          0.8543170094490051
+        ],
+        [
+          0.6331906318664551,
+          0.46704524755477905,
+          0.6355695128440857
+        ],
+        [
+          0.5059704780578613,
+          0.3854369521141052,
+          0.5218534469604492
+        ],
+        [
+          0.45158958435058594,
+          0.34778904914855957,
+          0.47694358229637146
+        ],
+        [
+          0.41900837421417236,
+          0.32494881749153137,
+          0.4476240873336792
+        ],
+        [
+          0.38675448298454285,
+          0.30583471059799194,
+          0.41643884778022766
+        ],
+        [
+          0.3525104522705078,
+          0.2805803120136261,
+          0.3785768151283264
+        ],
+        [
+          0.3202891945838928,
+          0.254943311214447,
+          0.3461633324623108
+        ]
+      ],
+      "parameters": 493809
+    },
+    "graph_distance_73": {
+      "history": [
+        [
+          0.8629022836685181,
+          0.6407660841941833,
+          0.857025682926178
+        ],
+        [
+          0.6545187830924988,
+          0.470447301864624,
+          0.6688830852508545
+        ],
+        [
+          0.5889502763748169,
+          0.4191887676715851,
+          0.6016445755958557
+        ],
+        [
+          0.5523003339767456,
+          0.39142999053001404,
+          0.5660679936408997
+        ],
+        [
+          0.5215578675270081,
+          0.3724003732204437,
+          0.5401294827461243
+        ],
+        [
+          0.49232083559036255,
+          0.35229846835136414,
+          0.5111914873123169
+        ],
+        [
+          0.4626561403274536,
+          0.3313026428222656,
+          0.48183947801589966
+        ],
+        [
+          0.4326423406600952,
+          0.31418681144714355,
+          0.45730119943618774
+        ]
+      ],
+      "parameters": 478577
+    },
+    "graph_distance_79": {
+      "history": [
+        [
+          0.8538856506347656,
+          0.6278638243675232,
+          0.8400079011917114
+        ],
+        [
+          0.6469131112098694,
+          0.4633725881576538,
+          0.6596882343292236
+        ],
+        [
+          0.5830999612808228,
+          0.41479983925819397,
+          0.5948367714881897
+        ],
+        [
+          0.5537527203559875,
+          0.39188405871391296,
+          0.5625118017196655
+        ],
+        [
+          0.5250900983810425,
+          0.3722446858882904,
+          0.537906289100647
+        ],
+        [
+          0.49713364243507385,
+          0.3521343469619751,
+          0.510324239730835
+        ],
+        [
+          0.47320556640625,
+          0.3332044184207916,
+          0.48655155301094055
+        ],
+        [
+          0.4493715167045593,
+          0.3157975673675537,
+          0.46097442507743835
+        ]
+      ],
+      "parameters": 478577
+    },
+    "flat_distance_73": {
+      "history": [
+        [
+          0.7701676487922668,
+          0.6059108972549438,
+          0.7990841269493103
+        ],
+        [
+          0.5095019340515137,
+          0.4124976694583893,
+          0.5451717376708984
+        ],
+        [
+          0.42475590109825134,
+          0.3492184281349182,
+          0.4687759578227997
+        ],
+        [
+          0.3867395520210266,
+          0.318449467420578,
+          0.42636483907699585
+        ],
+        [
+          0.3483574390411377,
+          0.2901328504085541,
+          0.38321366906166077
+        ],
+        [
+          0.31695133447647095,
+          0.26167941093444824,
+          0.3349418044090271
+        ],
+        [
+          0.28530439734458923,
+          0.23449721932411194,
+          0.2964212894439697
+        ],
+        [
+          0.25053369998931885,
+          0.20669597387313843,
+          0.2650439143180847
+        ]
+      ],
+      "parameters": 154198
+    },
+    "flat_distance_79": {
+      "history": [
+        [
+          0.7753783464431763,
+          0.6109550595283508,
+          0.8036643862724304
+        ],
+        [
+          0.5116637945175171,
+          0.4151918888092041,
+          0.5457987785339355
+        ],
+        [
+          0.427522212266922,
+          0.3506365716457367,
+          0.46792227029800415
+        ],
+        [
+          0.3856215476989746,
+          0.3189893364906311,
+          0.4264788031578064
+        ],
+        [
+          0.3453702926635742,
+          0.28711679577827454,
+          0.3792474567890167
+        ],
+        [
+          0.31160593032836914,
+          0.25675439834594727,
+          0.33669811487197876
+        ],
+        [
+          0.2753413915634155,
+          0.2295873761177063,
+          0.299319326877594
+        ],
+        [
+          0.24646484851837158,
+          0.20548981428146362,
+          0.26654624938964844
+        ]
+      ],
+      "parameters": 154198
+    },
+    "combined_distance_73": {
+      "history": [
+        [
+          0.8591475486755371,
+          0.64214688539505,
+          0.850123405456543
+        ],
+        [
+          0.6081953048706055,
+          0.46020203828811646,
+          0.628074586391449
+        ],
+        [
+          0.4932483434677124,
+          0.3809691369533539,
+          0.5161879658699036
+        ],
+        [
+          0.44699281454086304,
+          0.3487490713596344,
+          0.4768259525299072
+        ],
+        [
+          0.4103391766548157,
+          0.3218105137348175,
+          0.43954941630363464
+        ],
+        [
+          0.37139374017715454,
+          0.2971755862236023,
+          0.40335512161254883
+        ],
+        [
+          0.3346022963523865,
+          0.26951590180397034,
+          0.36152541637420654
+        ],
+        [
+          0.3042847216129303,
+          0.24555715918540955,
+          0.331861287355423
+        ]
+      ],
+      "parameters": 493809
+    },
+    "combined_distance_79": {
+      "history": [
+        [
+          0.8516424298286438,
+          0.6373043060302734,
+          0.8493602871894836
+        ],
+        [
+          0.6078803539276123,
+          0.45968204736709595,
+          0.6264928579330444
+        ],
+        [
+          0.4867381453514099,
+          0.3788660764694214,
+          0.5137090086936951
+        ],
+        [
+          0.43924206495285034,
+          0.3429551124572754,
+          0.47158437967300415
+        ],
+        [
+          0.4029123783111572,
+          0.31478479504585266,
+          0.4364863634109497
+        ],
+        [
+          0.36800938844680786,
+          0.2923007607460022,
+          0.4007018804550171
+        ],
+        [
+          0.33513641357421875,
+          0.2674364745616913,
+          0.36565911769866943
+        ],
+        [
+          0.3067134618759155,
+          0.24496310949325562,
+          0.3383758068084717
+        ]
+      ],
+      "parameters": 493809
+    },
+    "graph_linked_73": {
+      "history": [
+        [
+          0.8162356615066528,
+          0.5985086560249329,
+          0.80564284324646
+        ],
+        [
+          0.6006909608840942,
+          0.42488038539886475,
+          0.6163221001625061
+        ],
+        [
+          0.5301941633224487,
+          0.37011146545410156,
+          0.5463436841964722
+        ],
+        [
+          0.4927826225757599,
+          0.3433980941772461,
+          0.5091646909713745
+        ],
+        [
+          0.45910051465034485,
+          0.31734147667884827,
+          0.46860504150390625
+        ],
+        [
+          0.4230872094631195,
+          0.2892063856124878,
+          0.42846745252609253
+        ],
+        [
+          0.38641610741615295,
+          0.2626575827598572,
+          0.3941332697868347
+        ],
+        [
+          0.35571566224098206,
+          0.24355341494083405,
+          0.36025476455688477
+        ]
+      ],
+      "parameters": 478577
+    },
+    "graph_linked_79": {
+      "history": [
+        [
+          0.7971224784851074,
+          0.5768042802810669,
+          0.786401629447937
+        ],
+        [
+          0.592628002166748,
+          0.4183610677719116,
+          0.6114400625228882
+        ],
+        [
+          0.5318107008934021,
+          0.37189924716949463,
+          0.5455769896507263
+        ],
+        [
+          0.4944548010826111,
+          0.34445682168006897,
+          0.5068060159683228
+        ],
+        [
+          0.4593319296836853,
+          0.3172456920146942,
+          0.4723643958568573
+        ],
+        [
+          0.42434245347976685,
+          0.2898902893066406,
+          0.4346071481704712
+        ],
+        [
+          0.38496387004852295,
+          0.2620455324649811,
+          0.3987411856651306
+        ],
+        [
+          0.36022481322288513,
+          0.24378623068332672,
+          0.3699418306350708
+        ]
+      ],
+      "parameters": 478577
+    },
+    "flat_linked_73": {
+      "history": [
+        [
+          0.7364895343780518,
+          0.5704491138458252,
+          0.7677818536758423
+        ],
+        [
+          0.4886198043823242,
+          0.3932298421859741,
+          0.535345733165741
+        ],
+        [
+          0.4106957018375397,
+          0.3399856388568878,
+          0.4624747633934021
+        ],
+        [
+          0.37006986141204834,
+          0.30707529187202454,
+          0.414675772190094
+        ],
+        [
+          0.3290880024433136,
+          0.27284252643585205,
+          0.36363476514816284
+        ],
+        [
+          0.2935980558395386,
+          0.2421916127204895,
+          0.31793656945228577
+        ],
+        [
+          0.2586911916732788,
+          0.21421782672405243,
+          0.27799272537231445
+        ],
+        [
+          0.23654164373874664,
+          0.19454173743724823,
+          0.2518831193447113
+        ]
+      ],
+      "parameters": 154198
+    },
+    "flat_linked_79": {
+      "history": [
+        [
+          0.7484234571456909,
+          0.5819480419158936,
+          0.7722526788711548
+        ],
+        [
+          0.49120357632637024,
+          0.39758381247520447,
+          0.5395516753196716
+        ],
+        [
+          0.41259336471557617,
+          0.34185659885406494,
+          0.46165943145751953
+        ],
+        [
+          0.3717164993286133,
+          0.30866479873657227,
+          0.41195210814476013
+        ],
+        [
+          0.331861674785614,
+          0.27298176288604736,
+          0.36264768242836
+        ],
+        [
+          0.2941020429134369,
+          0.2413347214460373,
+          0.3190869987010956
+        ],
+        [
+          0.25546932220458984,
+          0.21089452505111694,
+          0.2768805921077728
+        ],
+        [
+          0.23016005754470825,
+          0.18757402896881104,
+          0.24529361724853516
+        ]
+      ],
+      "parameters": 154198
+    },
+    "combined_linked_73": {
+      "history": [
+        [
+          0.8047661781311035,
+          0.5911028385162354,
+          0.7945164442062378
+        ],
+        [
+          0.573830246925354,
+          0.4218326210975647,
+          0.608400821685791
+        ],
+        [
+          0.470551460981369,
+          0.3636730909347534,
+          0.5098092555999756
+        ],
+        [
+          0.421265572309494,
+          0.33129316568374634,
+          0.45958250761032104
+        ],
+        [
+          0.3807395100593567,
+          0.3019641637802124,
+          0.4148937463760376
+        ],
+        [
+          0.3364849090576172,
+          0.2703052759170532,
+          0.36551085114479065
+        ],
+        [
+          0.2960794270038605,
+          0.2393997311592102,
+          0.3180021643638611
+        ],
+        [
+          0.2670472264289856,
+          0.21653816103935242,
+          0.2856053113937378
+        ]
+      ],
+      "parameters": 493809
+    },
+    "combined_linked_79": {
+      "history": [
+        [
+          0.7894894480705261,
+          0.5788533687591553,
+          0.8035428524017334
+        ],
+        [
+          0.5668809413909912,
+          0.41662734746932983,
+          0.6040918827056885
+        ],
+        [
+          0.46996524930000305,
+          0.3606919050216675,
+          0.5081575512886047
+        ],
+        [
+          0.4182777404785156,
+          0.3262762427330017,
+          0.45494091510772705
+        ],
+        [
+          0.381194531917572,
+          0.29763391613960266,
+          0.4147842228412628
+        ],
+        [
+          0.33679401874542236,
+          0.26760903000831604,
+          0.36836183071136475
+        ],
+        [
+          0.3055647611618042,
+          0.2429785281419754,
+          0.33472928404808044
+        ],
+        [
+          0.27650541067123413,
+          0.22256211936473846,
+          0.2996959090232849
+        ]
+      ],
+      "parameters": 493809
+    }
+  },
+  "sha256": {
+    "73": "519eb9892a827ab5b1295d0d444fcda0484062a3c107268965d89cb9e0430f71",
+    "79": "6f03a1147b169aee1c5d97ca44ddc016c9bc1ec2e6b9907e489fa21b3f238404",
+    "83": "759d65c44997bb787e25ef16be42970b37ee0f7eac05a0ab774c5d3016205f40"
+  }
+}

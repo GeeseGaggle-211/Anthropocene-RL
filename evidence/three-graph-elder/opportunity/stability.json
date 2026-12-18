@@ -1,0 +1,2890 @@
+{
+  "panels": {
+    "Archipelagos": 80,
+    "Continents": 80,
+    "Pangaea": 80,
+    "Towns": 144
+  },
+  "decision_sizes": {
+    "min": [
+      77,
+      154,
+      13,
+      10
+    ],
+    "max": [
+      406,
+      560,
+      399,
+      12
+    ]
+  },
+  "tolerance": 1e-05,
+  "tests": {
+    "rows": {
+      "state_max": 0.0,
+      "all": {
+        "decisions": 7680,
+        "not_exact": 429,
+        "discrete": 0,
+        "profile": 0,
+        "can_replay": 7680,
+        "logits": {
+          "max": 1.430511474609375e-06,
+          "mean": 1.016365681357397e-07,
+          "above": 0,
+          "nonzero": 1536
+        },
+        "quantity": {
+          "max": 1.1311311671000157e-06,
+          "mean": 1.4193010552392669e-08,
+          "above": 0,
+          "nonzero": 429
+        },
+        "likelihood": {
+          "max": 1.7622331910138166e-07,
+          "mean": 5.015233730804466e-09,
+          "above": 0,
+          "nonzero": 1536
+        }
+      },
+      "score": {
+        "comparisons": 169728,
+        "any": 79629,
+        "above": 0,
+        "maximum": 1.9669532775878906e-06,
+        "different": 0,
+        "changed_value": 0,
+        "maximum_absolute_loss_change": {
+          "food": 0.0,
+          "non_slaughter": 0.0,
+          "people": 0.0,
+          "balance": 0.0,
+          "welfare": 0.0,
+          "shortfall": 0.0,
+          "deaths": 0.0,
+          "harvest": 0.0,
+          "land": 0.0,
+          "products": 0.0,
+          "fish": 0.0,
+          "hunt": 0.0,
+          "slaughter": 0.0,
+          "gather": 0.0,
+          "innovation": 0.0,
+          "industry": 0.0,
+          "sites": 0.0,
+          "imports": 0.0,
+          "exports": 0.0,
+          "trades": 0.0,
+          "expedition": 0.0,
+          "daughters": 0.0,
+          "migration": 0.0,
+          "first_food": 0.0,
+          "first_people": 0.0,
+          "first_non_slaughter": 0.0
+        }
+      },
+      "policies": {
+        "mean": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "nearest": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "ridge": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "interaction": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "trees": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "previous": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "equal": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "graph_joint": {
+          "decisions": 768,
+          "not_exact": 197,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 1.430511474609375e-06,
+            "mean": 4.824518851827738e-07,
+            "above": 0,
+            "nonzero": 768
+          },
+          "quantity": {
+            "max": 5.102189022391271e-07,
+            "mean": 4.753298854426194e-08,
+            "above": 0,
+            "nonzero": 197
+          },
+          "likelihood": {
+            "max": 1.7622331910138166e-07,
+            "mean": 2.7536288305471836e-08,
+            "above": 0,
+            "nonzero": 768
+          }
+        },
+        "flat_joint": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "combined_joint": {
+          "decisions": 768,
+          "not_exact": 232,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 1.430511474609375e-06,
+            "mean": 5.339137961746232e-07,
+            "above": 0,
+            "nonzero": 768
+          },
+          "quantity": {
+            "max": 1.1311311671000157e-06,
+            "mean": 9.439711697966473e-08,
+            "above": 0,
+            "nonzero": 232
+          },
+          "likelihood": {
+            "max": 1.6047115411982402e-07,
+            "mean": 2.2616049002572827e-08,
+            "above": 0,
+            "nonzero": 768
+          }
+        }
+      },
+      "rankings": {
+        "mean": {
+          "comparisons": 9984,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "nearest": {
+          "comparisons": 9984,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "ridge": {
+          "comparisons": 9984,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "interaction": {
+          "comparisons": 9984,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "trees": {
+          "comparisons": 9984,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "graph_level": {
+          "comparisons": 19968,
+          "any": 19817,
+          "above": 0,
+          "maximum": 1.6689300537109375e-06,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "graph_cost": {
+          "comparisons": 19968,
+          "any": 19968,
+          "above": 0,
+          "maximum": 1.9669532775878906e-06,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "flat_level": {
+          "comparisons": 19968,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "flat_cost": {
+          "comparisons": 19968,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "combined_level": {
+          "comparisons": 19968,
+          "any": 19876,
+          "above": 0,
+          "maximum": 1.712108890125412e-06,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "combined_cost": {
+          "comparisons": 19968,
+          "any": 19968,
+          "above": 0,
+          "maximum": 1.6908011960926579e-06,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        }
+      }
+    },
+    "reverse": {
+      "state_max": 0.0,
+      "all": {
+        "decisions": 7680,
+        "not_exact": 0,
+        "discrete": 0,
+        "profile": 0,
+        "can_replay": 7680,
+        "logits": {
+          "max": 0.0,
+          "mean": 0.0,
+          "above": 0,
+          "nonzero": 0
+        },
+        "quantity": {
+          "max": 0.0,
+          "mean": 0.0,
+          "above": 0,
+          "nonzero": 0
+        },
+        "likelihood": {
+          "max": 0.0,
+          "mean": 0.0,
+          "above": 0,
+          "nonzero": 0
+        }
+      },
+      "score": {
+        "comparisons": 169728,
+        "any": 0,
+        "above": 0,
+        "maximum": 0.0,
+        "different": 0,
+        "changed_value": 0,
+        "maximum_absolute_loss_change": {
+          "food": 0.0,
+          "non_slaughter": 0.0,
+          "people": 0.0,
+          "balance": 0.0,
+          "welfare": 0.0,
+          "shortfall": 0.0,
+          "deaths": 0.0,
+          "harvest": 0.0,
+          "land": 0.0,
+          "products": 0.0,
+          "fish": 0.0,
+          "hunt": 0.0,
+          "slaughter": 0.0,
+          "gather": 0.0,
+          "innovation": 0.0,
+          "industry": 0.0,
+          "sites": 0.0,
+          "imports": 0.0,
+          "exports": 0.0,
+          "trades": 0.0,
+          "expedition": 0.0,
+          "daughters": 0.0,
+          "migration": 0.0,
+          "first_food": 0.0,
+          "first_people": 0.0,
+          "first_non_slaughter": 0.0
+        }
+      },
+      "policies": {
+        "mean": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "nearest": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "ridge": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "interaction": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "trees": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "previous": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "equal": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "graph_joint": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "flat_joint": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "combined_joint": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        }
+      },
+      "rankings": {
+        "mean": {
+          "comparisons": 9984,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "nearest": {
+          "comparisons": 9984,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "ridge": {
+          "comparisons": 9984,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "interaction": {
+          "comparisons": 9984,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "trees": {
+          "comparisons": 9984,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "graph_level": {
+          "comparisons": 19968,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "graph_cost": {
+          "comparisons": 19968,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "flat_level": {
+          "comparisons": 19968,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "flat_cost": {
+          "comparisons": 19968,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "combined_level": {
+          "comparisons": 19968,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "combined_cost": {
+          "comparisons": 19968,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        }
+      }
+    },
+    "mixed": {
+      "state_max": 0.0,
+      "all": {
+        "decisions": 7680,
+        "not_exact": 0,
+        "discrete": 0,
+        "profile": 0,
+        "can_replay": 7680,
+        "logits": {
+          "max": 0.0,
+          "mean": 0.0,
+          "above": 0,
+          "nonzero": 0
+        },
+        "quantity": {
+          "max": 0.0,
+          "mean": 0.0,
+          "above": 0,
+          "nonzero": 0
+        },
+        "likelihood": {
+          "max": 0.0,
+          "mean": 0.0,
+          "above": 0,
+          "nonzero": 0
+        }
+      },
+      "score": {
+        "comparisons": 169728,
+        "any": 0,
+        "above": 0,
+        "maximum": 0.0,
+        "different": 0,
+        "changed_value": 0,
+        "maximum_absolute_loss_change": {
+          "food": 0.0,
+          "non_slaughter": 0.0,
+          "people": 0.0,
+          "balance": 0.0,
+          "welfare": 0.0,
+          "shortfall": 0.0,
+          "deaths": 0.0,
+          "harvest": 0.0,
+          "land": 0.0,
+          "products": 0.0,
+          "fish": 0.0,
+          "hunt": 0.0,
+          "slaughter": 0.0,
+          "gather": 0.0,
+          "innovation": 0.0,
+          "industry": 0.0,
+          "sites": 0.0,
+          "imports": 0.0,
+          "exports": 0.0,
+          "trades": 0.0,
+          "expedition": 0.0,
+          "daughters": 0.0,
+          "migration": 0.0,
+          "first_food": 0.0,
+          "first_people": 0.0,
+          "first_non_slaughter": 0.0
+        }
+      },
+      "policies": {
+        "mean": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "nearest": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "ridge": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "interaction": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "trees": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "previous": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "equal": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "graph_joint": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "flat_joint": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "combined_joint": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        }
+      },
+      "rankings": {
+        "mean": {
+          "comparisons": 9984,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "nearest": {
+          "comparisons": 9984,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "ridge": {
+          "comparisons": 9984,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "interaction": {
+          "comparisons": 9984,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "trees": {
+          "comparisons": 9984,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "graph_level": {
+          "comparisons": 19968,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "graph_cost": {
+          "comparisons": 19968,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "flat_level": {
+          "comparisons": 19968,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "flat_cost": {
+          "comparisons": 19968,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "combined_level": {
+          "comparisons": 19968,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "combined_cost": {
+          "comparisons": 19968,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        }
+      }
+    },
+    "alone": {
+      "state_max": 0.0,
+      "all": {
+        "decisions": 7680,
+        "not_exact": 627,
+        "discrete": 0,
+        "profile": 0,
+        "can_replay": 7680,
+        "logits": {
+          "max": 1.430511474609375e-06,
+          "mean": 1.7009848128172558e-07,
+          "above": 0,
+          "nonzero": 2304
+        },
+        "quantity": {
+          "max": 1.1201799111688877e-06,
+          "mean": 2.810361649297447e-08,
+          "above": 0,
+          "nonzero": 627
+        },
+        "likelihood": {
+          "max": 3.897455394289202e-07,
+          "mean": 9.976775600977192e-09,
+          "above": 0,
+          "nonzero": 2304
+        }
+      },
+      "score": {
+        "comparisons": 169728,
+        "any": 119533,
+        "above": 0,
+        "maximum": 2.294778823852539e-06,
+        "different": 1,
+        "changed_value": 0,
+        "maximum_absolute_loss_change": {
+          "food": 0.0,
+          "non_slaughter": 0.0,
+          "people": 0.0,
+          "balance": 0.0,
+          "welfare": 0.0,
+          "shortfall": 0.0,
+          "deaths": 0.0,
+          "harvest": 0.0,
+          "land": 0.0,
+          "products": 0.0,
+          "fish": 0.0,
+          "hunt": 0.0,
+          "slaughter": 0.0,
+          "gather": 0.0,
+          "innovation": 0.0,
+          "industry": 0.0,
+          "sites": 0.0,
+          "imports": 0.0,
+          "exports": 0.0,
+          "trades": 0.0,
+          "expedition": 0.0,
+          "daughters": 0.0,
+          "migration": 0.0,
+          "first_food": 0.0,
+          "first_people": 0.0,
+          "first_non_slaughter": 0.0
+        }
+      },
+      "policies": {
+        "mean": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "nearest": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "ridge": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "interaction": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "trees": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "previous": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "equal": {
+          "decisions": 768,
+          "not_exact": 0,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "quantity": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          },
+          "likelihood": {
+            "max": 0.0,
+            "mean": 0.0,
+            "above": 0,
+            "nonzero": 0
+          }
+        },
+        "graph_joint": {
+          "decisions": 768,
+          "not_exact": 197,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 1.430511474609375e-06,
+            "mean": 4.765247311929362e-07,
+            "above": 0,
+            "nonzero": 768
+          },
+          "quantity": {
+            "max": 9.581314704335445e-07,
+            "mean": 5.0814581682504504e-08,
+            "above": 0,
+            "nonzero": 197
+          },
+          "likelihood": {
+            "max": 2.1103032026635803e-07,
+            "mean": 2.7516666787525035e-08,
+            "above": 0,
+            "nonzero": 768
+          }
+        },
+        "flat_joint": {
+          "decisions": 768,
+          "not_exact": 198,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 1.430511474609375e-06,
+            "mean": 6.315455014505034e-07,
+            "above": 0,
+            "nonzero": 768
+          },
+          "quantity": {
+            "max": 1.1201799111688877e-06,
+            "mean": 1.0616334206620619e-07,
+            "above": 0,
+            "nonzero": 198
+          },
+          "likelihood": {
+            "max": 3.897455394289202e-07,
+            "mean": 4.542232934030573e-08,
+            "above": 0,
+            "nonzero": 768
+          }
+        },
+        "combined_joint": {
+          "decisions": 768,
+          "not_exact": 232,
+          "discrete": 0,
+          "profile": 0,
+          "can_replay": 768,
+          "logits": {
+            "max": 1.3113021850585938e-06,
+            "mean": 5.929145801738164e-07,
+            "above": 0,
+            "nonzero": 768
+          },
+          "quantity": {
+            "max": 1.1094900349458226e-06,
+            "mean": 1.2405824118103398e-07,
+            "above": 0,
+            "nonzero": 232
+          },
+          "likelihood": {
+            "max": 1.7349248244460064e-07,
+            "mean": 2.682875988194113e-08,
+            "above": 0,
+            "nonzero": 768
+          }
+        }
+      },
+      "rankings": {
+        "mean": {
+          "comparisons": 9984,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "nearest": {
+          "comparisons": 9984,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "ridge": {
+          "comparisons": 9984,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "interaction": {
+          "comparisons": 9984,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "trees": {
+          "comparisons": 9984,
+          "any": 0,
+          "above": 0,
+          "maximum": 0.0,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "graph_level": {
+          "comparisons": 19968,
+          "any": 19822,
+          "above": 0,
+          "maximum": 1.9669532775878906e-06,
+          "different": 1,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "graph_cost": {
+          "comparisons": 19968,
+          "any": 19968,
+          "above": 0,
+          "maximum": 1.5497207641601562e-06,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "flat_level": {
+          "comparisons": 19968,
+          "any": 19895,
+          "above": 0,
+          "maximum": 2.1996777124833677e-06,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "flat_cost": {
+          "comparisons": 19968,
+          "any": 19968,
+          "above": 0,
+          "maximum": 2.294778823852539e-06,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "combined_level": {
+          "comparisons": 19968,
+          "any": 19912,
+          "above": 0,
+          "maximum": 2.086162567138672e-06,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        },
+        "combined_cost": {
+          "comparisons": 19968,
+          "any": 19968,
+          "above": 0,
+          "maximum": 1.8477439880371094e-06,
+          "different": 0,
+          "changed_value": 0,
+          "maximum_absolute_loss_change": {
+            "food": 0.0,
+            "non_slaughter": 0.0,
+            "people": 0.0,
+            "balance": 0.0,
+            "welfare": 0.0,
+            "shortfall": 0.0,
+            "deaths": 0.0,
+            "harvest": 0.0,
+            "land": 0.0,
+            "products": 0.0,
+            "fish": 0.0,
+            "hunt": 0.0,
+            "slaughter": 0.0,
+            "gather": 0.0,
+            "innovation": 0.0,
+            "industry": 0.0,
+            "sites": 0.0,
+            "imports": 0.0,
+            "exports": 0.0,
+            "trades": 0.0,
+            "expedition": 0.0,
+            "daughters": 0.0,
+            "migration": 0.0,
+            "first_food": 0.0,
+            "first_people": 0.0,
+            "first_non_slaughter": 0.0
+          }
+        }
+      }
+    }
+  },
+  "source": "6ea051727f527b45e22975b8fb218a15f46fe40ce3189616b75e9f8c0a7d19b6",
+  "draws": [
+    "c6d0112e29f18170e4c3e9c65aa3924a12746485fb3bd1c3c9626d673978037c",
+    "4ef07fbca3baf5568f8054cb06f27909bb22d8099581183796c469c92be8e6fb",
+    "c2b6d6586ab0c11f856438a64febb09f487d81722de124f9f8a66b5ca41f93a2",
+    "a91cdec2ffcbe73eceee6e0fcf384b1c99934ed5b3c47daaccd3e8e7a3e5183f",
+    "9f407965ab1323ec0019737b23892ab6c9e556e8cb7c97736d63603f5cb5268c",
+    "74c4f53871bbc40a1c200e2733f810080d33153709d1410189fc91d74e05f84d"
+  ]
+}
