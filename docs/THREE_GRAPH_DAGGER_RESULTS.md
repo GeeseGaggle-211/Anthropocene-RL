@@ -47,6 +47,25 @@ For each menu we compare the population of the selected order with the largest p
 
 DAgger's largest problems were on the mature starts. On age 6, 21 and 51 maps its mean misses were 3.57, 3.98 and 11.74. For Expert the corresponding values were 3.27, 4.01 and 6.12. The opening populations ranged from two to 5,182. Even excluding the seven openings under 50 people, DAgger missed 6.16 and Expert 4.21. Population weighting reverses DAgger's advantage over continuity, from 6.43 versus 9.44 per decision to 8.99 versus 7.70 pooled. These rows share worlds and ancestors.
 
+### When did better inspection choices predict worse play?
+
+**Fifteen of the 16 pairs that improved immediate choice after adding the teacher finished with fewer people.** Twelve also had lower welfare per person-year. Giving the curriculum more strategies had a different pattern. In all eight pairs, Varied improved over Narrow on both immediate choice and closing population.
+
+Each row compares the same four encoders and two initializations. The first three rows add the teacher while holding the training visits fixed within each pair. Count an inspection gain when mean population missed falls on the 144 scripted decisions. Among those gains, count reversals when the same fit finishes with fewer linked people per 100 across nine starts in the [original six-decision play](THREE_GRAPH_DAGGER_PLAY.md). The last two columns repeat both comparisons weighted by opening people.
+
+| Change | Inspection gains of 8 | Fewer people among gains | Lower welfare among gains | Pooled gains of 8 | Fewer people pooled among gains |
+|---|---:|---:|---:|---:|---:|
+| Expert vs Scripts | 7 | 7 | 6 | 8 | 7 |
+| DAgger vs Visited | 3 | 2 | 1 | 4 | 3 |
+| Relabel vs Own | 6 | 6 | 5 | 6 | 6 |
+| Varied vs Narrow | 8 | 0 | 1 | 7 | 1 |
+| DAgger 75% vs DAgger | 6 | 5 | 3 | 6 | 5 |
+| Own 75% vs Own | 4 | 2 | 2 | 4 | 2 |
+
+To reproduce, filter [inspection](../evidence/three-graph-elder/opportunity/dagger/inspection.csv) to `cross`, `maps`, one decision and the four individual encoders. Join the four hyphen-separated run fields to `policy` in [live](../evidence/three-graph-elder/opportunity/dagger/live.csv) on `maps`, `common`. Pair by encoder and initialization. Compare `regret100` with `relative` and `welfare`, then `pooled100` with `pooled`. There were no ties on these measures.
+
+This retrospective check compares a unilateral choice with repeated joint control. The policies encounter different states and can change one another's outcomes. The counts show why an improvement on scripted decisions alone is a poor stopping rule here. They cannot establish that a particular first order caused a later loss. The pairs share data and worlds.
+
 ### Architecture and initialization
 
 Mean miss over the two initializations shows why a single ranking is misleading. The last row takes the mean of two models' scores **before** selecting an order. It uses both networks at inference.
