@@ -47,9 +47,9 @@ For each menu we compare the population of the selected order with the largest p
 
 DAgger's largest problems were on the mature starts. On age 6, 21 and 51 maps its mean misses were 3.57, 3.98 and 11.74. For Expert the corresponding values were 3.27, 4.01 and 6.12. The opening populations ranged from two to 5,182. Even excluding the seven openings under 50 people, DAgger missed 6.16 and Expert 4.21. Population weighting reverses DAgger's advantage over continuity, from 6.43 versus 9.44 per decision to 8.99 versus 7.70 pooled. These rows share worlds and ancestors.
 
-### When did better inspection choices predict worse play?
+### Did better inspection choices carry over to play?
 
-**Fifteen of the 16 pairs that improved immediate choice after adding the teacher finished with fewer people.** Twelve also had lower welfare per person-year. Giving the curriculum more strategies had a different pattern. In all eight pairs, Varied improved over Narrow on both immediate choice and closing population.
+**The immediate-winner teacher lowered equal-start closing population per 100 in 21 of 24 pairs.** That included 15 of the 16 pairs with better inspection choices and six of the eight without an inspection gain. Twelve of those 16 gains also came with lower welfare per person-year. On population-weighted comparisons there were 16 losses among 18 gains and five among six without a gain. Giving the curriculum more strategies had a different pattern. In all eight pairs, Varied improved over Narrow on both immediate choice and equal-start closing population.
 
 Each row compares the same four encoders and two initializations. The first three rows add the teacher while holding the training visits fixed within each pair. Count an inspection gain when mean population missed falls on the 144 scripted decisions. Among those gains, count reversals when the same fit finishes with fewer linked people per 100 across nine starts in the [original six-decision play](THREE_GRAPH_DAGGER_PLAY.md). The last two columns repeat both comparisons weighted by opening people.
 
